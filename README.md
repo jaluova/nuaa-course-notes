@@ -1,0 +1,42 @@
+# NUAA 课程笔记与复习资料
+
+南京航空航天大学本科课程的学习笔记、代码与期末复习资料。按课程集中维护，方便查阅和更新。
+
+## 课程入口
+
+| 课程 | 主要内容 | 快速访问 |
+| --- | --- | --- |
+| [计算机组成原理](computer-architecture/README.md) | MIPS、CPU 数据通路、流水线、Logisim 电路 | [笔记](computer-architecture/notes/) · [期末复习](computer-architecture/期末复习/) · [电路代码](computer-architecture/code/) |
+| [数据库原理](databases/README.md) | SQL、关系代数、范式、事务与并发控制 | [笔记](databases/note/) · [期末复习](databases/期末复习/) · [SQL 代码](databases/code/) |
+| [信息安全数学基础](infosec-math/README.md) | 群、环、域、数论与密码学基础 | [笔记](infosec-math/notes/) · [期末复习](infosec-math/期末复习/) · [习题](infosec-math/problems/) |
+| [算法设计与分析](algorithms/README.md) | 分治、动态规划、贪心、回溯与 C++ 实现 | [笔记](algorithms/notes/) · [期末复习](algorithms/期末复习/) · [算法代码](algorithms/code/) |
+
+## 目录
+
+```text
+nuaa-course-notes/
+├── computer-architecture/   # 计算机组成原理
+├── databases/              # 数据库原理
+├── infosec-math/            # 信息安全数学基础
+└── algorithms/             # 算法设计与分析
+```
+
+复习可以从各课程的「期末复习」目录开始，再按需查笔记、代码和原始资料。每门课保留原有目录结构与说明。
+
+## 维护
+
+后续课程资料统一在本仓库更新。旧仓库作为历史存档保留，新内容放入对应课程目录；笔记纠错和补充也按课程提交。
+
+<details>
+<summary>迁移来源与历史</summary>
+
+2026-10-06 合并以下四个仓库，保留原文件及提交历史。
+
+| 课程目录 | 原仓库 | 合并时的提交 |
+| --- | --- | --- |
+| `computer-architecture/` | [nuaa-cs-arch](https://github.com/jaluova/nuaa-cs-arch) | `4b7a954fe5f9c8393befc83a5ea094445192f15c` |
+| `databases/` | [nuaa-db](https://github.com/jaluova/nuaa-db) | `006f2c3be69710cc19cebf415cfc27e179c5873a` |
+| `infosec-math/` | [nuaa-infosec-math](https://github.com/jaluova/nuaa-infosec-math) | `7d8750ebabf84be915289512118df1cc5e40dfd4` |
+| `algorithms/` | [nuaa-algorithm](https://github.com/jaluova/nuaa-algorithm) | `0c3a8a9ce45e8358d276c518728c4c74896aa3f5` |
+
+</details>
