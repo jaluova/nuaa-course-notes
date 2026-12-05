@@ -1,0 +1,153 @@
+% 使用 XeLaTeX 编译。
+\documentclass[UTF8,10pt,fontset=none]{ctexart}
+\usepackage[a4paper,left=18mm,right=18mm,top=14mm,bottom=14mm,headheight=14pt,headsep=4mm,footskip=8mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\usepackage{amsmath,unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage{fancyhdr,lastpage,booktabs,array}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows.meta,positioning}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\newcommand{\examfoot}{\fontsize{9}{12}\selectfont 第 \thepage{} 页\enspace / \enspace 共 \pageref*{LastPage} 页}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{9}{12}\selectfont 南京航空航天大学\enspace·\enspace 《软件工程原理与应用 I》模拟练习}
+\fancyhead[R]{\fontsize{9}{12}\selectfont 第 5 块：基本路径测试法（演示参考答案）}
+\fancyfoot[C]{\examfoot}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.15}
+\raggedbottom
+
+\hypersetup{pdftitle={《printResult》基本路径测试法（演示参考答案）}}
+
+\begin{document}
+
+\begin{center}
+  {\fontsize{13.5}{17.5}\selectfont\bfseries 《printResult》基本路径测试法（演示参考答案）}
+\end{center}
+\vspace{6pt}
+
+\begin{center}
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  >=Stealth,
+  term/.style={rectangle, rounded corners=4pt, draw, line width=0.65pt, minimum width=1.85cm, minimum height=0.58cm, align=center, font=\small},
+  proc/.style={rectangle, draw, line width=0.65pt, minimum width=2.45cm, minimum height=0.60cm, align=center, font=\footnotesize},
+  dec/.style={diamond, aspect=2.15, draw, line width=0.65pt, align=center, font=\footnotesize, inner sep=1.5pt},
+  badge/.style={circle, draw, fill=black!8, line width=0.55pt, minimum size=0.42cm, inner sep=0pt, font=\scriptsize\bfseries},
+  cfg/.style={circle, draw, line width=0.65pt, minimum size=0.68cm, inner sep=0pt, font=\small\bfseries},
+  cfglg/.style={circle, draw, line width=0.65pt, minimum size=0.80cm, inner sep=0pt, font=\footnotesize\bfseries},
+  flow/.style={-{Stealth[length=5pt,width=3.6pt]}, line width=0.65pt},
+  flbl/.style={font=\scriptsize}
+]
+  % ================= 1. 程序流程图 (左半部分 x = 0 .. 7.7) =================
+  \node[term] (start) at (3.6, 9.65) {开始};
+  \node[dec, minimum width=2.15cm, minimum height=0.95cm] (d1) at (3.6, 8.30) {\texttt{a < b}};
+  \node[badge] at (4.85, 8.78) {1};
+
+  \node[dec, minimum width=2.95cm, minimum height=1.25cm] (d23) at (3.6, 6.45) {\texttt{a \% 2 == 0 ||}\\\texttt{b > 10}};
+  \node[badge] at (2.15, 7.12) {2};
+  \node[badge] at (5.05, 5.78) {3};
+
+  \node[proc] (s4) at (1.90, 4.65) {\texttt{printf("pass\textbackslash n");}};
+  \node[badge] at (0.85, 5.20) {4};
+
+  \node[proc] (s5) at (5.30, 4.65) {\texttt{printf("fail\textbackslash n");}};
+  \node[badge] at (6.35, 5.20) {5};
+
+  \node[proc] (s6) at (3.60, 3.05) {\texttt{a = a + 2;}};
+  \node[badge] at (5.12, 3.05) {6};
+
+  \node[proc] (s7) at (3.60, 2.00) {\texttt{b = b - 1;}};
+  \node[badge] at (5.12, 2.00) {7};
+
+  \node[term] (stop) at (3.60, 0.72) {结束};
+  \node[badge] at (4.85, 1.15) {8};
+
+  % 流程图连线
+  \draw[flow] (start.south) -- (d1.north);
+  \draw[flow] (d1.south) -- node[flbl, right=1pt] {Y} (d23.north);
+  \draw[flow] (d23.west) -| node[flbl, above, pos=0.22] {Y} (s4.north);
+  \draw[flow] (d23.east) -| node[flbl, above, pos=0.22] {N} (s5.north);
+
+  \draw[line width=0.65pt] (s4.south) |- (3.60, 3.85);
+  \draw[line width=0.65pt] (s5.south) |- (3.60, 3.85);
+  \draw[flow] (3.60, 3.85) -- (s6.north);
+  \draw[flow] (s6.south) -- (s7.north);
+
+  % 循环返回线
+  \draw[flow] (s7.south) -- (3.60, 1.42) -- (0.25, 1.42) -- (0.25, 8.30) -- (d1.west);
+  % 循环退出线
+  \draw[flow] (d1.east) -- node[flbl, above, pos=0.20] {N} (7.55, 8.30) -- (7.55, 0.72) -- (stop.east);
+
+  \node[font=\small\bfseries] at (3.60, -0.15) {1. 程序流程图};
+
+  % ================= 2. 控制流图 CFG (右半部分 x = 9.4 .. 16.2) =================
+  \node[cfg]   (n1)  at (12.6, 9.20) {1};
+  \node[cfg]   (n8)  at (15.7, 7.45) {8};
+  \node[cfg]   (n2)  at (12.6, 7.45) {2};
+  \node[cfg]   (n3)  at (14.1, 5.65) {3};
+  \node[cfg]   (n4)  at (11.1, 3.95) {4};
+  \node[cfg]   (n5)  at (15.1, 3.95) {5};
+  \node[cfglg] (n67) at (12.9, 2.00) {6,7};
+
+  \draw[flow] (n1) -- node[flbl, above right=-1pt] {N} (n8);
+  \draw[flow] (n1) -- node[flbl, right=1pt] {Y} (n2);
+  \draw[flow] (n2) -- node[flbl, above left=-1pt] {Y} (n4);
+  \draw[flow] (n2) -- node[flbl, above right=-1pt] {N} (n3);
+  \draw[flow] (n3) -- node[flbl, above left=-1pt] {Y} (n4);
+  \draw[flow] (n3) -- node[flbl, right=1pt] {N} (n5);
+  \draw[flow] (n4) -- (n67);
+  \draw[flow] (n5) -- (n67);
+  \draw[flow] (n67.west) -- (9.65, 2.00) -- (9.65, 9.20) -- (n1.west);
+
+  \node[font=\small\bfseries] at (12.85, -0.15) {2. 控制流图（CFG）};
+  \node[font=\footnotesize] at (12.85, -0.62) {注：2 对应 \texttt{a\%2==0}，3 对应 \texttt{b>10}（\texttt{||} 短路拆为两个判定节点）};
+\end{tikzpicture}
+\end{center}
+
+\vspace{4pt}
+
+\textbf{3. 圈复杂度与基本路径集}
+\vspace{3pt}
+
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}\setlength{\topsep}{0pt}
+  \item \textbf{圈复杂度}：节点数 $N = 7$，边数 $E = 9$，判定节点数 $P = 3$（节点 1、2、3），平面区域数 $R = 4$。
+  \par\noindent $V(G) = E - N + 2 = 9 - 7 + 2 = 4$；复核：$V(G) = P + 1 = 3 + 1 = 4$（结果一致，需设计 4 条独立路径）。
+  \item \textbf{基本路径集（4 条独立路径）}：
+  \par\noindent
+  \begin{tabular}{@{}ll@{\hspace{1.8cm}}ll@{}}
+    $p_1$： & \texttt{1 - 8} &
+    $p_2$： & \texttt{1 - 2 - 4 - 6,7 - 1 - 8} \\
+    $p_3$： & \texttt{1 - 2 - 3 - 4 - 6,7 - 1 - 8} &
+    $p_4$： & \texttt{1 - 2 - 3 - 5 - 6,7 - 1 - 8}
+  \end{tabular}
+\end{itemize}
+
+\vspace{8pt}
+
+\textbf{4. 测试用例}
+\vspace{4pt}
+
+\begin{center}
+\small
+\begin{tabular}{@{}llllp{6.1cm}@{}}
+\toprule
+\textbf{路径} & \textbf{覆盖路径} & \textbf{输入 $(a, b)$} & \textbf{预期输出} & \textbf{执行说明（验证走完即退）} \\
+\midrule
+$p_1$ & \texttt{1-8} & \texttt{a=5, b=3} & 无输出 & \texttt{5<3} 为假，不进循环直接结束 \\
+$p_2$ & \texttt{1-2-4-6,7-1-8} & \texttt{a=2, b=4} & \texttt{pass} & \texttt{2<4}(Y) $\rightarrow$ \texttt{2\%2==0}(Y) 短路 $\rightarrow$ \texttt{a=4, b=3} 退出 \\
+$p_3$ & \texttt{1-2-3-4-6,7-1-8} & \texttt{a=11, b=12} & \texttt{pass} & \texttt{11<12}(Y) $\rightarrow$ \texttt{11\%2==0}(N) $\rightarrow$ \texttt{12>10}(Y) $\rightarrow$ \texttt{a=13, b=11} 退出 \\
+$p_4$ & \texttt{1-2-3-5-6,7-1-8} & \texttt{a=3, b=5} & \texttt{fail} & \texttt{3<5}(Y) $\rightarrow$ \texttt{3\%2==0}(N) $\rightarrow$ \texttt{5>10}(N) $\rightarrow$ \texttt{a=5, b=4} 退出 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}

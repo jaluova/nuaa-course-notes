@@ -1,0 +1,634 @@
+% 使用 XeLaTeX 编译。严格 2 页（正反面 1 张 A4 双面打印无死角终极版）。
+\documentclass[UTF8,10pt,fontset=none]{ctexart}
+\usepackage[a4paper,left=4.5mm,right=4.5mm,top=4.2mm,bottom=4.2mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\usepackage{amsmath,unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage{array,booktabs,enumitem,multicol,tikz,xcolor}
+\usetikzlibrary{arrows.meta,calc,shapes.geometric,shapes.multipart}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\columnsep}{2.8mm}
+\setlength{\columnseprule}{0.3pt}
+\linespread{1.035}
+\raggedbottom
+
+\newcommand{\secbox}[1]{%
+  \par\addvspace{1.9pt}%
+  \noindent\colorbox{black!7}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{\fontsize{7.9}{9.5}\selectfont\bfseries #1}%
+  }\par\nobreak\vspace{1.2pt}%
+}
+
+\newcommand{\subt}[1]{\par\addvspace{1.8pt}{\fontsize{7.35}{9.1}\selectfont\bfseries #1}\par\nobreak}
+
+\tikzset{
+  w/.style={draw, line width=0.5pt},
+  arr/.style={w, -{Latex[length=1.35mm,width=0.95mm]}},
+  carr/.style={draw, line width=1.05pt, -{Latex[length=1.55mm,width=1.05mm]}},
+  darr/.style={w, dashed, -{Latex[length=1.35mm,width=0.95mm]}},
+  biarr/.style={w, {Latex[length=1.2mm,width=0.85mm]}-{Latex[length=1.2mm,width=0.85mm]}},
+  inh/.style={w, -{Triangle[open,length=1.7mm,width=1.9mm]}},
+  imp/.style={w, dashed, -{Triangle[open,length=1.7mm,width=1.9mm]}},
+  agg/.style={{Diamond[open,length=1.9mm,width=1.35mm]}-, line width=0.5pt},
+  comp/.style={{Diamond[length=1.9mm,width=1.35mm]}-, line width=0.5pt}
+}
+
+\begin{document}
+\fontsize{7.18}{8.82}\selectfont
+
+% =========================================================================
+% 第 1 页（正面）：5 道必考设计大题范例 + N-S 识图 + 全部黑白盒测试速查
+% =========================================================================
+\begin{multicols}{2}
+
+\vspace*{-3pt}\secbox{1. 分层数据流图（DFD）}
+\begin{itemize}[leftmargin=1.15em,itemsep=0.4pt,topsep=0.3pt,parsep=0pt]
+  \item \textbf{三层与铁律}：\textbf{顶层}仅 1 个加工 + 外部实体（无存储）；\textbf{1 级}展开核心加工（1/2/3）+ 补存储（标 D1/D2）；\textbf{2 级}细化指定加工（1.1/1.2，\textbf{子加工别断链}）。(1) 箭头标\textbf{纯数据名词（禁写「写入/更新」等动词）}；(2) \textbf{禁存储直连外部实体}、禁实体连实体/存储连存储、防「黑洞/奇迹」；(3) 读写存储画\textbf{两条反向单向箭头（别画同向！）}；(4) \textbf{上下层平衡}：子图边缘进出流与父图一致；不夹控制流。
+  \item \textbf{数据字典（DD）必写全前 4 项（缺定义不得分；别漏第 4 项「使用说明」；名与图一致）}：符号 \texttt{=} 定义、\texttt{+} 与、\texttt{|} 或、\texttt{\{\}} 重复、\texttt{()} 可选。\textbf{4 项照抄例}：\textbf{(1) 名称/简述}：用户信息（注册档案）；\textbf{(2) 定义}：\texttt{用户信息=账号+密码+姓名+电话+(邮箱)+类型}；\textbf{(3) 关联加工}：1.1 注册（入）、1.2 审核（入）；\textbf{(4) 使用说明}：类型 $\in\{\text{普通用户,场馆管理员}\}$。
+  \item \textbf{加工说明（小说明）}：4 法=自然/结构化语言/判定表/判定树。\textbf{看清指定底层加工！照抄例}：\textbf{加工名}：1.2 审核｜\textbf{输入}：待审用户、审核结果｜\textbf{输出}：新用户状态（至 D1）｜\textbf{逻辑}：\texttt{IF 审核结果==通过 THEN 置通过 ELSE 置驳回 ENDIF}（嵌套 \texttt{IF} 配 \texttt{ENDIF}，校验补 \texttt{ELSE}）。
+\end{itemize}
+\subt{课堂真题完整三层示范（校内场馆预约系统）}
+\begin{center}\vspace{-2pt}
+\begin{tikzpicture}[x=1cm,y=0.91cm,font=\scriptsize,
+  ent/.style={draw,rectangle,line width=0.5pt,minimum height=4.1mm,align=center,inner sep=1.5pt},
+  proc/.style={circle,draw,line width=0.5pt,align=center,inner sep=0.7pt}
+]
+  % ---- 顶层图 ----
+  \node[font=\scriptsize\bfseries,anchor=west] at (-0.15, 0.72) {【顶层】};
+  \node[ent,minimum width=11.5mm] (t_e1) at (0.35,0) {管理员};
+  \node[proc,font=\fontsize{6.2}{7.2}\selectfont] (t_sys) at (3.60,0) {校内场馆\\预约系统};
+  \node[ent,minimum width=13.5mm] (t_e2) at (7.45,0.32) {场馆管理员};
+  \node[ent,minimum width=13.5mm] (t_e3) at (7.45,-0.32) {普通用户};
+  \draw[arr] ([yshift=1.0mm]t_e1.east) -- node[above=-1pt]{\tiny 审核结果} ([yshift=1.0mm]t_sys.west);
+  \draw[arr] ([yshift=-1.0mm]t_sys.west) -- node[below=-1pt]{\tiny 用户信息} ([yshift=-1.0mm]t_e1.east);
+  \draw[arr] (t_sys.north) -- (3.60,0.62) -- node[above=-1pt,pos=0.35]{\tiny 预约信息} (7.45,0.62) -- (t_e2.north);
+  \draw[arr] (t_e2.west) -- node[above=-1pt,pos=0.45]{\tiny 场馆/确认/用户信息} (t_sys.33);
+  \draw[arr] (t_e3.west) -- node[below=-1pt,pos=0.45]{\tiny 预约/评价/用户信息} (t_sys.-33);
+  \draw[arr] (t_sys.south) -- (3.60,-0.62) -- node[below=-1pt,pos=0.35]{\tiny 确认结果} (7.45,-0.62) -- (t_e3.south);
+
+  \draw[dashed,black!35,line width=0.35pt] (-0.15,-0.98) -- (8.35,-0.98);
+
+  % ---- 1 级图 (y = -1.25 .. -4.75) ----
+  \node[font=\scriptsize\bfseries,anchor=west] at (-0.15, -1.25) {【1 级】};
+  \node[ent,minimum width=11.5mm] (l1_e1) at (0.85, -1.75) {管理员};
+  \node[ent,minimum width=13mm]   (l1_e2) at (0.85, -3.10) {场馆管理员};
+  \node[ent,minimum width=11.5mm] (l1_e3) at (0.85, -4.45) {普通用户};
+
+  \node[proc,minimum size=11mm,font=\fontsize{6.0}{7.0}\selectfont] (l1_p1) at (4.10, -1.75) {1 用户\\信息管理};
+  \node[proc,minimum size=11mm,font=\fontsize{6.0}{7.0}\selectfont] (l1_p2) at (4.10, -3.10) {2 场馆\\信息管理};
+  \node[proc,minimum size=11mm,font=\fontsize{6.0}{7.0}\selectfont] (l1_p3) at (4.10, -4.45) {3 场馆\\预约};
+
+  % 数据存储（双平行线）
+  \foreach \yy/\sid/\sname in {-1.75/d1/D1 用户表, -3.10/d2/D2 场馆表, -4.45/d3/D3 预约评价表} {
+    \draw[w] (6.50,\yy+0.20) -- (8.35,\yy+0.20);
+    \draw[w] (6.50,\yy-0.20) -- (8.35,\yy-0.20);
+    \node[font=\scriptsize] (\sid) at (7.42,\yy) {\sname};
+  }
+
+  % 外部实体 <-> 加工
+  \draw[arr] ([yshift=1.1mm]l1_e1.east) -- node[above=-1pt]{\tiny 审核结果} ([yshift=1.1mm]l1_p1.west);
+  \draw[arr] ([yshift=-1.1mm]l1_p1.west) -- node[below=-1pt]{\tiny 用户信息} ([yshift=-1.1mm]l1_e1.east);
+  \draw[arr] ([yshift=1.1mm]l1_e2.east) -- node[above=-1pt]{\tiny 场馆信息} ([yshift=1.1mm]l1_p2.west);
+  \draw[arr] ([yshift=-1.1mm]l1_p2.west) -- node[below=-1pt]{\tiny 场馆信息} ([yshift=-1.1mm]l1_e2.east);
+  \draw[arr] ([yshift=1.1mm]l1_e3.east) -- node[above=-1pt]{\tiny 预约/评价} ([yshift=1.1mm]l1_p3.west);
+  \draw[arr] ([yshift=-1.1mm]l1_p3.west) -- node[below=-1pt]{\tiny 确认结果} ([yshift=-1.1mm]l1_e3.east);
+  % 跨行连线（零交叉绕行）
+  \draw[arr] (l1_e2.north east) -- node[left=1pt,pos=0.45]{\tiny 用户信息} (l1_p1.south west);
+  \draw[arr] (l1_e2.south east) -- node[above right=-2.5pt,pos=0.42]{\tiny 确认信息} (l1_p3.135);
+  \draw[arr] (l1_p3.168) -- node[below left=-2.5pt,pos=0.62]{\tiny 预约信息} (l1_e2.-45);
+  \draw[arr] (l1_e3.west) -- (-0.08,-4.45) -- (-0.08,-2.22) -- node[below=-1pt,pos=0.52]{\tiny 用户信息} (3.25,-2.22) -- (l1_p1.215);
+
+  % 加工 <-> 数据存储（两条单向，纯数据名词）
+  \draw[arr] (4.65,-1.64) -- node[above=-1pt]{\tiny 新用户信息} (6.50,-1.64);
+  \draw[arr] (6.50,-1.86) -- node[below=-1pt]{\tiny 用户信息} (4.65,-1.86);
+  \draw[arr] (4.65,-2.99) -- node[above=-1pt]{\tiny 新场馆信息} (6.50,-2.99);
+  \draw[arr] (6.50,-3.21) -- node[below=-1pt]{\tiny 场馆信息} (4.65,-3.21);
+  \draw[arr] (4.65,-4.34) -- node[above=-1pt]{\tiny 预约/评价} (6.50,-4.34);
+  \draw[arr] (6.50,-4.56) -- node[below=-1pt]{\tiny 预约记录} (4.65,-4.56);
+  % D1/D2 读向加工3（右侧干净绕行，零交叉）
+  \draw[arr] (6.50,-3.34) -- node[above left=-2pt,pos=0.48]{\tiny 场馆} (l1_p3.38);
+  \draw[arr] (8.18,-1.95) -- (8.18,-2.42) -- (8.48,-2.42) -- (8.48,-3.84) -- node[above=-1pt,pos=0.35]{\tiny 用户信息} (5.55,-3.84) -- (l1_p3.18);
+
+  \draw[dashed,black!35,line width=0.35pt] (-0.15,-5.05) -- (8.35,-5.05);
+
+  % ---- 2 级图（细化 1 用户信息管理, y = -5.30 .. -7.20）----
+  \node[font=\scriptsize\bfseries,anchor=west] at (-0.15, -5.30) {【2 级（细化 1 用户信息管理）】};
+  \node[ent,minimum width=11.5mm] (l2_u)   at (0.55, -5.82) {普通用户};
+  \node[ent,minimum width=13mm]   (l2_m)   at (0.55, -6.78) {场馆管理员};
+  \node[proc,minimum size=9.5mm,font=\fontsize{6.0}{6.9}\selectfont] (l2_p11) at (2.85, -5.82) {1.1\\注册};
+  \node[proc,minimum size=9.5mm,font=\fontsize{6.0}{6.9}\selectfont] (l2_p12) at (5.15, -5.82) {1.2\\审核};
+  \node[ent,minimum width=11mm]   (l2_adm) at (7.60, -5.82) {管理员};
+  \node[proc,minimum size=9.5mm,font=\fontsize{6.0}{6.9}\selectfont] (l2_p13) at (2.85, -6.85) {1.3 登录\\与修改};
+
+  \draw[w] (5.55,-6.65) -- (7.45,-6.65);
+  \draw[w] (5.55,-7.05) -- (7.45,-7.05);
+  \node[font=\scriptsize] at (6.50,-6.85) {D1 用户表};
+
+  \draw[arr] (l2_u.east) -- node[above=-1pt]{\tiny 用户信息} (l2_p11.west);
+  \draw[arr] (l2_m.north east) -- node[above left=-2.5pt,pos=0.72]{\tiny 用户信息} (l2_p11.south west);
+  \draw[arr] (l2_p11.east) -- node[above=-1pt]{\tiny 待审用户} (l2_p12.west);
+  \draw[arr] ([yshift=1.0mm]l2_p12.east) -- node[above=-1pt]{\tiny 用户信息} ([yshift=1.0mm]l2_adm.west);
+  \draw[arr] ([yshift=-1.0mm]l2_adm.west) -- node[below=-1pt]{\tiny 审核结果} ([yshift=-1.0mm]l2_p12.east);
+  \draw[arr] (l2_m.east) -- node[below=-1pt]{\tiny 修改请求} (l2_p13.west);
+  \draw[arr] (l2_u.south east) -- (l2_p13.north west);
+  \draw[arr] (l2_p11.south east) -- node[above right=-1.5pt,pos=0.22]{\tiny 待审用户} (5.80,-6.65);
+  \draw[arr] (l2_p12.south east) -- node[above right=-2.5pt,pos=0.48]{\tiny 新用户状态} (6.55,-6.65);
+  \draw[arr] ([yshift=1.0mm]l2_p13.east) -- node[above=-1pt]{\tiny 新用户信息} (5.55,-6.74);
+  \draw[arr] (5.55,-6.96) -- node[below=-1pt]{\tiny 用户信息} ([yshift=-1.0mm]l2_p13.east);
+\end{tikzpicture}\vspace{-3pt}
+\end{center}
+
+\secbox{2. UML 用例图}
+\begin{itemize}[leftmargin=1.15em,itemsep=0.3pt,topsep=0.3pt,parsep=0pt]
+  \item \textbf{画法与防坑}：参与者连用例用实线（无箭头或实线开口箭头皆可）；参与者间仅\textbf{泛化}（空心三角指父角色）；边界内\textbf{只放 1 个「登录」}；\texttt{<<include>>} 指向被包含，\texttt{<<extend>>} 从扩展指向被扩展（如找回密码/异常处理）；\textbf{逐句核对题干动作防漏画}。
+\end{itemize}
+\begin{center}\vspace{-2pt}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize,
+  uc/.style={ellipse,draw,line width=0.45pt,minimum width=15.5mm,minimum height=4.9mm,inner sep=0.8pt,align=center}
+]
+  \newcommand{\uactor}[4]{%
+    \coordinate (#1) at (#2,#3);
+    \draw[line width=0.5pt] (#2,#3+0.18) circle (0.095);
+    \draw[line width=0.5pt] (#2,#3+0.085) -- (#2,#3-0.12);
+    \draw[line width=0.5pt] (#2-0.13,#3+0.02) -- (#2+0.13,#3+0.02);
+    \draw[line width=0.5pt] (#2,#3-0.12) -- (#2-0.10,#3-0.27);
+    \draw[line width=0.5pt] (#2,#3-0.12) -- (#2+0.10,#3-0.27);
+    \node[font=\tiny] at (#2,#3-0.38) {#4};
+  }
+  \draw[w] (1.75,-0.15) rectangle (7.35,2.75);
+  \node[font=\scriptsize\bfseries,anchor=north west] at (1.82,2.72) {校内兼职/信息系统};
+
+  \uactor{au}{0.65}{2.08}{普通用户}
+  \uactor{aa}{0.30}{0.95}{申请者}
+  \uactor{ap}{1.15}{0.28}{发布者}
+  \uactor{am}{8.15}{0.48}{管理员}
+
+  \draw[inh] (0.30,1.28) -- (0.55,1.65);
+  \draw[inh] (1.15,0.61) -- (0.78,1.65);
+
+  \node[uc] (u_upd) at (3.25, 2.08) {更新信息};
+  \node[uc] (u_app) at (3.25, 1.32) {申请兼职};
+  \node[uc] (u_pub) at (3.25, 0.56) {发布兼职};
+  \node[uc] (u_adm) at (6.05, 0.48) {审核兼职};
+  \node[uc] (u_log) at (6.05, 1.48) {登录};
+  \node[uc] (u_pwd) at (6.05, 2.26) {找回密码};
+
+  \draw[w] (0.85,2.08) -- (u_upd.west);
+  \draw[w] (0.50,0.98) -- (u_app.west);
+  \draw[w] (1.35,0.34) -- (u_pub.west);
+  \draw[w] (7.95,0.48) -- (u_adm.east);
+
+  \draw[darr] (u_upd.east) -- node[above=-1pt,pos=0.45]{\tiny <<include>>} (u_log.155);
+  \draw[darr] (u_app.east) -- node[above=-1pt,pos=0.45]{\tiny <<include>>} (u_log.west);
+  \draw[darr] (u_pub.east) -- node[below right=-2pt,pos=0.38]{\tiny <<include>>} (u_log.210);
+  \draw[darr] (u_adm.north) -- node[right=-1pt]{\tiny <<include>>} (u_log.south);
+
+  \draw[darr] (u_pwd.south) -- node[right=-1pt]{\tiny <<extend>>} (u_log.north);
+\end{tikzpicture}\vspace{-2pt}
+\end{center}
+
+\secbox{3. UML 类图}
+\begin{itemize}[leftmargin=1.15em,itemsep=0.3pt,topsep=0.3pt,parsep=0pt]
+  \item \textbf{要点与防坑（评分权重：继承 > 组合/聚合 > 关联多重性）}：一律\textbf{三格类框}（未给细节留空；给了标 \texttt{-}私有属性、\texttt{+}公有操作、\texttt{\#}保护，\textbf{禁写 public/private}，\textbf{每类尽量留 1 个主键 Key}）；\textbf{关联线必标 2 字动词}；\textbf{多重性看对端}（可选写 \texttt{0..1} 别写 \texttt{0/1}）；\textbf{组合(实菱涂黑)同生死}、\textbf{聚合(空菱)可独立}（菱形在整体端，例 \texttt{Book}–\texttt{Chapter} 实菱 1 对 \texttt{1..*}）；\textbf{多对多拆中间类}：\texttt{A(1)—(0..*)中间类(0..*)—(1)B}（拆出后\textbf{删原直连线}，标双外键）；无属性操作对象舍弃。
+\end{itemize}
+\begin{center}\vspace{-2pt}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize]
+  \draw[w] (0,0.62) -- (0.85,0.62) node[right]{关联};
+  \draw[inh] (2.25,0.62) -- (3.1,0.62) node[right]{继承(指父类)};
+  \draw[imp] (5.1,0.62) -- (5.95,0.62) node[right]{实现(指接口)};
+  \draw[agg] (0,0.20) -- (0.85,0.20) node[right]{聚合(空菱整体)};
+  \draw[comp] (3.05,0.20) -- (3.9,0.20) node[right]{组合(实菱整体)};
+  \draw[darr] (5.95,0.20) -- (6.75,0.20) node[right]{依赖};
+\end{tikzpicture}\vspace{-2pt}
+\end{center}
+\subt{课堂真题完整范例（三格类框 + 泛化与多重性）}
+\begin{center}\vspace{-2pt}
+\begin{tikzpicture}[x=1cm,y=0.92cm,font=\scriptsize,
+  c/.style={rectangle split, rectangle split parts=3, draw, line width=.45pt, minimum width=13.5mm, align=center, inner xsep=1.2pt, inner ysep=0.5pt}
+]
+  \newcommand{\tcls}[4]{\node[c] (#1) at (#2,#3) {#4\nodepart{two}\rule{0pt}{0.65mm}\nodepart{three}\rule{0pt}{0.65mm}};}
+  \tcls{ins}{6.15}{0}{Instructor}
+
+  \tcls{tut}{0.55}{-0.92}{Tutor}
+  \tcls{stu}{2.65}{-0.92}{Student}
+  \tcls{tea}{5.05}{-0.92}{Teacher}
+  \tcls{pro}{7.25}{-0.92}{Professor}
+
+  \tcls{ug}{0.55}{-2.00}{Undergrad}
+  \tcls{gr}{3.15}{-2.00}{Graduate}
+  \tcls{ta}{6.15}{-2.00}{TA}
+
+  \coordinate (ib) at (6.15,-0.46);
+  \draw[w] (tea.north) |- (ib) -| (pro.north);
+  \draw[inh] (ib) -- (ins.south);
+
+  \draw[inh] ([xshift=-2.8mm]ug.north) -- ([xshift=-2.8mm]tut.south);
+
+  \coordinate (sb) at (2.65,-1.46);
+  \draw[w] ([xshift=3.2mm]ug.north) |- (sb) -| (gr.north);
+  \draw[inh] (sb) -- (stu.south);
+
+  \draw[inh] (ta.west) -- (gr.east);
+
+  \draw[w] (tut.east) -- node[above=-1pt]{指导} node[pos=.16,below=-1pt]{1} node[pos=.84,below=-1pt]{1} (stu.west);
+  \draw[w] (tea.south) -- node[pos=.52,left=2pt]{协助} node[pos=.22,right=1pt]{1} node[pos=.72,right=1pt]{1} ([xshift=-2.8mm]ta.north);
+  \draw[w] (pro.south) -- node[pos=.52,right=2pt]{协助} node[pos=.22,left=1pt]{1} node[pos=.72,left=1pt]{n} ([xshift=2.8mm]ta.north);
+\end{tikzpicture}\vspace{-2pt}
+\end{center}
+
+\columnbreak
+\vspace*{-3pt}\secbox{4. PDL 详细设计（伪代码）｜规模约 20–30 行}
+{\scriptsize\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{14.5mm} >{\raggedright\arraybackslash}p{78.5mm} @{}}
+\toprule
+结构 & PDL 原版写法（关键字大写、缩进对齐、配对结束） \\
+\midrule
+函数/声明 & \texttt{PROCEDURE 名(参数)} $\to$ \texttt{BEGIN} / \texttt{INPUT/declare x as 类型} $\to$ \texttt{END 名} \\
+分支/CASE & \texttt{IF..THEN..ELSE IF..THEN..ELSE..ENDIF}；\texttt{CASE OF x; WHEN..SELECT..; DEFAULT:..; ENDCASE} \\
+循环/退出 & \texttt{DO WHILE..ENDDO}；\texttt{FOR i=1 TO n} 或 \texttt{FOR(i=0;i<n;i++)..ENDFOR}；\texttt{LOOP..EXIT WHEN..ENDLOOP} \\
+注释与保命 & \texttt{--*} 注释（\textbf{拿不准用 \texttt{--*} 写思路可拿分}；禁 \texttt{\{\}}/\texttt{//}；区间写 \texttt{AND}） \\
+\bottomrule
+\end{tabular}}
+\par\vspace{1.2pt}{\scriptsize\ttfamily
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\raggedright
+PROCEDURE find\_max\_min\enspace --* 原版写法\\
+BEGIN\\
+\hspace*{1em}INPUT array A as Integer;\enspace MAX = A[0];\enspace MIN = A[0];\enspace N = 1;\enspace K = size of A;\\
+\hspace*{1em}DO WHILE N < K\\
+\hspace*{2em}IF A[N] < MIN THEN MIN = A[N]; ELSE IF A[N] > MAX THEN MAX = A[N]; ENDIF;\\
+\hspace*{2em}N = N + 1;\\
+\hspace*{1em}ENDDO\\
+\hspace*{1em}OUTPUT MAX, MIN;\enspace --* 查: 初始化+步进、IF配THEN、END跟名、除!=0\\
+END find\_max\_min
+}}}
+\par\vspace{1.2pt}{\scriptsize\ttfamily
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\raggedright
+PROCEDURE Calc(a, b, op)\quad --* 对标 C++ switch（无大括号/break）\\
+BEGIN\\
+\hspace*{1em}CASE OF op;\\
+\hspace*{2em}WHEN \textquotesingle+\textquotesingle\ SELECT res = a + b;\\
+\hspace*{2em}WHEN \textquotesingle/\textquotesingle\ SELECT IF b!=0 THEN res=a/b; ELSE OUTPUT "除零"; ENDIF;\\
+\hspace*{2em}DEFAULT: OUTPUT "非法运算符";\\
+\hspace*{1em}ENDCASE\\
+END Calc
+}}}
+
+\secbox{5. 基本路径测试法（必考）与 \texttt{printJudgement} 真题}
+\subt{一、给分 5 步 + 复合条件拆分（缺一步扣一档分）}
+\begin{enumerate}[leftmargin=1.25em,itemsep=0.2pt,topsep=0.2pt,parsep=0pt]
+  \item \textbf{程序流程图}：逐句画框编号（复合条件留 2 号；\textbf{开始/结束画圆角矩形}；\texttt{while} 末尾回判定别错接出口）；
+  \item \textbf{控制流图}：去框留圆、删「开始」；\textbf{拆复合条件}、合连续顺序块（\textbf{循环前初始化不与 while 合}）、无共同句补汇合圈；
+  \item \textbf{圈复杂度}：\textbf{用 $P+1$ 算、$E-N+2$ 验}（两式\textbf{分行写}），$V(G)=R$ 含外区，\textbf{仅按 CFG 算}；
+  \item \textbf{基本路径}：列 $V(G)$ 条入口到出口完整路径，\textbf{从短到长}（防漏抄拆出的判定号）；
+  \item \textbf{测试用例}：输入+预期输出；\textbf{只给入参赋值（禁给循环变量 \texttt{i} 赋值）}，挑「只进 1 轮即退」边界值并\textbf{手跑验算}；逻辑矛盾路径直写\textbf{「此路不通，无可行测试用例」}。
+\end{enumerate}
+
+\begin{center}\vspace{-3pt}
+\begin{tikzpicture}[x=1cm,y=0.87cm,font=\scriptsize]
+  \node[font=\scriptsize\bfseries] at (0.85, 1.18) {\texttt{if (A \&\& B)}};
+  \node[circle,w,inner sep=1pt] (a1) at (0.85, 0.85) {1};
+  \node[circle,w,inner sep=1pt] (a2) at (0.35, 0.32) {2};
+  \node[circle,w,inner sep=1pt] (at) at (-0.08, -0.22) {T};
+  \node[circle,w,inner sep=1pt] (af) at (1.42, -0.22) {F};
+  \draw[arr] (a1) -- node[above left=-2pt]{Y} (a2);
+  \draw[arr] (a1) -- node[above right=-1pt]{N} (af);
+  \draw[arr] (a2) -- node[above left=-2pt]{Y} (at);
+  \draw[arr] (a2) -- node[below left=-1pt]{N} (af);
+
+  \node[font=\scriptsize\bfseries] at (3.10, 1.18) {\texttt{if (A || B)}};
+  \node[circle,w,inner sep=1pt] (b1) at (3.10, 0.85) {1};
+  \node[circle,w,inner sep=1pt] (b2) at (3.62, 0.32) {2};
+  \node[circle,w,inner sep=1pt] (bt) at (2.48, -0.22) {T};
+  \node[circle,w,inner sep=1pt] (bf) at (4.05, -0.22) {F};
+  \draw[arr] (b1) -- node[above left=-1pt]{Y} (bt);
+  \draw[arr] (b1) -- node[above right=-2pt]{N} (b2);
+  \draw[arr] (b2) -- node[below right=-1pt]{Y} (bt);
+  \draw[arr] (b2) -- node[above right=-2pt]{N} (bf);
+
+  \node[font=\scriptsize\bfseries] at (6.75, 1.18) {\texttt{printJudgement} 流图};
+  \node[circle,w,inner sep=1pt] (p1) at (6.75, 0.88) {1};
+  \node[circle,w,inner sep=1pt] (p8) at (8.35, 0.88) {8};
+  \node[circle,w,inner sep=1pt] (p2) at (6.75, 0.32) {2};
+  \node[circle,w,inner sep=1pt] (p3) at (6.05, -0.21) {3};
+  \node[circle,w,inner sep=1pt] (p4) at (5.50, -0.73) {4};
+  \node[circle,w,inner sep=1pt] (p5) at (7.70, -0.73) {5};
+  \node[draw,rectangle,rounded corners=2.2mm,line width=.45pt,inner sep=1.4pt] (p67) at (6.60, -1.16) {6,7};
+  \draw[arr] (p1) -- node[below=-1pt]{N} (p8);
+  \draw[arr] (p1) -- node[right=-1pt]{Y} (p2);
+  \draw[arr] (p2) -- node[above left=-2pt]{Y} (p3);
+  \draw[arr] (p2) -- node[above right=-2pt]{N} (p5);
+  \draw[arr] (p3) -- node[above left=-2pt]{Y} (p4);
+  \draw[arr] (p3) -- node[below left=-2pt]{N} (p5);
+  \draw[arr] (p4) -- (p67);
+  \draw[arr] (p5) -- (p67);
+  \draw[arr] (p67.west) -- (4.95,-1.16) -- (4.95,0.88) -- (p1.west);
+  \node at (6.95,-0.20) {\tiny $R_1$};
+  \node at (6.60,-0.84) {\tiny $R_2$};
+  \node at (5.30,0.25) {\tiny $R_3$};
+  \node at (8.35,0.05) {\tiny $R_4$};
+\end{tikzpicture}\vspace{-3pt}
+\end{center}
+
+\subt{二、旧考题 \texttt{printJudgement} 标准答案}
+{\scriptsize $N=7, E=9, P=3 \Rightarrow V(G) = 9 - 7 + 2 = 3 + 1 = 4$（1:\texttt{while}, 2:\texttt{\%2==0}, 3:\texttt{\%3==0}, 4:\texttt{correct}, 5:\texttt{incorrect}, (6,7):\texttt{start++;end--}, 8:结束）。}
+\par\vspace{0.8pt}
+{\scriptsize\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{} l l l l @{}}
+\toprule
+路径 & 基本路径（1 到 8） & 输入 \texttt{(s,e)} & 预期输出 \\
+\midrule
+1 & \texttt{1-8} & \texttt{(10,5)} & 无输出，直接退出 \\
+2 & \texttt{1-2-3-4-6,7-1-8} & \texttt{(6,7)} & \texttt{6 is correct.} \\
+3 & \texttt{1-2-3-5-6,7-1-8} & \texttt{(4,5)} & \texttt{4 is incorrect.} \\
+4 & \texttt{1-2-5-6,7-1-8} & \texttt{(5,6)} & \texttt{5 is incorrect.} \\
+\bottomrule
+\end{tabular}}
+
+\secbox{6. 白盒逻辑覆盖（含 \texttt{CHECK} 真假表）、黑盒测试与常识}
+{\scriptsize\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{} p{20mm} p{74mm} @{}}
+\toprule
+覆盖准则 & 一句话区分（注意前序语句改变量如 \texttt{Z:=Z+1} 对后续判定的影响） \\
+\midrule
+语句 / 点覆盖 & 每条语句（流图每节点）至少走 1 次；\textbf{二者等价} \\
+判定 / 边覆盖 & 每个 \texttt{IF} 整体真、假分支（每条边）至少走 1 次；\textbf{二者等价} \\
+条件覆盖 & 每个小条件取真、假各 1 次；\textbf{不保证满足判定覆盖} \\
+判定/条件覆盖 & 同时满足判定覆盖与条件覆盖 \\
+条件组合覆盖 & 每个 \texttt{IF} 内所有小条件真假组合（如 $2^2=4$）全覆盖 \\
+路径覆盖 & 从入口到出口每条完整路径全覆盖（含循环改用基本路径） \\
+\bottomrule
+\end{tabular}}
+\begin{itemize}[leftmargin=1.15em,itemsep=0.2pt,topsep=0.2pt,parsep=0pt]
+  \item \textbf{白盒真假表示范 \texttt{CHECK(X,Y,Z)}}：\texttt{IF(X<0)OR(Y>10) THEN Z:=Z+1;} \texttt{IF(X=0)AND(Z>5) THEN Z:=Z-1;}
+\end{itemize}
+{\scriptsize\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{} l c c c c c c @{}}
+\toprule
+用例 & A:\texttt{X<0} & B:\texttt{Y>10} & C:\texttt{X=0} & D:\texttt{Z>5} & \texttt{a(OR)} & \texttt{b(AND)} \\
+\midrule
+\texttt{G1(0,11,5)}  & 假 & 真 & 真 & \textbf{真(Z:5$\to$6)} & 真 & 真 \\
+\texttt{G2(1,0,0)}   & 假 & 假 & 假 & 假 & 假 & 假 \\
+\texttt{G3(-1,11,10)} & 真 & 真 & 假 & 真 & 真 & 假 \\
+\bottomrule
+\end{tabular}}
+\begin{itemize}[leftmargin=1.15em,itemsep=0.2pt,topsep=0.2pt,parsep=0pt]
+  \item \textbf{查表结论}：A–D 与 a–b 均含真假 $\Rightarrow$ 满足语句/判定/条件/判定条件/点/边；缺条件组合 \texttt{(A真,B假)}、\texttt{(C真,D假)}（补 \texttt{(-1,0,0),(0,0,0)}）与路径（补 \texttt{(0,0,6)}）。
+  \item \textbf{黑盒等价类 \& 边界值（不看源码只看需求）}：等价类每有效段取 1 代表值，无效越界\textbf{分别单独测}；边界值取各区间卡点及左右 $\pm 1$（订单数量 $n$ 课堂原题示范如下）：
+\end{itemize}
+{\scriptsize\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{} l c l l @{}}
+\toprule
+黑盒类别（订单 $n$ 规则） & 等价类取值 & 边界值（卡点 $\pm 1$） & 预期输出 \\
+\midrule
+有效 1（$1\le n<10$） & 5 & 1, 9 & 小批量 \\
+有效 2（$10\le n\le 50$） & 30 & 10, 11, 49, 50 & 中批量 \\
+有效 3（$51\le n\le 1000$） & 500 & 51, 52, 999, 1000 & 大批量 \\
+无效（$n\le 0$ 或 $>1000$） & 0；1001（单测） & 0；1001（单测） & 输入错误 \\
+\bottomrule
+\end{tabular}}
+\begin{itemize}[leftmargin=1.15em,itemsep=0.2pt,topsep=0.3pt,parsep=0pt]
+  \item \textbf{测试常识}：\textbf{静态}（不跑程序，评审/走查）vs \textbf{动态}（跑用例）；\textbf{白盒}（看逻辑）vs \textbf{黑盒}（看需求）；测试\textbf{只能找错，不能证无错}；4 阶段：单元（模块内）$\to$ 集成（接口）$\to$ 确认（对照 SRS；\textbf{$\alpha$ 内部模拟测 vs $\beta$ 客户现场测}）$\to$ 系统（整体）。
+  \item \textbf{80-20 群集现象}：约 80\% Bug 扎堆在 20\% 复杂模块里——\textbf{某模块测出的错越多，说明里面残存未发现的错反而越多}，越要重点盯着测。
+\end{itemize}
+
+\end{multicols}
+
+% =========================================================================
+% 第 2 页（反面）：三栏无死角精编版（去顶栏、调权重、带 PERT 矢量图）
+% =========================================================================
+\newpage
+\begingroup
+\setlength{\columnsep}{2.2mm}
+\linespread{1.01}\selectfont
+\fontsize{6.30}{7.56}\selectfont
+\newcommand{\secboxs}[1]{%
+  \par\addvspace{1.8pt}%
+  \noindent\colorbox{black!7}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{\fontsize{7.0}{8.2}\selectfont\bfseries #1}%
+  }\par\nobreak\vspace{1.1pt}%
+}
+\newcommand{\subts}[1]{\par\addvspace{1.3pt}{\fontsize{6.45}{7.7}\selectfont\bfseries #1}\par\nobreak}
+
+\raggedcolumns
+\begin{multicols}{3}
+
+\vspace*{-3pt}\secboxs{1. 软件工程导论、三要素与 8 条原则}
+\begin{itemize}[leftmargin=1.05em,itemsep=0.22pt,topsep=0.15pt,parsep=0pt]
+  \item \textbf{软件与危机}：软件 = \textbf{程序 + 数据 + 文档}（文档用于沟通、维护、追踪变更）；4 特点：\textbf{逻辑性}（不磨损但会过时）、\textbf{易变性}、\textbf{复杂性}、\textbf{缺陷隐蔽性}。危机表现：成本超预算、延期、质量差、缺文档、难维护；根因是规模复杂性上升且缺方法工具经验，\textbf{只能缓解，不能根除}。
+  \item \textbf{软件工程定义三词（可能考解释）}：将\textbf{系统化}（提供完整全面方案：目标/原则/模型/活动/方法）、\textbf{规范化}（统一标准：语言/质量/编程/方法/能力改进标准）、\textbf{可量化}（量化支撑：工作量/成本/进度/质量）的方法用于开发、运行与维护。分目标：\textbf{正确性、可维护性、一致性}。
+  \item \textbf{三要素及关系（作业必背）}：\textbf{过程}（管理视角：先干啥后干啥）+ \textbf{方法}（技术手段：具体怎么做）+ \textbf{工具/CASE}（降负提效）。\textbf{关系}：过程串联方法与工具，方法是过程落地的技术手段，工具辅助支撑过程与方法，共同保证软件质量。
+  \item \textbf{8 条核心原则（对齐课件）}：\textbf{抽象}（抓本质弃细节）、\textbf{模块化}（高内聚低耦合）、\textbf{软件重用}（复用库/构件）、\textbf{信息隐藏}（藏实现露接口）、\textbf{关注点分离}（一次专注一视角）、\textbf{分而治之}（大拆小再整合）、\textbf{正/反向追踪}（正向查下游影响、反向溯源需求合理性）、\textbf{工具辅助}。
+  \item \textbf{生命周期与测试对应}：可行性（可行性报告）$\to$ 需求（SRS $\leftrightarrow$ \textbf{确认测试}）$\to$ 概要设计（架构接口 $\leftrightarrow$ \textbf{集成测试}）$\to$ 详细设计（算法/PDL $\leftrightarrow$ \textbf{单元测试}）$\to$ 编码 $\to$ 运行维护。
+\end{itemize}
+
+\secboxs{2. 软件过程模型情境选择（简答常考）}
+{\fontsize{5.85}{7.05}\selectfont\setlength{\tabcolsep}{1.2pt}
+\begin{tabular}{@{} >{\bfseries}p{9.5mm} p{24mm} p{26.5mm} @{}}
+\toprule
+模型 & 题干关键词（抓信号选模型） & 优缺点（答卷写理由/补局限） \\
+\midrule
+瀑布模型 & 需求明确稳定、重安全/文档、管控严 & 阶段清晰易管控；难适应后期改需求、交付晚 \\
+原型模型 & 需求极模糊、用户/分析员无经验、要样品 & 先做样品快速澄清需求；易忽略风控降质量 \\
+增量模型 & 功能独立、需求会变、\textbf{资金难一次到位}、分批上 & 尽早交核心功能、分散风险；须预留开放架构 \\
+螺旋模型 & 大型复杂、需求不明、\textbf{高风险/需止损} & 瀑布+原型+风险分析，每轮评估；成本高 \\
+构件开发 & 有成熟构件库、工期紧、降研发成本 & 复用提效降本；强依赖构件库、难深度定制 \\
+\bottomrule
+\end{tabular}}
+\begin{itemize}[leftmargin=1.05em,itemsep=0.22pt,topsep=0.2pt,parsep=0pt]
+  \item \textbf{选型 3 依据与冲突拍板}：看 (1) 业务特点与风险；(2) 团队水平；(3) 模型优缺点。\textbf{两条线索打架怎么定}：首版就要真能用的业务$\to$\textbf{增量}；规则说不清先出样品试用$\to$\textbf{原型}；关键技术/接口成败难料怕白干$\to$\textbf{螺旋}（可前期原型+后期增量）。\textbf{生存周期}是客观阶段，\textbf{过程模型}是人为选的开发组织方式。
+  \item \textbf{答题 4 步模板 + 3 案例}：(1) 亮明结论；(2) 扣题干 2–3 原词；(3) 解释模型特点如何匹配；(4) 补 1 条落地注意事项/局限。例：医疗器械/飞控 $\to$ \textbf{瀑布}；校园一卡通先食堂后门禁 $\to$ \textbf{增量}；大型复杂探索型每期评估止损 $\to$ \textbf{螺旋}。
+\end{itemize}
+
+\secboxs{3. 模块化、信息隐藏、耦合内聚与面向对象(OO)}
+\begin{itemize}[leftmargin=1.05em,itemsep=0.22pt,topsep=0.15pt,parsep=0pt]
+  \item \textbf{模块化 vs 信息隐藏}：\textbf{模块化}=按分而治之拆成功能独立、接口简单的部件，使「模块分解成本 + 接口通信成本」最小；\textbf{信息隐藏}=隐藏内部数据与实现细节，仅暴露必需接口。\textbf{关系}：模块化管「怎么拆块」，信息隐藏是「块内核心准则」，共同提高模块独立性、阻断错误传播、支持并行开发。\textbf{实现}：C 用 \texttt{.h} 露接口、\texttt{.c} 与 \texttt{static} 藏细节、少全局变量；C++ 用类与 \texttt{private/protected/public}。
+  \item \textbf{耦合 7 级（低好 $\to$ 高差）}：非直接 $\to$ \textbf{数据耦合}（最好：只传必需参数 \texttt{calcFee(2.5)}）$\to$ \textbf{特征耦合}（传整个 \texttt{Order} 结构体）$\to$ \textbf{控制耦合}（传开关 \texttt{isVIP} 控分支）$\to$ \textbf{外部耦合}（共用外部硬件/协议）$\to$ \textbf{公共耦合}（共用全局变量）$\to$ \textbf{内容耦合}（最差：强改内部数据/跳入内部）。\textbf{降耦合}：少传参（1–4 个）、多传数据少传控制开关、少全局变量。
+  \item \textbf{内聚 7 级（高好 $\to$ 低差）}：\textbf{功能}（最好：专心一完整任务）$\to$ 顺序 $\to$ 通信 $\to$ 过程 $\to$ 时间 $\to$ 逻辑 $\to$ \textbf{偶然}（最差：无关代码硬凑）。
+  \item \textbf{扇出/扇入与设计评审}：\textbf{扇出}=直接调下级个数，宜 3–4（$\le 7$，过大加中层、总为 1 考虑合并）；\textbf{扇入}=被上级复用次数，越大越好；条件判定的\textbf{作用范围}应在\textbf{控制范围}内。\textbf{设计评审 6 查}：满足需求、层次清晰、模块化与信息隐藏、UI/接口/出错处理、功能性能、算法与数据结构。
+  \item \textbf{OO 核心与结构化对比}：对象=属性+操作；\textbf{封装+信息隐藏}防交叉感染、减波动效应$\to$\textbf{低耦合高可维护性}；\textbf{继承}促代码复用；\textbf{多态}同接口不同行为（\textbf{非复用，胜在易扩展}：如短信/邮件都叫 \texttt{send()}，新增子类调用方不改）；\textbf{抽象}（过程抽象=函数，数据抽象=类）$\to$ \textbf{分类} $\to$ \textbf{泛化}；组合（值嵌套同生死）vs 聚合（指针引用可独立）。\textbf{结构化 vs OO}：结构化以过程为中心，数据操作分离、DFD 转模块图存在\textbf{语义断层}（优：流程确定、贴硬件开销小）；OO 全程对象消解断层，OOA$\to$OOD 在原类图调整增补（问题域/人机/任务/数据 4 子系统）。可混用：底层驱动/算法用结构化，上层业务用 OO，接口标准化。DFD 分\textbf{变换流}（流水线）与\textbf{事务流}（按类型派单）。
+  \item \textbf{UML 5 类视图（10 图）与 4 种构造关系}：构造关系=\textbf{关联、依赖、泛化、聚合}。(1) \textbf{用例视图}：用例图（用例描述 7 项：名/主执行者/前置/触发/基本流/异常流/后置）；(2) \textbf{静态视图}：类图、对象图、包图；(3) \textbf{行为视图}：状态图（单对象状态转移）、活动图（流程与并发）；(4) \textbf{交互视图}：顺序图（重时间顺序/生命线）、协作图（重对象连接/消息编号）；(5) \textbf{实现视图}：构件图（物理代码依赖）、配置图（软硬件部署）。
+\end{itemize}
+
+\secboxs{4. 用户界面（UI）设计分析与改进}
+\begin{itemize}[leftmargin=1.05em,itemsep=0.22pt,topsep=0.15pt,parsep=0pt]
+  \item \textbf{3 原则与 4 步}：\textbf{可使用性}（易学、术语一致、Help、响应快、容错）；\textbf{灵活性}（适应多层次用户、新手向导/专家快捷/定制菜单）；\textbf{可靠性}（防误操作、清晰报错恢复、尽量简洁）。流程：初步设计 $\to$ 建窗口跳转 $\to$ 精化 $\to$ 评审。
+  \item \textbf{错误提示 4 必杀（原题口径）}：(1) 醒目颜色/闪烁定位错项；(2) 离框立即反馈（不等提交）；(3) 浅显用户术语（禁报内部 ID/Error 码）；(4) 给恢复建议或正确格式示例。
+  \item \textbf{看到毛病直抄改法}：提示笼统$\to$错项旁写清原因与格式示例；提交才报错$\to$离框即时反馈；失败清空表单$\to$保留已填内容；危险操作无保护$\to$二次确认+默认安全项+撤回（Undo）；上传久无动静$\to$显进度状态、禁重复提交、失败可重试；无效按钮易误点$\to$置灰/隐藏；乱报内部码$\to$换人话；多页不统一$\to$分组对齐、统一术语与按钮位；善用日历/单选/下拉/必填\texttt{*}/帮助\texttt{?}。特殊人群：老人（大字高对比/少层级/语音/防误触）、儿童（强图标/明快/严防误删购）。
+  \item \textbf{UI 四元素、建模与句式}：\textbf{静态}（不变，标题/图标）、\textbf{动态}（随状态变用户不可改，余额/状态）、\textbf{输入}（输入框/单多选）、\textbf{命令}（按钮/菜单）；UML 映射：窗口=类，前三者=属性，命令=方法，跳转=顺序图。挑刺按\textbf{「位置$\to$影响$\to$改法$\to$原则」}；\textbf{自设草图必配文字说明原因（光画图不得分）}。
+\end{itemize}
+
+\secboxs{5. 编码优缺点、调试与语言选择}
+\begin{itemize}[leftmargin=1.05em,itemsep=0.22pt,topsep=0.15pt,parsep=0pt]
+  \item \textbf{代码挑错红线 + 5 维扫代码}：紧扣\textbf{源程序文档化 3 要素}（命名/注释/视觉组织）；\textbf{挑多处错禁同类凑数}（3 处缩进只给 1 分；注释可拆序言+功能占 2 处）且\textbf{必写改后具体内容}；好坏两头全写（先夸优点：命名见名知意/缩进对齐/职责单一，无空行别夸排版好）。(1) \textbf{命名}：见名知意、$\le 5$ 词、风格统一、\textbf{消 0/1 等魔法数}改常量；(2) \textbf{注释（占 1/3–1/2）}：\textbf{序言性}放开头（功能/接口/返回/修改史），\textbf{功能性}嵌段前讲业务意图；(3) \textbf{视觉排版}：一致缩进、空行分段、运算符空格、括号消歧；(4) \textbf{语句结构}：结构第一、\textbf{单入单出}、禁滥用 \texttt{goto}、减嵌套、\textbf{数组查表替代长 \texttt{if-else} 降复杂度}；(5) \textbf{健壮性}：\textbf{函数入口处}先判空指针/越界/除零/整除截断（要求改写须给完整代码）。
+  \item \textbf{调试 5 步与选语言}：理解症状 $\to$ 假设原因 $\to$ 运行定位（循环排查）$\to$ 修复 $\to$ \textbf{必做回归测试}（测试=找错，调试=定位并修错）。选语言 4 因素：(1) \textbf{首要：应用领域}（系统/驱动 C/C++，科学计算 Fortran）；(2) 算法与数据结构复杂度；(3) 运行环境与编译器；(4) 团队熟悉度。
+\end{itemize}
+
+\secboxs{6. 软件维护、副作用与再工程}
+\begin{itemize}[leftmargin=1.05em,itemsep=0.22pt,topsep=0.15pt,parsep=0pt]
+  \item \textbf{4 类维护（按触发原因逐条判，答题写「活动+类别+题干依据」）}：\textbf{纠错性}（本来写错修 Bug，例：统计公式算错）；\textbf{适应性}（外部环境变了改兼容，例：升级系统/换数据库/改外部接口）；\textbf{完善性}（用户提新要求加功能提性能，例：新增导出/日期筛选，\textbf{占比最大常超一半}）；\textbf{预防性}（还没出事提前理结构，例：拆分过大模块/代码重构）。
+  \item \textbf{工作量、流程与可维护性}：$M = P + K e^{c-d}$（$P$ 生产性修改量，$Ke^{c-d}$ 辅助性理解量，$c$ 复杂度，$d$ 熟悉度；缺文档换人则 $d$ 小、成本指数暴涨）。流程：填申请单 \textbf{MRF} $\to$ 分类评估定优先级 $\to$ 修改复测 $\to$ 档案评价（4 指标：平均失效次数、各类维护成本、增删单句开销、各类占比）。\textbf{任何维护本质都是一次再开发过程}（改文档/设计/代码/重测）；\textbf{影响可维护性最重要的是文档}（另靠结构清晰、规范风格、高级语言、复审）。
+  \item \textbf{3 类副作用与控制}：(1) 代码副作用（防：\textbf{回归测试}）；(2) 数据副作用（防：查引用接口、迁移旧数据）；(3) 文档副作用（防：同步更新文档）。控制：按模块分组、自顶向下、每次只改一模块并查副作用。
+  \item \textbf{逆向、重构与再工程 3 步（往年原题口径）}：\textbf{逆向工程}（低抽象 $\to$ 高抽象，从代码反推设计/需求）；\textbf{代码重构}（功能不变，重组代码提可维护性）；\textbf{再工程 3 步}：(1) \textbf{逆向工程阶段}（反推总体结构/过程/数据设计 $\to$ 总体与详细设计报告，再反推功能 $\to$ 需求报告）；(2) \textbf{重构工程阶段}（按新需求重出新需求报告 + 新总体/详细设计报告）；(3) \textbf{编码实现阶段}（正向编码、测试、交付）。
+\end{itemize}
+
+\secboxs{7. 软件度量（考试不给公式，统一归口）}
+\begin{itemize}[leftmargin=1.05em,itemsep=0.22pt,topsep=0.15pt,parsep=0pt]
+  \item \textbf{基本概念}：\textbf{度量}=属性的定量描述；\textbf{测量}=度量过程；\textbf{指标}=度量或其组合；\textbf{估算}=对规模/成本/人力的预测。\textbf{内部属性}（结构/复杂度/长度，技术人员看）决定\textbf{外部属性}（成本/可靠性/可维护性，管理者看）；\textbf{直接度量}不依赖他项（LOC/人月/成本），\textbf{间接度量}靠模型推算（FP/复杂度/可靠性）。
+  \item \textbf{LOC 代码行度量（直接/偏白盒；陷阱：前两式用 LOC，后两式用 kLOC，$1\text{ kLOC}=1000\text{ LOC}$！）}：
+    设 $E$=人月 PM，$S$=总成本，$P_d$=文档页数，$N_e$=错误数：
+    \begin{itemize}[leftmargin=0.85em,itemsep=0.12pt,topsep=0.1pt,parsep=0pt]
+      \item 生产率 $P_l=\frac{\text{LOC}}{E}$（LOC/PM）｜行均成本 $C_l=\frac{S}{\text{LOC}}$（\$/LOC）
+      \item 千行文档 $D_l=\frac{P_d}{\text{kLOC}}$（页）｜千行出错 $EQR_l=\frac{N_e}{\text{kLOC}}$（个）
+    \end{itemize}
+    横向比优劣：\textbf{生产率$\uparrow$、行均成本$\downarrow$、出错率$\downarrow$、文档全}（互有胜负则分项点评）。\textbf{优}：简单直观；\textbf{缺}：依赖编程语言、前期未写码难估。
+  \item \textbf{FP 功能点度量（间接/偏黑盒；前期可估、与语言无关）}：(1) 按表将 5 类功能「个数$\times$权重」求和得 $CT$（\textbf{EI/EO/EQ/ILF/EIF 别漏 EQ}）；(2) $FP=CT\times(0.65+0.01\sum_{i=1}^{14}F_i)$（$F_i\in[0,5]$ 为 14 项技术难度分）。衍生 4 式分母全用 $FP$：生产率 $P_f=\frac{FP}{E}$、成本 $C_f=\frac{S}{FP}$、文档比 $D_f=\frac{P_d}{FP}$、出错率 $EQR_f=\frac{N_e}{FP}$。\textbf{缺}：权重主观、数据难采、无直观物理意义。\textbf{同 FP 跨语言 LOC 不同}：高级语言抽象度高、单句表达力强（C 均 162 > C++/Java $\approx 65$ > SQL 40），\texttt{LOC/FP} 越小语言越高级。
+\end{itemize}
+{\fontsize{5.85}{6.95}\selectfont\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{} l c c c @{}}
+\toprule
+功能点权重参数（求未调整总分 $CT$） & 简单 & 一般 & 复杂 \\
+\midrule
+EI 外部输入 / EQ 外部查询 & 3 & 4 & 6 \\
+EO 外部输出 & 4 & 5 & 7 \\
+ILF 内部逻辑文件（自己的库/表） & 7 & 10 & 15 \\
+EIF 外部接口文件（调外部库/文件） & 5 & 7 & 10 \\
+\bottomrule
+\end{tabular}}
+\begin{itemize}[leftmargin=1.05em,itemsep=0.22pt,topsep=0.2pt,parsep=0pt]
+  \item \textbf{三点估算}：$e=\frac{a+4m+b}{6}$（$a$ 乐观、$m$ 一般、$b$ 悲观），预计成本 $=e\times$单价，预计人月 $=e/$生产率。
+  \item \textbf{McCall 软件质量模型}：三层——顶层\textbf{质量要素}（管理者看）$\leftarrow$ 中层 \textbf{21 个评价准则}（技术标准）$\leftarrow$ 底层\textbf{可量化内部属性}，自底向上\textbf{加权求和}；要素间有\textbf{正/负相关}。三类要素：\textbf{运行性}（正确/可靠/有效/完整/可用）、\textbf{修改性}（可维护/灵活/可测试）、\textbf{转移性}（可移植/可重用/可互操作）。
+  \item \textbf{复杂度与可靠性}：原则——与规模\textbf{非线性}；\textbf{循环 > 选择 > 顺序}；全局变量多、\textbf{按址传参}、嵌套深、耦合紧均更复杂。\textbf{McCabe} $V(G)=E-N+2\le 10$；\textbf{Halstead}：$n_1,n_2$ 不同操作符/操作数个数，$N_1,N_2$ 总出现次数，实长 $N=N_1+N_2$，估长 $\hat{N}=n_1\log_2 n_1+n_2\log_2 n_2$，程序量 $V=N\log_2(n_1+n_2)$。\textbf{可靠性}：运行 $H$ 小时出 $r$ 次故障 $\Rightarrow \lambda=\frac{r}{H}$，$MTBF=\frac{1}{\lambda}=\frac{H}{r}$。
+  \item \textbf{【8 分新题型】自设复杂性度量指标（4 步拿满）}：给代码自设 2 指标须写齐：\textbf{(1) 名称与含义 $\to$ (2) 算/数法 $\to$ (3) 越大越复杂 $\to$ (4) 代入题干代码算出数值}。\textbf{保底 2 指标}：1) \textbf{McCabe 圈复杂度 $V(G)=P+1$}（控流分支数）；2) \textbf{变量个数 $N_{\text{var}}$} 或 \textbf{最大嵌套深度 $D_{\max}$}（一眼可数，别与 $V(G)$ 重复）。
+  \item \textbf{FP 五类大白话认法}：录订单保存=\textbf{EI}（外输）；出统计汇总报表=\textbf{EO}（外输带计算）；按单号原样查=\textbf{EQ}（外查不改库）；自家订单表=\textbf{ILF}（内部自管）；只读外部商品目录=\textbf{EIF}（外部系统管）。
+  \item \textbf{度量防算错对拍（先圈单位再代入！）}：(1) $12.1\text{ kLOC}=12100\text{ LOC}$、24 人月 $\Rightarrow$ 生产率 $12100/24\approx 504\text{ LOC/PM}$，千行错用 $12.1$ 作分母；(2) $CT=100$、$\sum F_i$ 增 5 $\Rightarrow$ $FP$ 增 $100\times 0.01\times 5=5$。
+\end{itemize}
+
+\columnbreak
+\vspace*{-3pt}\secboxs{8. 软件配置管理(SCM)与能力成熟度(CMM)}
+\begin{itemize}[leftmargin=1.05em,itemsep=0.22pt,topsep=0.15pt,parsep=0pt]
+  \item \textbf{SCM 5 项任务}：(1) \textbf{配置标识}（命名编号如 SRS + 属性：版本/类型/描述 + SCI 间关联关系）；(2) \textbf{版本管理}；(3) \textbf{变更控制}；(4) \textbf{配置审计}；(5) \textbf{配置状态报告}。
+  \item \textbf{核心概念与三库}：\textbf{SCI}（程序/文档/数据）；\textbf{基线}（经正式评审锁入\textbf{受控库}的阶段成果，可回退，修改须走正式变更流程；三库=\textbf{开发库}私改、\textbf{受控库}基线、\textbf{产品库}交付）；\textbf{检出/检入}实现\textbf{存取控制}（管谁有权限改）+ \textbf{同步控制}（加锁防两人同时改覆盖）。
+  \item \textbf{场景 1（改坏找不回旧版）}：建基线与版本控制，按版本号回退最近正确基线。\textbf{草稿可自由改（不走变更控制）}，\textbf{正式发布/入基线后须走变更流程}。\textbf{版本号}：草稿 \texttt{0.YZ}（01–99）$\to$ 正式发布 \texttt{X.Y}（首次 \texttt{1.0}，小升 Y 大升 X）$\to$ 正在修改 \texttt{X.YZ}（改完 Z 归 0 升 X.Y）；区分线性演化与并行\textbf{变种}（如彩显/单色版）。
+  \item \textbf{场景 2（甲乙同时改互相覆盖）}：先点明\textbf{并发覆盖冲突}，用存取控制查权限、同步控制加锁：甲\textbf{检出（Check-out）}到自己开发库并\textbf{加锁}（乙检不出）$\to$ 改完复审\textbf{检入（Check-in）}回受控库\textbf{解锁}并升新版 $\to$ 乙再检出新版。若已覆盖：保两份找共同基线比对、人工合并，复审测试再检入。
+  \item \textbf{角色、变更流程、审计与报告}：大项目设 \textbf{CCB}（审批决策）与\textbf{配置管理员}（建库维护），小项目可不设 CCB。流程：提申请 $\to$ 评估 $\to$ CCB 批准发 \textbf{ECO}（工程变更令）$\to$ 检出修改 $\to$ 审计 $\to$ 检入测试发布。\textbf{审计}查 3 点：技术正确、与其他 SCI 协调、有无疏漏副作用。\textbf{状态报告}记 5W（What/Why/Who/When/Where）。
+  \item \textbf{Git（分布式）}：本地存完整库（\texttt{add} 暂存$\to$\texttt{commit} 本地库$\to$\texttt{push} 远端/\texttt{pull} 拉取合并）；\textbf{优}：适合分布式、服务器压力小、快灵活、易解冲突、离线工作；\textbf{缺}：学习周期长、整库克隆保密性差。
+  \item \textbf{CMM 5 级与 18 KPA（铁律：不能跳级，须满足本级及以下全部 KPA；KPA 5 公共特性=责任/能力/活动/度量分析/实施验证）}：
+    \begin{itemize}[leftmargin=0.85em,itemsep=0.1pt,topsep=0.1pt,parsep=0pt]
+      \item \textbf{L1 初始级}（0）：过程无序不可见，靠个人救火。
+      \item \textbf{L2 可重复级}（6，管单项目/里程碑可见）：需求管理、软件项目计划、项目跟踪与监控、子合同管理、质量保证 SQA、配置管理 SCM。
+      \item \textbf{L3 已定义级}（7，全公司标准+裁剪+工程）：机构过程关注、机构过程定义、培训计划、集成软件管理、软件产品工程、组间协调、同行评审。
+      \item \textbf{L4 已管理级}（2，量化可控）：定量过程管理（过程度量）、软件质量管理（产品度量）。
+      \item \textbf{L5 优化级}（3，持续进化）：缺陷预防、技术改变管理、过程改变管理。
+    \end{itemize}
+  \item \textbf{CMM 评估 6 步 \& CMMI/PSP/TSP}：组评估组 $\to$ 填问卷 $\to$ 分析问卷 $\to$ 访谈审文档核对 KPA $\to$ 写强弱项报告 $\to$ 评定等级。\textbf{CMMI} 连续式分 4 组 24 KPA、单项能力 6 级（\textbf{L0 不完全/L1 已执行/L2 已管理/L3 已定义/L4 定量管理/L5 优化}）；\textbf{PSP} 管个人、\textbf{TSP} 管小团队、\textbf{CMM} 管组织；\textbf{ISO 9000} 是质量管理标准族（认证依据）。
+\end{itemize}
+
+\secboxs{9. 项目管理（含 PERT 图）与防偏题兜底}
+\begin{itemize}[leftmargin=1.05em,itemsep=0.22pt,topsep=0.15pt,parsep=0pt]
+  \item \textbf{项目管理与 PERT}：成功三要素=\textbf{时间、质量、成本}；5 流程=启动 $\to$ 计划（WBS/排期/风控）$\to$ 实施（资源/沟通）$\to$ 监控（纠偏：加人/加班/调计划）$\to$ 收尾（验收归档）。\textbf{WBS 分解原则}：\textbf{完全穷尽、彼此独立}（最小项明任务/责任人/可估工期）。甘特图看进度，里程碑看关键节点，\textbf{PERT 图}看依赖与关键路径。顺推 $ES=\max(\text{前置 }EF),\;EF=ES+\text{工期}$；逆推 $LF=\min(\text{后续 }LS),\;LS=LF-\text{工期}$；总时差 $=LS-ES$。\textbf{关键路径}（最长路=最短总工期）压后须\textbf{重算}防支路反超或并列。
+\end{itemize}
+\begin{center}\vspace{-3pt}
+\begin{tikzpicture}[x=1cm,y=0.90cm,
+  pn/.style={ellipse,draw,line width=0.45pt,align=center,inner xsep=1.2pt,inner ysep=0.6pt,font=\fontsize{4.9}{5.5}\selectfont}
+]
+  \node[pn] (s)   at (0.34,1.02) {起点};
+  \node[pn] (a)   at (1.42,1.56) {分析3};
+  \node[pn] (tp)  at (1.42,0.44) {测计2};
+  \node[pn] (des) at (2.68,1.94) {设计3};
+  \node[pn] (td)  at (2.68,1.02) {测数2};
+  \node[pn] (ts)  at (2.68,0.22) {测软6};
+  \node[pn] (doc) at (4.18,1.94) {文档2};
+  \node[pn] (cod) at (3.92,1.30) {编码2};
+  \node[pn] (pt)  at (4.76,0.52) {产测4};
+  \node[pn] (e)   at (5.84,1.22) {终点};
+
+  \node[font=\fontsize{4.5}{5}\selectfont,above=-1pt] at (s.north) {(0,0)};
+  \node[font=\fontsize{4.5}{5}\selectfont,above=-1pt] at (a.north) {(0,3)};
+  \node[font=\fontsize{4.5}{5}\selectfont,below=-1pt] at (tp.south) {(0,2)};
+  \node[font=\fontsize{4.5}{5}\selectfont,above=-1pt] at (des.north) {(3,6)};
+  \node[font=\fontsize{4.5}{5}\selectfont,above=-1pt] at (td.north) {(3,5)};
+  \node[font=\fontsize{4.5}{5}\selectfont,below=-1pt] at (ts.south) {(2,8)};
+  \node[font=\fontsize{4.5}{5}\selectfont,above=-1pt] at (doc.north) {(6,8)};
+  \node[font=\fontsize{4.5}{5}\selectfont,above=-1pt] at (cod.north) {(6,8)};
+  \node[font=\fontsize{4.5}{5}\selectfont,below=-1pt] at (pt.south) {(8,12)};
+  \node[font=\fontsize{4.5}{5}\selectfont,above=-1pt] at (e.north) {(12,12)};
+
+  % 两条 12 月关键路径（粗黑箭）
+  \draw[carr] (s) -- (a);
+  \draw[carr] (a) -- (des);
+  \draw[carr] (des) -- (cod);
+  \draw[carr] (cod) -- (pt);
+  \draw[carr] (pt) -- (e);
+  \draw[carr] (s) -- (tp);
+  \draw[carr] (tp) -- (ts);
+  \draw[carr] (ts) -- (pt);
+
+  % 非关键路径（细箭）
+  \draw[arr] (a) -- (td);
+  \draw[arr] (tp) -- (td);
+  \draw[arr] (td) -- (pt);
+  \draw[arr] (des) -- (doc);
+  \draw[arr] (doc) -- (e);
+
+  \node[font=\fontsize{4.7}{5.2}\selectfont,anchor=west] at (0.02,-0.34) {粗箭=双关键路径(各12月；原15月缩设计4$\to$3、编码4$\to$2)};
+\end{tikzpicture}\vspace{-4pt}
+\end{center}
+\begin{itemize}[leftmargin=1.05em,itemsep=0.22pt,topsep=0.2pt,parsep=0pt]
+  \item \textbf{风险管理}：评估（识别/分析/排序）+ 控制（计划/化解/监控）；\textbf{危险度 = 概率 $\times$ 损失}，由高到低排优；识别 5 角度：\textbf{需求、过程标准、人员、技术、进度}（配\textbf{防+补}）。\textbf{高频「防/补」速抄}：\textbf{人员离队}（防：双人互备+规范文档；补：候补顶岗+调排期）；\textbf{需求大改}（防：原型确认+建需求基线；补：评估影响走变更或移入下版）；\textbf{技术/进度}（防：技术预研+留缓冲；补：换成熟方案/调人力/缩次要功能）。\textbf{5 模式（被动$\to$主动）}：危机救火 $\to$ 失败处理 $\to$ 风险缓解（仅补）$\to$ 风险预防（防+补）$\to$ 消灭根源。
+  \item \textbf{测试与需求兜底}：\textbf{驱动模块}（假上级/\texttt{main()}，\textbf{自底向上}集成必写）；\textbf{桩模块}（假下级返回假值，\textbf{自顶向下}集成必写）。\textbf{OO 测试}：类测试写驱动调方法；交互测\textbf{消息内容与顺序}（4 种）；继承\textbf{先父后子}（复用用例，子类重测新增/重写）。\textbf{需求两类}：功能 vs 非功能（须可量化）；\textbf{获取 7 招}：面谈/问卷/会议/实地/领域分析/头脑风暴/原型；\textbf{验证 7 项}：完整/正确/准确/一致/无多余/可追踪/规范。
+  \item \textbf{考场配时与简答红线}：5 简答\textbf{严控 40 分钟}（留足 80 分钟画 5 设计）；简答\textbf{禁写大段自然段，一律分点编号（1. 2. 3.）+ 关键词短句}，绝不留空。
+\end{itemize}
+
+\secboxs{10. 高频易忘缩写与 N-S 盒图识图}
+\begin{itemize}[leftmargin=1.05em,itemsep=0.14pt,topsep=0.1pt,parsep=0pt]
+  \item \textbf{文档/度量}：\textbf{SRS} 需求规格书；\textbf{MRF} 维护申请单；\textbf{CASE} 辅助工具；\textbf{PM} 人月；\textbf{MTBF} 平均故障间隔时间；\textbf{WBS} 工作分解结构；\textbf{PERT} 计划评审图；\textbf{ES/EF/LS/LF} 最早/晚起止。
+  \item \textbf{配置/过程}：\textbf{SCM} 配置管理；\textbf{SCI} 配置项；\textbf{CCB} 变更控制委员会；\textbf{ECO} 工程变更令；\textbf{CSR} 配置状态报告；\textbf{SQA} 质量保证；\textbf{KPA} 关键过程域；\textbf{PSP/TSP} 个体/团队过程。
+\end{itemize}
+\begin{center}\vspace{-2pt}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{5.0}{5.6}\selectfont]
+  % 1. 顺序型
+  \draw[w] (0,0) rectangle (0.92,0.92);
+  \draw[w] (0,0.46) -- (0.92,0.46);
+  \node at (0.46,0.69) {A};
+  \node at (0.46,0.23) {B};
+  \node at (0.46,-0.17) {顺序};
+
+  % 2. 选择型 (IF/CASE)
+  \draw[w] (1.10,0) rectangle (2.75,0.92);
+  \draw[w] (1.10,0.48) -- (2.75,0.48);
+  \draw[w] (1.10,0.92) -- (1.76,0.48);
+  \draw[w] (2.75,0.92) -- (2.09,0.48);
+  \draw[w] (1.925,0.48) -- (1.925,0);
+  \node at (1.28,0.61) {F};
+  \node at (1.925,0.74) {P};
+  \node at (2.57,0.61) {T};
+  \node at (1.51,0.24) {B};
+  \node at (2.34,0.24) {A};
+  \node at (1.925,-0.17) {选择(IF/CASE)};
+
+  % 3. WHILE 重复型（先判后做）
+  \draw[w] (2.93,0) rectangle (4.58,0.92);
+  \draw[w] (3.24,0) rectangle (4.58,0.54);
+  \node at (3.755,0.73) {\texttt{DO-WHILE P}};
+  \node at (3.91,0.27) {S};
+  \node at (3.755,-0.17) {WHILE(先判)};
+
+  % 4. UNTIL 重复型（先做后判）
+  \draw[w] (4.76,0) rectangle (6.41,0.92);
+  \draw[w] (4.76,0.38) rectangle (6.10,0.92);
+  \node at (5.43,0.65) {S};
+  \node at (5.585,0.19) {\texttt{DO-UNTIL P}};
+  \node at (5.585,-0.17) {UNTIL(后判)};
+\end{tikzpicture}\vspace{-3pt}
+\end{center}
+
+\end{multicols}
+\endgroup
+\end{document}

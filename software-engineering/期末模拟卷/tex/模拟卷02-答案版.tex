@@ -1,0 +1,435 @@
+% 使用 XeLaTeX 编译。图形均由 TikZ 绘制，无需外部素材。
+\documentclass[UTF8,10.5pt,fontset=none]{ctexart}
+\usepackage[a4paper,left=18mm,right=18mm,top=15.5mm,bottom=14.5mm,headheight=14pt,headsep=4mm,footskip=8.5mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\usepackage{amsmath,unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage{array,booktabs,enumitem,fancyhdr,lastpage,needspace,tikz,xcolor}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,shapes.multipart}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\newcommand{\examfoot}{\fontsize{9}{12}\selectfont 第 \thepage{} 页\enspace / \enspace 共 \pageref*{LastPage} 页}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{9}{12}\selectfont 南京航空航天大学\enspace·\enspace《软件工程原理与应用 I》期末全真模拟试卷（二）}
+\fancyhead[R]{\fontsize{9}{12}\selectfont 参考答案与踩分要点}
+\fancyfoot[C]{\examfoot}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.07}
+\raggedbottom
+
+\newcommand{\headq}[3]{\par\Needspace{4\baselineskip}\addvspace{7pt}
+  {\bfseries #1、#2}\hfill{\small（#3 分）}\par\nobreak\vspace{2.5pt}}
+\newcommand{\subq}[2]{\par\vspace{2pt}\hangindent=2.2em\hangafter=1
+  \makebox[2.2em][l]{（#1）}#2\par}
+
+\tikzset{
+  w/.style={draw, line width=0.55pt},
+  arr/.style={w, -{Latex[length=1.6mm,width=1.1mm]}},
+  darr/.style={w, dashed, -{Latex[length=1.6mm,width=1.1mm]}},
+  inh/.style={w, -{Triangle[open,length=2.0mm,width=2.2mm]}},
+  agg/.style={{Diamond[open,length=2.2mm,width=1.5mm]}-, line width=0.55pt},
+  comp/.style={{Diamond[length=2.2mm,width=1.5mm]}-, line width=0.55pt}
+}
+
+\hypersetup{pdftitle={南京航空航天大学《软件工程原理与应用 I》期末全真模拟试卷（二）—— 参考答案}}
+
+\begin{document}
+
+\begin{center}
+  {\fontsize{14}{18}\selectfont\bfseries 《软件工程原理与应用 I》期末全真模拟试卷（二）—— 参考答案与踩分要点}
+\end{center}
+\vspace{2pt}
+
+\headq{一}{软件工程基本概念、模块化与耦合内聚}{8}
+\subq{1}{\textbf{三词含义}（2.5 分）：\textbf{系统化}指提供涵盖目标、原则、模型、活动与方法的完整全面方案；\textbf{规范化}指制定并遵守统一标准（如建模语言、编码风格、质量与能力改进标准）；\textbf{可量化}指用度量数据支撑工作量、成本、进度与质量的估算和控制。\par
+  \textbf{三要素关系}（1.5 分）：\textbf{过程}从管理视角串联各项开发活动与交付顺序；\textbf{方法}是过程落地的具体技术手段（如 DFD、UML）；\textbf{工具（CASE）}为过程和方法提供自动化辅助支撑，三者协同保证软件质量。}
+\subq{2}{（共 4 分，识别与改法各占一半）：\par
+  1.\ \textbf{公共耦合}（共用全局数组 \texttt{g\_stock[]}）：改为由库存模块封装隐藏该数组，对外仅提供受控的查询与增减接口函数，降为数据耦合；\par
+  2.\ \textbf{控制耦合}（同时传递整个 \texttt{Order} 结构体还带特征耦合，主因是传入标志位 \texttt{isVIP} 控制内部分支）：拆分为独立的 \texttt{calcVipFee(amount)} 与 \texttt{calcNormalFee(amount)}（或直接传折扣率数值），只传必需数据参数；\par
+  3.\ \textbf{偶然内聚}（三个无关功能硬凑一起）：按单一职责原则拆分为「表单校验」「计费折扣」「报表导出」三个独立高内聚模块（功能内聚）。}
+
+\headq{二}{面向老年人的用户界面（UI）评审与建模}{8}
+\subq{1}{按「问题位置 $\to$ 用户影响 $\to$ 改进方案 $\to$ 对应原则」任答满 4 条即得满分（每条 1.5 分，共 6 分）：
+  \begin{enumerate}[label=\arabic*.,leftmargin=1.8em,itemsep=1pt,topsep=1.5pt]
+    \item \textbf{字号小、低对比度且按钮密集}：老年患者视力弱、易点偏 $\to$ 提供「大字高对比度模式」、拉大按钮间距与触摸热区，按常用科室分组精简排布，符合\textbf{可使用性}与\textbf{灵活性}。
+    \item \textbf{菜单层级过深（5 层）}：老年人易迷路忘步 $\to$ 首页直接放置「今日挂号 / 取号 / 缴费」等大图标直达入口，加醒目步骤条与「返回上一步」，减少层级至 2--3 层，符合\textbf{可使用性}。
+    \item \textbf{报错使用英文系统码且无恢复指引}：弹出「\texttt{ERR\_TIMEOUT\_504}」老年人完全看不懂 $\to$ 改用大号中文通俗提示（如「操作超时，请重新刷卡或点击重试」），并提供「重新开始」按钮，符合\textbf{可使用性}与\textbf{可靠性}。
+    \item \textbf{危险操作无确认且紧邻主按钮}：「取消全部挂号」紧贴「确认缴费」，极易误触白跑一趟 $\to$ 拉开间距并用不同颜色区分（绿确认/红取消），取消前弹出大字二次确认框并默认选中「返回」，符合\textbf{可靠性}。
+    \item \textbf{缺少语音播报与求助入口}：部分老年患者不识字或手抖难操作 $\to$ 增加全程语音引导、页面常驻「语音播报」与「呼叫导医」帮助按钮，符合\textbf{灵活性}与\textbf{可使用性}。
+  \end{enumerate}}
+\subq{2}{\textbf{UI 的 UML 建模映射}（每项 0.5 分，共 2 分）：窗口/对话框映射为\textbf{类}；静态元素、动态元素、输入元素映射为\textbf{类的属性}；按钮等命令元素映射为\textbf{类的方法（操作）}；窗口间的跳转交互用\textbf{顺序图}表达。}
+
+\headq{三}{软件再工程与维护工作量分析}{8}
+\subq{1}{属于\textbf{软件再工程（Reengineering）}（0.5 分），须经历以下 \textbf{3 个主要阶段}（每阶段 1.5 分，共 4.5 分）：\par
+  1.\ \textbf{逆向工程阶段}：分析已有进口仿真软件，从低抽象层反推高抽象层——先恢复其总体结构设计、过程设计与数据设计，形成\textbf{总体设计报告}和\textbf{详细设计报告}；进一步反推功能规格，得到\textbf{需求分析报告}；\par
+  2.\ \textbf{重构工程阶段}：结合最新国产型号研制需求，对原有需求与设计进行增删修改与结构重构，形成\textbf{新的需求分析报告}以及\textbf{新的总体设计报告与详细设计报告}；\par
+  3.\ \textbf{编码实现阶段}：依据新设计方案按正向工程流程完成\textbf{编码、单元测试、集成/系统测试与交付}。}
+\subq{2}{公式中 $M$ 为维护总工作量，$P$ 为\textbf{生产性工作量}（实际分析修改代码/设计），$K$ 为经验常数，$c$ 为\textbf{软件复杂度}（结构乱、缺文档则 $c$ 大），$d$ 为维护人员对软件的\textbf{熟悉程度}（1.5 分）。原开发者离职使接手新人的 $d$ 极小，文档缺失又增大了理解难度 $c$，导致辅助性理解工作量 $Ke^{c-d}$ 呈\textbf{指数级暴涨}，从而使维护成本急剧上升（1.5 分）。}
+
+\headq{四}{功能点（FP）度量计算与跨语言对比}{8}
+\subq{1}{查功能点权重（EI 一般 4、EO 一般 5、EQ 简单 3、ILF 一般 10、EIF 简单 5），逐步计算（共 6 分）：
+  \begin{itemize}[leftmargin=1.5em,itemsep=1pt,topsep=1.5pt]
+    \item 未调整总分：$CT = 5\times 4 + 3\times 5 + 5\times 3 + 2\times 10 + 2\times 5 = 20 + 15 + 15 + 20 + 10 = 80$（2 分）；
+    \item 调整后功能点数：$FP = CT \times \left(0.65 + 0.01\sum_{i=1}^{14} F_i\right) = 80 \times (0.65 + 0.01 \times 45) = 80 \times 1.10 = 88$（2 分）；
+    \item 功能点生产率：$P_f = \dfrac{FP}{E} = \dfrac{88}{4} = 22\text{ FP/人月}$（1 分）；
+    \item 每功能点平均成本：$C_f = \dfrac{S}{FP} = \dfrac{88000}{88} = 1000\text{ 元/FP}$（1 分）。
+  \end{itemize}}
+\subq{2}{\textbf{C 语言的代码行数（LOC）通常更多}（1 分）。原因：Java 的语言抽象度高于 C 语言、单条语句表达能力更强且内置丰富类库；实现同一功能点所需的代码行数 \texttt{LOC/FP}（C 平均约 162 行/FP，Java 约 65 行/FP）越大说明语言越偏底层，因此相同 $FP$ 下 C 语言写出的 LOC 明显多于 Java（1 分）。}
+
+\headq{五}{PERT 关键路径、风险管理与 CMM}{8}
+\subq{1}{共有两条从起点到终点的路径：\par
+  \quad 路径 1：$A(2)\to B(4)\to D(3)\to F(2)$，总历时 $= 2+4+3+2 = 11$ 周；\par
+  \quad 路径 2：$A(2)\to C(3)\to E(5)\to F(2)$，总历时 $= 2+3+5+2 = 12$ 周。\par
+  故原\textbf{最短总工期为 12 周}，\textbf{关键路径为 $A\to C\to E\to F$}（2 分）。\par
+  将 E 压缩 2 周（$5\to 3$）后重算：路径 2 变为 $2+3+3+2 = 10$ 周，但路径 1 仍为 $11$ 周反超成为最长路！因此压缩后\textbf{最短总工期为 11 周}（仅缩短 1 周而非 2 周），\textbf{关键路径变为 $A\to B\to D\to F$}（2 分）。}
+\subq{2}{（每项 1 分，须同时写事前预防与事后补救，共 2 分）：\par
+  \textbf{核心程序员离队}：事前实行核心模块双人熟悉、规范代码注释与文档交接；事后迅速启动候补人员顶岗并调整非关键路径人力排期。\par
+  \textbf{用户需求中途大改}：事前通过原型确认需求并建立需求基线与变更审批门槛；事后评估变更对工期成本的影响，走正规变更流程或放入下一迭代版本。}
+\subq{3}{\textbf{不能评定为 CMM L2}（1 分）。依据 CMM 评定铁律：\textbf{成熟度等级不能跳级，达到某一级必须满足本级及以下全部关键过程域（KPA）}；L2（可重复级）共要求 6 个 KPA（需求管理、软件项目计划、项目跟踪与监控、子合同管理、SQA、SCM），缺少「需求管理」和「SQA」即不达标，仍处于 L1 初始级（1 分）。}
+
+\headq{六}{分层数据流图（DFD）设计}{15}
+\subq{1}{顶层数据流图（3 分）与（2）1 级数据流图（5 分）参考示意图如下：}
+\begin{center}
+\vspace{-2pt}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize,
+  ent/.style={draw,rectangle,line width=0.55pt,minimum height=5.2mm,align=center,inner sep=2.2pt},
+  proc/.style={circle,draw,line width=0.55pt,align=center,inner sep=1.2pt}
+]
+  % ---- 顶层图 ----
+  \node[font=\footnotesize\bfseries,anchor=west] at (-0.3, 1.05) {【顶层数据流图】};
+  \node[ent,minimum width=18mm] (te1) at (1.1,0) {院务管理员};
+  \node[proc,minimum size=15mm,font=\scriptsize] (tsys) at (5.6,0) {在线挂号\\问诊系统};
+  \node[ent,minimum width=16mm] (te2) at (10.7,0.72) {接诊医生};
+  \node[ent,minimum width=14mm] (te3) at (10.7,-0.72) {患者};
+  \draw[arr] ([yshift=1.4mm]te1.east) -- node[above=-1pt]{\tiny 排班/号源信息} ([yshift=1.4mm]tsys.west);
+  \draw[arr] ([yshift=-1.4mm]tsys.west) -- node[below=-1pt]{\tiny 接诊汇总报表} ([yshift=-1.4mm]te1.east);
+  \draw[arr] (tsys.32) -- node[above=-1pt,pos=0.45]{\tiny 排班通知/挂号记录} ([yshift=1.3mm]te2.west);
+  \draw[arr] ([yshift=-1.3mm]te2.west) -- node[below=-1pt,pos=0.52]{\tiny 诊断与处方} (tsys.12);
+  \draw[arr] ([yshift=1.3mm]te3.west) -- node[above=-1pt,pos=0.52]{\tiny 查询/挂号缴费/退号} (tsys.-12);
+  \draw[arr] (tsys.-32) -- node[below=-1pt,pos=0.45]{\tiny 余号/凭证/处方指引} ([yshift=-1.3mm]te3.west);
+
+  \draw[dashed,black!35] (-0.3,-1.28) -- (12.2,-1.28);
+
+  % ---- 1 级图 ----
+  \node[font=\footnotesize\bfseries,anchor=west] at (-0.3, -1.62) {【1 级数据流图】};
+  \node[ent,minimum width=18mm] (e1) at (1.2,-2.35) {院务管理员};
+  \node[ent,minimum width=15mm] (e2) at (1.2,-3.85) {患者};
+  \node[ent,minimum width=16mm] (e3) at (1.2,-5.35) {接诊医生};
+
+  \node[proc,minimum size=12.5mm,font=\fontsize{6.2}{7.2}\selectfont] (p1) at (5.4,-2.35) {1 排班与\\号源管理};
+  \node[proc,minimum size=12.5mm,font=\fontsize{6.2}{7.2}\selectfont] (p2) at (5.4,-3.85) {2 患者在\\线挂号};
+  \node[proc,minimum size=12.5mm,font=\fontsize{6.2}{7.2}\selectfont] (p3) at (5.4,-5.35) {3 接诊与\\处方管理};
+
+  \foreach \yy/\sname in {-2.35/D1 号源排班表, -3.85/D2 挂号记录表, -5.35/D3 病历处方表} {
+    \draw[w] (9.2,\yy+0.24) -- (12.0,\yy+0.24);
+    \draw[w] (9.2,\yy-0.24) -- (12.0,\yy-0.24);
+    \node at (10.6,\yy) {\sname};
+  }
+
+  % 实体 <-> 加工
+  \draw[arr] (e1.east) -- node[above=-1pt]{\tiny 排班/号源信息} (p1.west);
+  \draw[arr] ([yshift=1.3mm]e2.east) -- node[above=-1pt]{\tiny 查询/挂号缴费/退号} ([yshift=1.3mm]p2.west);
+  \draw[arr] ([yshift=-1.3mm]p2.west) -- node[below=-1pt,pos=0.62]{\tiny 余号/挂号凭证} ([yshift=-1.3mm]e2.east);
+  \draw[arr] ([yshift=1.3mm]e3.east) -- node[above=-1pt]{\tiny 诊断与处方} ([yshift=1.3mm]p3.west);
+  \draw[arr] ([yshift=-1.3mm]p3.west) -- node[below=-1pt]{\tiny 当日挂号记录} ([yshift=-1.3mm]e3.east);
+
+  % 跨行流（绕行零重叠）
+  \draw[arr] (p3.155) -- node[above right=-2pt,pos=0.38]{\tiny 处方取药指引} (e2.south east);
+  \draw[arr] (p1.225) -- node[above left=-2pt,pos=0.55]{\tiny 排班通知} (3.95,-3.12) -- (3.95,-4.62) -- (e3.north east);
+  \draw[arr] (p3.south) -- (5.4,-6.18) -- node[below=-1pt,pos=0.52]{\tiny 接诊汇总报表} (-0.25,-6.18) -- (-0.25,-2.35) -- (e1.west);
+
+  % 加工 <-> 存储
+  \draw[arr] (6.05,-2.35) -- node[above=-1pt]{\tiny 写入/调整排班} (9.2,-2.35);
+  \draw[arr] (9.2,-2.52) -- node[above left=-2pt,pos=0.35]{\tiny 余号信息} (p2.42);
+  \draw[arr] (p2.18) -- node[below right=-2pt,pos=0.55]{\tiny 扣减/释放号源} (9.2,-2.68);
+
+  \draw[arr] (6.05,-3.72) -- node[above=-1pt]{\tiny 写入/更新挂号} (9.2,-3.72);
+  \draw[arr] (9.2,-3.98) -- node[below=-1pt,pos=0.30]{\tiny 挂号信息} (6.05,-3.98);
+  \draw[arr] (9.2,-4.12) -- node[below right=-2pt,pos=0.52]{\tiny 当日挂号单} (p3.22);
+  \draw[arr] (6.05,-5.35) -- node[above=-1pt]{\tiny 写入病历处方} (9.2,-5.35);
+\end{tikzpicture}
+\vspace{-2pt}
+\end{center}
+\subq{3}{2 级数据流图（细化「2 患者在线挂号」，3 分；与父加工输入输出严格平衡）：}
+\begin{center}
+\vspace{-2pt}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize,
+  ent/.style={draw,rectangle,line width=0.55pt,minimum height=5.2mm,align=center,inner sep=2pt},
+  proc/.style={circle,draw,line width=0.55pt,align=center,inner sep=1.0pt}
+]
+  \node[ent,minimum width=14mm] (pt) at (0.85, 0.0) {患者};
+  \node[proc,minimum size=11.5mm,font=\fontsize{6.2}{7.1}\selectfont] (p21) at (4.2, 1.35) {2.1 号源\\查询};
+  \node[proc,minimum size=11.5mm,font=\fontsize{6.2}{7.1}\selectfont] (p22) at (4.2, 0.0)  {2.2 挂号\\缴费};
+  \node[proc,minimum size=11.5mm,font=\fontsize{6.2}{7.1}\selectfont] (p23) at (4.2,-1.35) {2.3 退号\\处理};
+
+  \draw[w] (8.5, 1.48) -- (11.2, 1.48);
+  \draw[w] (8.5, 1.02) -- (11.2, 1.02);
+  \node at (9.85, 1.25) {D1 号源排班表};
+
+  \draw[w] (8.5,-1.02) -- (11.2,-1.02);
+  \draw[w] (8.5,-1.48) -- (11.2,-1.48);
+  \node at (9.85,-1.25) {D2 挂号记录表};
+
+  \draw[arr] ([yshift=1.4mm]pt.north east) -- node[above left=-2pt,pos=0.45]{\tiny 查询条件} (p21.170);
+  \draw[arr] (p21.215) -- node[below right=-2pt,pos=0.42]{\tiny 余号列表} ([yshift=1.4mm]pt.east);
+  \draw[arr] ([yshift=-0.2mm]pt.east) -- node[above=-1pt,pos=0.55]{\tiny 挂号缴费信息} ([yshift=1.0mm]p22.west);
+  \draw[arr] ([yshift=-1.4mm]p22.west) -- node[below=-1pt,pos=0.45]{\tiny 挂号凭证} ([yshift=-2.0mm]pt.east);
+  \draw[arr] (pt.south east) -- node[below left=-2pt]{\tiny 退号申请} (p23.west);
+
+  \draw[arr] (8.5,1.35) -- node[above=-1pt]{\tiny 余号信息} (p21.east);
+  \draw[arr] (8.5,1.12) -- node[above left=-2pt,pos=0.42]{\tiny 余号校验} (p22.35);
+  \draw[arr] (p22.10) -- node[below right=-2pt,pos=0.52]{\tiny 扣减号源} (8.7,1.02);
+  \draw[arr] (p22.-22) -- node[above right=-2pt,pos=0.42]{\tiny 写入挂号单} (8.5,-1.08);
+
+  \draw[arr] (p23.38) -- (10.3,-0.15) -- node[right=0pt,pos=0.55]{\tiny 释放号源} (10.3,1.02);
+  \draw[arr] ([yshift=1.1mm]p23.east) -- node[above=-1pt]{\tiny 更新退号状态} (8.5,-1.24);
+  \draw[arr] (8.5,-1.44) -- node[below=-1pt]{\tiny 原挂号单} ([yshift=-1.1mm]p23.east);
+\end{tikzpicture}
+\vspace{-2pt}
+\end{center}
+\subq{4}{\textbf{数据字典（3 项示例，须含前 4 项，3 分）}：\par
+  \begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=1.5pt]
+    \item \textbf{名称}：号源排班信息（简述：医生各时段可挂号余量记录）。\textbf{定义}：\texttt{号源排班信息 = 排班编号 + 科室 + 医生工号 + 出诊日期 + 时段 + 总号数 + 剩余号数}。\textbf{关联加工}：1 排班与号源管理（写入）、2.1/2.2/2.3（读取与增减）。\textbf{使用说明}：剩余号数 $\ge 0$。
+    \item \textbf{名称}：挂号记录（别名：挂号单；简述：患者挂号缴费后生成的就诊凭证记录）。\textbf{定义}：\texttt{挂号记录 = 挂号编号 + 患者身份证号 + 排班编号 + 挂号费 + 挂号时间 + 状态}。\textbf{关联加工}：2.2 挂号缴费（写入）、2.3 退号处理（更新）、3 接诊与处方管理（读取）。\textbf{使用说明}：状态 $\in\{\text{已挂号、已退号、已就诊}\}$。
+    \item \textbf{名称}：电子病历处方（简述：医生接诊后开具的诊断与用药信息）。\textbf{定义}：\texttt{电子病历处方 = 处方编号 + 挂号编号 + 诊断结论 + \{药品名称 + 用量\} + 开方时间}。\textbf{关联加工}：3 接诊与处方管理（写入 D3 并推送患者）。\textbf{使用说明}：药品项至少 1 条。
+  \end{itemize}
+  \textbf{加工说明（小说明，1 分）}：\texttt{加工名}：2.2 挂号缴费｜\texttt{输入}：挂号缴费信息（患者）、余号信息（D1）｜\texttt{输出}：扣减号源（D1）、写入挂号单（D2）、挂号凭证（患者）｜\texttt{处理逻辑}：\texttt{IF 所选排班剩余号数 > 0 AND 缴费成功 THEN 将 D1 剩余号数减 1，写入新挂号单至 D2 并向患者返回挂号凭证 ELSE 提示「号源已满或缴费失败」 ENDIF}。}
+
+\headq{七}{UML 用例图设计}{10}
+要点：唯一「登录」用例；「社团负责人」泛化指向「普通成员」；10 个需登录用例均 \texttt{<<include>>} 指向「登录」；「找回密码」\texttt{<<extend>>} 指向「登录」；「上传补充发票」\texttt{<<extend>>} 指向「提交经费报销」。
+\begin{center}
+\vspace{-2pt}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize,
+  uc/.style={ellipse,draw,line width=0.5pt,minimum width=21mm,minimum height=5.2mm,inner sep=0.8pt,align=center}
+]
+  \newcommand{\uactor}[4]{%
+    \coordinate (#1) at (#2,#3);
+    \draw[line width=0.55pt] (#2,#3+0.19) circle (0.10);
+    \draw[line width=0.55pt] (#2,#3+0.09) -- (#2,#3-0.13);
+    \draw[line width=0.55pt] (#2-0.14,#3+0.02) -- (#2+0.14,#3+0.02);
+    \draw[line width=0.55pt] (#2,#3-0.13) -- (#2-0.10,#3-0.29);
+    \draw[line width=0.55pt] (#2,#3-0.13) -- (#2+0.10,#3-0.29);
+    \node[font=\scriptsize] at (#2,#3-0.42) {#4};
+  }
+  \draw[w] (2.0,-0.45) rectangle (10.7,4.75);
+  \node[font=\footnotesize\bfseries,anchor=north west] at (2.15,4.68) {高校社团活动与经费审批系统};
+
+  \uactor{mem}{0.85}{3.60}{普通成员}
+  \uactor{hdr}{0.85}{1.35}{社团负责人}
+  \uactor{adv}{11.85}{3.25}{指导老师}
+  \uactor{adm}{11.85}{1.20}{校团委管理员}
+  \draw[inh] (0.85,1.70) -- (0.85,3.02);
+
+  \node[uc] (u1) at (3.75,4.10) {浏览社团活动};
+  \node[uc] (u2) at (3.75,3.42) {报名参加活动};
+  \node[uc] (u3) at (3.75,2.74) {提交活动签到};
+  \node[uc] (u4) at (3.75,1.82) {发布社团活动};
+  \node[uc] (u5) at (3.75,1.12) {管理报名名单};
+  \node[uc] (u6) at (3.75,0.22) {提交经费报销};
+
+  \node[uc,minimum width=15mm] (u_log) at (6.75,2.45) {登录};
+  \node[uc,minimum width=18mm] (u_pwd) at (6.75,3.95) {找回密码};
+  \node[uc,minimum width=21mm] (u_inv) at (7.05,0.22) {上传补充发票};
+
+  \node[uc] (t1) at (9.35,3.62) {初审活动方案};
+  \node[uc] (t2) at (9.35,2.85) {初审经费报销};
+  \node[uc] (a1) at (9.35,1.62) {终审经费报销};
+  \node[uc] (a2) at (9.35,0.92) {发布校级通告};
+
+  \foreach \u in {u1,u2,u3} {\draw[w] (1.08,3.60) -- (\u.west);}
+  \foreach \u in {u4,u5,u6} {\draw[w] (1.08,1.35) -- (\u.west);}
+  \foreach \t in {t1,t2} {\draw[w] (11.60,3.25) -- (\t.east);}
+  \foreach \a in {a1,a2} {\draw[w] (11.60,1.20) -- (\a.east);}
+
+  \draw[darr] (u1.east) -- node[above,sloped,font=\tiny]{<<include>>} (u_log.135);
+  \draw[darr] (u2.east) -- (u_log.158);
+  \draw[darr] (u3.east) -- node[below=-1pt,font=\tiny]{<<include>>} (u_log.west);
+  \draw[darr] (u4.east) -- (u_log.205);
+  \draw[darr] (u5.east) -- (u_log.228);
+  \draw[darr] (u6.north east) -- (u_log.252);
+  \draw[darr] (t1.west) -- node[below,sloped,pos=0.45,font=\tiny]{<<include>>} (u_log.35);
+  \draw[darr] (t2.west) -- (u_log.12);
+  \draw[darr] (a1.west) -- (u_log.-18);
+  \draw[darr] (a2.west) -- node[below,sloped,pos=0.35,font=\tiny]{<<include>>} (u_log.-42);
+
+  \draw[darr] (u_pwd.south) -- node[right=1pt,pos=0.28,font=\tiny]{<<extend>>} (u_log.north);
+  \draw[darr] (u_inv.west) -- node[above=-1pt,font=\tiny]{<<extend>>} (u6.east);
+\end{tikzpicture}
+\vspace{-2pt}
+\end{center}
+（注：答卷中指向「登录」的每条虚线均须标注 \texttt{<<include>>}。）
+
+\headq{八}{UML 类图设计}{11}
+要点：三格类框与可见性（3 分）；3 个子类泛化指向 \texttt{User}（2 分）；\texttt{DeliveryStation} 与 \texttt{Rider} 用空心菱形聚合、\texttt{Order} 与 \texttt{OrderItem} 用实心菱形组合（3 分）；顾客/骑手与订单、订单明细与菜品的多重性准确（3 分）。
+\begin{center}
+\vspace{-2pt}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize,
+  c/.style={rectangle split, rectangle split parts=3, draw, line width=0.55pt, minimum width=23mm, align=left, inner xsep=3pt, inner ysep=1.8pt}
+]
+  \node[c] (usr) at (5.3, 3.0) {\centering\textbf{User}\nodepart{two}- userId\\- phone\nodepart{three}+ login()};
+  \node[c] (cus) at (1.8, 0.9) {\centering\textbf{Customer}\nodepart{two}- address\nodepart{three}\rule{0pt}{1.5mm}};
+  \node[c] (rid) at (5.3, 0.9) {\centering\textbf{Rider}\nodepart{two}- vehicleNo\nodepart{three}\rule{0pt}{1.5mm}};
+  \node[c] (mer) at (8.8, 0.9) {\centering\textbf{Merchant}\nodepart{two}- shopName\nodepart{three}\rule{0pt}{1.5mm}};
+
+  \node[c,minimum width=26mm] (sta) at (9.6, 3.0) {\centering\textbf{DeliveryStation}\nodepart{two}\rule{0pt}{1.5mm}\nodepart{three}\rule{0pt}{1.5mm}};
+
+  \node[c] (ord) at (3.5, -1.65) {\centering\textbf{Order}\nodepart{two}- orderId\\- totalPrice\\- status\nodepart{three}+ pay()};
+  \node[c] (oit) at (7.8, -1.65) {\centering\textbf{OrderItem}\nodepart{two}- quantity\\- subtotal\nodepart{three}\rule{0pt}{1.5mm}};
+  \node[c] (dsh) at (11.6, -1.65) {\centering\textbf{Dish}\nodepart{two}- dishName\\- price\nodepart{three}\rule{0pt}{1.5mm}};
+
+  % 泛化
+  \coordinate (ub) at (5.3, 1.95);
+  \draw[w] (cus.north) |- (ub) -| (mer.north);
+  \draw[w] (rid.north) -- (ub);
+  \draw[inh] (ub) -- (usr.south);
+
+  % 聚合：DeliveryStation ◇--- Rider
+  \draw[agg] (sta.south) -- node[pos=.25,right=1pt]{1} (9.6, 2.22) -- (7.10, 2.22) -- node[right=1pt,pos=0.45]{管辖} (7.10, 0.9) -- node[above=-1pt,pos=0.45]{0..*} (rid.east);
+
+  % 关联：Customer 1 --- 0..* Order
+  \draw[w] (cus.south) -- node[left=1pt]{下单} node[pos=.16,right=1pt]{1} node[pos=.80,right=1pt]{0..*} ([xshift=-5mm]ord.north);
+
+  % 关联：Rider 0..1 --- 0..* Order
+  \draw[w] (rid.south) -- node[right=1pt]{配送} node[pos=.16,left=1pt]{0..1} node[pos=.80,left=1pt]{0..*} ([xshift=5mm]ord.north);
+
+  % 组合：Order ◆--- 1..* OrderItem
+  \draw[comp] (ord.east) -- node[above=-1pt]{包含} node[pos=.16,below=-1pt]{1} node[pos=.82,below=-1pt]{1..*} (oit.west);
+
+  % 关联：OrderItem 0..* --- 1 Dish
+  \draw[w] (oit.east) -- node[above=-1pt]{对应} node[pos=.18,below=-1pt]{0..*} node[pos=.85,below=-1pt]{1} (dsh.west);
+\end{tikzpicture}
+\vspace{-2pt}
+\end{center}
+
+\headq{九}{PDL（过程设计语言）详细设计}{10}
+评分要点：过程首尾配对（2 分）、\texttt{LOOP / EXIT WHEN / ENDLOOP} 正确退出（2 分）、\texttt{CASE OF / WHEN..SELECT / DEFAULT / ENDCASE} 语法规范（3 分）、入库/出库边界校验防负库存（2 分）、缩进与注释规范（1 分）。
+\begin{center}\vspace{-2pt}
+\noindent\fbox{\parbox{0.92\linewidth}{\small\ttfamily
+PROCEDURE ProcessCmd(stock)\quad --* 库存盘点指令循环处理\\
+BEGIN\\
+\hspace*{1.5em}INPUT stock as Integer;\\
+\hspace*{1.5em}LOOP\\
+\hspace*{3em}INPUT cmd as Char;\\
+\hspace*{3em}EXIT WHEN cmd == \textquotesingle E\textquotesingle;\\
+\hspace*{3em}CASE OF cmd;\\
+\hspace*{4.5em}WHEN \textquotesingle I\textquotesingle\ SELECT\quad --* 入库操作\\
+\hspace*{6em}INPUT qty as Integer;\\
+\hspace*{6em}IF qty > 0 THEN\\
+\hspace*{7.5em}stock = stock + qty;\\
+\hspace*{6em}ELSE\\
+\hspace*{7.5em}OUTPUT "数量非法";\\
+\hspace*{6em}ENDIF;\\
+\hspace*{4.5em}WHEN \textquotesingle O\textquotesingle\ SELECT\quad --* 出库操作，防负库存\\
+\hspace*{6em}INPUT qty as Integer;\\
+\hspace*{6em}IF qty > 0 AND qty <= stock THEN\\
+\hspace*{7.5em}stock = stock - qty;\\
+\hspace*{6em}ELSE\\
+\hspace*{7.5em}OUTPUT "库存不足或数量非法";\\
+\hspace*{6em}ENDIF;\\
+\hspace*{4.5em}WHEN \textquotesingle Q\textquotesingle\ SELECT\\
+\hspace*{6em}OUTPUT "当前库存:", stock;\\
+\hspace*{4.5em}DEFAULT:\\
+\hspace*{6em}OUTPUT "无效指令";\\
+\hspace*{3em}ENDCASE;\\
+\hspace*{1.5em}ENDLOOP;\\
+\hspace*{1.5em}OUTPUT "最终库存:", stock;\\
+END ProcessCmd
+}}\vspace{-2pt}
+\end{center}
+
+\headq{十}{基本路径测试法}{14}
+\subq{1}{程序流程图（左，3 分）与（2）控制流图 CFG（右，3 分）：\textbf{易错防坑}——循环前的初始化语句 1(\texttt{sum=0; i=0;}) \textbf{不可}与 \texttt{while} 判定节点 2 合并，因为循环体回边必须回到 2 而非 1！复合条件 \texttt{\&\&} 按短路顺序拆为 3(\texttt{a[i]>0}) 与 4(\texttt{a[i]\%2==0})。}
+\begin{center}
+\vspace{-2pt}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  term/.style={rectangle,rounded corners=3.5pt,draw,line width=0.55pt,minimum width=1.6cm,minimum height=0.48cm,font=\scriptsize},
+  proc/.style={rectangle,draw,line width=0.55pt,minimum width=2.15cm,minimum height=0.48cm,font=\scriptsize},
+  dec/.style={diamond,aspect=2.2,draw,line width=0.55pt,inner sep=1.1pt,align=center,font=\scriptsize},
+  badge/.style={circle,draw,fill=black!8,line width=0.45pt,minimum size=0.36cm,inner sep=0pt,font=\tiny\bfseries},
+  cfg/.style={circle,draw,line width=0.55pt,minimum size=0.56cm,inner sep=0pt,font=\scriptsize\bfseries}
+]
+  % ---- 左：程序流程图 ----
+  \node[font=\footnotesize\bfseries] at (2.8, 7.15) {（1）程序流程图};
+  \node[term] (st) at (2.8, 6.60) {开始};
+  \node[proc,minimum width=2.5cm] (s1) at (2.8, 5.82) {\texttt{sum=0; i=0;}};
+  \node[badge] at (4.30, 5.82) {1};
+  \node[dec] (d2) at (2.8, 4.78) {\texttt{i < n}};
+  \node[badge] at (3.92, 5.22) {2};
+  \node[dec] (d34) at (2.8, 3.25) {\texttt{a[i]>0 \&\&}\\\texttt{a[i]\%2==0}};
+  \node[badge] at (1.35, 3.72) {3};
+  \node[badge] at (4.65, 3.55) {4};
+  \node[proc] (s5) at (1.35, 1.78) {\texttt{sum += a[i];}};
+  \node[badge] at (0.05, 2.08) {5};
+  \node[proc] (s6) at (4.35, 1.78) {\texttt{sum -= 1;}};
+  \node[badge] at (5.62, 2.08) {6};
+  \node[proc,minimum width=2.2cm] (s7) at (2.8, 0.72) {\texttt{i++;}};
+  \node[badge] at (4.12, 0.72) {7};
+  \node[proc,minimum width=2.0cm] (s8) at (5.75, 4.78) {\texttt{return sum;}};
+  \node[badge] at (6.95, 5.05) {8};
+  \node[term] (en) at (5.75, 3.85) {结束};
+
+  \draw[arr] (st) -- (s1);
+  \draw[arr] (s1) -- (d2);
+  \draw[arr] (d2.east) -- node[below=-1pt,font=\tiny]{N} (s8.west);
+  \draw[arr] (s8) -- (en);
+  \draw[arr] (d2.south) -- node[right=-1pt,font=\tiny]{Y} (d34.north);
+  \draw[arr] (d34.west) -| node[above left=-1pt,pos=0.25,font=\tiny]{Y} (s5.north);
+  \draw[arr] (d34.east) -| node[above right=-1pt,pos=0.25,font=\tiny]{N} (s6.north);
+  \draw[arr] (s5.south) |- (2.8,1.22) -- (s7.north);
+  \draw[arr] (s6.south) |- (2.8,1.22);
+  \draw[arr] (s7.south) -- (2.8,0.18) -- (-0.25,0.18) -- (-0.25,5.32) -- (2.8,5.32);
+
+  % ---- 右：控制流图 CFG ----
+  \node[font=\footnotesize\bfseries] at (10.7, 7.15) {（2）控制流图（CFG）};
+  \node[cfg] (c1) at (10.7, 6.45) {1};
+  \node[cfg] (c2) at (10.7, 5.35) {2};
+  \node[cfg] (c8) at (13.1, 5.35) {8};
+  \node[cfg] (c3) at (10.7, 4.10) {3};
+  \node[cfg] (c4) at (9.65, 2.95) {4};
+  \node[cfg] (c5) at (8.95, 1.75) {5};
+  \node[cfg] (c6) at (12.15, 1.75) {6};
+  \node[cfg] (c7) at (10.55, 0.55) {7};
+
+  \draw[arr] (c1) -- (c2);
+  \draw[arr] (c2) -- node[above=-1pt,font=\tiny]{N} (c8);
+  \draw[arr] (c2) -- node[right=-1pt,font=\tiny]{Y} (c3);
+  \draw[arr] (c3) -- node[above left=-1pt,font=\tiny]{Y} (c4);
+  \draw[arr] (c3) -- node[above right=-1pt,font=\tiny]{N} (c6);
+  \draw[arr] (c4) -- node[above left=-1pt,font=\tiny]{Y} (c5);
+  \draw[arr] (c4) -- node[above right=-1pt,font=\tiny]{N} (c6);
+  \draw[arr] (c5) -- (c7);
+  \draw[arr] (c6) -- (c7);
+  \draw[arr] (c7.west) -- (8.10,0.55) -- (8.10,5.35) -- (c2.west);
+
+  \node[font=\scriptsize] at (10.78, 2.85) {$R_1$};
+  \node[font=\scriptsize] at (10.45, 1.55) {$R_2$};
+  \node[font=\scriptsize] at (8.75, 3.85) {$R_3$};
+  \node[font=\scriptsize] at (13.35, 3.40) {$R_4$};
+\end{tikzpicture}
+\vspace{-2pt}
+\end{center}
+\subq{3}{\textbf{圈复杂度计算}（2 分）：由 CFG 得节点数 $N = 8$，边数 $E = 10$，二分判定节点数 $P = 3$（节点 2、3、4），平面区域数 $R = 4$（含外区 $R_4$），故
+  $$V(G) = E - N + 2 = 10 - 8 + 2 = 4, \qquad V(G) = P + 1 = 3 + 1 = 4, \qquad V(G) = R = 4.$$}
+\subq{4}{与（5）\textbf{基本路径与测试用例}（路径 3 分 + 用例 3 分，均取 0 轮或 1 轮边界输入）：}
+\begin{center}
+\small\setlength{\tabcolsep}{7pt}
+\begin{tabular}{@{} c l l l @{}}
+\toprule
+编号 & 基本独立路径（1 至 8） & 测试输入 \texttt{(a, n)} & 预期返回值 \\
+\midrule
+1 & \texttt{1-2-8} & \texttt{a=[], n=0} & \texttt{0}（不进循环，直接返回） \\
+2 & \texttt{1-2-3-4-5-7-2-8} & \texttt{a=[4], n=1} & \texttt{4}（\texttt{4>0} 真且 \texttt{4\%2==0} 真） \\
+3 & \texttt{1-2-3-4-6-7-2-8} & \texttt{a=[3], n=1} & \texttt{-1}（\texttt{3>0} 真但 \texttt{3\%2==0} 假） \\
+4 & \texttt{1-2-3-6-7-2-8} & \texttt{a=[-2], n=1} & \texttt{-1}（\texttt{-2>0} 假，短路跳过 4） \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}

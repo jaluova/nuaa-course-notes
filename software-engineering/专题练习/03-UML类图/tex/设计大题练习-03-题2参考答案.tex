@@ -1,0 +1,123 @@
+% 使用 XeLaTeX 编译。
+\documentclass[UTF8,10pt,fontset=none]{ctexart}
+\usepackage[a4paper,left=19mm,right=19mm,top=15mm,bottom=14mm,headheight=14pt,headsep=4mm,footskip=8.5mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\usepackage{amsmath,unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage{fancyhdr,lastpage}
+\usepackage{tikz}
+\usetikzlibrary{shapes.multipart,arrows.meta}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\newcommand{\examfoot}{\fontsize{9}{12}\selectfont 第 \thepage{} 页\enspace / \enspace 共 \pageref*{LastPage} 页}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{9}{12}\selectfont 南京航空航天大学\enspace·\enspace 《软件工程原理与应用 I》模拟练习}
+\fancyhead[R]{\fontsize{9}{12}\selectfont 第 3 块：UML 类图（题二参考答案）}
+\fancyfoot[C]{\examfoot}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.15}
+\raggedbottom
+
+\hypersetup{pdftitle={《第 3 块：UML 类图》题二参考答案}}
+
+\begin{document}
+
+\begin{center}
+  {\fontsize{13.5}{17.5}\selectfont\bfseries 《网上商城订单管理系统》UML 类图（题二参考答案）}
+\end{center}
+\vspace{10pt}
+
+\begin{center}
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  cls/.style={
+    rectangle split, rectangle split parts=3,
+    align=left,
+    rectangle split part align={center,left,left},
+    draw, line width=0.65pt,
+    font=\footnotesize,
+    inner xsep=6pt, inner ysep=4pt
+  },
+  comp/.style={{Diamond[length=9pt,width=5.8pt]}-, line width=0.65pt},
+  gen/.style={-{Triangle[open,length=7pt,width=6pt]}, line width=0.65pt},
+  assoc/.style={line width=0.65pt},
+  rlbl/.style={font=\footnotesize},
+  mlbl/.style={font=\footnotesize}
+]
+  % 上行类（y=9.9）
+  \node[cls, minimum width=3.0cm] (cust) at (4.0,9.9) {%
+    \textbf{Customer}%
+    \nodepart{two}$-$ 姓名\\$-$ 联系电话\\$-$ 收货地址%
+    \nodepart{three}$+$ 下单()\\$+$ 查询订单()%
+  };
+
+  \node[cls, minimum width=3.0cm] (ord) at (10.2,9.9) {%
+    \textbf{Order}%
+    \nodepart{two}$-$ 订单号\\$-$ 下单时间\\$-$ 订单状态\\$-$ 总金额%
+    \nodepart{three}$+$ 计算总价()\\$+$ 取消订单()%
+  };
+
+  \node[cls, minimum width=2.9cm] (ship) at (15.2,9.9) {%
+    \textbf{Shipment}%
+    \nodepart{two}$-$ 物流单号\\$-$ 承运公司\\$-$ 当前状态%
+    \nodepart{three}\rule{0pt}{0.24cm}%
+  };
+
+  % 下行类（y=4.4）
+  \node[cls, minimum width=3.1cm] (pcust) at (2.0,4.4) {%
+    \textbf{PersonalCustomer}%
+    \nodepart{two}$-$ 会员积分%
+    \nodepart{three}\rule{0pt}{0.24cm}%
+  };
+
+  \node[cls, minimum width=3.3cm] (ccust) at (5.9,4.4) {%
+    \textbf{CorporateCustomer}%
+    \nodepart{two}$-$ 企业名称\\$-$ 税号\\$-$ 信用额度%
+    \nodepart{three}\rule{0pt}{0.24cm}%
+  };
+
+  \node[cls, minimum width=2.8cm] (item) at (10.2,4.4) {%
+    \textbf{OrderItem}%
+    \nodepart{two}$-$ 购买数量\\$-$ 成交单价%
+    \nodepart{three}\rule{0pt}{0.24cm}%
+  };
+
+  \node[cls, minimum width=2.9cm] (prod) at (15.2,4.4) {%
+    \textbf{Product}%
+    \nodepart{two}$-$ 商品编号\\$-$ 商品名称\\$-$ 单价\\$-$ 库存数量%
+    \nodepart{three}$+$ 扣减库存()\\$+$ 恢复库存()%
+  };
+
+  % 1. 泛化：PersonalCustomer, CorporateCustomer ---▷ Customer
+  \draw[assoc] (pcust.north) -- (2.0,6.9) -- (5.9,6.9) -- (ccust.north);
+  \draw[gen]   (4.0,6.9) -- (cust.south);
+
+  % 2. 关联：Customer 1 --- 0..* Order
+  \draw[assoc] (cust.east) -- node[rlbl,above,pos=0.50] {提交}
+    node[mlbl,below,pos=0.10] {1} node[mlbl,below,pos=0.88] {0..*} (ord.west);
+
+  % 3. 关联：Order 1 --- 1 Shipment
+  \draw[assoc] (ord.east) -- node[rlbl,above,pos=0.50] {关联}
+    node[mlbl,below,pos=0.12] {1} node[mlbl,below,pos=0.88] {1} (ship.west);
+
+  % 4. 组合：Order ◆--- OrderItem
+  \draw[comp] (ord.south) -- node[rlbl,left,pos=0.52] {包含}
+    node[mlbl,right,pos=0.22] {1} node[mlbl,right,pos=0.86] {1..*} (item.north);
+
+  % 5. 关联：OrderItem 0..* --- 1 Product
+  \draw[assoc] (item.east) -- node[rlbl,above,pos=0.50] {对应}
+    node[mlbl,below,pos=0.12] {0..*} node[mlbl,below,pos=0.88] {1} (prod.west);
+\end{tikzpicture}
+\end{center}
+
+\vspace{8pt}
+{\small\textbf{注}：UML 中 $-$ 表示 private、$+$ 表示 public、$\#$ 表示 protected；属性默认 $-$，对外操作默认 $+$。}
+
+\end{document}

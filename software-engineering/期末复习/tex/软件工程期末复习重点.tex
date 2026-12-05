@@ -1,0 +1,65 @@
+% 使用 XeLaTeX 编译。面向同学分享的极简 1 页期末复习重点清单。
+\documentclass[UTF8,10pt,fontset=none]{ctexart}
+\usepackage[a4paper,left=14mm,right=14mm,top=12mm,bottom=12mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}[AutoFakeBold=1.5]
+\usepackage{amsmath,unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage{enumitem,xcolor}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.15}
+\raggedbottom
+
+\newcommand{\secbar}[1]{%
+  \par\addvspace{7pt}%
+  \noindent\colorbox{black!7}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{\fontsize{10.2}{12.5}\selectfont\bfseries #1}%
+  }\par\nobreak\vspace{3.5pt}%
+}
+
+\begin{document}
+\fontsize{9.0}{11.8}\selectfont
+
+\begin{center}
+  {\fontsize{14.5}{18}\selectfont\bfseries 《软件工程原理与应用 I》期末复习重点}\\[3pt]
+  {\fontsize{8.5}{11}\selectfont 考试形式：半开卷（限带 1 张 A4 纸，正反面可写） \quad|\quad 题型：10 道全主观题（5 简答 + 5 设计）}
+\end{center}
+\vspace{-2pt}
+
+\secbar{一、试卷结构与答题提醒}
+\begin{itemize}[leftmargin=1.4em,itemsep=1.5pt,topsep=1pt,parsep=0pt]
+  \item \textbf{分值与配时}：5 道简答题约 42--48 分（建议控制在 \textbf{40 分钟内}）；5 道设计题约 52--58 分（留足 \textbf{80 分钟}）。
+  \item \textbf{答题规范}：简答题不考纯名词解释，均结合场景、界面或代码作答，建议\textbf{分点编号、短句踩点、绝不留空}；设计题严格使用标准图符，线条尽量横平竖直、减少交叉。
+\end{itemize}
+
+\secbar{二、五道设计大题重点（约 52--58 分）}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2.8pt,topsep=1pt,parsep=0pt]
+  \item \textbf{分层数据流图（DFD，约 15--16 分）}：画齐顶层（L0）、1 级（L1）、2 级（L2）并保持上下层平衡（外围系统也画外部实体）；箭头只标纯数据名词不写动词，严禁数据存储直连外部实体，读写存储画两条单向箭头；写齐\textbf{数据字典}（名称简述、数据组成定义、关联加工、使用说明）与指定底层加工的\textbf{加工小说明}。
+  \item \textbf{UML 用例图（约 8--10 分）}：常与 DFD 共用同一业务需求；画清系统边界与系统名、参与者及参与者泛化、唯一「登录」用例，理清 \texttt{<<include>>}（指向被调用功能，非数据流向）与 \texttt{<<extend>>}（由扩展指向基本用例）。
+  \item \textbf{UML 类图（约 8--11 分）}：一律画标准三格类框并用 \texttt{-}/\texttt{+}/\texttt{\#} 标可见性，属性尽量含主键/外键；重点抓准三大关系——\textbf{继承（泛化）、组合（实菱）/聚合（空菱）、关联与多重性}（含自关联）；多对多通过业务中间类化解为两个一对多。
+  \item \textbf{PDL 详细设计（约 8--10 分）}：用规范 PDL 外语法关键字（\texttt{PROCEDURE..BEGIN..END}、\texttt{IF..THEN..ELSE..ENDIF}、\texttt{CASE OF..ENDCASE}、\texttt{DO WHILE/FOR/LOOP} 与 \texttt{--*} 注释）写出算法过程；注意变量初始化、循环步进与边界判断，拿不准处可加注释说明思路。
+  \item \textbf{基本路径测试法（约 14--18 分）}：严格完成 5 步——(1) 程序流程图并编号；(2) 控制流图（复合条件 \texttt{\&\&}/\texttt{||} 按短路拆分、循环前初始化不与 \texttt{while} 合并）；(3) 圈复杂度 $V(G)=P+1=E-N+2$（约 4--5 条）；(4) 独立路径（\textbf{由短到长}列出）；(5) 测试用例（仅给函数入参赋值并写明预期输出，若遇逻辑矛盾路径注明「此路不通」）。{\color{black!70}（备查：白盒逻辑覆盖、黑盒等价类/边界值、N-S 盒图识图）}
+\end{enumerate}
+
+\secbar{三、五道简答题重点范围（约 42--48 分）}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2.8pt,topsep=1pt,parsep=0pt]
+  \item \textbf{软件工程导论}：软件组成（程序 + 数据 + 文档）与文档重要性；软件危机及缓解途径；软件工程定义三词（系统化、规范化、可量化）与三要素（过程、方法、工具）结合实例说明关系；开发与测试对应关系（V 模型）；软件过程模型情境选型（瀑布、原型、增量、螺旋、构件，写出选型依据与局限）。
+  \item \textbf{面向对象与设计原理（权重高）}：面向对象 vs 结构化对比（语义断层、可维护性等）；抽象、分类、泛化、继承、聚集、封装、信息隐藏、多态及其关联；模块化与模块独立性（高内聚、低耦合，熟记耦合/内聚分级及降耦合改法）。
+  \item \textbf{用户界面（UI）设计}：可使用性、灵活性、可靠性三原则；错误提示设计要点与面向不同群体（如老人、儿童）的设计差异；界面挑刺须写清问题位置、影响、改法与原则，自设草图须附文字说明；UI 四类元素（静态、动态、输入、命令）及 UML 映射（窗口=类、元素=属性/方法、跳转=顺序图）。
+  \item \textbf{编码规范与程序文档化}：源程序文档化三要素——\textbf{标识符命名}（见名知意、消魔法数）、\textbf{注释}（开头序言性 + 段中功能性）、\textbf{视觉组织}（缩进、空行、空格），外加语句结构（清晰优先、单入单出）与健壮性（入口判空/除零/越界）。代码分析题先写优点再挑错，挑错覆盖不同类型并给出修改后的写法。
+  \item \textbf{软件维护与再工程}：结合场景判断 4 类维护（纠错性、适应性、完善性[占比最大]、预防性）；维护流程（本质是一次再开发过程）；可维护性三要素（可理解/可测试/可修改）及最重要影响因素（文档）；代码/数据/文档三类副作用及防范；工作量模型 $M=P+Ke^{c-d}$ 与再工程三阶段（逆向工程 $\to$ 重构工程 $\to$ 编码实现）。
+  \item \textbf{软件管理（重点在软件度量与配置管理）}：
+    \begin{itemize}[leftmargin=1.2em,itemsep=1.5pt,topsep=1.5pt,parsep=0pt]
+      \item \textbf{软件度量}：LOC（区分 \texttt{LOC} 与 \texttt{kLOC} 单位）与功能点 FP 计算（\textbf{试卷不给公式}，含 5 类权重与 $FP=CT(0.65+0.01\sum F_i)$）、同 FP 跨语言代码行数差异；\textbf{给定代码自设 2 个复杂性/可靠性度量指标}（写明含义、计算方法、正相关关系并代入题干算出数值）。
+      \item \textbf{配置管理（SCM）}：配置项 SCI、基线、三库（开发/受控/产品库）、版本号与变更控制流程；利用\textbf{存取控制 + 同步控制（检出加锁 / 检入解锁）}解决多人并发修改覆盖冲突。
+      \item \textbf{项目管理与过程管理（了解为主）}：PERT 关键路径（缩短工期后须重算）、结合具体项目分析风险与应对、CMM 5 级与 18 个 KPA（不可跳级，常与度量/配置关联考查）。
+    \end{itemize}
+\end{enumerate}
+
+\end{document}

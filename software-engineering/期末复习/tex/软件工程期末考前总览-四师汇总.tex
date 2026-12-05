@@ -1,0 +1,136 @@
+% 使用 XeLaTeX 编译。四位任课教师期末考情与复习重点精简总览（严格 2 页）。
+\documentclass[UTF8,10pt,fontset=none]{ctexart}
+\usepackage[a4paper,left=12.5mm,right=12.5mm,top=10.5mm,bottom=10.5mm,headheight=12pt,headsep=3.5mm,footskip=6.5mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}[AutoFakeBold=1.5]
+\usepackage{amsmath,unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage{array,booktabs,enumitem,fancyhdr,lastpage,xcolor}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{8}{10}\selectfont 南京航空航天大学 ·《软件工程原理与应用 I》期末复习重点总览（四师汇总）}
+\fancyhead[R]{\fontsize{8}{10}\selectfont 2026-12-05 半开卷（1 张双面 A4）}
+\fancyfoot[C]{\fontsize{8}{10}\selectfont 第 \thepage{} 页 / 共 \pageref*{LastPage} 页}
+\renewcommand{\headrulewidth}{0.35pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.05}
+\raggedbottom
+
+\newcommand{\secbar}[1]{%
+  \par\addvspace{4.5pt}%
+  \noindent\colorbox{black!8}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{\fontsize{9.3}{11.2}\selectfont\bfseries #1}%
+  }\par\nobreak\vspace{2.2pt}%
+}
+
+\newcommand{\subh}[1]{\par\addvspace{2.6pt}{\fontsize{8.65}{10.5}\selectfont\bfseries #1}\par\nobreak\vspace{0.8pt}}
+
+\begin{document}
+\fontsize{8.35}{10.65}\selectfont
+
+\begin{center}
+  {\fontsize{13}{16}\selectfont\bfseries 《软件工程原理与应用 I》期末复习重点总览（四师汇总）}\\[2pt]
+  {\fontsize{8.0}{10}\selectfont 信息来源：张静宣、陶传奇、沈国华、陈海燕四位老师结课复习与考情原话（全院统考，口径高度一致）}
+\end{center}
+\vspace{-4pt}
+
+\secbar{一、统考结构、分值分布与考场铁律}
+{\fontsize{8.3}{10.6}\selectfont\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{} >{\bfseries}p{20mm} p{36mm} p{115mm} @{}}
+\toprule
+题型与规模 & 分值与建议用时 & 四师共性阅卷口径与考场红线 \\
+\midrule
+第一大题：简答题（5 题） & 约 42--48 分\newline（\textbf{严控在 40 分钟内}） & 工程认证要求\textbf{不考纯名词解释}，全结合场景/界面/代码考；\textbf{严禁写一大段自然段}，必须按问\textbf{分点编号（1. 2. 3.）+ 关键词短句}；\textbf{绝不能留空}，踩到关键词即给分。 \\
+\addlinespace[2pt]
+第二大题：设计题（5 题） & 约 52--58 分\newline（\textbf{留足 80 分钟}） & 固定 5 题：\textbf{DFD（约 15--16）+ 用例图（8--10）+ 类图（8--11）+ PDL（8--10）+ 基本路径（14--18）}；画图务必\textbf{横平竖直、少交叉、用标准图符}（图符错了直接丢大头分）。 \\
+\addlinespace[2pt]
+知识单元权重 & 统考比例参考 & 导论 10\%｜需求 15\%｜设计基础 10--15\%｜面向对象 20\%｜UI 与编码 10\%｜测试 15\%｜维护 5\%｜管理（度量/项目/配置/CMM）10--15\%。 \\
+\bottomrule
+\end{tabular}}
+
+\secbar{二、五道必考设计大题（52--58 分）—— 核心要点与阅卷红线}
+
+\subh{1. 分层数据流图 DFD（约 15--16 分｜得分率高，务必拿稳）}
+\begin{itemize}[leftmargin=1.4em,itemsep=1.2pt,topsep=1pt,parsep=0pt]
+  \item \textbf{三层结构}：\textbf{顶层（L0）}仅 1 个加工圆 + 外部实体（无数据存储，\textbf{错把 L0 画成 L1 则两层全丢分}）；\textbf{1 级（L1）}按业务拆子系统加工（1/2/3）+ 补存储（标 \texttt{D1/D2/D3}）；\textbf{2 级（L2）}看清题干要求细化「指定 1 个」还是「全部」子加工（若 3 个全细化则共 5 张图）。外围支付等外部系统也要画成外部实体。
+  \item \textbf{画图红线}：(1) 箭头\textbf{只标纯数据名词}，严禁写「写入/更新」等动词；(2) \textbf{严禁数据存储直连外部实体}（发通知必从加工圆出发）；(3) 加工与存储间双向读写画\textbf{两条单向箭头}，画完核对箭头尖防画成同向；(4) 严格保持\textbf{上下层平衡}、2 级子加工防断链。
+  \item \textbf{数据字典（DD）与加工说明}：DD 至少写 3 项，\textbf{必写全前 4 项}（名称与简述、\textbf{定义/数据组成[缺则不得分]}、关联加工、使用说明），条目名与图一致；小说明看清指定哪一个\textbf{底层加工}，写齐「加工名｜输入｜输出｜逻辑（\texttt{IF..THEN..ELSE..ENDIF} 配对）」。
+\end{itemize}
+
+\subh{2. UML 用例图（约 8--10 分｜大概率与 DFD 共用同一业务题干）}
+\begin{itemize}[leftmargin=1.4em,itemsep=1.2pt,topsep=1pt,parsep=0pt]
+  \item 外部实体（含外围系统）对应\textbf{参与者（Actor）}，标好标准小人与矩形系统边界（顶角写系统名）；参与者之间只用\textbf{泛化}（空心三角指父角色）。
+  \item 边界内\textbf{只放 1 个「登录/身份验证」}放右侧；关系最多的是 \texttt{<<include>>}（虚线箭头\textbf{指向被调用的功能}，与数据流向无关）；\texttt{<<extend>>} 从扩展用例指向基本用例（如找回密码、上传补充发票）。逐句核对题干动作防漏画用例。
+\end{itemize}
+
+\subh{3. UML 类图（约 8--11 分｜严格三格框，抓三大关系即稳拿 80--90\%）}
+\begin{itemize}[leftmargin=1.4em,itemsep=1.2pt,topsep=1pt,parsep=0pt]
+  \item \textbf{规范符号}：一律画标准\textbf{三格类框}（类名｜属性｜操作，所有属性都在第二格），可见性用 \texttt{-}（私有属性）、\texttt{+}（公有操作）、\texttt{\#}（保护），未给细节格留空；\textbf{每个类属性尽量带 1 个主键 Key}（中间类把双外键标出）。
+  \item \textbf{评分权重排序}：(1) \textbf{继承/泛化}（空心三角指父类，画出即稳拿大头分）；(2) \textbf{组合（实菱同生共死）/ 聚合（空菱可独立）}（菱形在整体端）；(3) \textbf{关联与多重性}（标 2 字动词、多重性看对端；注意\textbf{自关联}如「课程先修课程」）。
+  \item \textbf{多对多必化解}：多对多（M:N）建业务\textbf{中间类/关系类}（如借书记录、选课记录）拆成两个一对多，口诀：\textbf{\texttt{A (1) --- (0..*) 中间类 (0..*) --- (1) B}}，拆完记得\textbf{删掉原 A--B 直连线}。
+\end{itemize}
+
+\subh{4. PDL 详细设计（约 8--10 分｜历年得分率最低 57\%，切勿大意）}
+\begin{itemize}[leftmargin=1.4em,itemsep=1.2pt,topsep=1pt,parsep=0pt]
+  \item \textbf{外语法（保留字严格大写配对）+ 内语法（清晰逻辑/自然语言）}：\texttt{PROCEDURE 名(参) BEGIN ... END 名}；\texttt{IF..THEN..ELSE..ENDIF}；\texttt{CASE OF x; WHEN..SELECT..; DEFAULT:..; ENDCASE}；\texttt{DO WHILE..ENDDO}、\texttt{FOR..ENDFOR}、\texttt{LOOP..EXIT WHEN..ENDLOOP}；注释用 \texttt{--*}（禁 C++ \texttt{\{\}}/\texttt{//}）。
+  \item \textbf{防扣分核对}：循环前查\textbf{变量初始化}、\texttt{DO WHILE} 尾查\textbf{步进 \texttt{i=i+1}}（防死循环）、查每个 \texttt{IF} 后的 \texttt{THEN}、查除法防除零与库存边界。\textbf{保命技}：某步逻辑拿不准时用 \texttt{--*} 写清注释思路，阅卷见思路对头会加分。
+\end{itemize}
+
+\subh{5. 基本路径测试法（约 14--18 分｜全卷分值最大，必拿满分！）}
+\begin{itemize}[leftmargin=1.4em,itemsep=1.2pt,topsep=1pt,parsep=0pt]
+  \item \textbf{严格 5 步（缺一步扣一档分）}：(1) \textbf{程序流程图}并给每节点编号（开始/结束圆角框；\textbf{\texttt{while} 假分支直接跳出，绝不与循环体末尾相连}）；(2) \textbf{控制流图 CFG}（去开始框、\textbf{复合条件 \texttt{\&\&}/\texttt{||} 按短路原子拆分}、连续顺序块合并、\textbf{循环前初始化不与 \texttt{while} 合并}）；(3) \textbf{圈复杂度 $V(G)$}（\textbf{优先用 $P+1$ 算，用 $E-N+2$ 与区域数 $R$ 验算}，统考规模约 4--5 条）；(4) \textbf{基本路径}（\textbf{从短到长}列出 $V(G)$ 条入口到出口路径）；(5) \textbf{测试用例}（写齐\textbf{输入数据 + 预期输出/返回值}）。
+  \item \textbf{三大避坑}：(1) 只能给\textbf{函数入参}赋值，严禁给循环局部变量（如 \texttt{i}）赋值；(2) 用例挑完务必\textbf{手跑代入原代码验算}路径与输出大小写；(3) 若遇到逻辑矛盾无法到达的路径，直接写明「\textbf{此路不通，无可行测试用例}」，切勿硬凑。
+  \item \textbf{少量兜底}：万一第 4/5 题出变式，看熟 A4 纸上的 \textbf{白盒 6 种逻辑覆盖（含 \texttt{CHECK} 真假表）}、\textbf{黑盒等价类/边界值} 及 \textbf{N-S 盒图识图}即可兜住。
+\end{itemize}
+
+\newpage
+\secbar{三、五道简答题（42--48 分）—— 高频题型与四师共性考点}
+
+\subh{1. 软件工程导论与面向对象原理（必考大户，OO 约占 20\%）}
+\begin{itemize}[leftmargin=1.4em,itemsep=1.3pt,topsep=1pt,parsep=0pt]
+  \item \textbf{软件工程基础}：软件 = \textbf{程序 + 数据 + 文档}（文档用于记录、沟通、维护与追踪）；软件危机（成本超支/延期/质量差/难维护）\textbf{只能缓解不能根除}；定义三词（\textbf{系统化、规范化、可量化}）；\textbf{三要素（过程、方法、工具）关系须结合具体开发阶段实例答}（如需求/设计阶段用 OO 方法 $\to$ 画 UML $\to$ 用工具建模）；生命周期与测试 \textbf{V 模型对应}（需求 $\leftrightarrow$ 确认测试、概要 $\leftrightarrow$ 集成测试、详细 $\leftrightarrow$ 单元测试）。
+  \item \textbf{软件过程模型选型}：按题干关键词拍板——需求稳定重安全文档 $\to$ \textbf{瀑布}；需求极模糊要样品 $\to$ \textbf{原型}；功能独立、资金分期、首版即用 $\to$ \textbf{增量}；大型复杂高风险需止损 $\to$ \textbf{螺旋}；有成熟构件库赶工期 $\to$ \textbf{构件}。答题 4 步：\textbf{结论 + 扣题干原词 + 匹配理由 + 1 条局限/注意事项}。
+  \item \textbf{面向对象（OO）核心串联}：(1) \textbf{OO vs 结构化/面向过程}：结构化以过程为中心、数据操作分离、DFD 转模块图有「语义断层」；OO 全程对象消解断层、易扩展易维护（可混用：底层算法/驱动结构化，上层业务 OO）；(2) \textbf{概念链}：\textbf{抽象 $\to$ 分类 $\to$ 泛化 $\to$ 继承}；\textbf{聚集 + 继承}体现软件复用；\textbf{多态}强调统一接口、不同子类自动执行不同行为、新增子类不改调用方（别把多态答成代码复用！）；(3) \textbf{模块独立性}：结构化模块=函数/过程，OO 模块=对象/类；\textbf{封装 + 信息隐藏 $\to$ 高内聚低耦合 $\to$ 高模块独立性 $\to$ OO 软件可维护性更高}；熟记耦合 7 级（数据最好 $\to$ 特征 $\to$ 控制 $\to$ 外部 $\to$ 公共 $\to$ 内容最差）与内聚 7 级（功能最好 $\to \dots \to$ 偶然最差）及降耦合改法。
+\end{itemize}
+
+\subh{2. 用户界面（UI）评审与设计（简答固定高频题）}
+\begin{itemize}[leftmargin=1.4em,itemsep=1.3pt,topsep=1pt,parsep=0pt]
+  \item \textbf{三原则与错误提示 4 必杀}：\textbf{可使用性}（易学/一致/帮助/快响应/容错）、\textbf{灵活性}（适应多层次与特殊群体：老人大字高对比少层级语音防误触、儿童强图标防误购）、\textbf{可靠性}（防误操作二次确认/保留已填/清晰报错恢复）。错误提示：(1) 醒目颜色/闪烁定位；(2) 离框立即反馈；(3) 浅显用户术语（禁内部 Error 码）；(4) 给恢复建议或正确示例。
+  \item \textbf{两类考法答法}：\textbf{挑刺题}每条写满「\textbf{问题位置 $\to$ 用户影响 $\to$ 改进方案 $\to$ 对应原则}」；\textbf{自设画图题}（如老人机/儿童手表/登录页）\textbf{光画图不得分，必须结合三原则逐个控件解释设计原因}。
+  \item \textbf{UI 四元素与 UML 映射}：\textbf{静态元素}（不变，与状态无关）、\textbf{动态元素}（随状态变、用户不可改）、\textbf{用户输入元素}（填/选）均映射为\textbf{类属性}；\textbf{用户命令元素}（按钮/菜单）映射为\textbf{类方法}；窗口=类，界面跳转=\textbf{顺序图}。
+\end{itemize}
+
+\subh{3. 编码规范与程序文档化（简答固定第 3/4 题位）}
+\begin{itemize}[leftmargin=1.4em,itemsep=1.3pt,topsep=1pt,parsep=0pt]
+  \item \textbf{源程序文档化 3 要素 + 2 维度}：(1) \textbf{标识符命名}（含函数名，见名知意、消 0/1 等魔法数改常量）；(2) \textbf{注释}（占 1/3--1/2，\textbf{序言性}放开头讲功能/接口/返回，\textbf{功能性}嵌段前讲业务意图、禁直译代码）；(3) \textbf{视觉组织}（一致缩进、空行分段、运算符空格）；(4) \textbf{语句结构}（清晰第一效率第二、\textbf{单入单出}少多处 \texttt{return}、查表数组替长 \texttt{if-else} 降圈复杂度 $\le 10$）；(5) \textbf{健壮性}（函数\textbf{入口处}判空指针/越界/除零）。
+  \item \textbf{阅卷红线}：先写 1--2 条\textbf{优点}防丢分；若要求挑 4 处错，\textbf{绝不同类重复凑数}（3 处全挑缩进只给 1 处分；注释可拆序言性 + 功能性占 2 处），且每处\textbf{必须写出具体修改后的内容}（新变量名/注释句/缩进格数），只说不好不给分！
+\end{itemize}
+
+\subh{4. 软件维护与再工程（约 5\%--8\%）}
+\begin{itemize}[leftmargin=1.4em,itemsep=1.3pt,topsep=1pt,parsep=0pt]
+  \item \textbf{4 类维护判别}（按触发原因写「活动 + 类别 + 题干依据」）：\textbf{纠错性}（修 Bug）、\textbf{适应性}（外部环境/OS/数据库变化）、\textbf{完善性}（新增功能/提性能，\textbf{占比最大常超一半}）、\textbf{预防性}（未报错前重构防隐患）。
+  \item \textbf{维护流程、可维护性与副作用}：任何维护流程本质都是一次\textbf{再开发过程}（填 MRF $\to$ 评估优先级 $\to$ 同步改文档/分析/设计/代码 $\to$ 回归测试交付）；可维护性三要素（可理解/可测试/可修改），\textbf{最重要影响因素是文档}；工作量 $M = P + K e^{c-d}$（缺文档换人使 $c$ 升 $d$ 降，成本指数暴涨）；\textbf{3 类副作用}（代码[回归测试]/数据[查接口迁移]/文档[同步更新]）；\textbf{再工程 3 阶段}：逆向工程（反推设计/需求报告）$\to$ 重构工程（按新需求重出新需求与设计报告）$\to$ 编码实现（正向编码测试交付）。
+\end{itemize}
+
+\subh{5. 软件管理打包（约 10\%--15\%｜重心在「度量 + 配置管理」，AB 卷常二选一）}
+\begin{itemize}[leftmargin=1.4em,itemsep=1.3pt,topsep=1pt,parsep=0pt]
+  \item \textbf{度量考法 A（公式计算｜试卷不给公式）}：\textbf{LOC（白盒、编码后）}盯紧分母单位——生产率 $P_l=\text{LOC}/E$、行均成本 $C_l=S/\text{LOC}$ 用 \texttt{LOC}，千行文档 $D_l=P_d/\text{kLOC}$、千行出错 $EQR_l=N_e/\text{kLOC}$ 用 \texttt{kLOC}；\textbf{FP（黑盒、前期可估、语言无关）}按 EI(3/4/6)、EO(4/5/7)、EQ(3/4/6)、ILF(7/10/15)、EIF(5/7/10) 求 $CT$，$FP = CT(0.65 + 0.01\sum F_i)$，衍生 4 式分母全用 $FP$；同 $FP$ 下 C 比 Java 代码行多因语言抽象度低、\texttt{LOC/FP} 大。三点估算 $e=(a+4m+b)/6$；可靠性 $\lambda=r/H,\;MTBF=1/\lambda$。
+  \item \textbf{度量考法 B（自设复杂性/可靠性度量指标，8 分！）}：给代码让你\textbf{自设 2 个度量指标}，必写满 4 步：\textbf{(1) 指标名与含义 $\to$ (2) 算/数法 $\to$ (3) 越大越复杂 $\to$ (4) 代入题干代码算出具体数值}。保底满分 2 指标：\textbf{McCabe 圈复杂度 $V(G)=P+1$} + \textbf{变量个数 $N_{\text{var}}$}（或最大嵌套深度/循环分支数，避免与 $V(G)$ 重复）。
+  \item \textbf{配置管理（SCM）}：核心管两件事——\textbf{版本控制 + 变更控制}；配置项 SCI（程序/文档/数据）、三库（开发库/受控库/产品库）、基线（评审锁定可回退，改须走变更流程）、版本号（草稿 \texttt{0.YZ}、发布 \texttt{X.Y}、修改 \texttt{X.YZ}）。\textbf{并发覆盖冲突答法}：存取控制查权限 + 同步控制加锁（甲\textbf{检出 Check-out 加锁}到开发库 $\to$ 改完复审\textbf{检入 Check-in 解锁升版}回受控库 $\to$ 乙再检出；若已覆盖则保两份比对共同基线人工合并）；变更流程：申请 $\to$ 评估 $\to$ CCB 批 ECO $\to$ 检出改 $\to$ 审计 $\to$ 检入测试发布。
+  \item \textbf{项目管理与 CMM（低权重，多关联考）}：\textbf{PERT 关键路径}（最长路=最短总工期，压缩后务必\textbf{重算}防支路反超）；\textbf{风险管理}（危险度=概率$\times$损失；结合具体项目从需求/过程标准/人员/技术/进度多角度各配事前预防 + 事后补救）；\textbf{CMM 5 级 18 KPA}（L1 初始 / L2 可重复 6 KPA / L3 已定义 7 KPA / L4 已管理 2 KPA / L5 优化 3 KPA；\textbf{铁律：不能跳级，须满足本级及以下全部 KPA}；常借度量/配置关联提问）。
+\end{itemize}
+
+\secbar{四、考前最后冲刺 3 步收尾}
+\begin{enumerate}[leftmargin=1.5em,itemsep=1.2pt,topsep=1pt,parsep=0pt]
+  \item \textbf{刷完模拟卷二并卡表复盘}：重点练手速与防错（DFD 三查、类图中间类多重性、PDL 初始化/步进、基本路径 5 步手跑验算）。
+  \item \textbf{通读个人易错本}：考前把 \texttt{考前易错点记录.md} 过一遍，避开「存储直连实体」「DD 漏使用说明」「代码挑错同类凑数」等白丢分点。
+  \item \textbf{打印前定稿 A4 速查纸}：只补进最有价值的几行（自设复杂性度量 2 指标、基本路径从短到长/此路不通、UI 静态/动态元素区分、Halstead 估长符号 $\hat{N}$、代码挑错红线），保证清晰好找、严格双面 2 页。
+\end{enumerate}
+
+\end{document}

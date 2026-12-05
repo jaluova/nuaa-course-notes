@@ -1,0 +1,99 @@
+% 使用 XeLaTeX 编译。
+\documentclass[UTF8,10pt,fontset=none]{ctexart}
+\usepackage[a4paper,left=19mm,right=19mm,top=15mm,bottom=14mm,headheight=14pt,headsep=4mm,footskip=8.5mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\usepackage{amsmath,unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage{fancyhdr,lastpage}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows.meta}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\newcommand{\examfoot}{\fontsize{9}{12}\selectfont 第 \thepage{} 页\enspace / \enspace 共 \pageref*{LastPage} 页}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{9}{12}\selectfont 南京航空航天大学\enspace·\enspace 《软件工程原理与应用 I》模拟练习}
+\fancyhead[R]{\fontsize{9}{12}\selectfont 第 2 块：UML 用例图（演示答案）}
+\fancyfoot[C]{\examfoot}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.15}
+\raggedbottom
+
+\hypersetup{pdftitle={《高校教务选课管理系统》UML 用例图（演示答案）}}
+
+% 简洁黑白 UML 执行者（火柴人），锚点置于中心方便连线，名称在正下方
+\newcommand{\umlactor}[4]{% #1=node name, #2=x, #3=y, #4=label
+  \node[minimum width=1.15cm,minimum height=1.75cm] (#1) at (#2,#3) {};
+  \draw[line width=0.7pt] (#2,#3+0.42) circle (0.19);
+  \draw[line width=0.7pt] (#2,#3+0.23) -- (#2,#3-0.25);
+  \draw[line width=0.7pt] (#2-0.30,#3+0.07) -- (#2+0.30,#3+0.07);
+  \draw[line width=0.7pt] (#2,#3-0.25) -- (#2-0.25,#3-0.63);
+  \draw[line width=0.7pt] (#2,#3-0.25) -- (#2+0.25,#3-0.63);
+  \node[font=\small,anchor=north] at (#2,#3-0.67) {#4};
+}
+
+\begin{document}
+
+\begin{center}
+  {\fontsize{13.5}{17.5}\selectfont\bfseries 《高校教务选课管理系统》UML 用例图（演示答案）}
+\end{center}
+\vspace{8pt}
+
+\begin{center}
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  uc/.style={ellipse, draw, line width=0.65pt, minimum width=2.9cm, minimum height=0.95cm, align=center, font=\small},
+  assoc/.style={-{Straight Barb[length=5.5pt,width=4.5pt]}, line width=0.65pt},
+  incl/.style={dashed, -{Straight Barb[length=5.5pt,width=4.5pt]}, line width=0.65pt},
+  incllbl/.style={font=\footnotesize, fill=white, inner sep=1.5pt}
+]
+  % 系统边界矩形框
+  \draw[line width=0.8pt] (2.6,-1.2) rectangle (13.4,11.4);
+  \node[font=\bfseries\normalsize,anchor=north] at (8.0,11.2) {高校教务选课管理系统};
+
+  % 外部执行者
+  \umlactor{admin}{1.0}{9.2}{教务管理员}
+  \umlactor{teacher}{1.0}{5.6}{任课教师}
+  \umlactor{student}{15.0}{3.6}{学生}
+
+  % 系统内部用例
+  \node[uc] (uc_plan)   at (6.0,9.9)  {发布开课计划};
+  \node[uc] (uc_query)  at (8.6,8.2)  {查询成绩单};
+  \node[uc] (uc_syl)    at (5.6,6.4)  {提交教学大纲};
+  \node[uc] (uc_grade)  at (5.6,4.7)  {录入课程成绩};
+  \node[uc] (uc_browse) at (10.6,3.8) {浏览可选课程};
+  \node[uc] (uc_drop)   at (10.6,1.9) {办理退课};
+  \node[uc] (uc_select) at (10.6,0.0) {办理选课};
+  \node[uc] (uc_login)  at (5.2,2.5)  {登录系统};
+  \node[uc] (uc_check)  at (5.2,-0.2) {校验选课资格};
+
+  % 实线关联（主动执行者 -> 用例）
+  \draw[assoc] (admin.east) -- (uc_plan.west);
+  \draw[assoc] (admin.east) -- (uc_query.west);
+
+  \draw[assoc] (teacher.east) -- (uc_syl.west);
+  \draw[assoc] (teacher.east) -- (uc_grade.west);
+
+  \draw[assoc] (student.west) -- (uc_query.east);
+  \draw[assoc] (student.west) -- (uc_browse.east);
+  \draw[assoc] (student.west) -- (uc_drop.east);
+  \draw[assoc] (student.west) -- (uc_select.east);
+
+  % 虚线包含关系（基本用例 --<<include>>--> 被包含用例）
+  \draw[incl] (uc_browse.west) -- node[incllbl,pos=0.50] {<<include>>} (uc_login.18);
+  \draw[incl] (uc_drop.west)   -- node[incllbl,pos=0.46] {<<include>>} (uc_login.-5);
+  \draw[incl] (uc_select.168)  -- node[incllbl,pos=0.52] {<<include>>} (uc_login.-28);
+  \draw[incl] (uc_select.west) -- node[incllbl,pos=0.50] {<<include>>} (uc_check.east);
+\end{tikzpicture}
+\end{center}
+
+\vspace{6pt}
+{\small\textbf{注}：执行者到用例也可用无向实线，符合课堂口径；若题干出现「如果忘记密码可找回」等可选或例外条件，再用虚线 \mbox{<<extend>>} 从扩展用例指向基本用例。}
+
+\end{document}

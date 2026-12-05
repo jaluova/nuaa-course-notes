@@ -1,0 +1,457 @@
+% 使用 XeLaTeX 编译。图形均由 TikZ 绘制，无需外部素材。
+\documentclass[UTF8,10.5pt,fontset=none]{ctexart}
+\usepackage[a4paper,left=18mm,right=18mm,top=16mm,bottom=15mm,headheight=14pt,headsep=4mm,footskip=8.5mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\usepackage{amsmath,unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage{array,booktabs,enumitem,fancyhdr,lastpage,needspace,tikz,xcolor}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,shapes.multipart}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\newcommand{\examfoot}{\fontsize{9}{12}\selectfont 第 \thepage{} 页\enspace / \enspace 共 \pageref*{LastPage} 页}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{9}{12}\selectfont 南京航空航天大学\enspace·\enspace《软件工程原理与应用 I》期末全真模拟试卷（一）}
+\fancyhead[R]{\fontsize{9}{12}\selectfont 参考答案与踩分要点}
+\fancyfoot[C]{\examfoot}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.08}
+\raggedbottom
+
+\newcommand{\headq}[3]{\par\Needspace{4\baselineskip}\addvspace{7pt}
+  {\bfseries #1、#2}\hfill{\small（#3 分）}\par\nobreak\vspace{2.5pt}}
+\newcommand{\subq}[2]{\par\vspace{2pt}\hangindent=2.2em\hangafter=1
+  \makebox[2.2em][l]{（#1）}#2\par}
+
+\tikzset{
+  w/.style={draw, line width=0.55pt},
+  arr/.style={w, -{Latex[length=1.6mm,width=1.1mm]}},
+  darr/.style={w, dashed, -{Latex[length=1.6mm,width=1.1mm]}},
+  inh/.style={w, -{Triangle[open,length=2.0mm,width=2.2mm]}},
+  agg/.style={{Diamond[open,length=2.2mm,width=1.5mm]}-, line width=0.55pt},
+  comp/.style={{Diamond[length=2.2mm,width=1.5mm]}-, line width=0.55pt}
+}
+
+\hypersetup{pdftitle={南京航空航天大学《软件工程原理与应用 I》期末全真模拟试卷（一）—— 参考答案}}
+
+\begin{document}
+
+\begin{center}
+  {\fontsize{14}{18}\selectfont\bfseries 《软件工程原理与应用 I》期末全真模拟试卷（一）—— 参考答案与踩分要点}
+\end{center}
+\vspace{2pt}
+
+\headq{一}{软件过程模型选型与面向对象基础}{8}
+\subq{1}{\textbf{项目 A：瀑布模型}（2.5 分）。理由：医疗嵌入式输液泵需求初期明确稳定、重安全性与合规文档，瀑布模型阶段清晰、每阶段设严格评审与文档里程碑，高度契合管控要求。局限/注意：后期难以适应需求变更，且可运行版本交付较晚，须在需求分析阶段充分冻结规格。\par
+  \textbf{项目 B：增量模型（可前期结合原型模型澄清界面）}（2.5 分）。理由：经费分三期到位、校方要求先上线可实际使用的「食堂扫码支付」核心功能再分批叠加独立模块，符合增量模型「分批交付、分散资金与进度风险」的特点；对界面细节模糊部分可先做原型确认。局限/注意：必须预先设计开放式体系结构与稳定接口，防止后续叠加模块时返工。}
+\subq{2}{\textbf{封装与信息隐藏}（1.5 分）：短信类和邮件类各自将底层通道协议、网关参数等内部实现细节隐藏在类内部，仅对外暴露公共接口 \texttt{send(msg)}，避免外部模块直接耦合内部数据，减少修改扩散（波动效应）。\par
+  \textbf{多态}（1.5 分）：同一消息 \texttt{send(msg)} 发给短信对象或邮件对象时，各自执行不同的发送逻辑；调用方只依赖统一父类/接口，后续新增「微信通知」子类时调用方代码无需修改，大幅提升可扩展性与可维护性。}
+
+\headq{二}{用户界面（UI）设计评审与改进}{8}
+按「问题位置 $\to$ 用户影响 $\to$ 改进方案 $\to$ 对应原则」任答满 4 条即得满分（每条 2 分）：
+\begin{enumerate}[label=\arabic*.,leftmargin=1.8em,itemsep=1.2pt,topsep=2pt]
+  \item \textbf{报错信息笼统且使用内部错误码}：仅提示「\texttt{Error 4032：操作失败}」，学生不知道哪一项填错及如何修正 $\to$ 用醒目颜色（如红色）定位出错输入框，改用浅显用户术语写清原因与正确格式示例（如「请输入 9 位数字学号」），符合\textbf{可使用性}与\textbf{可靠性}。
+  \item \textbf{错误反馈过晚且清空已填表单}：提交后才统一报错并重置全部输入，导致重复劳动、易引发烦躁 $\to$ 改为输入框失焦后即时校验反馈，且报错时\textbf{保留用户已填内容}，符合\textbf{可使用性（容错）}。
+  \item \textbf{危险操作无保护且紧邻主按钮}：「清空全部记录」与「提交申请」并排且无二次确认，极易误触丢失数据 $\to$ 弱化并拉开危险按钮间距，点击时弹出二次确认框并默认选中「取消」，必要时提供撤回（Undo），符合\textbf{可靠性}。
+  \item \textbf{控件选择与必填提示不当}：「领用日期」纯手打易输错格式，且未标必填项（\texttt{*}） $\to$ 将日期改为日历选择器、耗材名称可提供下拉搜索，并对必填字段加红星 \texttt{*} 与格式示例，符合\textbf{可使用性}与\textbf{灵活性}。
+  \item \textbf{耗时操作无状态反馈}：点击「选择文件上传」后无上传进度与结果提示，用户易重复点击提交 $\to$ 增加上传进度条/当前状态提示，上传期间禁用重复提交，失败保留信息并提供重试按钮，符合\textbf{可使用性}。
+\end{enumerate}
+
+\headq{三}{代码质量分析与文档化}{8}
+\subq{1}{\textbf{优点（2 分，答出 2 条即可）}：(1) 代码缩进基本一致，循环与分支层次较清晰；(2) 将折后总价逻辑独立封装为一个函数，结构单进单出、未滥用 \texttt{goto}。\par
+  \textbf{缺点（3 分，答出 4 条即可）}：(1) \textbf{命名不规范}：函数名 \texttt{f} 与参数 \texttt{a, n, t, s} 缺乏业务含义；(2) \textbf{存在魔法数}：\texttt{0.85}、\texttt{0.92}、\texttt{1}、\texttt{2} 硬编码无常量说明；(3) \textbf{注释不合格}：缺少函数开头的序言性注释，函数体内的 \texttt{/* add a[i] to s */} 只是直译代码而非解释业务意图；(4) \textbf{视觉排版欠佳}：双目运算符与关键字左右缺少空格、缺少空行分段；(5) \textbf{健壮性不足}：未校验数组指针 \texttt{a == NULL} 或 \texttt{n <= 0} 的异常输入。}
+\subq{2}{\textbf{改进后的完整 C 代码}（3 分，须含序言性注释、常量、业务意图注释、排版与输入校验）：
+\begin{center}\vspace{-2pt}
+\noindent\fbox{\parbox{0.94\linewidth}{\footnotesize\ttfamily
+/*========================================================\\
+\ * 函数名：calcDiscountTotal\\
+\ * 功\ 能：累加有效商品单价，并按会员类型计算折后总价\\
+\ * 参\ 数：prices - 商品价格数组；count - 商品件数；memberType - 会员类型(1:VIP,2:普通)\\
+\ * 返回值：折后总金额（参数非法时返回 0.0）\\
+\ *========================================================*/\\
+double calcDiscountTotal(const int prices[], int count, int memberType) \{\\
+\hspace*{1.5em}const double VIP\_RATE = 0.85;\\
+\hspace*{1.5em}const double NORMAL\_RATE = 0.92;\\
+\hspace*{1.5em}if (prices == NULL || count <= 0) \{\\
+\hspace*{3em}return 0.0;\\
+\hspace*{1.5em}\}\\[2pt]
+\hspace*{1.5em}/* 仅累加大于 0 的有效商品价格，忽略退货或异常负价 */\\
+\hspace*{1.5em}double totalAmount = 0.0;\\
+\hspace*{1.5em}for (int i = 0; i < count; i++) \{\\
+\hspace*{3em}if (prices[i] > 0) \{\\
+\hspace*{4.5em}totalAmount += prices[i];\\
+\hspace*{3em}\}\\
+\hspace*{1.5em}\}\\[2pt]
+\hspace*{1.5em}/* 根据会员等级应用对应折扣率 */\\
+\hspace*{1.5em}if (memberType == 1) \{\\
+\hspace*{3em}return totalAmount * VIP\_RATE;\\
+\hspace*{1.5em}\} else if (memberType == 2) \{\\
+\hspace*{3em}return totalAmount * NORMAL\_RATE;\\
+\hspace*{1.5em}\} else \{\\
+\hspace*{3em}return totalAmount;\\
+\hspace*{1.5em}\}\\
+\}
+}}\vspace{-2pt}
+\end{center}}
+
+\headq{四}{软件维护活动分类与副作用控制}{8}
+\subq{1}{按触发原因逐条分类（每条 1 分，占比 1 分，共 5 分）：\par
+  1.\ \textbf{纠错性维护}：原公式存在整数除法截断缺陷，属于修复已发现的程序 Bug；\par
+  2.\ \textbf{适应性维护}：由底层数据库从 MySQL 迁移至达梦引起，属于适应外部运行环境变化；\par
+  3.\ \textbf{完善性维护}：教务处提出新增导出排名表的新需求，属于扩充与改进功能；\par
+  4.\ \textbf{预防性维护}：当前无故障，主动拆分大模块重构以提升未来可维护性与可扩展性。\par
+  \textbf{占比最大}：\textbf{完善性维护}（通常占维护总工作量的一半以上）。}
+\subq{2}{\textbf{三类副作用及防范}（每条 1 分，共 3 分）：\par
+  1.\ \textbf{代码副作用}（修改代码导致原正常功能出错）：每次修改后必须执行\textbf{回归测试}，按模块分组、自顶向下每次只改一个模块并核查影响；\par
+  2.\ \textbf{数据副作用}（修改数据结构或字段导致读写异常）：修改前核查全部引用接口，做好旧数据格式迁移与兼容性检查；\par
+  3.\ \textbf{文档副作用}（代码已改但文档未同步导致失配）：修改需求、设计或代码的同时，同步更新对应技术文档与用户手册。}
+
+\headq{五}{软件度量计算与软件配置管理}{8}
+\subq{1}{已知 $L = 15.0\text{ kLOC} = 15000\text{ LOC}$，$E = 30\text{ PM}$，$S = 180000\text{ 元}$，$P_d = 450\text{ 页}$，$N_e = 24\text{ 个}$（每式 1 分，共 4 分）：\par
+  \begin{itemize}[leftmargin=1.5em,itemsep=1pt,topsep=1.5pt]
+    \item 生产率：$P_l = \dfrac{\text{LOC}}{E} = \dfrac{15000}{30} = 500\text{ LOC/人月}$；
+    \item 每行代码平均成本：$C_l = \dfrac{S}{\text{LOC}} = \dfrac{180000}{15000} = 12\text{ 元/LOC}$；
+    \item 每千行代码文档页数：$D_l = \dfrac{P_d}{\text{kLOC}} = \dfrac{450}{15.0} = 30\text{ 页/kLOC}$；
+    \item 每千行代码错误数：$EQR_l = \dfrac{N_e}{\text{kLOC}} = \dfrac{24}{15.0} = 1.6\text{ 个/kLOC}$。
+  \end{itemize}}
+\subq{2}{\textbf{冲突原因与防范流程}（2.5 分）：该问题属于\textbf{并发修改覆盖冲突}。\texttt{billing.c} 已列入基线存于\textbf{受控库}，任何修改须先走正式变更审批，再通过\textbf{检出（Check-out）/ 检入（Check-in）}实现\textbf{存取控制}（校验甲、乙修改权限）与\textbf{同步控制}（加锁防同时改）：甲先将 \texttt{1.0} 版检出至个人\textbf{开发库}并自动\textbf{加锁}（此时乙无法检出）；甲改完并经复审后\textbf{检入}回受控库\textbf{解锁}并生成新版本（如 \texttt{1.1}）；乙随后再检出最新 \texttt{1.1} 版继续修改。\par
+  \textbf{已覆盖后的补救}（1.5 分）：保留甲、乙双方的修改副本，以共同基线 \texttt{1.0} 为基准逐行比对差异，确认业务规则无冲突后人工合并改动，经复审与回归测试通过后再检入受控库生成新版本并记录状态报告。}
+
+\headq{六}{分层数据流图（DFD）设计}{15}
+\subq{1}{顶层数据流图（3 分）与（2）1 级数据流图（5 分）参考示意图如下（注意：顶层无数据存储，与存储双向读写必须画两条单向箭头，所有箭头标数据名词）：}
+\begin{center}
+\vspace{-2pt}
+\begin{tikzpicture}[x=1cm,y=0.90cm,font=\scriptsize,
+  ent/.style={draw,rectangle,line width=0.55pt,minimum height=5.2mm,align=center,inner sep=2.2pt},
+  proc/.style={circle,draw,line width=0.55pt,align=center,inner sep=1.2pt}
+]
+  % ---- 顶层图 ----
+  \node[font=\footnotesize\bfseries,anchor=west] at (-0.3, 1.05) {【顶层数据流图】};
+  \node[ent,minimum width=14mm] (te1) at (1.1,0) {卖家};
+  \node[proc,minimum size=15mm,font=\scriptsize] (tsys) at (5.6,0) {校园二手\\教材平台};
+  \node[ent,minimum width=18mm] (te2) at (10.7,0.72) {平台管理员};
+  \node[ent,minimum width=14mm] (te3) at (10.7,-0.72) {买家};
+  \draw[arr] ([yshift=1.4mm]te1.east) -- node[above=-1pt]{\tiny 教材信息/修改下架请求} ([yshift=1.4mm]tsys.west);
+  \draw[arr] ([yshift=-1.4mm]tsys.west) -- node[below=-1pt]{\tiny 审核/订单/完成通知} ([yshift=-1.4mm]te1.east);
+  \draw[arr] (tsys.32) -- node[above=-1pt,pos=0.45]{\tiny 待审教材} ([yshift=1.3mm]te2.west);
+  \draw[arr] ([yshift=-1.3mm]te2.west) -- node[below=-1pt,pos=0.52]{\tiny 审核结果} (tsys.12);
+  \draw[arr] ([yshift=1.3mm]te3.west) -- node[above=-1pt,pos=0.52]{\tiny 查询/订单/收货评价} (tsys.-12);
+  \draw[arr] (tsys.-32) -- node[below=-1pt,pos=0.45]{\tiny 教材列表/下单结果} ([yshift=-1.3mm]te3.west);
+
+  \draw[dashed,black!35] (-0.3,-1.28) -- (12.2,-1.28);
+
+  % ---- 1 级图 ----
+  \node[font=\footnotesize\bfseries,anchor=west] at (-0.3, -1.62) {【1 级数据流图】};
+  \node[ent,minimum width=15mm] (e1) at (1.2,-2.35) {卖家};
+  \node[ent,minimum width=18mm] (e2) at (1.2,-3.80) {平台管理员};
+  \node[ent,minimum width=15mm] (e3) at (1.2,-5.35) {买家};
+
+  \node[proc,minimum size=12.5mm,font=\fontsize{6.3}{7.3}\selectfont] (p1) at (5.3,-2.35) {1 教材发布\\与审核};
+  \node[proc,minimum size=12.5mm,font=\fontsize{6.3}{7.3}\selectfont] (p2) at (5.3,-3.85) {2 教材检索\\与下单};
+  \node[proc,minimum size=12.5mm,font=\fontsize{6.3}{7.3}\selectfont] (p3) at (5.3,-5.35) {3 交易确认\\与评价};
+
+  \foreach \yy/\sname in {-2.35/D1 教材表, -3.85/D2 订单表, -5.35/D3 评价表} {
+    \draw[w] (9.3,\yy+0.24) -- (11.8,\yy+0.24);
+    \draw[w] (9.3,\yy-0.24) -- (11.8,\yy-0.24);
+    \node at (10.55,\yy) {\sname};
+  }
+
+  % 实体 <-> 加工
+  \draw[arr] ([yshift=1.3mm]e1.east) -- node[above=-1pt]{\tiny 发布/修改下架请求} ([yshift=1.3mm]p1.west);
+  \draw[arr] ([yshift=-1.3mm]p1.west) -- node[below=-1pt]{\tiny 审核通知} ([yshift=-1.3mm]e1.east);
+
+  \draw[arr] (p1.215) -- node[above left=-2pt,pos=0.42]{\tiny 待审教材} (e2.north east);
+  \draw[arr] (e2.east) -- node[below right=-2pt,pos=0.42]{\tiny 审核结果} (p1.242);
+
+  \draw[arr] (e3.north east) -- node[above left=-2pt,pos=0.45]{\tiny 查询条件/订单} (p2.210);
+  \draw[arr] (p2.238) -- node[below right=-2pt,pos=0.72]{\tiny 教材列表/下单结果} ([yshift=1.2mm]e3.east);
+
+  \draw[arr] ([yshift=-1.4mm]e3.east) -- node[below=-1pt]{\tiny 收货确认/评价} (p3.west);
+
+  % 通知卖家（绕行零重叠）
+  \draw[arr] (p2.west) -- (3.35,-3.85) -- (3.35,-3.08) -- node[below=-1pt,pos=0.55]{\tiny 订单通知} (1.75,-3.08) -- (e1.south east);
+  \draw[arr] (p3.south) -- (5.3,-6.18) -- node[below=-1pt,pos=0.55]{\tiny 完成通知} (-0.25,-6.18) -- (-0.25,-2.35) -- (e1.west);
+
+  % 加工 <-> 存储（两条单向）
+  \draw[arr] (5.95,-2.22) -- node[above=-1pt]{\tiny 写入/更新教材} (9.3,-2.22);
+  \draw[arr] (9.3,-2.48) -- node[below=-1pt,pos=0.35]{\tiny 教材信息} (5.95,-2.48);
+
+  \draw[arr] (9.3,-2.65) -- node[below right=-2pt,pos=0.48]{\tiny 在售教材} (p2.22);
+  \draw[arr] (5.95,-3.72) -- node[above=-1pt]{\tiny 写入订单} (9.3,-3.72);
+  \draw[arr] (9.3,-3.98) -- node[below=-1pt,pos=0.32]{\tiny 订单信息} (5.95,-3.98);
+
+  \draw[arr] (p3.25) -- node[below right=-2pt,pos=0.48]{\tiny 更新订单状态} (9.3,-4.12);
+  \draw[arr] (5.95,-5.35) -- node[above=-1pt]{\tiny 写入评价} (9.3,-5.35);
+\end{tikzpicture}
+\vspace{-2pt}
+\end{center}
+\subq{3}{2 级数据流图（细化「1 教材发布与审核」，3 分；边界输入输出与 1 级加工 1 完全平衡）：}
+\begin{center}
+\vspace{-2pt}
+\begin{tikzpicture}[x=1cm,y=0.90cm,font=\scriptsize,
+  ent/.style={draw,rectangle,line width=0.55pt,minimum height=5.0mm,align=center,inner sep=2pt},
+  proc/.style={circle,draw,line width=0.55pt,align=center,inner sep=1.0pt}
+]
+  \node[ent,minimum width=14mm] (s) at (0.9, 0.5) {卖家};
+  \node[proc,minimum size=11.5mm,font=\fontsize{6.3}{7.2}\selectfont] (p11) at (3.7, 0.7) {1.1 发布\\提交};
+  \node[proc,minimum size=11.5mm,font=\fontsize{6.3}{7.2}\selectfont] (p12) at (6.7, 0.7) {1.2 教材\\审核};
+  \node[ent,minimum width=18mm] (adm) at (10.3, 0.7) {平台管理员};
+  \node[proc,minimum size=11.5mm,font=\fontsize{6.3}{7.2}\selectfont] (p13) at (3.7,-0.85) {1.3 修改\\与下架};
+
+  \draw[w] (7.6,-0.62) -- (9.9,-0.62);
+  \draw[w] (7.6,-1.08) -- (9.9,-1.08);
+  \node at (8.75,-0.85) {D1 教材表};
+
+  \draw[arr] (s.east) -- node[above=-1pt]{\tiny 发布信息} (p11.west);
+  \draw[arr] (s.south east) -- node[below left=-2pt,pos=0.5]{\tiny 修改/下架请求} (p13.west);
+  \draw[arr] (p11.east) -- node[above=-1pt]{\tiny 待审教材} (p12.west);
+  \draw[arr] ([yshift=1.2mm]p12.east) -- node[above=-1pt]{\tiny 待审教材} ([yshift=1.2mm]adm.west);
+  \draw[arr] ([yshift=-1.2mm]adm.west) -- node[below=-1pt]{\tiny 审核结果} ([yshift=-1.2mm]p12.east);
+  \draw[arr] (p12.north) -- (6.7,1.52) -- node[above=-1pt]{\tiny 审核通知} (0.9,1.52) -- (s.north);
+  \draw[arr] (p11.south east) -- node[below left=-2pt,pos=0.45]{\tiny 写入待审} (8.0,-0.62);
+  \draw[arr] (p12.south east) -- node[right=0pt,pos=0.48]{\tiny 更新状态} (8.8,-0.62);
+  \draw[arr] ([yshift=1.1mm]p13.east) -- node[above=-1pt]{\tiny 更新/下架} (7.6,-0.74);
+  \draw[arr] (7.6,-0.96) -- node[below=-1pt]{\tiny 教材信息} ([yshift=-1.1mm]p13.east);
+\end{tikzpicture}
+\vspace{-2pt}
+\end{center}
+\subq{4}{\textbf{数据字典（3 项示例，须含前 4 项，3 分）}：\par
+  \begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=1.5pt]
+    \item \textbf{名称}：教材信息（别名：发布信息；简述：卖家发布的二手教材详情）。\textbf{定义}：\texttt{教材信息 = 教材编号 + 书名 + ISBN + 新旧程度 + 定价 + 卖家联系方式 + (备注) + 状态}。\textbf{关联加工}：1.1 发布提交（输入）、1.2 教材审核、2 教材检索与下单（输出）。\textbf{使用说明}：定价为正实数，状态 $\in\{\text{待审、可售、已售、下架}\}$。
+    \item \textbf{名称}：购买订单（简述：买家下单购买某本教材生成的交易单）。\textbf{定义}：\texttt{购买订单 = 订单编号 + 买家学号 + 教材编号 + 下单时间 + 交易金额 + 订单状态}。\textbf{关联加工}：2 教材检索与下单（写入）、3 交易确认与评价（更新）。\textbf{使用说明}：订单状态初始为「待交接」。
+    \item \textbf{名称}：交易评价（简述：交易完成后买家提交的满意度反馈）。\textbf{定义}：\texttt{交易评价 = 评价编号 + 订单编号 + 评分 + (评语) + 评价时间}。\textbf{关联加工}：3 交易确认与评价（输入并写入 D3）。\textbf{使用说明}：评分取 $1\sim 5$ 整数。
+  \end{itemize}
+  \textbf{加工说明（小说明，1 分）}：\texttt{加工名}：1.2 教材审核｜\texttt{输入}：待审教材、审核结果｜\texttt{输出}：更新状态（至 D1 教材表）、审核通知（至卖家）｜\texttt{处理逻辑}：\texttt{IF 审核结果 == 通过 THEN 将 D1 教材表中该教材状态置为「可售」并通知卖家上线成功 ELSE 将状态置为「驳回」并向卖家发送驳回原因 ENDIF}。}
+
+\headq{七}{UML 用例图设计}{10}
+要点：系统边界内\textbf{仅放 1 个「登录」用例}；「代取员」用实线空心三角泛化指向「普通学生」；所有需登录业务用例虚线箭头 \texttt{<<include>>} 指向「登录」；「找回密码」\texttt{<<extend>>} 指向「登录」；「提交异常申诉」\texttt{<<extend>>} 指向「上传送达凭证」（缺用例或箭头方向画反酌情扣分）。
+\begin{center}
+\vspace{-2pt}
+\begin{tikzpicture}[x=1cm,y=0.90cm,font=\scriptsize,
+  uc/.style={ellipse,draw,line width=0.5pt,minimum width=21mm,minimum height=5.5mm,inner sep=1pt,align=center}
+]
+  \newcommand{\uactor}[4]{%
+    \coordinate (#1) at (#2,#3);
+    \draw[line width=0.55pt] (#2,#3+0.20) circle (0.105);
+    \draw[line width=0.55pt] (#2,#3+0.095) -- (#2,#3-0.14);
+    \draw[line width=0.55pt] (#2-0.15,#3+0.02) -- (#2+0.15,#3+0.02);
+    \draw[line width=0.55pt] (#2,#3-0.14) -- (#2-0.11,#3-0.31);
+    \draw[line width=0.55pt] (#2,#3-0.14) -- (#2+0.11,#3-0.31);
+    \node[font=\scriptsize] at (#2,#3-0.44) {#4};
+  }
+  \draw[w] (2.0,-0.45) rectangle (10.6,4.55);
+  \node[font=\footnotesize\bfseries,anchor=north west] at (2.15,4.48) {校园快递代取与寄存系统};
+
+  \uactor{stu}{0.85}{3.40}{普通学生}
+  \uactor{cou}{0.85}{1.35}{代取员}
+  \uactor{adm}{11.8}{1.85}{站点管理员}
+  \draw[inh] (0.85,1.72) -- (0.85,2.80);
+
+  % 左侧学生/代取员用例
+  \node[uc] (u1) at (3.75,3.88) {发布代取订单};
+  \node[uc] (u2) at (3.75,3.18) {查询寄存状态};
+  \node[uc] (u3) at (3.75,2.48) {确认收货并评价};
+  \node[uc] (u4) at (3.75,1.65) {浏览待接单列表};
+  \node[uc] (u5) at (3.75,0.95) {抢单接取任务};
+  \node[uc] (u6) at (3.75,0.22) {上传送达凭证};
+
+  % 中间登录与扩展
+  \node[uc,minimum width=16mm] (u_log) at (6.75,2.30) {登录};
+  \node[uc,minimum width=18mm] (u_pwd) at (6.75,3.78) {找回密码};
+  \node[uc,minimum width=21mm] (u_exc) at (6.95,0.22) {提交异常申诉};
+
+  % 右侧管理员用例
+  \node[uc] (a1) at (9.25,3.15) {录入快递入库};
+  \node[uc] (a2) at (9.25,2.15) {审核实名认证};
+  \node[uc] (a3) at (9.25,1.15) {处理异常申诉};
+
+  % 关联实线
+  \foreach \u in {u1,u2,u3} {\draw[w] (1.08,3.40) -- (\u.west);}
+  \foreach \u in {u4,u5,u6} {\draw[w] (1.08,1.35) -- (\u.west);}
+  \foreach \a in {a1,a2,a3} {\draw[w] (11.55,1.85) -- (\a.east);}
+
+  % include -> 登录
+  \draw[darr] (u1.east) -- node[above,sloped,font=\tiny]{<<include>>} (u_log.135);
+  \draw[darr] (u2.east) -- (u_log.160);
+  \draw[darr] (u3.east) -- node[below=-1pt,font=\tiny]{<<include>>} (u_log.west);
+  \draw[darr] (u4.east) -- (u_log.205);
+  \draw[darr] (u5.east) -- (u_log.230);
+  \draw[darr] (u6.north east) -- (u_log.250);
+  \draw[darr] (a1.west) -- node[below,sloped,pos=0.45,font=\tiny]{<<include>>} (u_log.30);
+  \draw[darr] (a2.west) -- (u_log.east);
+  \draw[darr] (a3.west) -- node[below,sloped,pos=0.35,font=\tiny]{<<include>>} (u_log.-35);
+
+  % extend
+  \draw[darr] (u_pwd.south) -- node[right=1pt,pos=0.28,font=\tiny]{<<extend>>} (u_log.north);
+  \draw[darr] (u_exc.west) -- node[above=-1pt,font=\tiny]{<<extend>>} (u6.east);
+\end{tikzpicture}
+\vspace{-2pt}
+\end{center}
+（注：图中为避免文字重叠仅在代表虚线上标出 \texttt{<<include>>}，答卷中指向「登录」的每条虚线均须标注 \texttt{<<include>>}。）
+
+\headq{八}{UML 类图设计}{11}
+要点：一律三格类框、可见性用 \texttt{-}/\texttt{+}、\texttt{Department} 与 \texttt{Reader} 用空心菱形（聚合）、\texttt{Book} 与 \texttt{BookCopy} 用实心菱形（组合）、\texttt{BorrowRecord} 连接两端标对端多重性（三格与可见性 3 分，泛化 2 分，聚合与组合 3 分，借阅记录关联与多重性 3 分）。
+\begin{center}
+\vspace{-2pt}
+\begin{tikzpicture}[x=1cm,y=0.90cm,font=\scriptsize,
+  c/.style={rectangle split, rectangle split parts=3, draw, line width=0.55pt, minimum width=24mm, align=left, inner xsep=3pt, inner ysep=1.8pt}
+]
+  \node[c] (dep) at (1.5, 2.2) {\centering\textbf{Department}\nodepart{two}\rule{0pt}{1.5mm}\nodepart{three}\rule{0pt}{1.5mm}};
+  \node[c] (rea) at (5.8, 2.2) {\centering\textbf{Reader}\nodepart{two}- readerId\\- name\nodepart{three}+ borrow()};
+  \node[c] (stu) at (4.1, 0.0) {\centering\textbf{Student}\nodepart{two}- major\nodepart{three}\rule{0pt}{1.5mm}};
+  \node[c] (fac) at (7.5, 0.0) {\centering\textbf{Faculty}\nodepart{two}- title\nodepart{three}\rule{0pt}{1.5mm}};
+
+  \node[c,minimum width=29mm] (br) at (10.7, 2.2) {\centering\textbf{BorrowRecord}\nodepart{two}- borrowDate\\- dueDate\\- returned\nodepart{three}+ markReturned()};
+  \node[c] (bc) at (10.7, -0.5) {\centering\textbf{BookCopy}\nodepart{two}- copyId\\- status\nodepart{three}\rule{0pt}{1.5mm}};
+  \node[c] (bk) at (10.7, -2.6) {\centering\textbf{Book}\nodepart{two}- isbn\\- bookName\nodepart{three}\rule{0pt}{1.5mm}};
+
+  % 聚合：Department ◇--- Reader
+  \draw[agg] (dep.east) -- node[above=-1pt]{包含} node[pos=.16,below=-1pt]{1} node[pos=.84,below=-1pt]{0..*} (rea.west);
+
+  % 泛化：Student, Faculty -> Reader
+  \coordinate (rb) at (5.8, 1.0);
+  \draw[w] (stu.north) |- (rb) -| (fac.north);
+  \draw[inh] (rb) -- (rea.south);
+
+  % 关联：Reader 1 --- 0..* BorrowRecord
+  \draw[w] (rea.east) -- node[above=-1pt]{借阅} node[pos=.14,below=-1pt]{1} node[pos=.80,below=-1pt]{0..*} (br.west);
+
+  % 关联：BorrowRecord 0..* --- 1 BookCopy
+  \draw[w] (br.south) -- node[right=1pt]{对应} node[pos=.22,left=1pt]{0..*} node[pos=.80,left=1pt]{1} (bc.north);
+
+  % 组合：Book ◆--- 1..* BookCopy
+  \draw[comp] (bk.north) -- node[right=1pt]{组成} node[pos=.22,left=1pt]{1} node[pos=.80,left=1pt]{1..*} (bc.south);
+\end{tikzpicture}
+\vspace{-2pt}
+\end{center}
+
+\headq{九}{PDL（过程设计语言）详细设计}{10}
+评分要点：过程首尾配对（2 分）、$n\le 0$ 校验（1 分）、一趟循环及 4 分支归类（4 分）、防除零计算均分与输出（2 分）、规范关键字/缩进/注释（1 分）。
+\begin{center}\vspace{-2pt}
+\noindent\fbox{\parbox{0.92\linewidth}{\footnotesize\ttfamily
+PROCEDURE StatScores(S, n)\quad --* 统计成绩均分与各档人数\\
+BEGIN\\
+\hspace*{1.5em}INPUT array S as Integer, n as Integer;\\
+\hspace*{1.5em}IF n <= 0 THEN\\
+\hspace*{3em}OUTPUT "无成绩数据";\\
+\hspace*{3em}RETURN;\\
+\hspace*{1.5em}ENDIF;\\
+\hspace*{1.5em}total = 0; valid = 0; invalid = 0;\\
+\hspace*{1.5em}excellent = 0; pass = 0; fail = 0; i = 0;\\
+\hspace*{1.5em}DO WHILE i < n\\
+\hspace*{3em}IF S[i] < 0 OR S[i] > 100 THEN\\
+\hspace*{4.5em}invalid = invalid + 1;\\
+\hspace*{3em}ELSE\\
+\hspace*{4.5em}total = total + S[i]; valid = valid + 1;\\
+\hspace*{4.5em}IF S[i] >= 90 THEN\\
+\hspace*{6em}excellent = excellent + 1;\\
+\hspace*{4.5em}ELSE IF S[i] >= 60 THEN\\
+\hspace*{6em}pass = pass + 1;\\
+\hspace*{4.5em}ELSE\\
+\hspace*{6em}fail = fail + 1;\\
+\hspace*{4.5em}ENDIF;\\
+\hspace*{3em}ENDIF;\\
+\hspace*{3em}i = i + 1;\\
+\hspace*{1.5em}ENDDO;\\
+\hspace*{1.5em}IF valid > 0 THEN\\
+\hspace*{3em}avg = total / valid;\quad --* 先判 valid > 0 防止除零\\
+\hspace*{3em}OUTPUT "平均分:", avg;\\
+\hspace*{1.5em}ELSE\\
+\hspace*{3em}OUTPUT "无有效成绩";\\
+\hspace*{1.5em}ENDIF;\\
+\hspace*{1.5em}OUTPUT excellent, pass, fail, invalid;\\
+END StatScores
+}}\vspace{-2pt}
+\end{center}
+
+\headq{十}{基本路径测试法}{14}
+\subq{1}{程序流程图（左，3 分）与（2）控制流图 CFG（右，3 分）：编号 1 为 \texttt{while(low<=high)}，复合条件 \texttt{||} 拆为 2(\texttt{low\%5==0}) 与 3(\texttt{low>20})，4 为打印 \texttt{VIP}，5 为打印 \texttt{Normal}，连续顺序语句 \texttt{low+=2; high--;} 合并为节点 \texttt{(6,7)}，8 为结束。}
+\begin{center}
+\vspace{-2pt}
+\begin{tikzpicture}[x=1cm,y=0.90cm,
+  term/.style={rectangle,rounded corners=3.5pt,draw,line width=0.55pt,minimum width=1.6cm,minimum height=0.52cm,font=\scriptsize},
+  proc/.style={rectangle,draw,line width=0.55pt,minimum width=2.2cm,minimum height=0.52cm,font=\scriptsize},
+  dec/.style={diamond,aspect=2.2,draw,line width=0.55pt,inner sep=1.2pt,align=center,font=\scriptsize},
+  badge/.style={circle,draw,fill=black!8,line width=0.45pt,minimum size=0.38cm,inner sep=0pt,font=\tiny\bfseries},
+  cfg/.style={circle,draw,line width=0.55pt,minimum size=0.58cm,inner sep=0pt,font=\scriptsize\bfseries}
+]
+  % ---- 左：程序流程图 ----
+  \node[font=\footnotesize\bfseries] at (2.8, 6.45) {（1）程序流程图};
+  \node[term] (st) at (2.8, 5.85) {开始};
+  \node[dec] (d1) at (2.8, 4.75) {\texttt{low<=high}};
+  \node[badge] at (4.05, 5.10) {1};
+  \node[dec] (d23) at (2.8, 3.25) {\texttt{low\%5==0 ||}\\\texttt{low>20}};
+  \node[badge] at (1.35, 3.72) {2};
+  \node[badge] at (4.65, 3.55) {3};
+  \node[proc] (s4) at (1.35, 1.75) {\texttt{printf("VIP")}};
+  \node[badge] at (0.12, 2.05) {4};
+  \node[proc] (s5) at (4.35, 1.75) {\texttt{printf("Normal")}};
+  \node[badge] at (5.65, 2.05) {5};
+  \node[proc,minimum width=2.4cm] (s6) at (2.8, 0.72) {\texttt{low += 2;}};
+  \node[badge] at (4.25, 0.72) {6};
+  \node[proc,minimum width=2.4cm] (s7) at (2.8, -0.05) {\texttt{high--;}};
+  \node[badge] at (4.25, -0.05) {7};
+  \node[term] (en) at (5.85, 4.75) {结束};
+  \node[badge] at (6.80, 5.05) {8};
+
+  \draw[arr] (st) -- (d1);
+  \draw[arr] (d1.east) -- node[above=-1pt,font=\tiny]{N} (en.west);
+  \draw[arr] (d1.south) -- node[right=-1pt,font=\tiny]{Y} (d23.north);
+  \draw[arr] (d23.west) -| node[above left=-1pt,pos=0.25,font=\tiny]{Y} (s4.north);
+  \draw[arr] (d23.east) -| node[above right=-1pt,pos=0.25,font=\tiny]{N} (s5.north);
+  \draw[arr] (s4.south) |- (2.8,1.20) -- (s6.north);
+  \draw[arr] (s5.south) |- (2.8,1.20);
+  \draw[arr] (s6) -- (s7);
+  \draw[arr] (s7.south) -- (2.8,-0.55) -- (-0.25,-0.55) -- (-0.25,5.32) -- (2.8,5.32);
+
+  % ---- 右：控制流图 CFG ----
+  \node[font=\footnotesize\bfseries] at (10.6, 6.45) {（2）控制流图（CFG）};
+  \node[cfg] (c1) at (10.6, 5.45) {1};
+  \node[cfg] (c8) at (13.1, 5.45) {8};
+  \node[cfg] (c2) at (10.6, 4.15) {2};
+  \node[cfg] (c3) at (11.85, 2.95) {3};
+  \node[cfg] (c4) at (9.45, 1.75) {4};
+  \node[cfg] (c5) at (12.45, 1.75) {5};
+  \node[draw,rectangle,rounded corners=3mm,line width=0.55pt,minimum width=1.0cm,minimum height=0.55cm,font=\scriptsize\bfseries] (c67) at (10.95, 0.45) {6,7};
+
+  \draw[arr] (c1) -- node[above=-1pt,font=\tiny]{N} (c8);
+  \draw[arr] (c1) -- node[right=-1pt,font=\tiny]{Y} (c2);
+  \draw[arr] (c2) -- node[above left=-1pt,font=\tiny]{Y} (c4);
+  \draw[arr] (c2) -- node[above right=-1pt,font=\tiny]{N} (c3);
+  \draw[arr] (c3) -- node[above left=-1pt,font=\tiny]{Y} (c4);
+  \draw[arr] (c3) -- node[right=-1pt,font=\tiny]{N} (c5);
+  \draw[arr] (c4) -- (c67);
+  \draw[arr] (c5) -- (c67);
+  \draw[arr] (c67.west) -- (8.35,0.45) -- (8.35,5.45) -- (c1.west);
+
+  \node[font=\scriptsize] at (10.65, 2.85) {$R_1$};
+  \node[font=\scriptsize] at (11.10, 1.55) {$R_2$};
+  \node[font=\scriptsize] at (9.15, 3.55) {$R_3$};
+  \node[font=\scriptsize] at (13.35, 3.40) {$R_4$};
+\end{tikzpicture}
+\vspace{-2pt}
+\end{center}
+\subq{3}{\textbf{圈复杂度计算}（2 分）：由 CFG 得节点数 $N = 7$，边数 $E = 9$，二分判定节点数 $P = 3$（节点 1、2、3），平面区域数 $R = 4$（含外区 $R_4$），故
+  $$V(G) = E - N + 2 = 9 - 7 + 2 = 4, \qquad V(G) = P + 1 = 3 + 1 = 4, \qquad V(G) = R = 4.$$}
+\subq{4}{与（5）\textbf{基本路径与测试用例}（路径 3 分 + 用例 3 分，每条均挑「仅进 1 轮即退」边界输入）：}
+\begin{center}
+\small\setlength{\tabcolsep}{7pt}
+\begin{tabular}{@{} c l l l @{}}
+\toprule
+编号 & 基本独立路径（1 至 8） & 测试输入 \texttt{(low, high)} & 预期输出 \\
+\midrule
+1 & \texttt{1-8} & \texttt{(10, 5)} & 无输出，直接退出 \\
+2 & \texttt{1-2-4-(6,7)-1-8} & \texttt{(5, 6)} & \texttt{5: VIP}（后 \texttt{low=7>high=5} 退出） \\
+3 & \texttt{1-2-3-4-(6,7)-1-8} & \texttt{(21, 22)} & \texttt{21: VIP}（后 \texttt{low=23>high=21} 退出） \\
+4 & \texttt{1-2-3-5-(6,7)-1-8} & \texttt{(4, 5)} & \texttt{4: Normal}（后 \texttt{low=6>high=4} 退出） \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}

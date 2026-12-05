@@ -1,0 +1,67 @@
+% 使用 XeLaTeX 编译。图形均由 TikZ 绘制，无需外部素材。
+\documentclass[UTF8,11pt,fontset=none]{ctexart}
+\usepackage[a4paper,left=20mm,right=20mm,top=18mm,bottom=18mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+\tikzset{
+  dfdarr/.style={draw, line width=0.6pt, -{Latex[length=2.1mm,width=1.4mm]}},
+  entity/.style={draw, rectangle, line width=0.65pt, minimum width=2.3cm, minimum height=0.9cm, align=center, font=\small},
+  proc/.style={draw, circle, line width=0.65pt, minimum size=2.35cm, inner sep=1pt, align=center, font=\footnotesize},
+  flow/.style={font=\footnotesize, inner sep=2pt}
+}
+
+\begin{document}
+
+% ==================== 图 1：顶层数据流图 ====================
+{\bfseries （1）顶层数据流图（Context Diagram）}
+\par\vspace{8pt}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[entity] (admin) at (0,0) {行政办公室};
+  \node[proc, minimum size=2.55cm] (sys) at (6.8,0) {高校教师\\工资调整系统};
+
+  \draw[dfdarr] let \p1 = (sys.162) in (admin.east |- \p1) -- node[flow, above, yshift=1pt] {调资指令} (sys.162);
+  \draw[dfdarr] let \p2 = (sys.198) in (sys.198) -- node[flow, below, yshift=-1pt] {教师新旧工资单} (admin.east |- \p2);
+\end{tikzpicture}
+\end{center}
+
+\vspace{16pt}
+
+% ==================== 图 2：一级数据流图 ====================
+{\bfseries （2）一级数据流图（Level-1 DFD）}
+\par\vspace{10pt}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[entity] (admin) at (1.15,0) {行政办公室};
+  \node[proc] (p1) at (5.4,0) {1\\读取教师\\工资档案};
+  \node[proc] (p2) at (10.1,0) {2\\计算调整后\\新工资};
+  \node[proc] (p3) at (14.8,0) {3\\打印新旧\\工资单};
+
+  % 数据存储：教材图 11.1 / 课堂原版纯上下双横线（左右无竖线）
+  \draw[line width=0.65pt] (6.0,-2.65) -- (9.5,-2.65);
+  \draw[line width=0.65pt] (6.0,-3.35) -- (9.5,-3.35);
+  \node[font=\footnotesize] at (7.75,-3.0) {教师工资档案};
+
+  % 主流水线箭头
+  \draw[dfdarr] (admin.east) -- node[flow, above, yshift=1pt] {调资指令} (p1.west);
+  \draw[dfdarr] (p1.east) -- node[flow, above, yshift=1pt] {教师档案信息} (p2.west);
+  \draw[dfdarr] (p2.east) -- node[flow, above, yshift=1pt] {新旧工资记录} (p3.west);
+
+  % 输出返回行政办公室（走上方，零交叉）
+  \draw[dfdarr] (p3.north) -- (14.8, 1.85) -- node[flow, above, yshift=1pt] {教师新旧工资单} (1.15, 1.85) -- (admin.north);
+
+  % 数据存储读写（直接接在双横线上边，两条独立单向箭头）
+  \draw[dfdarr] (6.75,-2.65) -- (6.75,-1.95) -- (5.4,-1.95) -- node[flow, left, xshift=-2pt] {教师档案信息} (p1.south);
+  \draw[dfdarr] (p2.south) -- node[flow, right, xshift=2pt] {新工资信息} (10.1,-1.95) -- (8.75,-1.95) -- (8.75,-2.65);
+\end{tikzpicture}
+\end{center}
+
+\end{document}

@@ -1,0 +1,110 @@
+% 使用 XeLaTeX 编译。
+\documentclass[UTF8,10pt,fontset=none]{ctexart}
+\usepackage[a4paper,left=19mm,right=19mm,top=15mm,bottom=14mm,headheight=14pt,headsep=4mm,footskip=8.5mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\usepackage{amsmath,unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage{fancyhdr,lastpage}
+\usepackage{tikz}
+\usetikzlibrary{shapes.multipart,arrows.meta}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\newcommand{\examfoot}{\fontsize{9}{12}\selectfont 第 \thepage{} 页\enspace / \enspace 共 \pageref*{LastPage} 页}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{9}{12}\selectfont 南京航空航天大学\enspace·\enspace 《软件工程原理与应用 I》模拟练习}
+\fancyhead[R]{\fontsize{9}{12}\selectfont 第 3 块：UML 类图（题一参考答案）}
+\fancyfoot[C]{\examfoot}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.15}
+\raggedbottom
+
+\hypersetup{pdftitle={《第 3 块：UML 类图》题一参考答案}}
+
+% 三格类框（仅填类名，属性与操作留空）
+\newcommand{\umlcls}[4]{% #1=name, #2=x, #3=y, #4=title
+  \node[cls] (#1) at (#2,#3) {\textbf{#4}\nodepart{two}\rule{0pt}{0.26cm}\nodepart{three}\rule{0pt}{0.26cm}};
+}
+
+\begin{document}
+
+\begin{center}
+  {\fontsize{13.5}{17.5}\selectfont\bfseries 《校园组织与人员关系》UML 类图（题一参考答案）}
+\end{center}
+\vspace{10pt}
+
+\begin{center}
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  cls/.style={
+    rectangle split, rectangle split parts=3,
+    draw, line width=0.65pt,
+    minimum width=2.65cm, align=center, font=\small,
+    inner xsep=4pt, inner ysep=3.5pt
+  },
+  comp/.style={{Diamond[length=9pt,width=5.8pt]}-, line width=0.65pt},
+  aggr/.style={{Diamond[open,fill=white,length=9pt,width=5.8pt]}-, line width=0.65pt},
+  gen/.style={-{Triangle[open,length=7pt,width=6pt]}, line width=0.65pt},
+  assoc/.style={line width=0.65pt},
+  rlbl/.style={font=\footnotesize},
+  mlbl/.style={font=\footnotesize}
+]
+  % 第 1 行：University - College
+  \umlcls{univ}{1.5}{9.2}{University}
+  \umlcls{coll}{6.4}{9.2}{College}
+
+  % 第 2 行：Teacher - Course
+  \umlcls{teacher}{6.4}{6.3}{Teacher}
+  \umlcls{course}{13.5}{6.3}{Course}
+
+  % 第 3 行：Lecturer, Professor, Student
+  \umlcls{lect}{4.4}{3.3}{Lecturer}
+  \umlcls{prof}{8.4}{3.3}{Professor}
+  \umlcls{stu}{13.5}{3.3}{Student}
+
+  % 第 4 行：Graduate, Undergraduate
+  \umlcls{grad}{11.7}{0.4}{Graduate}
+  \node[cls, minimum width=2.95cm] (under) at (15.3,0.4) {\textbf{Undergraduate}\nodepart{two}\rule{0pt}{0.26cm}\nodepart{three}\rule{0pt}{0.26cm}};
+
+  % 1. 组合：University ◆--- College
+  \draw[comp] (univ.east) -- node[rlbl,above,pos=0.52] {组成}
+    node[mlbl,below,pos=0.14] {1} node[mlbl,below,pos=0.90] {1..*} (coll.west);
+
+  % 2. 聚合：College ◇--- Teacher
+  \draw[aggr] (coll.south) -- node[rlbl,left,pos=0.52] {包含}
+    node[mlbl,right,pos=0.22] {1} node[mlbl,right,pos=0.86] {1..*} (teacher.north);
+
+  % 3. 泛化：Lecturer, Professor ---▷ Teacher
+  \draw[assoc] (lect.north) -- (4.4,4.8) -- (8.4,4.8) -- (prof.north);
+  \draw[gen]   (6.4,4.8) -- (teacher.south);
+
+  % 5. 关联：Teacher --- Course
+  \draw[assoc] (teacher.east) -- node[rlbl,above,pos=0.50] {讲授}
+    node[mlbl,below,pos=0.10] {1..*} node[mlbl,below,pos=0.90] {1..*} (course.west);
+
+  % 6a. 关联：Course --- Student
+  \draw[assoc] (course.south) -- node[rlbl,left,pos=0.50] {选修}
+    node[mlbl,right,pos=0.18] {0..*} node[mlbl,right,pos=0.82] {0..*} (stu.north);
+
+  % 6b. 泛化：Graduate, Undergraduate ---▷ Student
+  \draw[assoc] (grad.north) -- (11.7,1.85) -- (15.3,1.85) -- (under.north);
+  \draw[gen]   (13.5,1.85) -- (stu.south);
+
+  % 4. 关联：Professor --- Graduate
+  \draw[assoc] (prof.south)
+    node[mlbl,right,yshift=-6pt] {1}
+    -- (8.4,0.4) -- node[rlbl,above,pos=0.48] {指导}
+    node[mlbl,below,pos=0.86] {0..*} (grad.west);
+\end{tikzpicture}
+\end{center}
+
+\vspace{8pt}
+{\small\textbf{注}：实心菱形=组合（同生共死），空心菱形=聚合（可独立），空心三角=泛化（指向父类）；多重性标在「对方」一端。}
+
+\end{document}

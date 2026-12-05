@@ -1,0 +1,82 @@
+% 使用 XeLaTeX 编译。
+\documentclass[UTF8,10pt,fontset=none]{ctexart}
+\usepackage[a4paper,left=19mm,right=19mm,top=15.5mm,bottom=14.5mm,headheight=14pt,headsep=4mm,footskip=8.5mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\usepackage{amsmath,unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage{enumitem,fancyhdr,lastpage,needspace}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\newcommand{\examfoot}{\fontsize{9}{12}\selectfont 第 \thepage{} 页\enspace / \enspace 共 \pageref*{LastPage} 页}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{9}{12}\selectfont 南京航空航天大学\enspace·\enspace 《软件工程原理与应用 I》模拟练习}
+\fancyhead[R]{\fontsize{9}{12}\selectfont 第 1 块：分层数据流图（DFD）}
+\fancyfoot[C]{\examfoot}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.1}
+\raggedbottom
+
+\newcommand{\headq}[3]{\par\Needspace{5\baselineskip}\addvspace{7pt}
+  {\bfseries #1、#2}\hfill{\small #3 分}\par\nobreak\vspace{3pt}}
+\newcommand{\subq}[2]{\par\vspace{1.5pt}\hangindent=2.2em\hangafter=1
+  \makebox[2.2em][l]{（#1）}#2\par}
+
+\hypersetup{pdftitle={《软件工程原理与应用 I》专题模拟练习 —— 第 1 块：分层数据流图（DFD）}}
+
+\begin{document}
+
+\begin{center}
+  {\fontsize{14}{18}\selectfont\bfseries 《软件工程原理与应用 I》专题模拟练习 —— 第 1 块：分层数据流图（DFD）}
+\end{center}
+\vspace{3pt}
+
+\headq{一}{高校教务选课管理系统}{15}
+某高校拟开发一套教务选课管理系统，涉及教务管理员、任课教师和学生三类用户，主要业务如下：
+\par\vspace{2pt}
+1.\ 教务管理员录入并发布本学期开课计划（含课程编号、课程名称、学分、上课时间、容量上限等），存入课程信息库；任课教师可提交所授课程的教学大纲。
+\par\vspace{1.5pt}
+2.\ 学生登录系统浏览可选课程并提交选课或退课申请。办理选课时，系统依次校验该课程是否尚有余量、是否与本人已选课程上课时间冲突以及本学期累计学分是否超过 $25$ 学分；全部通过则登记选课记录并扣减课程余量，返回选课成功通知，否则返回失败原因。办理退课时，删除对应选课记录并恢复课程余量。
+\par\vspace{1.5pt}
+3.\ 期末由任课教师录入课程成绩并存入成绩档案，学生与教务管理员可查询成绩单。
+\subq{1}{绘制该系统的顶层数据流图；}
+\subq{2}{绘制该系统的一级数据流图；}
+\subq{3}{对一级图中的「选课处理」加工进行分解，绘制二级数据流图；}
+\subq{4}{编写至少 $3$ 项规范的数据字典条目；}
+\subq{5}{编写加工「校验选课资格」的加工小说明。}
+
+\headq{二}{小型图书馆借阅管理系统}{15}
+某小型图书馆管理系统服务于普通读者与图书管理员两类用户，主要业务如下：
+\par\vspace{2pt}
+1.\ 图书管理员可向馆藏图书库增加或删除图书（含书号、书名、作者、专业领域、馆藏状态），并可查询最近借走某本图书的读者信息。
+\par\vspace{1.5pt}
+2.\ 普通读者与图书管理员均可按作者名或专业领域检索图书目录；普通读者还可查询本人当前已借书目。
+\par\vspace{1.5pt}
+3.\ 借书与还书统一由图书管理员办理。办理借书时，系统核查读者当前在借册数是否少于 $5$ 本，且目标图书状态为「未借出」；条件满足则登记借阅记录、将图书状态更新为「已借出」并打印借书凭证，否则拒绝借阅。办理还书时，系统核对借阅日期，若借期超过 $30$ 天则按每天 $0.5$ 元计算逾期罚款并生成罚单，随后更新借阅记录并将图书状态恢复为「未借出」。
+\subq{1}{绘制该系统的顶层数据流图；}
+\subq{2}{绘制该系统的一级数据流图；}
+\subq{3}{对一级图中的「借还书管理」加工进行分解，绘制二级数据流图；}
+\subq{4}{编写至少 $3$ 项规范的数据字典条目；}
+\subq{5}{编写加工「校验借书条件」或「计算逾期罚款」的加工小说明。}
+
+\headq{三}{网上商城订单与库存处理系统}{15}
+某网上商城订单处理系统与顾客、仓库管理员和第三方支付平台交互，主要业务如下：
+\par\vspace{2pt}
+1.\ 顾客浏览商品目录并提交订单（含订单号、顾客账号、商品清单、收货地址、下单时间）；系统首先查询商品库存库核查库存是否充足。
+\par\vspace{1.5pt}
+2.\ 若库存充足，系统临时锁定对应库存并向第三方支付平台发起扣款请求；收到支付平台返回的支付成功回执后，将正式订单写入订单库，向仓库管理员发送发货通知单，并向顾客返回下单成功通知。若库存不足，直接向顾客返回缺货提示；若支付失败，则释放已锁定库存并向顾客返回支付失败提示。
+\par\vspace{1.5pt}
+3.\ 仓库管理员完成配货后录入物流单号，系统更新订单状态并将物流信息发送给顾客。
+\subq{1}{绘制该系统的顶层数据流图；}
+\subq{2}{绘制该系统的一级数据流图；}
+\subq{3}{对一级图中的「订单审核与支付」加工进行分解，绘制二级数据流图；}
+\subq{4}{编写至少 $3$ 项规范的数据字典条目；}
+\subq{5}{编写加工「核查库存与订单判定」的加工小说明。}
+
+\end{document}

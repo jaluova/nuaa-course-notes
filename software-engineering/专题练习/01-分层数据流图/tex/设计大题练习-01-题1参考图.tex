@@ -1,0 +1,174 @@
+% 使用 XeLaTeX 编译。图形均由 TikZ 绘制，无需外部素材。
+\documentclass[UTF8,10pt,fontset=none]{ctexart}
+\usepackage[a4paper,left=15mm,right=15mm,top=14mm,bottom=14mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+\tikzset{
+  dfdarr/.style={draw, line width=0.6pt, -{Latex[length=2.0mm,width=1.35mm]}},
+  entity/.style={draw, rectangle, line width=0.65pt, minimum width=2.3cm, minimum height=0.85cm, align=center, font=\small},
+  proc/.style={draw, circle, line width=0.65pt, minimum size=2.25cm, inner sep=1pt, align=center, font=\footnotesize},
+  flow/.style={font=\scriptsize, inner sep=1.8pt}
+}
+
+% 纯上下双横线数据存储宏（老师课堂原版，左右无竖线）
+\newcommand{\datastore}[4]{% #1=center x, #2=center y, #3=half width, #4=label
+  \draw[line width=0.65pt] ({#1-#3},{#2+0.34}) -- ({#1+#3},{#2+0.34});
+  \draw[line width=0.65pt] ({#1-#3},{#2-0.34}) -- ({#1+#3},{#2-0.34});
+  \node[font=\footnotesize] at (#1,#2) {#4};
+}
+
+\begin{document}
+
+% ==================== 图 1：顶层数据流图 ====================
+{\bfseries （1）顶层数据流图（Context Diagram）}
+\par\vspace{6pt}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[entity] (admin) at (0, 2.0) {教务管理员};
+  \node[entity] (teacher) at (0, 0.0) {任课教师};
+  \node[entity] (stu) at (0, -2.0) {学生};
+  \node[proc, minimum size=2.9cm] (sys) at (9.2, 0.0) {教务选课\\管理系统};
+
+  % 教务管理员 <-> 系统（标签写在水平段上，不压斜线）
+  \draw[dfdarr] ([yshift=2.2mm]admin.east) -- node[flow, above, yshift=1pt] {开课计划、成绩查询请求} (5.8, 2.22) -- (sys.132);
+  \draw[dfdarr] (sys.146) -- (5.5, 1.72) -- node[flow, below, yshift=-1pt] {成绩单} ([yshift=-2.2mm]admin.east);
+
+  % 任课教师 -> 系统
+  \draw[dfdarr] (teacher.east) -- node[flow, above, yshift=1pt] {教学大纲、课程成绩} (sys.west);
+
+  % 学生 <-> 系统（标签写在水平段上，不压斜线）
+  \draw[dfdarr] ([yshift=2.2mm]stu.east) -- node[flow, above, yshift=1pt] {浏览与选退课请求、成绩查询请求} (5.5, -1.72) -- (sys.214);
+  \draw[dfdarr] (sys.228) -- (5.8, -2.22) -- node[flow, below, yshift=-1pt] {可选课程、选退课结果、成绩单} ([yshift=-2.2mm]stu.east);
+\end{tikzpicture}
+\end{center}
+
+\vspace{12pt}
+
+% ==================== 图 2：一级数据流图 ====================
+{\bfseries （2）一级数据流图（Level-1 DFD）}
+\par\vspace{8pt}
+\begin{center}
+\begin{tikzpicture}[x=0.96cm,y=0.96cm]
+  % 外部实体（上排）
+  \node[entity] (admin)   at (2.6, 2.75) {教务管理员};
+  \node[entity] (stu)     at (8.4, 2.75) {学生};
+  \node[entity] (teacher) at (14.2, 2.75) {任课教师};
+
+  % 一级加工（中排，按流程编 1, 2, 3）
+  \node[proc] (p1) at (2.6, 0.0) {1\\课程信息\\管理};
+  \node[proc] (p2) at (8.4, 0.0) {2\\选课处理};
+  \node[proc] (p3) at (14.2, 0.0) {3\\成绩管理};
+
+  % 数据存储（下排，纯上下双横线）
+  \datastore{4.6}{-2.95}{1.35}{课程信息库}
+  \datastore{9.6}{-2.95}{1.20}{选课记录}
+  \datastore{14.2}{-2.95}{1.20}{成绩档案}
+
+  % 教务管理员 -> 1（开课计划）
+  \draw[dfdarr] (admin.south) -- node[flow, left, xshift=-1pt] {开课计划} (p1.north);
+
+  % 教务管理员 <-> 3（走最上方外环，返回线进 admin.west 左侧，无遮挡无交叉）
+  \draw[dfdarr] (admin.north) -- (2.6, 4.05) -- node[flow, above, pos=0.5] {成绩查询请求} (15.85, 4.05) -- (15.85, 0.25) -- (p3.12);
+  \draw[dfdarr] (p3.-12) -- (16.35, -0.25) -- (16.35, 4.65) -- node[flow, above, pos=0.5] {成绩单} (0.55, 4.65) -- (0.55, 2.75) -- (admin.west);
+
+  % 任课教师 -> 3（课程成绩）
+  \draw[dfdarr] (teacher.south) -- node[flow, right, xshift=1pt] {课程成绩} (p3.north);
+
+  % 任课教师 -> 1（教学大纲，走 y=3.55 走廊，零交叉）
+  \draw[dfdarr] ([xshift=-4mm]teacher.north) -- (13.8, 3.55) -- node[flow, above, pos=0.45] {教学大纲} (4.3, 3.55) -- (4.3, 0.65) -- (p1.32);
+
+  % 学生 <-> 2（垂直双向分列两条单向箭头）
+  \draw[dfdarr] ([xshift=-4.5mm]stu.south) -- node[flow, left, xshift=-1pt, align=right] {浏览与\\选退课请求} (p2.114);
+  \draw[dfdarr] (p2.66) -- node[flow, right, xshift=1pt, align=left] {可选课程、\\选退课结果} ([xshift=4.5mm]stu.south);
+
+  % 学生 <-> 3（走 2 与 3 之间开放通道，零交叉）
+  \draw[dfdarr] ([yshift=1.8mm]stu.east) -- node[flow, above, pos=0.45] {成绩查询请求} (11.95, 2.93) -- (11.95, 0.25) -- (p3.168);
+  \draw[dfdarr] (p3.192) -- (11.5, -0.25) -- (11.5, 2.52) -- node[flow, below, pos=0.5] {成绩单} ([yshift=-2.3mm]stu.east);
+
+  % 1 -> 课程信息库
+  \draw[dfdarr] (p1.south) -- node[flow, left, xshift=-1pt, pos=0.55] {课程与大纲信息} (2.6, -1.9) -- (4.0, -1.9) -- (4.0, -2.61);
+
+  % 2 <-> 课程信息库（读在上、写在下，x 坐标严格单调不交叉）
+  \draw[dfdarr] (4.85, -2.61) -- (4.85, -1.72) -- node[flow, above, pos=0.45] {课程信息} (7.38, -1.72) -- (p2.222);
+  \draw[dfdarr] (p2.248) -- (7.92, -2.25) -- node[flow, below, pos=0.5] {课程余量更新} (5.55, -2.25) -- (5.55, -2.61);
+
+  % 2 <-> 选课记录（中间空隙宽，标签放中间不压线）
+  \draw[dfdarr] (p2.280) -- node[flow, right, xshift=1pt, pos=0.65] {选退课记录} (8.60, -2.61);
+  \draw[dfdarr] (10.15, -2.61) -- (10.15, -1.72) -- node[flow, right, xshift=2pt, pos=0.25] {已选课程记录} (p2.315);
+
+  % 3 <-> 成绩档案
+  \draw[dfdarr] (p3.252) -- node[flow, left, xshift=-1pt] {课程成绩} (13.85, -2.61);
+  \draw[dfdarr] (14.55, -2.61) -- node[flow, right, xshift=1pt] {成绩记录} (p3.288);
+\end{tikzpicture}
+\end{center}
+
+\newpage
+
+% ==================== 图 3：二级数据流图（分解加工 2：选课处理） ====================
+{\bfseries （3）二级数据流图（分解一级加工「2 选课处理」）}
+\par\vspace{10pt}
+\begin{center}
+\begin{tikzpicture}[x=0.98cm,y=0.98cm]
+  % 外部实体（左移留出西侧回流走廊）
+  \node[entity, minimum height=1.1cm] (stu) at (1.5, 0.0) {学生};
+
+  % 二级子加工（2.1, 2.2, 2.3, 2.4）
+  \node[proc] (p21) at (6.4,  3.1) {2.1\\浏览可选\\课程};
+  \node[proc] (p22) at (6.4,  0.0) {2.2\\校验选课\\资格};
+  \node[proc] (p23) at (11.5, 0.0) {2.3\\登记选课};
+  \node[proc] (p24) at (6.4, -3.1) {2.4\\办理退课};
+
+  % 数据存储（纯上下双横线）
+  \datastore{11.5}{ 3.1}{1.45}{课程信息库}
+  \datastore{11.5}{-3.1}{1.25}{选课记录}
+
+  % 学生 <-> 2.1
+  \draw[dfdarr] ([xshift=-3mm]stu.north) -- (1.2, 3.35) -- node[flow, above] {课程查询请求} (p21.166);
+  \draw[dfdarr] (p21.194) -- node[flow, below] {可选课程} (1.8, 2.85) -- ([xshift=3mm]stu.north);
+
+  % 学生 <-> 2.2
+  \draw[dfdarr] ([yshift=2.2mm]stu.east) -- node[flow, above] {选课申请} (p22.168);
+  \draw[dfdarr] (p22.192) -- node[flow, below] {选课失败原因} ([yshift=-2.2mm]stu.east);
+
+  % 学生 <-> 2.4
+  \draw[dfdarr] ([xshift=3mm]stu.south) -- (1.8, -2.85) -- node[flow, above] {退课申请} (p24.166);
+  \draw[dfdarr] (p24.194) -- node[flow, below] {退课结果通知} (1.2, -3.35) -- ([xshift=-3mm]stu.south);
+
+  % 2.2 -> 2.3
+  \draw[dfdarr] (p22.east) -- node[flow, above, yshift=1pt] {合格选课申请} (p23.west);
+
+  % 2.3 -> 学生（走最上方外环，绕过 stu 左侧到 stu.west，零交叉）
+  \draw[dfdarr] (p23.east) -- (13.75, 0.0) -- (13.75, 4.55) -- node[flow, above, pos=0.52] {选课成功通知} (-0.2, 4.55) -- (-0.2, 0.0) -- (stu.west);
+
+  % 课程信息库 -> 2.1（读）
+  \draw[dfdarr] (10.8, 3.44) -- (10.8, 3.85) -- node[flow, above] {课程信息} (7.2, 3.85) -- (p21.55);
+
+  % 课程信息库 -> 2.2（读）
+  \draw[dfdarr] (10.55, 2.76) -- (10.55, 1.65) -- node[flow, above, pos=0.52] {课程信息} (6.95, 1.65) -- (p22.62);
+
+  % 2.3 -> 课程信息库（扣减余量）
+  \draw[dfdarr] (p23.north) -- node[flow, right, xshift=1pt] {扣减后课程余量} (11.5, 2.76);
+
+  % 2.3 -> 选课记录（新增）
+  \draw[dfdarr] (p23.south) -- node[flow, right, xshift=1pt] {新增选课记录} (11.5, -2.76);
+
+  % 选课记录 -> 2.2（读已选课程查冲突/学分）
+  \draw[dfdarr] (10.55, -2.76) -- (10.55, -1.65) -- node[flow, below, pos=0.52] {已选课程记录} (6.95, -1.65) -- (p22.298);
+
+  % 2.4 -> 选课记录（删除记录）
+  \draw[dfdarr] (p24.east) -- (9.6, -3.1) -- (9.6, -3.85) -- node[flow, below] {删除选课记录} (11.0, -3.85) -- (11.0, -3.44);
+
+  % 2.4 -> 课程信息库（恢复余量，从底部右端进入课程信息库，彻底消除右上角交叉）
+  \draw[dfdarr] (p24.south) -- (6.4, -4.55) -- node[flow, below, pos=0.55] {恢复后课程余量} (14.55, -4.55) -- (14.55, 2.15) -- (12.45, 2.15) -- (12.45, 2.76);
+\end{tikzpicture}
+\end{center}
+
+\end{document}

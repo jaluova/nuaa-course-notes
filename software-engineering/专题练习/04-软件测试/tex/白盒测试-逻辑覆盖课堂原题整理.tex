@@ -1,0 +1,202 @@
+% 使用 XeLaTeX 编译。图形均由 TikZ 绘制，无需外部素材。
+\documentclass[UTF8,11pt,fontset=none]{ctexart}
+\usepackage[a4paper,left=20mm,right=20mm,top=20mm,bottom=18mm,headheight=14pt,headsep=5mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\usepackage{amsmath,unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage{array,booktabs,enumitem,fancyhdr,lastpage,needspace,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\newcommand{\examfoot}{\fontsize{9}{12}\selectfont 第 \thepage{} 页\enspace / \enspace 共 \pageref*{LastPage} 页}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{9}{12}\selectfont 南京航空航天大学\enspace·\enspace 《软件工程原理与应用 I》课堂原题整理}
+\fancyhead[R]{\fontsize{9}{12}\selectfont 白盒测试：逻辑覆盖准则}
+\fancyfoot[C]{\examfoot}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.16}
+\raggedbottom
+
+\newcommand{\headq}[2]{\par\Needspace{4\baselineskip}\addvspace{8pt}
+  {\bfseries #1、#2}\par\nobreak\vspace{4pt}}
+\newcommand{\subq}[2]{\par\vspace{2.5pt}\hangindent=2.2em\hangafter=1
+  \makebox[2.2em][l]{（#1）}#2\par}
+
+\tikzset{
+  examwire/.style={draw, line width=.55pt},
+  exampath/.style={examwire,-{Latex[length=1.75mm,width=1.2mm]}},
+  exambox/.style={draw,line width=.55pt,minimum height=6.4mm,minimum width=18mm,inner sep=2.5pt,align=center},
+  examterm/.style={draw,rounded corners=3mm,line width=.55pt,minimum height=5.8mm,minimum width=15mm,inner sep=2pt,align=center},
+  examcond/.style={draw,diamond,aspect=2.45,line width=.55pt,inner sep=1.2pt,align=center},
+  every picture/.style={font=\small}
+}
+
+\hypersetup{pdftitle={《软件工程原理与应用 I》课堂原题整理 —— 白盒测试逻辑覆盖}}
+
+\begin{document}
+
+\begin{center}
+  {\fontsize{14}{18}\selectfont\bfseries 《软件工程原理与应用 I》课堂原题整理 —— 白盒测试逻辑覆盖}
+  \par\vspace{3pt}
+  {\fontsize{9}{12}\selectfont 出处：张静宣老师 2026 年 11 月 9 日 14:00 课堂逆向覆盖练习（录像 35:07–47:20）；被测程序同 11 月 5 日随堂练习 \texttt{CHECK}}
+\end{center}
+\vspace{4pt}
+
+\headq{一}{课堂原题与程序流程图}
+给定如下 \texttt{CHECK} 过程，其源码与程序流程图如图所示（记第一个 \texttt{IF} 为判定 $A$，含条件 $a: X<0$、$b: Y>10$，对应语句 $S_1$；第二个 \texttt{IF} 为判定 $B$，含条件 $c: X=0$、$d: Z>5$，对应语句 $S_2$）：
+\par\vspace{6pt}
+
+\noindent
+\begin{minipage}[c]{0.48\textwidth}
+\begin{tikzpicture}
+  \node[draw,line width=.55pt,inner sep=6pt,anchor=north west,text width=0.92\linewidth] (codebox) at (0,0) {
+    \small\ttfamily
+    PROCEDURE CHECK(X, Y: INTEGER;\\
+    \hspace*{4.5em}VAR Z: INTEGER);\\
+    BEGIN\\
+    \hspace*{1.2em}IF (X < 0) OR (Y > 10)\\
+    \hspace*{2.4em}THEN Z := Z + 1;\\
+    \hspace*{1.2em}IF (X = 0) AND (Z > 5)\\
+    \hspace*{2.4em}THEN Z := Z - 1\\
+    END;
+  };
+\end{tikzpicture}
+\par\vspace{5pt}
+{\small 现给定如下 3 组测试输入：}
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt,topsep=3pt,parsep=0pt]
+  \item $T_1: X = 0,\enspace Y = 11,\enspace Z = 5$
+  \item $T_2: X = 1,\enspace Y = 0,\enspace Z = 0$
+  \item $T_3: X = -1,\enspace Y = 11,\enspace Z = 10$
+\end{itemize}
+\par\vspace{4pt}
+\subq{1}{判断 $\{T_1, T_2, T_3\}$ 满足 8 种覆盖准则（语句、判定、条件、判定/条件、条件组合、点、边、路径）中的哪几种；}
+\subq{2}{指出不满足的准则所缺少的条件组合或执行路径，并给出最少需要补充的测试用例。}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.49\textwidth}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[examterm] (start) at (0,0) {开始};
+  \node[examcond] (dA) at (0,-1.35) {\footnotesize $X<0\;\lor\;Y>10$};
+  \node[font=\footnotesize] at ([xshift=14.5mm,yshift=5.8mm]dA.center) {$A$};
+  \node[exambox] (s1) at (-1.95,-2.55) {\footnotesize\texttt{Z := Z + 1}};
+  \node[font=\footnotesize] at ([xshift=-12.5mm]s1.center) {$S_1$};
+  \coordinate (joinA) at (0,-3.35);
+
+  \node[examcond] (dB) at (0,-4.45) {\footnotesize $X=0\;\land\;Z>5$};
+  \node[font=\footnotesize] at ([xshift=14.5mm,yshift=5.8mm]dB.center) {$B$};
+  \node[exambox] (s2) at (-1.95,-5.65) {\footnotesize\texttt{Z := Z - 1}};
+  \node[font=\footnotesize] at ([xshift=-12.5mm]s2.center) {$S_2$};
+  \coordinate (joinB) at (0,-6.45);
+  \node[examterm] (endn) at (0,-7.35) {结束};
+
+  \draw[exampath] (start) -- (dA);
+  \draw[exampath] (dA.west) -| node[pos=0.35,above,font=\footnotesize]{真} (s1.north);
+  \draw[exampath] (s1.south) |- (joinA);
+  \draw[exampath] (dA.east) -| node[pos=0.35,above,font=\footnotesize]{假} (1.95,-2.55) |- (joinA);
+  \draw[exampath] (joinA) -- (dB);
+
+  \draw[exampath] (dB.west) -| node[pos=0.35,above,font=\footnotesize]{真} (s2.north);
+  \draw[exampath] (s2.south) |- (joinB);
+  \draw[exampath] (dB.east) -| node[pos=0.35,above,font=\footnotesize]{假} (1.95,-5.65) |- (joinB);
+  \draw[exampath] (joinB) -- (endn);
+\end{tikzpicture}
+\end{minipage}
+
+\vspace{6pt}
+\headq{二}{8 种逻辑覆盖准则速查（课堂口径）}
+\begin{center}
+\small
+\begin{tabular}{@{}>{\bfseries}p{26mm} p{62mm} p{68mm}@{}}
+\toprule
+覆盖准则 & 核心定义 & 课堂要点与关系 \\
+\midrule
+语句覆盖 & 程序中每条可执行语句至少执行一次 & 最弱的覆盖；1 组使全部分支均执行的数据即可满足 \\
+判定（分支）覆盖 & 每个 \texttt{IF} 判定的整体真、假分支各至少走一次 & 强于语句覆盖；至少需覆盖每个判定的两条出边 \\
+条件覆盖 & 每个判定内的每个简单条件（子条件）至少取真、假各一次 & 满足条件覆盖\textbf{不一定}满足判定覆盖（如真假相互抵消） \\
+判定/条件覆盖 & 同时满足判定覆盖与条件覆盖 & 弥补条件覆盖可能漏掉某个整体分支的缺陷 \\
+条件组合覆盖 & 每个判定内部所有子条件的真假组合（本题各 $2^2=4$ 种）均出现一次 & 最强的逻辑组合覆盖，自动蕴含前 4 种，但随条件数呈指数增长 \\
+点覆盖 & 控制流图中每个节点至少被访问一次 & 课堂上与\textbf{语句覆盖}等价（11 月 9 日 14:00 录像 36:21） \\
+边覆盖 & 控制流图中每条有向边至少经过一次 & 课堂上与\textbf{判定覆盖}等价（11 月 9 日 14:00 录像 36:27） \\
+路径覆盖 & 从入口到出口的每条可执行完整路径至少走一次 & 本题 2 个串联 \texttt{IF} 共 4 条路径；含循环时改用\textbf{基本路径测试} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\begin{center}
+  {\fontsize{13}{17}\selectfont\bfseries 参考答案与解析}
+\end{center}
+\vspace{4pt}
+
+{\bfseries 1. 记号约定与边界易错点}\par\vspace{3pt}
+设两个判定及其子条件分别为：
+\[
+  A:\; \underbrace{(X < 0)}_{a} \lor \underbrace{(Y > 10)}_{b},\qquad
+  B:\; \underbrace{(X = 0)}_{c} \land \underbrace{(Z > 5)}_{d}.
+\]
+{\bfseries 关键注意点（11 月 9 日 14:00 录像 44:26–45:26）：}程序按顺序执行，\texttt{VAR Z} 会在 $S_1$ 中被修改。对于 $T_1=(0,11,5)$，初值 $Z=5$ 在进入判定 $A$ 时因为 $b\,(11>10)$ 为真，会先执行 $S_1$ 使 $Z$ 变为 $6$；因此当程序执行到判定 $B$ 时，$Z=6>5$，子条件 $d$ 实际取值为\textbf{真（T）}而非假（F）。
+
+\vspace{7pt}
+{\bfseries 2. 逐用例真值与执行路径追踪}\par\vspace{4pt}
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l c c c c c c c c l@{}}
+\toprule
+用例 & $a\,(X<0)$ & $b\,(Y>10)$ & 判定 $A$ & $A$ 后 $Z$ & $c\,(X=0)$ & $d\,(Z>5)$ & 判定 $B$ & 语句 & 执行路径 \\
+\midrule
+$T_1(0,11,5)$   & F & T & \textbf{T} & $5\to 6$   & T & T & \textbf{T} & $S_1, S_2$ & $A\text{真} \to B\text{真}$ \\
+$T_2(1,0,0)$    & F & F & \textbf{F} & $0$        & F & F & \textbf{F} & 无         & $A\text{假} \to B\text{假}$ \\
+$T_3(-1,11,10)$ & T & T & \textbf{T} & $10\to 11$ & F & T & \textbf{F} & $S_1$      & $A\text{真} \to B\text{假}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+{\footnotesize 注：表格按课堂真假表口径逐项写出各条件取值（未按短路求值隐藏 $b,d$）；若按 C/C++ 短路求值，$T_3$ 在判定 $A$ 中 $a$ 为真即短路，在判定 $B$ 中 $c$ 为假即短路。}
+
+\vspace{8pt}
+{\bfseries 3. 第（1）问：8 种覆盖准则判断结论}\par\vspace{4pt}
+\begin{center}
+\small
+\begin{tabular}{@{}l c p{104mm}@{}}
+\toprule
+覆盖准则 & 是否满足 & 依据说明 \\
+\midrule
+语句覆盖（点覆盖） & \textbf{满足} & $T_1$ 已同时执行 $S_1$ 与 $S_2$，全部语句（节点）均已覆盖 \\
+判定覆盖（边覆盖） & \textbf{满足} & 判定 $A$ 取过 T（$T_1,T_3$）与 F（$T_2$）；判定 $B$ 取过 T（$T_1$）与 F（$T_2,T_3$） \\
+条件覆盖 & \textbf{满足} & $a$（$T_3$ 真/$T_1$ 假）、$b$（$T_1$ 真/$T_2$ 假）、$c$（$T_1$ 真/$T_2$ 假）、$d$（$T_1$ 真/$T_2$ 假）均取遍真假 \\
+判定/条件覆盖 & \textbf{满足} & 上述判定覆盖与条件覆盖同时成立 \\
+条件组合覆盖 & \textbf{不满足} & 判定 $A$ 与判定 $B$ 各自均只覆盖了 3 种组合，各缺 1 种组合 \\
+路径覆盖 & \textbf{不满足} & 共 4 条路径，3 个用例至多走 3 条，缺少 $A\text{假}\to B\text{真}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{8pt}
+{\bfseries 4. 第（2）问：缺项分析与测试用例补充}\par\vspace{3pt}
+\subq{1}{\textbf{补齐条件组合覆盖：}
+  \begin{itemize}[leftmargin=1.4em,itemsep=2pt,topsep=2pt,parsep=0pt]
+    \item 判定 $A$ 已有 $(a,b)\in\{(\text{F},\text{T}),(\text{F},\text{F}),(\text{T},\text{T})\}$，\textbf{缺少 $(\text{T},\text{F})$}，即要求 $X<0$ 且 $Y\le 10$；
+    \item 判定 $B$ 已有 $(c,d)\in\{(\text{T},\text{T}),(\text{F},\text{F}),(\text{F},\text{T})\}$，\textbf{缺少 $(\text{T},\text{F})$}，即要求 $X=0$ 且到达 $B$ 时 $Z\le 5$。
+  \end{itemize}
+  由于 $X<0$ 与 $X=0$ 互斥，无法用单个用例同时满足这两项，故\textbf{最少需补充 2 个用例}：
+  \[
+    T_4:\;(X,Y,Z) = (-1,\; 0,\; 0)\quad[\text{补 }A\text{ 的 }(\text{T},\text{F})],\qquad
+    T_5:\;(X,Y,Z) = (0,\; 0,\; 0)\quad[\text{补 }B\text{ 的 }(\text{T},\text{F})].
+  \]
+}
+\subq{2}{\textbf{补齐路径覆盖：}
+  两处串联 \texttt{IF} 共有 4 条可执行路径。目前 $\{T_1,T_2,T_3\}$ 已覆盖 $A\text{真}\to B\text{真}$、$A\text{假}\to B\text{假}$、$A\text{真}\to B\text{假}$，\textbf{缺少路径 $A\text{假}\to B\text{真}$}（即 $X\ge 0$ 且 $Y\le 10$ 使 $A$ 假，$X=0$ 且 $Z>5$ 使 $B$ 真）。故\textbf{最少需补充 1 个用例}：
+  \[
+    T_6:\;(X,Y,Z) = (0,\; 0,\; 6)\quad[\text{走路径 }A\text{假}\to B\text{真},\;\text{执行 }S_2\text{ 后 }Z\text{ 变为 }5].
+  \]
+  {\footnotesize 注：若想用最少增补同时满足全部 8 种覆盖，只需在 $\{T_1,T_2,T_3\}$ 基础上加入 $T_4(-1,0,0)$、$T_5(0,0,0)$ 和 $T_6(0,0,6)$，共 6 个用例即可完全覆盖。}
+}
+
+\end{document}

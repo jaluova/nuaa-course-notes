@@ -1,0 +1,207 @@
+% 使用 XeLaTeX 编译。图形均由 TikZ 绘制，无需外部素材。
+\documentclass[UTF8,10.5pt,fontset=none]{ctexart}
+\usepackage[a4paper,left=18mm,right=18mm,top=16.5mm,bottom=15.5mm,headheight=14pt,headsep=4.5mm,footskip=9mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\usepackage{amsmath,unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage{array,booktabs,enumitem,fancyhdr,lastpage,needspace,tikz,xcolor}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\newcommand{\examfoot}{\fontsize{9}{12}\selectfont 第 \thepage{} 页\enspace / \enspace 共 \pageref*{LastPage} 页}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{9}{12}\selectfont 南京航空航天大学\enspace·\enspace《软件工程原理与应用 I》期末全真模拟试卷（二）}
+\fancyhead[R]{\fontsize{9}{12}\selectfont 题目卷（变式拓展版）}
+\fancyfoot[C]{\examfoot}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.11}
+\raggedbottom
+
+\newcommand{\headq}[3]{\par\Needspace{4\baselineskip}\addvspace{8.5pt}
+  {\bfseries #1、#2}\hfill{\small（#3 分）}\par\nobreak\vspace{3pt}}
+\newcommand{\subq}[2]{\par\vspace{2.2pt}\hangindent=2.2em\hangafter=1
+  \makebox[2.2em][l]{（#1）}#2\par}
+\newcommand{\parttitle}[1]{\par\Needspace{5\baselineskip}\addvspace{10pt}
+  \noindent\colorbox{black!7}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\bfseries #1}}\par\nobreak\vspace{2pt}}
+
+\hypersetup{pdftitle={南京航空航天大学《软件工程原理与应用 I》期末全真模拟试卷（二）—— 题目卷}}
+
+\begin{document}
+\thispagestyle{plain}
+
+\begin{center}
+  {\fontsize{14.5}{19}\selectfont\bfseries 南京航空航天大学《软件工程原理与应用 I》期末全真模拟试卷（二）}\\[4pt]
+  {\small 考试形式：半开卷（限带 1 张 A4 纸，正反面可写） \quad 满分：100 分 \quad 建议时长：120 分钟}\\[6pt]
+  {\small 姓名：\underline{\hspace{28mm}} \qquad 学号：\underline{\hspace{30mm}} \qquad 班级：\underline{\hspace{24mm}}}\\[7pt]
+  \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|}
+    \hline
+    题号 & 一 & 二 & 三 & 四 & 五 & 六 & 七 & 八 & 九 & 十 & 总分 \\
+    \hline
+    分值 & 8 & 8 & 8 & 8 & 8 & 15 & 10 & 11 & 10 & 14 & 100 \\
+    \hline
+    得分 & \phantom{00} & \phantom{00} & \phantom{00} & \phantom{00} & \phantom{00} & \phantom{00} & \phantom{00} & \phantom{00} & \phantom{00} & \phantom{00} & \phantom{000} \\
+    \hline
+  \end{tabular}
+\end{center}
+\vspace{2pt}
+
+\parttitle{第一部分\quad 简答题（共 5 题，每题 8 分，共 40 分）}
+
+\headq{一}{软件工程基本概念、模块化与耦合内聚}{8}
+\subq{1}{简述软件工程定义中「\textbf{系统化、规范化、可量化}」三个关键词的含义，并说明软件工程三要素（\textbf{过程、方法、工具}）之间的关系。（4 分）}
+\subq{2}{指出以下 3 个设计或代码场景分别属于哪种\textbf{耦合}或\textbf{内聚}类型，并各给出 1 条具体改进建议：（4 分）\par
+  \begin{enumerate}[label=\arabic*.,leftmargin=1.8em,itemsep=1pt,topsep=1.5pt]
+    \item 订单模块、库存模块和退货模块均直接读写同一个全局数组 \texttt{g\_stock[]}；
+    \item 计费函数 \texttt{calcFee(Order o, int isVIP)} 通过传入开关参数 \texttt{isVIP} 控制函数内部的分支逻辑；
+    \item 工具模块 \texttt{CommonUtils} 将「校验手机号、计算商品折扣、生成 PDF 报表」三个毫不相关的功能写在一起。
+  \end{enumerate}}
+
+\headq{二}{面向老年人的用户界面（UI）评审与建模}{8}
+下图为某医院「自助挂号终端」触摸屏界面的草图（主要服务群体包含大量老年患者）。界面字体偏小且灰底浅灰字对比度低，挂号需连续跳转 5 层菜单，操作超时后弹窗显示「\texttt{ERR\_TIMEOUT\_504}」，底部「确认缴费」与「取消全部挂号」紧贴且均无二次确认。
+\begin{center}
+\vspace{-2pt}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize,
+  btn/.style={draw,rectangle,line width=0.45pt,minimum height=5.2mm,inner xsep=4pt,fill=black!4}
+]
+  \draw[line width=0.7pt] (0,0) rectangle (12.0,4.25);
+  \fill[black!8] (0,3.72) rectangle (12.0,4.25);
+  \draw[line width=0.5pt] (0,3.72) -- (12.0,3.72);
+  \node[anchor=west,font=\tiny\color{black!55}] at (0.25,3.98) {医院自助终端 v2.1 > 门诊服务 > 预约挂号 > 科室二级分类 > 专家排班（无语音/无帮助）};
+
+  % 密集小字按钮区
+  \foreach \x/\lbl in {1.15/心内普通, 3.05/心内专家, 4.95/呼吸普通, 6.85/呼吸专家, 8.75/消化普通, 10.65/消化专家} {
+    \node[btn,minimum width=16mm,font=\tiny\color{black!60}] at (\x, 3.05) {\lbl};
+  }
+  \foreach \x/\lbl in {1.15/神经普通, 3.05/神经专家, 4.95/骨科普通, 6.85/骨科专家, 8.75/眼科普通, 10.65/耳鼻喉} {
+    \node[btn,minimum width=16mm,font=\tiny\color{black!60}] at (\x, 2.38) {\lbl};
+  }
+
+  % 英文报错弹窗
+  \draw[fill=white,line width=0.6pt] (3.35,1.02) rectangle (8.65,1.98);
+  \node[font=\scriptsize\bfseries] at (6.0,1.68) {System Alert};
+  \node[font=\tiny\ttfamily] at (6.0,1.30) {ERR\_TIMEOUT\_504: Session invalid.};
+
+  % 底部紧挨按钮
+  \node[btn,minimum width=24mm] at (4.55,0.45) {确认缴费};
+  \node[btn,minimum width=24mm] at (7.35,0.45) {取消全部挂号};
+\end{tikzpicture}
+\vspace{-2pt}
+\end{center}
+\subq{1}{对照 UI 设计三原则（可使用性、灵活性、可靠性）及面向老年人的设计要点，指出至少 \textbf{4 处主要缺陷}并写出具体改进方案（按「问题位置 $\to$ 用户影响 $\to$ 改进方案 $\to$ 对应原则」作答）。（6 分）}
+\subq{2}{若采用 UML 对该自助终端界面进行建模，其中的\textbf{窗口、静态/动态/输入元素、按钮命令}以及\textbf{窗口间跳转}分别应映射为哪些 UML 概念或图？（2 分）}
+
+\headq{三}{软件再工程与维护工作量分析}{8}
+\subq{1}{某航空科研院所早年引进了一套国外飞行仿真软件，现因缺少部分原厂设计文档且原有功能不再适应最新国产型号研发需求，委托开发团队基于该进口软件呈现的功能与代码重新开发一套自主可控的新版仿真平台。请问此次开发属于软件维护中的什么工程？需要经历哪 \textbf{3 个主要阶段}？请写出各阶段的核心工作与文档产出。（5 分）}
+\subq{2}{结合软件维护工作量估算模型 $M = P + K e^{c-d}$（请先说明公式中 $P, K, c, d$ 的含义），分析为何「原核心开发者离职且项目文档严重缺失」会导致后期维护成本急剧上升。（3 分）}
+
+\headq{四}{功能点（FP）度量计算与跨语言对比}{8}
+\subq{1}{某校园服务模块在需求分析阶段识别出如下 5 类信息域参数：外部输入（EI）5 个（一般）、外部输出（EO）3 个（一般）、外部查询（EQ）5 个（简单）、内部逻辑文件（ILF）2 个（一般）、外部接口文件（EIF）2 个（简单）；14 项技术复杂度因子评分之和 $\sum_{i=1}^{14} F_i = 45$。若该项目实际投入工作量 $E = 4$ 人月，总开发成本 $S = 88000$ 元。请计算未调整功能点总数 $CT$、调整后功能点数 $FP$、功能点生产率 $P_f$（FP/人月）及每功能点平均成本 $C_f$（元/FP）。（\textbf{注：试卷不提供公式与权重表}）（6 分）}
+\subq{2}{若实现完全相同的业务功能（功能点数 $FP$ 相同），分别采用 C 语言和 Java 语言开发，通常哪一种语言的源程序代码行数（LOC）更多？请从语言抽象度与 \texttt{LOC/FP} 的含义说明原因。（2 分）}
+
+\headq{五}{PERT 关键路径、风险管理与 CMM}{8}
+\subq{1}{某软件项目的活动清单、工期（单位：周）及紧前活动如下表所示：
+\begin{center}
+\vspace{-3pt}
+\small\setlength{\tabcolsep}{10pt}
+\begin{tabular}{@{} c c c c c c c @{}}
+\toprule
+活动代号 & A & B & C & D & E & F \\
+\midrule
+紧前活动 & 无 & A & A & B & C & D, E \\
+工期（周） & 2 & 4 & 3 & 3 & 5 & 2 \\
+\bottomrule
+\end{tabular}
+\vspace{-3pt}
+\end{center}
+请计算该项目的\textbf{最短总工期}并写出\textbf{关键路径}；若团队增派人手将活动 \textbf{E 的工期压缩 2 周}（由 5 周减为 3 周），请问压缩后的最短总工期是多少？关键路径是否发生变化？（4 分）}
+\subq{2}{某大创项目团队开发新技术系统时，识别出「核心程序员中途离队」和「用户需求中途大幅变更」两项高危风险，请为这两项风险各写出 1 条\textbf{事前预防}与 1 条\textbf{事后补救}措施。（2 分）}
+\subq{3}{该团队建立了规范的配置管理（SCM）和软件项目计划，但尚未建立「需求管理」与「软件质量保证（SQA）」过程。请问该团队能否评定为 \textbf{CMM L2（可重复级）}？请用 CMM 的评定规则说明理由。（2 分）}
+
+\parttitle{第二部分\quad 设计大题（共 5 题，共 60 分）}
+
+\headq{六}{分层数据流图（DFD）设计}{15}
+阅读下列关于「\textbf{社区医院在线挂号与问诊系统}」的功能描述，按要求完成结构化分析建模：
+\begin{quote}\vspace{-2pt}
+  系统涉及\textbf{患者}、\textbf{接诊医生}和\textbf{院务管理员}三类外部实体。
+  \begin{enumerate}[label=\arabic*.,leftmargin=1.6em,itemsep=1pt,topsep=1pt]
+    \item \textbf{排班与号源管理}：院务管理员录入或调整医生出诊排班与各时段号源信息，系统写入号源排班库并向接诊医生推送排班通知。
+    \item \textbf{患者在线挂号}：患者提交科室与日期查询可用号源，系统从号源排班库返回余号列表；患者选定号源并提交挂号及缴费信息，系统校验余号、扣减号源并将挂号单写入挂号记录库，同时向患者返回挂号凭证；在就诊前患者也可提交退号申请，系统校验后释放号源并更新挂号记录状态。
+    \item \textbf{接诊与处方管理}：接诊医生读取当日挂号记录叫号接诊，录入诊断意见与电子处方写入电子病历处方库，系统向患者推送处方与缴费取药指引，并向院务管理员输出每日接诊汇总报表。
+  \end{enumerate}
+\vspace{-2pt}\end{quote}
+\subq{1}{绘制该系统的\textbf{顶层数据流图}。（3 分）}
+\subq{2}{绘制该系统的 \textbf{1 级数据流图}（包含上述 3 个核心加工及合理的数据存储）。（5 分）}
+\subq{3}{将 1 级图中的「\textbf{2 患者在线挂号}」细化为 \textbf{2 级数据流图}（分解为「2.1 号源查询」「2.2 挂号缴费」「2.3 退号处理」3 个子加工，注意上下层平衡）。（3 分）}
+\subq{4}{写出至少 \textbf{3 项数据字典条目}（须包含前 4 项及规范数据组成），并为底层加工「\textbf{2.2 挂号缴费}」写出 1 份规范的\textbf{加工说明（小说明）}。（4 分）}
+
+\headq{七}{UML 用例图设计}{10}
+阅读下列关于「\textbf{高校社团活动与经费审批系统}」的业务描述，绘制该系统的 \textbf{UML 用例图}（注意系统边界、参与者泛化、唯一「登录」用例及 \texttt{<<include>>} / \texttt{<<extend>>} 箭头方向）：
+\begin{quote}\vspace{-2pt}
+  \begin{enumerate}[label=\arabic*.,leftmargin=1.6em,itemsep=1pt,topsep=1pt]
+    \item \textbf{普通成员}登录后可以浏览社团活动、报名参加活动、提交活动签到；若忘记密码，可在登录时触发「找回密码」。
+    \item \textbf{社团负责人}也是普通成员（具备普通成员全部功能），此外登录后可以发布社团活动、管理活动报名名单、提交经费报销申请；若单笔报销金额超限，在提交经费报销申请时需扩展执行「上传补充发票」。
+    \item \textbf{指导老师}登录后可以初审社团活动方案、初审经费报销申请。
+    \item \textbf{校团委管理员}登录后可以终审经费报销申请、发布校级通告。
+  \end{enumerate}
+\vspace{-2pt}\end{quote}
+
+\headq{八}{UML 类图设计}{11}
+阅读下列关于「\textbf{在线外卖点餐系统}」的领域描述，绘制该系统的 \textbf{UML 类图}（一律使用\textbf{三格类框}，已给属性和操作用 \texttt{+}/\texttt{-}/\texttt{\#} 标明可见性，未给细节格留空，标清关联名与两端多重性）：
+\begin{quote}\vspace{-2pt}
+  \begin{enumerate}[label=\arabic*.,leftmargin=1.6em,itemsep=1pt,topsep=1pt]
+    \item 系统用户（\texttt{User}，私有属性：\texttt{userId}、\texttt{phone}；公有操作：\texttt{login()}）分为顾客（\texttt{Customer}，私有属性：\texttt{address}）、骑手（\texttt{Rider}，私有属性：\texttt{vehicleNo}）和商家（\texttt{Merchant}，私有属性：\texttt{shopName}）。
+    \item 每个配送站点（\texttt{DeliveryStation}）管辖 0 名或多名骑手（骑手可独立存在并转站），每名骑手隶属于 1 个配送站点。
+    \item 每名顾客可下 0 个或多个订单（\texttt{Order}，私有属性：\texttt{orderId}、\texttt{totalPrice}、\texttt{status}；公有操作：\texttt{pay()}），每个订单仅属于 1 名顾客；每名骑手可配送 0 个或多个订单，每个订单最多由 1 名骑手配送（未接单时为 0）。
+    \item 每个订单由 1 条或多条订单明细（\texttt{OrderItem}，私有属性：\texttt{quantity}、\texttt{subtotal}）组成，订单销毁时其下属订单明细随之销毁；每条订单明细对应 1 种菜品（\texttt{Dish}，私有属性：\texttt{dishName}、\texttt{price}），同一种菜品可出现在 0 条或多条订单明细中。
+  \end{enumerate}
+\vspace{-2pt}\end{quote}
+
+\headq{九}{PDL（过程设计语言）详细设计}{10}
+某仓库盘点终端需要设计一个命令行指令处理模块 \texttt{ProcessCmd(stock)}，接收当前初始库存量 \texttt{stock}（非负整数），功能要求如下：
+\begin{enumerate}[label=\arabic*.,leftmargin=2em,itemsep=1.5pt,topsep=2pt]
+  \item 循环读取用户输入的单字符操作指令 \texttt{cmd}，当输入 \texttt{'E'} 时退出循环并输出最终库存 \texttt{stock}；
+  \item 在循环体内采用多分支结构（\texttt{CASE OF}）分情况处理指令：
+    \begin{itemize}[leftmargin=1.5em,itemsep=1pt,topsep=1pt]
+      \item \texttt{'I'}（入库）：读入数量 \texttt{qty}，若 \texttt{qty > 0} 则累加到 \texttt{stock}，否则输出「数量非法」；
+      \item \texttt{'O'}（出库）：读入数量 \texttt{qty}，若 \texttt{qty > 0} 且 \texttt{qty <= stock} 则从 \texttt{stock} 中扣减，否则输出「库存不足或数量非法」；
+      \item \texttt{'Q'}（查询）：输出当前库存 \texttt{stock}；
+      \item 其他非法指令：输出「无效指令」。
+    \end{itemize}
+\end{enumerate}
+请使用规范的 \textbf{PDL（过程设计语言）}（含 \texttt{LOOP / EXIT WHEN / ENDLOOP} 与 \texttt{CASE OF / WHEN..SELECT / DEFAULT / ENDCASE}）写出该模块的详细设计算法（规模约 20--30 行）。
+
+\headq{十}{基本路径测试法}{14}
+下面 C 语言函数用于对长度为 \texttt{n} 的整型数组 \texttt{a} 按规则累计得分：
+\begin{center}
+\vspace{-2pt}
+\noindent\fbox{\parbox{0.82\linewidth}{\small\ttfamily
+int sumValid(int a[], int n) \{\\
+\hspace*{1.5em}int sum = 0, i = 0;\\
+\hspace*{1.5em}while (i < n) \{\\
+\hspace*{3em}if (a[i] > 0 \&\& a[i] \% 2 == 0) \{\\
+\hspace*{4.5em}sum += a[i];\\
+\hspace*{3em}\} else \{\\
+\hspace*{4.5em}sum -= 1;\\
+\hspace*{3em}\}\\
+\hspace*{3em}i++;\\
+\hspace*{1.5em}\}\\
+\hspace*{1.5em}return sum;\\
+\}
+}}
+\vspace{-2pt}
+\end{center}
+请严格按照\textbf{基本路径测试法的 5 个步骤}完成测试用例设计（特别注意循环前初始化语句与 \texttt{while} 判定节点的关系，以及复合条件的拆分）：
+\subq{1}{画出该程序段的\textbf{程序流程图}并编号；（3 分）}
+\subq{2}{将程序流程图转换为\textbf{控制流图（CFG）}；（3 分）}
+\subq{3}{用至少两种方法计算控制流图的\textbf{圈复杂度 $V(G)$}；（2 分）}
+\subq{4}{列出 $V(G)$ 条由入口到出口的\textbf{基本独立路径}；（3 分）}
+\subq{5}{为每条基本路径设计 1 组可执行的\textbf{测试用例}（写明输入数组 \texttt{a}、长度 \texttt{n} 及预期返回值）。（3 分）}
+
+\end{document}

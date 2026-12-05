@@ -1,0 +1,115 @@
+% 使用 XeLaTeX 编译。
+\documentclass[UTF8,10pt,fontset=none]{ctexart}
+\usepackage[a4paper,left=19mm,right=19mm,top=15mm,bottom=14mm,headheight=14pt,headsep=4mm,footskip=8.5mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\usepackage{amsmath,unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage{fancyhdr,lastpage}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows.meta}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\newcommand{\examfoot}{\fontsize{9}{12}\selectfont 第 \thepage{} 页\enspace / \enspace 共 \pageref*{LastPage} 页}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{9}{12}\selectfont 南京航空航天大学\enspace·\enspace 《软件工程原理与应用 I》模拟练习}
+\fancyhead[R]{\fontsize{9}{12}\selectfont 第 2 块：UML 用例图（参考答案）}
+\fancyfoot[C]{\examfoot}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.15}
+\raggedbottom
+
+\hypersetup{pdftitle={《校内兼职信息管理系统》UML 用例图（参考答案）}}
+
+% 简洁黑白 UML 执行者（火柴人），名称在正下方
+\newcommand{\umlactor}[4]{% #1=node name, #2=x, #3=y, #4=label
+  \node[minimum width=1.15cm,minimum height=1.75cm] (#1) at (#2,#3) {};
+  \draw[line width=0.7pt] (#2,#3+0.42) circle (0.19);
+  \draw[line width=0.7pt] (#2,#3+0.23) -- (#2,#3-0.25);
+  \draw[line width=0.7pt] (#2-0.30,#3+0.07) -- (#2+0.30,#3+0.07);
+  \draw[line width=0.7pt] (#2,#3-0.25) -- (#2-0.25,#3-0.63);
+  \draw[line width=0.7pt] (#2,#3-0.25) -- (#2+0.25,#3-0.63);
+  \node[font=\small,anchor=north] at (#2,#3-0.67) {#4};
+}
+
+\begin{document}
+
+\begin{center}
+  {\fontsize{13.5}{17.5}\selectfont\bfseries 《校内兼职信息管理系统》UML 用例图（参考答案）}
+\end{center}
+\vspace{6pt}
+
+\begin{center}
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  uc/.style={ellipse, draw, line width=0.65pt, minimum width=3.1cm, minimum height=0.88cm, align=center, font=\small},
+  assoc/.style={-{Straight Barb[length=5.5pt,width=4.5pt]}, line width=0.65pt},
+  incl/.style={dashed, -{Straight Barb[length=5.5pt,width=4.5pt]}, line width=0.65pt},
+  gen/.style={-{Triangle[open, length=7pt, width=6pt]}, line width=0.65pt},
+  lbl/.style={font=\scriptsize, fill=white, inner sep=1.2pt}
+]
+  % 系统边界矩形框
+  \draw[line width=0.8pt] (3.0,-1.4) rectangle (15.0,11.5);
+  \node[font=\bfseries\normalsize,anchor=north] at (9.0,11.3) {校内兼职信息管理系统};
+
+  % 外部执行者（左侧同一竖列）
+  \umlactor{admin}{1.45}{10.2}{系统管理员}
+  \umlactor{user}{1.45}{6.8}{普通用户}
+  \umlactor{publisher}{1.45}{3.0}{发布者}
+  \umlactor{applicant}{1.45}{-0.7}{申请者}
+
+  % 执行者泛化（子类 -> 父类 普通用户）
+  \draw[line width=0.65pt] (applicant.west) -- (0.15,-0.7) -- (0.15,3.0);
+  \draw[gen] (publisher.west) -- (0.15,3.0) -- (0.15,6.8) -- (user.west);
+
+  % 系统内部左列业务用例
+  \node[uc] (uc_audit)   at (6.0,10.2) {审核兼职信息};
+  \node[uc] (uc_reg)     at (6.0,8.6)  {注册账号};
+  \node[uc] (uc_upd)     at (6.0,7.2)  {更新用户信息};
+  \node[uc] (uc_view)    at (6.0,5.8)  {查看/查找兼职信息};
+  \node[uc] (uc_pub)     at (6.0,4.3)  {发布兼职信息};
+  \node[uc] (uc_edit)    at (6.0,3.0)  {修改兼职信息};
+  \node[uc] (uc_del)     at (6.0,1.8)  {删除兼职信息};
+  \node[uc] (uc_confirm) at (6.0,0.6)  {确认职位申请};
+  \node[uc] (uc_apply)   at (6.0,-0.7) {申请职位};
+
+  % 右列公共与扩展用例
+  \node[uc] (uc_login)   at (12.6,5.0)  {登录系统};
+  \node[uc] (uc_cancel)  at (12.6,-0.7) {撤销申请};
+
+  % 实线关联（执行者 -> 用例）
+  \draw[assoc] (admin.east)     -- (uc_audit.west);
+  \draw[assoc] (user.east)      -- (uc_reg.west);
+  \draw[assoc] (user.east)      -- (uc_upd.west);
+  \draw[assoc] (user.east)      -- (uc_view.west);
+  \draw[assoc] (publisher.east) -- (uc_pub.west);
+  \draw[assoc] (publisher.east) -- (uc_edit.west);
+  \draw[assoc] (publisher.east) -- (uc_del.west);
+  \draw[assoc] (publisher.east) -- (uc_confirm.west);
+  \draw[assoc] (applicant.east) -- (uc_apply.west);
+
+  % 虚线包含关系（<<include>> -> 登录系统）
+  \draw[incl] (uc_audit.east)   -- node[lbl,pos=0.42] {<<include>>} (uc_login.128);
+  \draw[incl] (uc_upd.east)     -- node[lbl,pos=0.56] {<<include>>} (uc_login.152);
+  \draw[incl] (uc_view.east)    -- node[lbl,pos=0.40] {<<include>>} (uc_login.170);
+  \draw[incl] (uc_pub.east)     -- node[lbl,pos=0.58] {<<include>>} (uc_login.186);
+  \draw[incl] (uc_edit.east)    -- node[lbl,pos=0.38] {<<include>>} (uc_login.202);
+  \draw[incl] (uc_del.east)     -- node[lbl,pos=0.56] {<<include>>} (uc_login.216);
+  \draw[incl] (uc_confirm.east) -- node[lbl,pos=0.24] {<<include>>} (uc_login.232);
+  \draw[incl] (uc_apply.12)     -- node[lbl,pos=0.58] {<<include>>} (uc_login.250);
+
+  % 虚线扩展关系（扩展用例 --<<extend>>--> 基本用例）
+  \draw[incl] (uc_cancel.west)  -- node[lbl,pos=0.50] {<<extend>>} (uc_apply.east);
+\end{tikzpicture}
+\end{center}
+
+\vspace{5pt}
+{\small\textbf{注}：「撤销申请」直连「申请者」也同样给分；执行者到用例的实线关联有无箭头均可。}
+
+\end{document}

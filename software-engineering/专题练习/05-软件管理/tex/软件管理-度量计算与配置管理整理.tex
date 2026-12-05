@@ -1,0 +1,160 @@
+% 使用 XeLaTeX 编译。图形均由 TikZ 绘制，无需外部素材。
+\documentclass[UTF8,11pt,fontset=none]{ctexart}
+\usepackage[a4paper,left=20mm,right=20mm,top=20mm,bottom=18mm,headheight=14pt,headsep=5mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\usepackage{amsmath,unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage{array,booktabs,enumitem,fancyhdr,lastpage,needspace,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\newcommand{\examfoot}{\fontsize{9}{12}\selectfont 第 \thepage{} 页\enspace / \enspace 共 \pageref*{LastPage} 页}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{9}{12}\selectfont 南京航空航天大学\enspace·\enspace 《软件工程原理与应用 I》专题整理}
+\fancyhead[R]{\fontsize{9}{12}\selectfont 软件度量与配置管理}
+\fancyfoot[C]{\examfoot}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.15}
+\raggedbottom
+
+\newcommand{\headq}[2]{\par\Needspace{4\baselineskip}\addvspace{8pt}
+  {\bfseries #1、#2}\par\nobreak\vspace{4pt}}
+\newcommand{\subq}[2]{\par\vspace{2.5pt}\hangindent=2.2em\hangafter=1
+  \makebox[2.2em][l]{（#1）}#2\par}
+
+\tikzset{
+  examwire/.style={draw, line width=.55pt},
+  exampath/.style={examwire,-{Latex[length=1.75mm,width=1.2mm]}},
+  exambox/.style={draw,line width=.55pt,minimum height=7.2mm,minimum width=26mm,inner sep=3pt,align=center},
+  every picture/.style={font=\small}
+}
+
+\hypersetup{pdftitle={《软件工程原理与应用 I》专题整理 —— 软件度量与配置管理}}
+
+\begin{document}
+
+\begin{center}
+  {\fontsize{14}{18}\selectfont\bfseries 《软件工程原理与应用 I》专题整理 —— 软件度量与配置管理}
+  \par\vspace{3pt}
+  {\fontsize{9}{12}\selectfont 出处：11 月 16 日（度量）、11 月 19 日（配置管理与 CMM，课后答疑 52:24 重点提示）；教材第 15–16 章}
+\end{center}
+\vspace{2pt}
+
+\headq{一}{4 组核心度量公式速查（试卷不给公式，需印上 A4 纸）}
+\begin{center}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{} >{\bfseries\raggedright\arraybackslash}p{27mm} >{\raggedright\arraybackslash}p{66mm} >{\raggedright\arraybackslash}p{62mm} @{}}
+\toprule
+度量类别 & 核心公式 & 变量含义与易错点 \\
+\midrule
+代码行规模（LOC） &
+$P = \dfrac{L}{E},\enspace C = \dfrac{S}{L}$\newline
+$D = \dfrac{P_d}{L_{\text{KLOC}}},\enspace EQR = \dfrac{N_e}{L_{\text{KLOC}}}$ &
+$L$ 为代码行（或千行 $L_{\text{KLOC}}$），$E$ 为人月工作量，$S$ 为总成本，$P_d$ 为文档页数，$N_e$ 为缺陷数；\textbf{区分 LOC 与 KLOC} \\
+\addlinespace[4pt]
+功能点规模（FP） &
+$FP = UFC \times \left(0.65 + 0.01 \displaystyle\sum_{i=1}^{14} F_i\right)$ &
+$UFC$（课堂亦记 $CT$）为 5 类信息（外部输入/输出/查询、内/外文件）加权和；$F_i \in [0,5]$ 为 14 个调整因子 \\
+\addlinespace[4pt]
+复杂性度量 &
+$V(G) = E - N + 2 = P + 1$\newline
+$N = N_1 + N_2,\enspace V = N \log_2(n_1 + n_2)$ &
+$V(G)$ 为圈复杂度（建议 $<10$）；Halstead 中 $n_1,n_2$ 为不同操作符/操作数个数，$N_1,N_2$ 为总次数 \\
+\addlinespace[4pt]
+可靠性与有效性 &
+$\lambda = \dfrac{N_f}{T},\enspace MTBF = \dfrac{1}{\lambda} = \dfrac{T}{N_f}$\newline
+$A = \dfrac{MTBF}{MTBF + MTTR}$ &
+$N_f$ 为故障次数，$T$ 为运行时间，$MTBF$ 为平均故障间隔，$MTTR$ 为平均修复时间，$A$ 为稳态可用性 \\
+\bottomrule
+\end{tabular}
+\end{center}
+{\footnotesize 注：McCall 三层质量模型按「指标 $\to$ 评价准则 $\to$ 质量要素」逐层加权求和计算得分（11 月 16 日 14:55 录像 05:45）。}
+
+\headq{二}{3 道真题同款代入算例}
+
+\subq{1}{\textbf{代码行计算（11 月 16 日 14:00 课堂原例 / 教材第 387 页例 15.2 项目 \texttt{aaa-01}）：}
+已知某项目工作量 $E = 24\text{ PM}$，总成本 $S = 168{,}000\text{ 美元}$，代码行 $L_{\text{KLOC}} = 12.1\text{ KLOC}$（即 $L = 12{,}100\text{ LOC}$），文档页数 $P_d = 365\text{ 页}$，缺陷数 $N_e = 29\text{ 个}$。代入计算：
+{\small\begin{align*}
+  \text{生产率}\; P &= \frac{12{,}100}{24} \approx 504\text{ LOC/PM}, &
+  \text{行均成本}\; C &= \frac{168{,}000}{12{,}100} \approx 13.88\text{ 美元/LOC}, \\
+  \text{千行文档数}\; D &= \frac{365}{12.1} \approx 30.17\text{ 页/KLOC}, &
+  \text{千行出错率}\; EQR &= \frac{29}{12.1} \approx 2.40\text{ 个/KLOC}.
+\end{align*}}}
+
+\subq{2}{\textbf{功能点（FP）代入计算：}
+若已按加权因子表统计得未调整功能点数 $UFC = 55$，且 14 个技术复杂度调节因素的总评分为 $\sum_{i=1}^{14} F_i = 35$，则：
+\[
+  TCF = 0.65 + 0.01 \times 35 = 1.00,\qquad
+  FP = UFC \times TCF = 55 \times 1.00 = 55.
+\]}
+
+\subq{3}{\textbf{Halstead 程序量与稳态有效性代入计算：}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,topsep=2pt,parsep=0pt]
+  \item \textbf{Halstead：}若某模块含不同操作符 $n_1=8$、不同操作数 $n_2=8$，总出现次数 $N_1=20, N_2=12$，则程序长度 $N = 20 + 12 = 32$，程序量 $V = 32 \log_2(8+8) = 32 \times 4 = 128$（估算长度 $\hat{N} = 8\log_2 8 + 8\log_2 8 = 48$）。
+  \item \textbf{可靠性与有效性：}若系统累计正常运行 $T = 1000\text{ h}$，期间发生故障 $N_f = 5\text{ 次}$，每次平均修复时间 $MTTR = 2\text{ h}$，则：
+  \[
+    \lambda = \frac{5}{1000} = 0.005\text{ 次/h},\qquad
+    MTBF = \frac{1000}{5} = 200\text{ h},\qquad
+    A = \frac{200}{200 + 2} \approx 99.01\%.
+  \]
+\end{itemize}}
+
+\newpage
+\headq{三}{软件配置管理（SCM）核心概念与高频场景}
+{\small\textbf{一句话定位：}软件配置管理管理的是软件全生命周期中的\textbf{变更}（标识变更、控制变更、确保正确实现与报告变更），而不是软件运行参数的调优（11 月 19 日 10:15 录像 32:53–35:20）。}\par\vspace{6pt}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % Row 1: 配置项 3 状态与版本号
+  \node[font=\footnotesize\bfseries,anchor=west] at (-1.55,0) {状态与版本号};
+  \node[exambox, minimum width=25mm] (draft) at (2.0,0) {\footnotesize 草稿态\\\scriptsize 版本 \texttt{0.y}};
+  \node[exambox, minimum width=25mm] (rel)   at (7.0,0) {\footnotesize 正式发布态\\\scriptsize 版本 \texttt{x.y}};
+  \node[exambox, minimum width=25mm] (mod)   at (12.0,0) {\footnotesize 正在修改态\\\scriptsize 版本 \texttt{x.y.z}};
+  \draw[exampath] (draft) -- node[above,font=\scriptsize]{评审通过} (rel);
+  \draw[exampath] ([yshift=1.4mm]rel.east) -- node[above,font=\scriptsize]{发起变更} ([yshift=1.4mm]mod.west);
+  \draw[exampath] ([yshift=-1.4mm]mod.west) -- node[below,font=\scriptsize]{复审入库} ([yshift=-1.4mm]rel.east);
+
+  % Row 2: 检出/检入变更控制流
+  \node[font=\footnotesize\bfseries,anchor=west] at (-1.55,-1.65) {检出与检入};
+  \node[exambox, minimum width=25mm] (base)  at (2.0,-1.65) {\footnotesize 受控库（基线）\\\scriptsize 冻结稳定版本};
+  \node[exambox, minimum width=25mm] (dev)   at (7.0,-1.65) {\footnotesize 开发库（私有）\\\scriptsize 修改与自测};
+  \node[exambox, minimum width=25mm] (newb)  at (12.0,-1.65) {\footnotesize 受控库（新版）\\\scriptsize 变更审计留痕};
+  \draw[exampath] (base) -- node[above,font=\scriptsize]{检出 Check-out} node[below,font=\scriptsize]{（锁定配置项）} (dev);
+  \draw[exampath] (dev)  -- node[above,font=\scriptsize]{检入 Check-in} node[below,font=\scriptsize]{（复审后解锁）} (newb);
+\end{tikzpicture}
+\end{center}
+\vspace{3pt}
+
+{\bfseries 两大考场高频案例与标准答法（11 月 19 日 10:15 录像 36:35–38:30 与课后答疑 52:37）：}
+\begin{itemize}[leftmargin=1.5em,itemsep=3pt,topsep=3pt,parsep=0pt]
+  \item \textbf{场景 A（改错代码找不回正确旧版本）：}建立\textbf{版本控制与基线管理}机制。每次阶段评审通过后将配置项冻结为基线；后续修改出错时，直接通过版本标识\textbf{回退（回滚）}到最近一次受控基线版本，再重新开展变更。
+  \item \textbf{场景 B（开发人员 A、B 同时改同一模块导致代码覆盖丢失）：}采用\textbf{检出（Check-out）锁定 + 检入（Check-in）审核}控制并发——A 检出配置项时即对受控库加锁，他人不可同时覆盖提交；待 A 修改复审并检入生成新版本解锁后，B 再基于最新版检出修改（若采用并行分支开发，则需在合并时做差异对比与冲突解决）。
+\end{itemize}
+
+\vspace{4pt}
+\headq{四}{CMM 能力成熟度模型 5 个等级与 PSP / TSP}
+{\small\textbf{出处：}11 月 19 日 11:10 录像 20:04–37:30。CMM 通过关键过程域（KPA）评估组织软件过程成熟度，等级越高风险越低。}\par\vspace{4pt}
+\begin{center}
+\small\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{} >{\bfseries}p{28mm} p{122mm} @{}}
+\toprule
+成熟度等级 & 核心特征（一句话区分） \\
+\midrule
+L1 初始级 & 过程无序、不可见也不可控，项目成功高度依赖个别程序员的「个人英雄主义」 \\
+L2 可重复级 & 建立了基本的项目管理流程（需求管理、项目规划与跟踪监控），类似项目可重复成功 \\
+L3 已定义级 & 整个组织形成文档化、标准化的软件工程与管理过程，具体项目可按规范裁剪适配 \\
+L4 已管理级 & 引入\textbf{软件度量与量化质量管理}，能对过程和产品质量进行定量预测与控制 \\
+L5 优化级 & 基于量化反馈持续优化过程，开展技术革新与过程改进（最高等级） \\
+\bottomrule
+\end{tabular}
+\end{center}
+{\footnotesize 注：\textbf{PSP}（个体软件过程）指导工程师个人度量、计划与质量控制；\textbf{TSP}（团队软件过程）在 PSP 基础上组织高效率的自管理开发团队。}
+
+\end{document}

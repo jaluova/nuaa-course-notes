@@ -1,0 +1,80 @@
+% 使用 XeLaTeX 编译。
+\documentclass[UTF8,10pt,fontset=none]{ctexart}
+\usepackage[a4paper,left=19mm,right=19mm,top=15.5mm,bottom=14.5mm,headheight=14pt,headsep=4mm,footskip=8.5mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\usepackage{amsmath,unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage{enumitem,fancyhdr,lastpage,needspace}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\newcommand{\examfoot}{\fontsize{9}{12}\selectfont 第 \thepage{} 页\enspace / \enspace 共 \pageref*{LastPage} 页}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{9}{12}\selectfont 南京航空航天大学\enspace·\enspace 《软件工程原理与应用 I》模拟练习}
+\fancyhead[R]{\fontsize{9}{12}\selectfont 第 3 块：UML 类图}
+\fancyfoot[C]{\examfoot}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.12}
+\raggedbottom
+
+\newcommand{\headq}[3]{\par\Needspace{5\baselineskip}\addvspace{8pt}
+  {\bfseries #1、#2}\hfill{\small #3 分}\par\nobreak\vspace{3pt}}
+\newcommand{\subq}[2]{\par\vspace{1.5pt}\hangindent=2.2em\hangafter=1
+  \makebox[2.2em][l]{（#1）}#2\par}
+
+\hypersetup{pdftitle={《软件工程原理与应用 I》专题模拟练习 —— 第 3 块：UML 类图}}
+
+\begin{document}
+
+\begin{center}
+  {\fontsize{14}{18}\selectfont\bfseries 《软件工程原理与应用 I》专题模拟练习 —— 第 3 块：UML 类图}
+\end{center}
+\vspace{3pt}
+
+\headq{一}{校园组织与人员关系}{10}
+根据以下 $6$ 句话描述绘制该场景的 UML 类图：
+\par\vspace{2pt}
+1.\ 一所大学（University）由若干学院（College）组成，学院不能脱离大学独立存在。
+\par\vspace{1.5pt}
+2.\ 每个学院包含若干名教师（Teacher），一名教师隶属于 $1$ 个学院，且教师脱离学院后仍可独立存在。
+\par\vspace{1.5pt}
+3.\ 讲师（Lecturer）和教授（Professor）都是教师（Teacher）。
+\par\vspace{1.5pt}
+4.\ 一名教授可指导 $0$ 到多名研究生（Graduate），一名研究生只由 $1$ 名教授指导。
+\par\vspace{1.5pt}
+5.\ 一名教师可讲授 $1$ 到多门课程（Course），一门课程由 $1$ 名或多名教师讲授。
+\par\vspace{1.5pt}
+6.\ 本科生（Undergraduate）和研究生（Graduate）都是学生（Student），每名学生选修 $0$ 到多门课程。
+\subq{1}{绘制该场景的 UML 类图（三格类框可仅写类名，准确标明泛化、聚合、组合、关联关系及多重性）。}
+
+\headq{二}{网上商城订单管理系统}{12}
+某网上商城订单管理系统的核心业务如下：
+\par\vspace{2pt}
+1.\ 顾客（Customer）含姓名、联系电话、收货地址，提供「下单」「查询订单」操作；顾客分为普通顾客（PersonalCustomer，增加会员积分属性）和企业顾客（CorporateCustomer，增加企业名称、税号、信用额度属性）。
+\par\vspace{1.5pt}
+2.\ 顾客可提交 $0$ 到多个订单（Order），每个订单归属于唯一一位顾客；订单含订单号、下单时间、订单状态、总金额，提供「计算总价」「取消订单」操作。
+\par\vspace{1.5pt}
+3.\ 每个订单由 $1$ 到多个订单项（OrderItem）组成，订单删除时其所有订单项随之销毁；每个订单项记录购买数量与成交单价，并对应 $1$ 种商品（Product），同一种商品可出现在 $0$ 到多个订单项中。
+\par\vspace{1.5pt}
+4.\ 商品含商品编号、商品名称、单价、库存数量，提供「扣减库存」「恢复库存」操作；每个订单关联 $1$ 条物流单（Shipment，含物流单号、承运公司、当前状态）。
+\subq{1}{绘制该系统的 UML 类图（写出类名、主要属性及可见性、主要操作，准确标明泛化、组合、关联关系及多重性）。}
+
+\headq{三}{小型图书馆借阅管理系统}{12}
+某小型图书馆借阅管理系统的核心业务如下：
+\par\vspace{2pt}
+1.\ 系统用户（User）含账号、密码、姓名属性及「登录」操作，分为普通读者（Reader，含借书证号、在借册数，可执行「查询书目」）和图书管理员（Librarian，含工号，可执行「登记借书」「办理还书」「管理图书」）。
+\par\vspace{1.5pt}
+2.\ 每位用户拥有唯一的账户信息（Account，含账号、状态、注册日期），账户信息作为用户的组成部分不能独立存在。
+\par\vspace{1.5pt}
+3.\ 馆藏图书（Book）含书号、书名、作者、馆藏状态等属性；每本图书属于 $1$ 个馆藏分类（Category，含分类号、分类名称），一个分类下可存放 $0$ 到多本图书，图书调整分类时仍独立存在。
+\par\vspace{1.5pt}
+4.\ 读者借阅图书时产生借阅记录（BorrowRecord，含记录编号、借出日期、应还日期、归还状态、逾期罚款）：一名读者可对应 $0$ 到多条借阅记录，一本图书也可对应 $0$ 到多条借阅记录，每条借阅记录唯一对应 $1$ 名读者和 $1$ 本图书。
+\subq{1}{绘制该系统的 UML 类图（写出类名、核心属性及可见性、主要操作，准确标明泛化、聚合、组合、关联关系及多重性）。}
+
+\end{document}

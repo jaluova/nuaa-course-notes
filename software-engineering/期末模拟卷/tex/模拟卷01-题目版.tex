@@ -1,0 +1,213 @@
+% 使用 XeLaTeX 编译。图形均由 TikZ 绘制，无需外部素材。
+\documentclass[UTF8,10.5pt,fontset=none]{ctexart}
+\usepackage[a4paper,left=18mm,right=18mm,top=16.5mm,bottom=15.5mm,headheight=14pt,headsep=4.5mm,footskip=9mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\usepackage{amsmath,unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage{array,booktabs,enumitem,fancyhdr,lastpage,needspace,tikz,xcolor}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\newcommand{\examfoot}{\fontsize{9}{12}\selectfont 第 \thepage{} 页\enspace / \enspace 共 \pageref*{LastPage} 页}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{9}{12}\selectfont 南京航空航天大学\enspace·\enspace《软件工程原理与应用 I》期末全真模拟试卷（一）}
+\fancyhead[R]{\fontsize{9}{12}\selectfont 题目卷（高频标准版）}
+\fancyfoot[C]{\examfoot}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.15}
+\raggedbottom
+
+\newcommand{\headq}[3]{\par\Needspace{4\baselineskip}\addvspace{8.5pt}
+  {\bfseries #1、#2}\hfill{\small（#3 分）}\par\nobreak\vspace{3pt}}
+\newcommand{\subq}[2]{\par\vspace{2.2pt}\hangindent=2.2em\hangafter=1
+  \makebox[2.2em][l]{（#1）}#2\par}
+\newcommand{\parttitle}[1]{\par\Needspace{5\baselineskip}\addvspace{10pt}
+  \noindent\colorbox{black!7}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\bfseries #1}}\par\nobreak\vspace{2pt}}
+
+\hypersetup{pdftitle={南京航空航天大学《软件工程原理与应用 I》期末全真模拟试卷（一）—— 题目卷}}
+
+\begin{document}
+\thispagestyle{plain}
+
+\begin{center}
+  {\fontsize{14.5}{19}\selectfont\bfseries 南京航空航天大学《软件工程原理与应用 I》期末全真模拟试卷（一）}\\[4pt]
+  {\small 考试形式：半开卷（限带 1 张 A4 纸，正反面可写） \quad 满分：100 分 \quad 建议时长：120 分钟}\\[6pt]
+  {\small 姓名：\underline{\hspace{28mm}} \qquad 学号：\underline{\hspace{30mm}} \qquad 班级：\underline{\hspace{24mm}}}\\[7pt]
+  \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|}
+    \hline
+    题号 & 一 & 二 & 三 & 四 & 五 & 六 & 七 & 八 & 九 & 十 & 总分 \\
+    \hline
+    分值 & 8 & 8 & 8 & 8 & 8 & 15 & 10 & 11 & 10 & 14 & 100 \\
+    \hline
+    得分 & \phantom{00} & \phantom{00} & \phantom{00} & \phantom{00} & \phantom{00} & \phantom{00} & \phantom{00} & \phantom{00} & \phantom{00} & \phantom{00} & \phantom{000} \\
+    \hline
+  \end{tabular}
+\end{center}
+\vspace{2pt}
+
+\parttitle{第一部分\quad 简答题（共 5 题，每题 8 分，共 40 分）}
+
+\headq{一}{软件过程模型选型与面向对象基础}{8}
+\subq{1}{请为下面两个软件项目分别选择合适的\textbf{软件过程模型}，结合题干说明选择理由，并各写出 1 条实施时的注意事项或局限性：（5 分）\par
+  \textbf{项目 A}：某医院拟开发一套临床输液泵嵌入式控制软件，医疗行业法规对功能规格与安全性有严格要求，前期需求非常明确且不允许随意变更，必须保留完整规范的各阶段审查文档。\par
+  \textbf{项目 B}：某高校拟建设「校园智慧生活服务平台」，建设经费分三期到位，校方希望第一期尽快上线可实际使用的「食堂扫码支付」核心功能，后续再分批叠加「图书馆预约」「宿舍报修」等独立业务模块，且部分交互界面细节初期尚不清晰。}
+\subq{2}{在面向对象设计中，某通知服务系统需要同时支持「短信通知」与「邮件通知」，两者均对外提供统一接口 \texttt{send(msg)}。请结合该场景简述\textbf{封装（信息隐藏）}与\textbf{多态}是如何体现并提升系统可维护性的。（3 分）}
+
+\headq{二}{用户界面（UI）设计评审与改进}{8}
+下图为某高校「实验室耗材申领登记」页面的界面草图。学生在填写完信息并点击「提交申请」后，页面顶端才弹出灰色提示条「\texttt{Error 4032：操作失败}」，同时已填表单内容被全部清空。
+\begin{center}
+\vspace{-2pt}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize,
+  fld/.style={draw,rectangle,line width=0.5pt,minimum width=3.6cm,minimum height=5.8mm,anchor=west,inner sep=3pt},
+  btn/.style={draw,rectangle,rounded corners=1.5pt,line width=0.55pt,minimum height=6mm,inner xsep=8pt,fill=black!5}
+]
+  % 外框与标题栏
+  \draw[line width=0.7pt] (0,0) rectangle (12.2,4.55);
+  \fill[black!10] (0,3.95) rectangle (12.2,4.55);
+  \draw[line width=0.55pt] (0,3.95) -- (12.2,3.95);
+  \node[anchor=west,font=\small\bfseries] at (0.3,4.25) {实验室耗材申领登记};
+  % 笼统报错条
+  \draw[dashed,line width=0.5pt] (0.35,3.28) rectangle (11.85,3.78);
+  \node[anchor=west,font=\scriptsize] at (0.55,3.53) {提示：Error 4032：操作失败（所有输入框已重置为空）};
+  % 表单行
+  \node[anchor=east] at (2.3,2.75) {学号：};
+  \node[fld] at (2.45,2.75) {};
+  \node[anchor=east] at (7.95,2.75) {领用日期：};
+  \node[fld,minimum width=3.7cm] at (8.1,2.75) {\scriptsize\color{black!45}（手动输入）};
+
+  \node[anchor=east] at (2.3,2.00) {耗材名称：};
+  \node[fld] at (2.45,2.00) {};
+  \node[anchor=east] at (7.95,2.00) {数量：};
+  \node[fld,minimum width=3.7cm] at (8.1,2.00) {};
+
+  \node[anchor=east] at (2.3,1.25) {审批凭证：};
+  \node[btn,anchor=west] at (2.45,1.25) {选择文件上传};
+  \node[anchor=west,font=\scriptsize] at (5.3,1.25) {（点击后无上传进度与状态提示）};
+
+  % 底部按钮（无确认危险按钮紧邻提交）
+  \node[btn] at (4.5,0.48) {提交申请};
+  \node[btn] at (7.6,0.48) {清空全部记录};
+\end{tikzpicture}
+\vspace{-2pt}
+\end{center}
+请对照用户界面设计的三项基本原则（\textbf{可使用性、灵活性、可靠性}）及错误信息处理要求，指出该界面存在的至少 \textbf{4 处主要不足}，并逐条给出具体改进建议（建议按「问题位置 $\to$ 用户影响 $\to$ 改进方案 $\to$ 对应原则」分条作答）。
+
+\headq{三}{代码质量分析与文档化}{8}
+阅读下面这段计算某商店一批商品折后总价的 C 语言代码：
+\begin{center}
+\vspace{-2pt}
+\noindent\fbox{\parbox{0.92\linewidth}{\small\ttfamily
+double f(int a[], int n, int t) \{\\
+\hspace*{1.5em}double s=0;\\
+\hspace*{1.5em}for(int i=0;i<n;i++)\{\\
+\hspace*{3em}if(a[i]>0)\{\\
+\hspace*{4.5em}/* add a[i] to s */\\
+\hspace*{4.5em}s=s+a[i];\\
+\hspace*{3em}\}\\
+\hspace*{1.5em}\}\\
+\hspace*{1.5em}if(t==1) return s*0.85;\\
+\hspace*{1.5em}else if(t==2) return s*0.92;\\
+\hspace*{1.5em}else return s;\\
+\}
+}}
+\vspace{-2pt}
+\end{center}
+\subq{1}{请分别分析该代码段的\textbf{优点}（至少 2 条）与\textbf{缺点}（至少 4 条）。（5 分）}
+\subq{2}{假设 \texttt{t=1} 代表 VIP 会员（85 折）、\texttt{t=2} 代表普通会员（92 折）、其余无折扣，请按照程序文档化与健壮性要求，给出改进后的完整 C 语言代码（须含序言性注释与有业务意图的功能性注释）。（3 分）}
+
+\headq{四}{软件维护活动分类与副作用控制}{8}
+某高校教务管理系统上线运行半年后，维护团队陆续收到以下 4 项维护任务：
+\begin{enumerate}[label=\arabic*.,leftmargin=2em,itemsep=1.5pt,topsep=2pt]
+  \item 成绩统计模块在计算加权绩点时因整数除法截断导致小数部分丢失，需定位并修正该公式；
+  \item 学校数据中心将底层数据库由 MySQL 5.7 迁移至国产达梦数据库，需修改系统数据库连接驱动及部分不兼容 SQL 语句；
+  \item 教务处提出新业务需求，希望在系统中新增「按专业一键导出保研综合排名表」功能；
+  \item 排课模块目前运行正常未报错，但单个源文件超过 2000 行且内部耦合严重，团队决定对其拆分重构以便日后扩展。
+\end{enumerate}
+\subq{1}{请逐条判断上述 4 项任务分别属于哪一类软件维护，并结合题干写出判断依据；同时指出这四类维护中哪一类通常占维护总工作量的比重最大。（5 分）}
+\subq{2}{在实施上述维护修改时，可能引入哪\textbf{三类维护副作用}？请分别写出对应的防范或控制措施。（3 分）}
+
+\headq{五}{软件度量计算与软件配置管理}{8}
+\subq{1}{某软件项目最终交付源代码规模为 $15.0\text{ kLOC}$，共投入工作量 $30$ 人月（PM），总开发成本 $180000$ 元，编写技术文档 $450$ 页，测试与试运行期间共发现错误 $24$ 个。请分别计算该项目的\textbf{生产率}（LOC/人月）、\textbf{每行代码平均成本}（元/LOC）、\textbf{每千行代码文档页数}（页/kLOC）和\textbf{每千行代码错误数}（个/kLOC）。（\textbf{注：试卷不提供公式，须先写公式再代值}）（4 分）}
+\subq{2}{某团队已将核心计费模块 \texttt{billing.c} 经正式评审纳入基线（版本号 \texttt{1.0}）。开发员甲和乙因不同需求各自修改了 \texttt{billing.c}，乙后保存提交时直接覆盖了甲的修改。请结合软件配置管理（SCM）中的\textbf{受控库/开发库、检出/检入、存取控制与同步控制}说明应如何规范流程以防止并发覆盖；若覆盖已经发生，应如何补救？（4 分）}
+
+\parttitle{第二部分\quad 设计大题（共 5 题，共 60 分）}
+
+\headq{六}{分层数据流图（DFD）设计}{15}
+阅读下列关于「\textbf{校园二手教材交易平台}」的功能描述，按要求完成结构化分析建模：
+\begin{quote}\vspace{-2pt}
+  该平台面向校内\textbf{卖家}、\textbf{买家}和\textbf{平台管理员}三类用户。
+  \begin{enumerate}[label=\arabic*.,leftmargin=1.6em,itemsep=1pt,topsep=1pt]
+    \item \textbf{教材发布与审核}：卖家提交教材发布信息（含书名、ISBN、新旧程度、定价、卖家联系方式等），系统登记为待审教材并交由平台管理员审核；管理员返回审核结果，审核通过后系统更新教材状态为可售并通知卖家；卖家也可对本人已发布教材提交修改或下架请求。
+    \item \textbf{教材检索与下单}：买家可按书名或课程名提交查询条件检索在售教材，系统从教材库返回教材列表；买家选中教材后提交购买订单，系统校验库存状态并写入订单记录，同时向卖家发送新订单通知、向买家返回下单结果。
+    \item \textbf{交易确认与评价}：线下交接完成后，买家提交确认收货与交易评价信息，系统更新订单状态、将评价写入订单评价库，并将交易完成通知反馈给卖家。
+  \end{enumerate}
+\vspace{-2pt}\end{quote}
+\subq{1}{绘制该系统的\textbf{顶层数据流图}（Context Diagram）。（3 分）}
+\subq{2}{绘制该系统的 \textbf{1 级数据流图}（须包含上述 3 个核心加工及合理的数据存储）。（5 分）}
+\subq{3}{将 1 级图中的「\textbf{1 教材发布与审核}」细化为 \textbf{2 级数据流图}（至少分解为 3 个子加工，注意上下层数据流平衡）。（3 分）}
+\subq{4}{写出至少 \textbf{3 项数据字典条目}（须包含前 4 项基本内容，且\textbf{数据组成定义必写}），并为底层加工「\textbf{1.2 教材审核}」写出 1 份规范的\textbf{加工说明（小说明）}。（4 分）}
+
+\headq{七}{UML 用例图设计}{10}
+阅读下列关于「\textbf{校园快递代取与寄存系统}」的业务描述，绘制该系统的 \textbf{UML 用例图}（注意系统边界、参与者泛化、唯一「登录」用例及 \texttt{<<include>>} / \texttt{<<extend>>} 箭头方向）：
+\begin{quote}\vspace{-2pt}
+  \begin{enumerate}[label=\arabic*.,leftmargin=1.6em,itemsep=1pt,topsep=1pt]
+    \item \textbf{普通学生}登录后可以发布代取订单、查询快递寄存状态、确认收货并评价；若忘记登录密码，可在登录时执行「找回密码」。
+    \item \textbf{代取员}本身也属于普通学生（享有普通学生的全部功能），此外登录后还可以浏览待接单列表、抢单接取任务、上传送达凭证；若送达时联系不上收件人，可在上传送达凭证时触发「提交异常申诉」。
+    \item \textbf{站点管理员}登录后可以录入快递入库信息、审核代取员实名认证、处理异常申诉。
+  \end{enumerate}
+\vspace{-2pt}\end{quote}
+
+\headq{八}{UML 类图设计}{11}
+阅读下列关于「\textbf{高校图书馆借阅管理系统}」的领域描述，绘制该系统的 \textbf{UML 类图}（一律使用\textbf{三格类框}，已给出的属性和操作用 \texttt{+}/\texttt{-}/\texttt{\#} 标明可见性，未给细节的格可留空，标清关联名与两端多重性）：
+\begin{quote}\vspace{-2pt}
+  \begin{enumerate}[label=\arabic*.,leftmargin=1.6em,itemsep=1pt,topsep=1pt]
+    \item 读者（\texttt{Reader}，私有属性：\texttt{readerId}、\texttt{name}；公有操作：\texttt{borrow()}）分为本科生/研究生等学生读者（\texttt{Student}，私有属性：\texttt{major}）和教职工读者（\texttt{Faculty}，私有属性：\texttt{title}）。
+    \item 学院（\texttt{Department}）包含多名读者（读者离校或调岗后仍可独立存在），每名读者隶属于一个学院。
+    \item 每种图书（\texttt{Book}，私有属性：\texttt{isbn}、\texttt{bookName}）由 1 本或多本实体馆藏副本（\texttt{BookCopy}，私有属性：\texttt{copyId}、\texttt{status}）组成，图书记录注销后其下属副本信息随之销毁。
+    \item 每名读者可借阅 0 本或多本馆藏副本，每本馆藏副本历史上也可被多名读者借阅；系统需记录每次借阅的借出日期、应还日期与归还状态，因此引入中间类「借阅记录」（\texttt{BorrowRecord}，私有属性：\texttt{borrowDate}、\texttt{dueDate}、\texttt{returned}；公有操作：\texttt{markReturned()}）：每条借阅记录恰好对应 1 名读者和 1 本馆藏副本。
+  \end{enumerate}
+\vspace{-2pt}\end{quote}
+
+\headq{九}{PDL（过程设计语言）详细设计}{10}
+某教务统计模块需要处理一个规模为 $n$ 的整型百分制成绩数组 $S$（数组下标从 $0$ 到 $n-1$），功能要求如下：
+\begin{enumerate}[label=\arabic*.,leftmargin=2em,itemsep=1.5pt,topsep=2pt]
+  \item 若 $n \le 0$，直接输出「无成绩数据」并结束过程；
+  \item 一趟遍历数组 $S$：若某元素不在 $[0, 100]$ 范围内，视为非法数据并累加非法计数 \texttt{invalid}，不参与均分计算；否则累加到总分 \texttt{total} 和有效人数 \texttt{valid}，并分别统计优秀（$\ge 90$）、及格（$60 \sim 89$）与不及格（$< 60$）的人数；
+  \item 遍历结束后，若有效人数 \texttt{valid} 大于 $0$，计算并输出有效成绩平均分 \texttt{avg}，否则提示「无有效成绩」；最后输出各档人数及非法数据个数。
+\end{enumerate}
+请使用规范的 \textbf{PDL（过程设计语言）} 写出该模块 \texttt{StatScores(S, n)} 的详细设计算法（规模约 20--30 行，注意关键字大写、配对结束标记、缩进对齐及防除零处理）。
+
+\headq{十}{基本路径测试法}{14}
+下面 C 语言函数用于对区间 $[\texttt{low}, \texttt{high}]$ 内步进选取的整数进行 VIP 或普通分类输出：
+\begin{center}
+\vspace{-2pt}
+\noindent\fbox{\parbox{0.82\linewidth}{\small\ttfamily
+void checkBatch(int low, int high) \{\\
+\hspace*{1.5em}while (low <= high) \{\\
+\hspace*{3em}if (low \% 5 == 0 || low > 20) \{\\
+\hspace*{4.5em}printf("\%d: VIP\textbackslash n", low);\\
+\hspace*{3em}\} else \{\\
+\hspace*{4.5em}printf("\%d: Normal\textbackslash n", low);\\
+\hspace*{3em}\}\\
+\hspace*{3em}low += 2;\\
+\hspace*{3em}high--;\\
+\hspace*{1.5em}\}\\
+\}
+}}
+\vspace{-2pt}
+\end{center}
+请严格按照\textbf{基本路径测试法的 5 个步骤}完成测试用例设计（缺一步扣一档分）：
+\subq{1}{画出该程序段的\textbf{程序流程图}并对各语句及复合条件子项进行编号；（3 分）}
+\subq{2}{将程序流程图转换为\textbf{控制流图（CFG）}（注意按短路顺序拆分复合条件、合并连续顺序语句）；（3 分）}
+\subq{3}{用至少两种方法计算控制流图的\textbf{圈复杂度 $V(G)$}；（2 分）}
+\subq{4}{列出 $V(G)$ 条由入口到出口的\textbf{基本独立路径}；（3 分）}
+\subq{5}{为每条基本路径设计 1 组可执行的\textbf{测试用例}（须写明输入 \texttt{(low, high)} 与预期输出）。（3 分）}
+
+\end{document}
