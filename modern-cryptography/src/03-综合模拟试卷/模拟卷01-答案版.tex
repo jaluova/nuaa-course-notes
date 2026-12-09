@@ -1,0 +1,100 @@
+% 使用 XeLaTeX 编译。
+\documentclass[UTF8,10.5pt,fontset=none]{ctexart}
+\usepackage[a4paper,left=19mm,right=19mm,top=19mm,bottom=18mm,headheight=14pt,headsep=5mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\usepackage{amsmath,unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage{array,fancyhdr,lastpage,needspace}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\newcommand{\examfoot}{\fontsize{9}{12}\selectfont 第 \thepage{} 页\enspace / \enspace 共 \pageref*{LastPage} 页}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{9}{12}\selectfont 南京航空航天大学\enspace·\enspace《密码学》期末全真模拟试卷（一）}
+\fancyhead[R]{\fontsize{9}{12}\selectfont 参考答案与评分要点}
+\fancyfoot[C]{\examfoot}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.12}
+\raggedbottom
+
+\newcommand{\headq}[3]{\par\Needspace{4\baselineskip}\addvspace{5.5pt}
+  {\bfseries #1、#2}\hfill{\small（#3 分）}\par\nobreak\vspace{2.5pt}}
+\newcommand{\subq}[2]{\par\vspace{1.8pt}\hangindent=2.2em\hangafter=1
+  \makebox[2.2em][l]{（#1）}#2\par}
+
+\hypersetup{pdftitle={南京航空航天大学《密码学》期末全真模拟试卷（一）—— 参考答案}}
+
+\begin{document}
+
+\begin{center}
+  {\fontsize{14}{18}\selectfont\bfseries 《密码学》期末全真模拟试卷（一）—— 参考答案与解析}
+\end{center}
+\vspace{2pt}
+
+\headq{一}{密码学基础概念与古典密码}{8}
+\subq{1}{密码体制的安全性应完全取决于\textbf{密钥（的保密性）}，而不应依赖对密码算法本身的保密。（2 分）}
+\subq{2}{a.\ \textbf{机密性}；b.\ \textbf{完整性}；c.\ \textbf{可用性}；d.\ \textbf{抗抵赖性（不可否认性）}。（每空 0.5 分，共 2 分）}
+\subq{3}{\texttt{N} $\to 13$：$E(13)=(5\times 13+8)\bmod 26 = 73\bmod 26 = 21\to \texttt{V}$；\texttt{U} $\to 20$：$E(20)=(5\times 20+8)\bmod 26 = 108\bmod 26 = 4\to \texttt{E}$，密文为 \texttt{VE}。\par
+因 $5^{-1}\bmod 26 = 21$（$5\times 21=105\equiv 1\pmod{26}$），解密表达式为 $D(y) = 21(y - 8) \bmod 26$。（4 分）}
+
+\headq{二}{流密码：LFSR 破译与非线性组合序列}{10}
+\subq{1}{密钥流 $z = M \oplus C = \texttt{10101101} \oplus \texttt{11011001} = \texttt{01110100}$。代入 $z_{i+3}=az_i\oplus bz_{i+1}\oplus cz_{i+2}$（$i=1,2,3$）：
+$\begin{cases} b\oplus c = 1 \\ a\oplus b\oplus c = 0 \\ a\oplus b = 1 \end{cases}$，解得 $(a,b,c) = \mathbf{(1, 0, 1)}$。故递推式为 $z_{i+3} = z_i \oplus z_{i+2}$，特征多项式 $f(x) = \mathbf{1 + x + x^3}$。前 $3$ 位输出 $z_1=0,\,z_2=1,\,z_3=1$ 自右向左来自 $c_0,c_1,c_2$，故初态从左到右 $(c_2,c_1,c_0) = \mathbf{\texttt{110}}$（检验：$z_7=z_4\oplus z_6=1\oplus 1=0,\ z_8=z_5\oplus z_7=0\oplus 0=0$，吻合）。（6 分）}
+\subq{2}{$3$ 级与 $4$ 级 $m$ 序列的周期分别为 $T_1 = 2^3-1 = 7$ 与 $T_2 = 2^4-1 = 15$，因为 $\gcd(7,15)=1$，组合序列最大可能周期为 $\mathrm{lcm}(7,15) = 7\times 15 = \mathbf{105}$。\par
+\textbf{安全隐患：}若非线性组合函数输出与单个子 LFSR 输出之间存在统计相关性（如 $z_i=x_i y_i$ 存在偏置/相关泄露），攻击者可发动\textbf{相关攻击}，绕过整体复杂度分别破译各子寄存器。（4 分）}
+
+\headq{三}{分组密码：工作模式分析与局部运算}{10}
+\subq{1}{图 1 为 \textbf{CBC（密码分组链接）}模式，整块加密 $y_i = E_k(x_i \oplus y_{i-1})$，解密 $x_i = D_k(y_i) \oplus y_{i-1}$（$y_0=\mathrm{IV}$）；图 2 为 \textbf{OFB（输出反馈）}模式，密钥流 $S_i = E_k(S_{i-1})$（$S_0=\mathrm{IV}$），加解密分别为 $y_i = x_i \oplus S_i$ 与 $x_i = y_i \oplus S_i$。\par
+若 $y_2$ 发生 $1$ 比特翻转：CBC 解密影响 \textbf{$x_2$ 与 $x_3$}，其中 $x_2$ 整块出错（经 $D_k$ 雪崩扩散）、$x_3$ 仅对应 $1$ 比特出错；OFB 解密\textbf{仅影响 $x_2$} 对应 $1$ 比特，无错误传播。（6 分）}
+\subq{2}{DES S 盒输入 \texttt{011010}：首尾 $(00)_2 = \mathbf{0}$（第 $0$ 行），中间 $(1101)_2 = \mathbf{13}$（第 $13$ 列）。\par
+AES 乘法：$\mathtt{B7}=\texttt{1011\,0111}$，左移 $1$ 位得 \texttt{0110\,1110}（原最高位溢出 $1$），异或 $\mathtt{1B}=\texttt{0001\,1011}$ 得 $\texttt{0111\,0101} = \mathbf{\mathtt{75}}$；$\mathtt{03}\cdot\mathtt{B7} = \mathtt{75} \oplus \mathtt{B7} = \texttt{0111\,0101}\oplus\texttt{1011\,0111} = \texttt{1100\,0010} = \mathbf{\mathtt{C2}}$。（4 分）}
+
+\headq{四}{二重 DES 中途相遇攻击与三重 DES}{8}
+\subq{1}{将 $C=E_{K_2}(E_{K_1}(P))$ 改写为 $X = E_{K_1}(P) = D_{K_2}(C)$。步骤：1.\ 枚举全部 $2^{56}$ 个 $K_1$，计算 $E_{K_1}(P_1)$ 存表；2.\ 枚举 $K_2$，计算 $D_{K_2}(C_1)$ 查表碰撞；3.\ 用第 $2$ 对明密文 $(P_2,C_2)$ 过滤误报。时间复杂度约 $O(2^{56})$（最多约 $2^{57}$ 次加解密），空间复杂度 $O(2^{56})$；以空间换时间将嵌套相乘（$2^{56}\times 2^{56}=2^{112}$）拆成并列相加（$2^{56}+2^{56}$），故远低于 $2^{112}$。（4 分）}
+\subq{2}{两密钥 3DES（EDE）加密表达式 $C = E_{K_1}(D_{K_2}(E_{K_1}(P)))$，有效密钥长度 \textbf{112 位}。中间采用 $D_{K_2}$ 是为了\textbf{向下兼容单重 DES}：令 $K_1=K_2$ 时，中间的 $D_{K_1}$ 与第一步 $E_{K_1}$ 抵消，退化为单重 $E_{K_1}(P)$。（4 分）}
+
+\headq{五}{RSA 参数计算与安全性漏洞分析}{12}
+\subq{1}{$n = 5\times 19 = \mathbf{95}$，$\varphi(n) = 4\times 18 = \mathbf{72}$；解 $7d\equiv 1\pmod{72}$ 得 $d = \mathbf{31}$（$7\times 31=217=3\times 72+1$）。\par
+加密：$C = 6^7 \bmod 95$（$6^3=216\equiv 26$，$6^6\equiv 676\equiv 11$，$6^7\equiv 66$），即 $C = \mathbf{66}$；解密表达式 $M = C^d \bmod n = 66^{31}\bmod 95$。（4 分）}
+\subq{2}{\textbf{共模攻击：}已知 $C_1\equiv M^{e_1}\pmod n$、$C_2\equiv M^{e_2}\pmod n$ 且 $\gcd(e_1,e_2)=1$。用扩展欧几里得算法求出整数 $r,s$ 使 $re_1 + se_2 = 1$，再算 $C_1^r C_2^s \equiv M^{re_1+se_2} = M \pmod n$（负指数项先求模 $n$ 逆元再取正次幂），无需私钥即解出 $M$。（4 分）}
+\subq{3}{\textbf{选择密文攻击：}1.\ 欲解目标密文 $C\equiv M^e\pmod n$，选随机数 $r$（$\gcd(r,n)=1$），构造 $C' = C\cdot r^e \equiv (Mr)^e \pmod n$；2.\ 诱使持有私钥者解密 $C'$ 得 $M' = (C')^d \equiv Mr \pmod n$；3.\ 计算 $M = M'\cdot r^{-1}\bmod n$ 即剥出明文 $M$。\textbf{防范：}采用随机化填充（如 OAEP）破坏密文的乘法同态性。（4 分）}
+
+\headq{六}{椭圆曲线 ECC 点运算、加密与漏洞}{12}
+\subq{1}{$4a^3 + 27b^2 = 4(1)^3 + 27(6)^2 = 4 + 972 = 976 \equiv \mathbf{8} \not\equiv 0 \pmod{11}$，满足非奇异条件。若选到奇异曲线，曲线存在尖点或自交点，切线不唯一，无法定义合法群加法运算。（2 分）}
+\subq{2}{$2G$：$\lambda \equiv (3\cdot 2^2+1)(2\cdot 4)^{-1} = 13\cdot 8^{-1} \equiv 2\times 7 = 14 \equiv 3 \pmod{11}$，$x_3\equiv 9-4=5,\ y_3\equiv 3(2-5)-4=-13\equiv 9 \implies 2G = \mathbf{(5,9)}$。\par
+$3G = 2G+G$：$\lambda\equiv (4-9)(2-5)^{-1} = (-5)(-3)^{-1} \equiv 5\times 4 = 20 \equiv 9 \pmod{11}$，$x_3\equiv 81-5-2 = 74\equiv 8,\ y_3\equiv 9(5-8)-9=-36\equiv 8 \implies P_B = 3G = \mathbf{(8,8)}$。\par
+加密：$C_1 = 2G = \mathbf{(5,9)}$。算 $2P_B$：$\lambda\equiv (3\cdot 64+1)(16)^{-1} \equiv 6\cdot 5^{-1} \equiv 6\times 9 = 54 \equiv 10$，$x\equiv 100-16=84\equiv 7,\ y\equiv 10(8-7)-8=2 \implies 2P_B=(7,2)$；再算 $C_2 = P_m+2P_B = (5,2)+(7,2)$：$\lambda=0$，$x\equiv 0-5-7\equiv 10,\ y\equiv 0-2\equiv 9 \implies C_2 = \mathbf{(10,9)}$。解密公式：$P_m = C_2 - n_B C_1$。（7 分）}
+\subq{3}{复用同一 $k$ 则掩码 $kP_B$ 相同，攻击者将两密文第二分量相减 $C_{21}-C_{22} = P_{m1}-P_{m2}$，直接泄露明文差（已知其一即泄另一）。ECC 的核心优势是 ECDLP 无经典亚指数攻击，\textbf{在相同安全强度下密钥长度远短于 RSA}。（3 分）}
+
+\headq{七}{带乱序的 Merkle-Hellman 背包密码}{10}
+\subq{1}{$b_i = 15a'_i\bmod 53$ 得 $B = (15, 45, 37, 36, 34)$；按 $(b_4,b_2,b_5,b_1,b_3)$ 重排得公钥 $A = \mathbf{(36, 45, 34, 15, 37)}$。（3 分）}
+\subq{2}{明文 $M=\texttt{01101}$ 选中公钥第 $2,3,5$ 项：$C = 45 + 34 + 37 = \mathbf{116}$。（2 分）}
+\subq{3}{求 $15^{-1}\bmod 53 = \mathbf{46}$（$15\times 46 = 690 = 13\times 53 + 1$）。算 $S' = 116\times 46 \bmod 53 = 10\times 46 \bmod 53 = 460\bmod 53 = \mathbf{36}$。对 $A'=(1,3,6,13,27)$ 从大到小贪心拆分：$36 = 27 + 6 + 3$，得原序向量 $x'=(0,1,1,0,1)$；按公钥下标逆置换读取 $(x'_4,x'_2,x'_5,x'_1,x'_3) = (0,1,1,0,1)$，恢复明文 $M = \texttt{01101}$。（5 分）}
+
+\headq{八}{Needham-Schroeder 协议分析与 CRT 门限}{10}
+\subq{1}{因第 $3$ 步票据 $E_{K_B}(K_S\parallel ID_A)$ 无 $B$ 侧新鲜性标记，攻击者重放旧第 $3$ 步后，$B$ 用 $K_S^{\text{old}}$ 发出第 $4$ 步挑战 $E_{K_S^{\text{old}}}(N_2)$；由于攻击者掌握 $K_S^{\text{old}}$，可解出 $N_2$ 并回传 $E_{K_S^{\text{old}}}(f(N_2))$ 通过认证。\par
+\textbf{改进：}在找 $\mathrm{KDC}$ 前先由 $B$ 生成一次性随机数 $N_b$ 并经 $A$ 转交 $\mathrm{KDC}$，由 $\mathrm{KDC}$ 将 $N_b$ 一并封入票据 $E_{K_B}(K_S\parallel ID_A\parallel N_b)$ 中，使 $B$ 能验证票据新鲜性（或引入时间戳）。（5 分）}
+\subq{2}{上界 $N = d_1 d_2 = 5\times 7 = 35$，下界 $M = d_4 = 11$，合法区间为 $\mathbf{11 < S < 35}$。\par
+由份额 $(1,7),(2,9)$ 设 $M_{\text{总}}=63,\ M_1=9,\ M_2=7$，求逆元得 $y_1 = 9^{-1}\bmod 7 = 4$、$y_2 = 7^{-1}\bmod 9 = 4$，代入 CRT 得 $S = (1\times 9\times 4 + 2\times 7\times 4)\bmod 63 = (36+56)\bmod 63 = 92\bmod 63 = \mathbf{29}$。（5 分）}
+
+\headq{九}{Hash、HMAC 设计与离散对数签名证明}{10}
+\subq{1}{任意 $k$ 个消息可两两配对形成 $\binom{k}{2}\approx k^2/2$ 对，当 $k^2/2\approx 2^n$ 即 $k\approx 2^{n/2}$ 时即可高概率撞出碰撞。\par
+直接用 $H(K\parallel M)$ 会暴露内部链状态，攻击者无需密钥即可在 $M$ 后续拼后缀发动\textbf{长度扩展攻击}；HMAC 外层再套一次带 $S_o$ 的 Hash 把内层状态封死，从而彻底防御。（4 分）}
+\subq{2}{（a）由 $s \equiv xr + kh \pmod{p-1}$ 得 $s = xr + kh + t(p-1)$，由费马小定理 $g^{p-1}\equiv 1\pmod p$，故
+\[
+  g^s = g^{xr+kh+t(p-1)} = (g^x)^r (g^k)^h (g^{p-1})^t \equiv y^r r^h \pmod p
+\]
+（b）$r = 2^3\bmod 11 = \mathbf{8}$，$s = (4\times 8 + 3\times 7)\bmod 10 = 53\bmod 10 = \mathbf{3}$；验签左端 $2^3\bmod 11 = \mathbf{8}$，右端 $5^8\cdot 8^7 \equiv 4\times 2 = \mathbf{8} \pmod{11}$，相等通过。\par
+（c）复用 $k$ 时两签名有相同 $r$，两式相减消去 $xr$ 得 $s_1-s_2 \equiv k(h_1-h_2)\pmod{p-1}$，解出 $k$ 后代回 $xr\equiv s_1-kh_1\pmod{p-1}$ 即可解出私钥 $x$。（6 分）}
+
+\headq{十}{零知识证明与安全多方计算协议分析}{10}
+\subq{1}{\textbf{押注 $b=1$ 欺骗：}先任选应答 $s$，倒推承诺 $T = g^s y^{-1}\bmod p$ 发给 $V$；若挑战恰为 $b=1$ 则交出 $s$ 可满足 $T\cdot y\equiv g^s\pmod p$。若同时会答 $b=0$ 与 $b=1$ 就会由 $x\equiv s_1-s_0\pmod{p-1}$ 暴露 $x$，故每轮只能押一边、成功概率为 $1/2$，独立重复 $t$ 轮全部押中的概率仅为 $2^{-t}$。（5 分）}
+\subq{2}{因第 $i$ 项解密前恰为 $D_B(E_B(x)-i+i)=x$，故若返回序列第 $i$ 项等于 $x\bmod p$ 说明未进入加 $1$ 段，即 $\mathbf{i \le j}$；若等于 $(x\bmod p)+1$ 说明进入了加 $1$ 段，即 $\mathbf{i > j}$。该经典协议在\textbf{半诚实模型（诚实但好奇）}下安全。（5 分）}
+
+\end{document}

@@ -1,0 +1,28 @@
+# macOS / OS metadata
+.DS_Store
+._*
+Thumbs.db
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.idx
+*.ilg
+*.ind
+*.lof
+*.log
+*.lot
+*.nav
+*.out
+*.snm
+*.synctex.gz
+*.toc
+*.xdv
+
+# Editor backup files
+*~
+*.swp
+*.swo

@@ -1,0 +1,159 @@
+% 使用 XeLaTeX 编译。
+\documentclass[UTF8,10.5pt,fontset=none]{ctexart}
+\usepackage[a4paper,left=18mm,right=18mm,top=17mm,bottom=16mm,headheight=14pt,headsep=4mm,footskip=9mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\usepackage{amsmath,unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage{array,booktabs,fancyhdr,lastpage,needspace}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\newcommand{\examfoot}{\fontsize{9}{12}\selectfont 第 \thepage{} 页\enspace / \enspace 共 \pageref*{LastPage} 页}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{9}{12}\selectfont 南京航空航天大学\enspace·\enspace《密码学》期末全真模拟试卷（三·补漏综合卷）}
+\fancyhead[R]{\fontsize{9}{12}\selectfont 参考答案与评分要点}
+\fancyfoot[C]{\examfoot}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.06}
+\raggedbottom
+
+\newcommand{\headq}[3]{\par\Needspace{4\baselineskip}\addvspace{3.5pt}
+  {\bfseries #1、#2}\hfill{\small（#3 分）}\par\nobreak\vspace{1.5pt}}
+\newcommand{\subq}[2]{\par\vspace{1.1pt}\hangindent=2.2em\hangafter=1
+  \makebox[2.2em][l]{（#1）}#2\par}
+
+\hypersetup{pdftitle={南京航空航天大学《密码学》期末全真模拟试卷（三·补漏综合卷）—— 参考答案}}
+
+\begin{document}
+
+\begin{center}
+  {\fontsize{14}{18}\selectfont\bfseries 《密码学》期末全真模拟试卷（三·补漏综合卷）—— 参考答案与解析}
+\end{center}
+\vspace{1pt}
+
+\headq{一}{密码体制可交换性与古典密码破译}{8}
+\subq{1}{\textbf{不一定成立。}\textbf{反例：}令 $\mathcal{M}=\mathcal{C}=\mathbb{N}$（自然数集），定义加密 $E(n)=n+1$，解密 $D(n)=n-1$（$n\ge 1$）且 $D(0)=0$。显然对任意 $n\in\mathbb{N}$ 均有 $D(E(n))=D(n+1)=n$，但 $E(D(0))=E(0)=1\neq 0$。\par
+\textbf{充要条件：}当且仅当加密变换 $E_{k_e}:\mathcal{M}\to\mathcal{C}$ 为\textbf{双射}（既是单射又是满射，且 $\mathcal{M}=\mathcal{C}$）时，解密变换恰为其唯一逆映射，满足 $E_{k_e}(D_{k_d}(m))=m$。（3 分）}
+\subq{2}{将 \texttt{HELP} 与 \texttt{DLLE} 按 \texttt{A}$=0\sim$\texttt{Z}$=25$ 编码为列矩阵：
+$M = \begin{pmatrix} 7 & 11 \\ 4 & 15 \end{pmatrix}$，$C = \begin{pmatrix} 3 & 11 \\ 11 & 4 \end{pmatrix}$。由 $C\equiv AM\pmod{26}$ 得 $A\equiv C M^{-1}\pmod{26}$。\par
+先求 $M^{-1}\bmod 26$：$\det(M)=7\times 15 - 11\times 4 = 105 - 44 = 61 \equiv 9\pmod{26}$；求逆元 $9^{-1}\bmod 26 = \mathbf{3}$（$9\times 3=27\equiv 1$），故
+\[
+M^{-1} \equiv 3\begin{pmatrix} 15 & -11 \\ -4 & 7 \end{pmatrix} \equiv \begin{pmatrix} 45 & -33 \\ -12 & 21 \end{pmatrix} \equiv \begin{pmatrix} 19 & 19 \\ 14 & 21 \end{pmatrix} \pmod{26}
+\]
+代入求 $A$：
+\[
+A \equiv \begin{pmatrix} 3 & 11 \\ 11 & 4 \end{pmatrix}\begin{pmatrix} 19 & 19 \\ 14 & 21 \end{pmatrix} = \begin{pmatrix} 211 & 288 \\ 265 & 293 \end{pmatrix} \equiv \begin{pmatrix} \mathbf{3} & \mathbf{2} \\ \mathbf{5} & \mathbf{7} \end{pmatrix} \pmod{26}\quad\text{（5 分）}
+\]}
+
+\headq{二}{流密码：LFSR 状态分析、$m$ 序列性质与钟控序列}{10}
+\subq{1}{\textbf{不可能是 $0$，只可能是 $1$。}记密钥流为 $a_1,a_2,\dots$，由前 $m+2=2s+2$ 位为 $(10)^{s+1}$ 可知第 $1$ 拍状态 $S_1=(a_1,\dots,a_m)=(1,0,1,0,\dots,1,0)$ 与第 $3$ 拍状态 $S_3=(a_3,\dots,a_{m+2})=(1,0,1,0,\dots,1,0)$ 完全相同。因 LFSR 后续输出完全由当前 $m$ 位状态唯一决定，故序列从第 $1$ 位起即以 $2$ 为周期循环，必有 $a_{m+3}=a_{m+1}=\mathbf{1}$。\par
+\textbf{多项式区别：}特征多项式\textbf{不可约}只是 $n$ 级 LFSR 生成 $m$ 序列的\textbf{必要非充分条件}（如 $x^4+x^3+x^2+x+1$ 不可约但周期为 $5<15$）；特征多项式为\textbf{本原多项式}才是生成 $m$ 序列的\textbf{充要条件}。\par
+\textbf{Golomb 三条伪随机性质：}（1）一个周期内 $0$ 有 $2^{n-1}-1$ 个、$1$ 有 $2^{n-1}$ 个（相差 $1$）；（2）总游程数 $2^{n-1}$，长为 $i$（$1\le i\le n-2$）的游程共 $2^{n-i-1}$ 个且 $0,1$ 各半，另有 $1$ 个长为 $n-1$ 的 $0$ 游程和 $1$ 个长为 $n$ 的 $1$ 游程；（3）异相自相关函数恒为常数 $R(\tau) = -\dfrac{1}{2^n-1}$（$0<\tau<2^n-1$）。（3 分）}
+\subq{2}{（a）控制序列 $\{a_k\}$ 周期 $p_1 = 2^2-1 = 3$，每周期内 $1$ 的个数 $w_1 = 2$；被控序列 $\{b_k\}$ 周期 $p_2 = 2^3-1 = 7$。每经过 $p_1=3$ 拍，LFSR2 移位 $w_1=2$ 次；经过 $j$ 个 $a_k$ 周期后 LFSR2 移位 $2j$ 次，欲回到初始相位需 $7\mid 2j$。因 $\gcd(w_1,p_2)=\gcd(2,7)=1$，最小 $j=7$，故钟控输出周期 $T = \dfrac{p_1 p_2}{\gcd(w_1,p_2)} = 3\times 7 = \mathbf{21}$。（2 分）\par
+（b）记 $b_0\cdots b_6 = \texttt{1010011}$，初态下标 $\mathrm{pos}=0$（$c_0=b_0=1$），逐拍推演 $k=1\sim 10$：
+$a_1=1\to \mathrm{pos}=1\,(0)$；$a_2=1\to \mathrm{pos}=2\,(1)$；$a_3=0\to \mathrm{pos}=2\,(1)$；$a_4=1\to \mathrm{pos}=3\,(0)$；$a_5=1\to \mathrm{pos}=4\,(0)$；$a_6=0\to \mathrm{pos}=4\,(0)$；$a_7=1\to \mathrm{pos}=5\,(1)$；$a_8=1\to \mathrm{pos}=6\,(1)$；$a_9=0\to \mathrm{pos}=6\,(1)$；$a_{10}=1\to \mathrm{pos}=0\,(1)$。故前 $10$ 拍输出 $c_1\cdots c_{10} = \mathbf{\texttt{0110001111}}$。（3 分）\par
+（c）\textbf{J-K 触发器漏洞：}由于 $c_k = a_k$（$c_{k-1}=0$ 时）或 $\bar{b}_k$（$c_{k-1}=1$ 时），攻击者只要观测输出序列相邻两位，即可直接判定当前位来自哪个驱动 LFSR，从而分离并分别破译子寄存器。\textbf{Pless 改进：}采用 $8$ 个 LFSR 驱动 $4$ 个 J-K 触发器，再由循环计数器按 $t\bmod 4$ 轮流选通输出（$a_0 b_1 c_2 d_3 a_4\cdots$），打断了同一 J-K 触发器的连续相邻输出，消除了该泄漏隐患。（2 分）}
+
+\headq{三}{分组密码：DES 核心参数、互补性、弱密钥与对合证明}{8}
+\subq{1}{DES 分组长度 \textbf{64 位}；总密钥长度 \textbf{64 位}，其中 \textbf{56 位}为有效密钥、其余 \textbf{8 位}（第 $8,16,\dots,64$ 位）为奇偶校验位；共 \textbf{16 轮} Feistel 迭代。轮函数 $F$ 中，扩展置换 $E$ 将 $32$ 位右半块扩展为 $48$ 位；$8$ 个 S 盒并行工作，每个 S 盒输入 $6$ 位、输出 $4$ 位（合计 $48\text{ 位}\to 32\text{ 位}$）。\textbf{安全作用：}$\mathrm{IP}$ 与 $\mathrm{IP}^{-1}$ 均为公开固定置换，\textbf{不提升密码学安全性}（主要出于早期硬件字节对齐实现考虑）。（4 分）}
+\subq{2}{\textbf{互补性攻击减半：}攻击者选取一对互补明文 $(x,\bar{x})$ 获取密文 $y_1=E_k(x)$ 与 $y_2=E_k(\bar{x})$。在穷举测试某候选密钥 $k'$ 时，计算 $z=E_{k'}(x)$：若 $z=y_1$ 则 $k'=k$；若 $\bar{z}=y_2$，由 $E_{\bar{k'}}(\bar{x})=\overline{E_{k'}(x)}=\bar{z}=y_2$ 即知 $\bar{k'}=k$。因此一次加密可同时检验 $k'$ 与 $\bar{k'}$ 两把密钥，搜索量由 $2^{56}$ 减半为 $2^{55}$。\par
+\textbf{弱密钥：}若初始密钥 $k$ 使 $16$ 轮子密钥全部相同（$K_1=K_2=\cdots=K_{16}$），则称 $k$ 为弱密钥（DES 共 $4$ 个）。弱密钥下加解密顺序一致，满足 $E_k(E_k(x))=x$（加密与解密完全无区别）。\par
+\textbf{对合性验证：}$T^2(L,R)=T(R,L)=(L,R)\implies T^2=I$；$F_{K_i}^2(L,R)=F_{K_i}(L\oplus f(R,K_i),R)=(L\oplus f(R,K_i)\oplus f(R,K_i),R)=(L,R)\implies F_{K_i}^2=I$。因 $T^{-1}=T$ 且 $F_{K_i}^{-1}=F_{K_i}$，整个加密 $\mathrm{DES}_k = \mathrm{IP}^{-1} F_{K_{16}} T F_{K_{15}} \cdots T F_{K_1} \mathrm{IP}$ 取逆时只需将子密钥倒序使用即可完全抵消还原明文，从而加解密共用同一电路结构。（4 分）}
+
+\headq{四}{RSA 与 ElGamal 加密正确性证明及强素数分析}{10}
+\subq{1}{由 $ed\equiv 1\pmod{\varphi(n)}$，可设 $ed = 1 + k\varphi(n) = 1 + k(p-1)(q-1)$（$k\in\mathbb{Z}_{\ge 1}$）。欲证 $C^d\equiv M^{ed}\equiv M\pmod{pq}$，等价于分别证 $M^{ed}\equiv M\pmod p$ 与 $M^{ed}\equiv M\pmod q$（因 $\gcd(p,q)=1$）：\par
+\textbf{情形 1（$\gcd(M,n)=1$）：}由欧拉定理 $M^{\varphi(n)}\equiv 1\pmod n$，直接得 $M^{ed} = M\cdot (M^{\varphi(n)})^k \equiv M\cdot 1^k \equiv M\pmod n$。\par
+\textbf{情形 2（$\gcd(M,n)\neq 1$）：}由于 $M<pq$，必有 $p\mid M$ 或 $q\mid M$（或 $M=0$）。不失一般性设 $p\mid M$ 且 $q\nmid M$（若 $M=0$ 显然成立）：对模 $p$，因 $M\equiv 0\pmod p$，有 $M^{ed}\equiv 0\equiv M\pmod p$；对模 $q$，因 $\gcd(M,q)=1$，由费马小定理 $M^{q-1}\equiv 1\pmod q$，得 $M^{ed} = M\cdot (M^{q-1})^{k(p-1)} \equiv M\cdot 1 \equiv M\pmod q$。综合两式并由中国剩余定理（或 $\gcd(p,q)=1$ 性质）得 $M^{ed}\equiv M\pmod{pq}$。证毕。（4 分）}
+\subq{2}{（1）要求选用\textbf{强素数}（即 $p-1$ 与 $q-1$ 均含大素因子等条件），主要为抵御 \textbf{Pollard $p-1$ 分解算法}（若 $p-1$ 仅含小素因子，可快速分解模数 $n$）；\par
+（2）要求 $|p-q|$ 不能过小，主要为抵御\textbf{费马（Fermat）因式分解攻击}（若 $p,q$ 过于接近，则 $(p+q)/2$ 极接近 $\sqrt{n}$，从 $\lceil\sqrt{n}\rceil$ 起尝试少量整数即可迅速求出 $p,q$）。（3 分）}
+\subq{3}{因为 $C_1 \equiv g^k\pmod p$、$y \equiv g^x\pmod p$，所以接收方计算的掩码满足 $C_1^x \equiv (g^k)^x = g^{kx} = (g^x)^k \equiv y^k \pmod p$。于是
+\[
+C_2 \cdot (C_1^x)^{-1} \equiv (M y^k)\cdot (y^k)^{-1} \equiv M \pmod p
+\]
+即必然正确恢复明文 $M$。证毕。（3 分）}
+
+\headq{五}{椭圆曲线 ECC 全点集求解与点运算}{10}
+\subq{1}{先列 $\mathbb{F}_{11}$ 上 $y^2\bmod 11$ 的全部二次剩余：$0^2\equiv 0$；$(\pm 1)^2\equiv 1$（$y=1,10$）；$(\pm 2)^2\equiv 4$（$y=2,9$）；$(\pm 3)^2\equiv 9$（$y=3,8$）；$(\pm 4)^2\equiv 5$（$y=4,7$）；$(\pm 5)^2\equiv 3$（$y=5,6$）。故二次剩余集为 $\{0,1,3,4,5,9\}$。\par
+逐一代入 $z = (x^3 + 3x + 2)\bmod 11$：
+$x=0\Rightarrow z=2$（无解）；$x=1\Rightarrow z=6$（无解）；$x=2\Rightarrow z=16\equiv 5\Rightarrow \mathbf{(2,4),(2,7)}$；$x=3\Rightarrow z=38\equiv 5\Rightarrow \mathbf{(3,4),(3,7)}$；$x=4\Rightarrow z=78\equiv 1\Rightarrow \mathbf{(4,1),(4,10)}$；$x=5\Rightarrow z=142\equiv 10$（无解）；$x=6\Rightarrow z=236\equiv 5\Rightarrow \mathbf{(6,4),(6,7)}$；$x=7\Rightarrow z=366\equiv 3\Rightarrow \mathbf{(7,5),(7,6)}$；$x=8\Rightarrow z=538\equiv 10$（无解）；$x=9\Rightarrow z=758\equiv 10$（无解）；$x=10\Rightarrow z=1032\equiv 9\Rightarrow \mathbf{(10,3),(10,8)}$。\par
+加上\textbf{无穷远点 $O$}，全部点共 $12$ 个有限点加 $1$ 个无穷远点，故该椭圆曲线群的阶为 $\mathbf{13}$。（6 分；漏写 $O$ 扣 1 分）}
+\subq{2}{计算 $2G = 2(2,4)$：$\lambda = (3\cdot 2^2 + 3)(2\cdot 4)^{-1} = 15\cdot 8^{-1} \equiv 4\times 7 = 28 \equiv 6\pmod{11}$；$x_2 = (6^2 - 4)\bmod 11 = 32\bmod 11 = 10$；$y_2 = (6(2-10)-4)\bmod 11 = -52\bmod 11 = 3 \implies 2G = \mathbf{(10, 3)}$。\par
+计算 $3G = (10,3)+(2,4)$：$\lambda = (4-3)(2-10)^{-1} = 1\cdot (-8)^{-1} \equiv 3^{-1} = 4\pmod{11}$；$x_3 = (4^2 - 10 - 2)\bmod 11 = 4$；$y_3 = (4(10-4)-3)\bmod 11 = 21\bmod 11 = 10 \implies 3G = \mathbf{(4, 10)}$。\par
+\textbf{EC-ElGamal 解密证明：}$C_2 - n_B C_1 = (P_m + k P_B) - n_B(kG) = P_m + k(n_B G) - (n_B k)G = P_m + (kn_B)G - (kn_B)G = P_m$，证毕。（4 分）}
+
+\headq{六}{Needham-Schroeder 协议改进脉络、新鲜性与公钥证书}{10}
+\subq{1}{\textbf{时间戳作用：}$B$ 收到票据后检验当前时间与 $T$ 之差是否在允许延迟窗口内，从而拒绝敌手重放的过期旧票据与旧会话密钥。\par
+\textbf{时钟超前漏洞：}改进一强依赖全网时钟同步。若某发送方（或 KDC）时钟超前于接收方 $B$，攻击者可截获带“未来时间戳”的消息，等待 $B$ 的本地时钟追上该时间戳后再重放，仍能骗过 $B$ 的新鲜性检查。\par
+\textbf{改进三目的：}使 $A$ 在票据有效时间 $T_B$ 内需要再次与 $B$ 通信时，可直接复用已保存的票据 $E_{K_B}[ID_A\parallel K_S\parallel T_B]$ 并配以新的随机数 $N'_A$ 发起验证，\textbf{无需每次通信都重新请求 KDC}，大幅降低 KDC 负载。（4 分）}
+\subq{2}{\textbf{可以保证新鲜性：}1.\ \textbf{时间戳}（限定消息有效时间窗口，过期即拒）；2.\ \textbf{一次性随机数 Nonce}（绑定本次请求与应答，防止旧应答重放）；3.\ \textbf{挑战-应答随机问答}（由接收方发随机挑战、对方加密变换回传，确保对方实时在线且非重放）。\par
+\textbf{不能保证新鲜性：}\textbf{TCP 三次握手}仅是传输层建立通信连接的常规流程，不包含密码学认证与会话绑定，无法防止应用层重放攻击。（3 分）}
+\subq{3}{\textbf{公钥证书：}$C_A = E_{SK_{\mathrm{CA}}}[T \parallel ID_A \parallel PK_A]$（用 $\mathrm{CA}$ 私钥对时间、身份与公钥签名）；\textbf{验证：}$D_{PK_{\mathrm{CA}}}[C_A] = (T, ID_A, PK_A)$。其中时间戳 $T$ 保证证书的新鲜性与有效期，防止发方或敌手重放已过期/已吊销的旧证书。\par
+\textbf{同时提供保密性与认证性的单向认证（邮件）：}$A\to B:\ E_{PK_B}[K_S] \parallel E_{K_S}\bigl[M \parallel E_{SK_A}[H(M)]\bigr]$（或 $E_{PK_B}\bigl[E_{SK_A}[M]\bigr]$，发方私钥签名保证认证性、收方公钥加密会话密钥或明文保证保密性）。（3 分）}
+
+\headq{七}{两类生日攻击、后缀 MAC、CBC-MAC 与缺陷 Hash 攻破}{12}
+\subq{1}{\textbf{第 I 类生日攻击（抗第二原像/弱碰撞）：}目标固定为 $H(x_1)$，每次新消息命中概率为 $1/2^n$，欲使至少一次命中概率达 $0.5$ 需 $1-(1-2^{-n})^t \ge 0.5$，解得 $t \approx 0.69\cdot 2^n = \mathbf{O(2^n)}$。\par
+\textbf{第 II 类生日攻击（抗强碰撞）：}任选 $t$ 条消息两两配对共有 $\binom{t}{2}\approx t^2/2$ 对比较机会，只要任意一对碰撞即成功，令 $1 - e^{-t^2/(2\cdot 2^n)} \ge 0.5$ 解得 $t \approx 1.17\cdot 2^{n/2} = \mathbf{O(2^{n/2})}$。因配对数量随 $t$ 呈平方增长，复杂度降为平方根量级。（4 分）}
+\subq{2}{\textbf{后缀 MAC 缺陷：}迭代型 Hash 处理 $M\parallel K$ 时，先对消息部分 $M$ 迭代算出中间链状态 $CV_M$，再把密钥 $K$ 作为最后一块输入。攻击者可在\textbf{完全不知道密钥 $K$ 的情况下}，离线用第 II 类生日攻击寻找两条不同消息 $M\neq M'$ 使其满足 $H(M)=H(M')$（中间状态完全一致），随后必有 $H(M\parallel K)=H(M'\parallel K)$，即可直接用 $M'$ 替换合法消息 $M$ 而不改变 MAC。对于 $160$ 位 SHA-1，找碰撞仅需 $2^{80}$ 次，故即使 $K$ 为 $128$ 位，安全性仍被拖累降至 $2^{80}$。\par
+\textbf{CBC-MAC（DAA）流程：}取零初始向量 $\mathrm{IV}=0$，按 CBC 方式依次迭代计算 $O_1 = E_K(D_1)$，$O_2 = E_K(D_2\oplus O_1)$，$\dots$，$O_N = E_K(D_N\oplus O_{N-1})$，取最后一块输出 $O_N$（或其最左 $m$ 比特）作为最终消息认证码（任一明文块篡改都会通过链式反馈传播至 $O_N$）。（4 分）}
+\subq{3}{\textbf{碰撞构造证明：}因 RSA 公钥公开，攻击者可任意计算 $\mathrm{RSA}(\cdot)$。对任选的 $C_1 \neq B_1$，构造
+\[
+C_2 = \mathrm{RSA}(C_1) \oplus \mathrm{RSA}(B_1) \oplus B_2
+\]
+代入哈希定义验证：
+\[
+H(C_1,C_2) = \mathrm{RSA}\bigl(\mathrm{RSA}(C_1)\oplus \mathrm{RSA}(C_1)\oplus \mathrm{RSA}(B_1)\oplus B_2\bigr) = \mathrm{RSA}\bigl(\mathrm{RSA}(B_1)\oplus B_2\bigr) = H(B_1,B_2)
+\]
+由于 $C_1\neq B_1$，即以常数代价构造出与原消息不同的碰撞消息 $(C_1,C_2)$，彻底破坏了抗弱碰撞性。\par
+\textbf{字节序调整：}MD5 规范采用小端结构，在大端机器上计算前须先将输入 $32$ 位字按\textbf{字节逆序}重排（$X=x_1 x_2 x_3 x_4 \mapsto X'=x_4 x_3 x_2 x_1$，另一操作数同理），再用本机 $32$ 位整数加法求和并截断保留低 $32$ 位（如需按小端字节存储结果，则再逆序写回）。（4 分）}
+
+\headq{八}{数字签名：DSA 数值计算、RSA 存在性伪造与统一签名证明}{12}
+\subq{1}{（a）\textbf{签名：}先算 $g^k\bmod p = 4^9\bmod 47$（$4^2=16,\ 4^4=256\equiv 21,\ 4^8\equiv 441\equiv 18,\ 4^9\equiv 18\times 4=72\equiv 25$），得 $r = 25\bmod 23 = \mathbf{2}$；求 $k^{-1} = 9^{-1}\bmod 23 = \mathbf{18}$（$9\times 18=162=7\times 23+1$）；故 $s = 18\times(5 + 7\times 2)\bmod 23 = 18\times 19\bmod 23 = 342\bmod 23 = \mathbf{20}$。签名为 $(r,s)=\mathbf{(2, 20)}$。\par
+\textbf{验签：}检查 $r,s\in[1,22]$ 合法；求 $w = s^{-1}\bmod 23 = 20^{-1}\equiv (-3)^{-1}\equiv \mathbf{15}\pmod{23}$；
+$u_1 = H(M)w\bmod 23 = 5\times 15\bmod 23 = \mathbf{6}$；$u_2 = rw\bmod 23 = 2\times 15\bmod 23 = \mathbf{7}$；
+计算 $g^{u_1} = 4^6\bmod 47 = 4^4\cdot 4^2\equiv 21\times 16=336\equiv 7$，$y^{u_2} = 28^7\bmod 47$（$28^2=784\equiv 32,\ 28^4\equiv 1024\equiv 37,\ 28^7\equiv 37\times 32\times 28\equiv 9\times 28=252\equiv 17$）；
+于是 $v = ((7\times 17)\bmod 47)\bmod 23 = (119\bmod 47)\bmod 23 = 25\bmod 23 = \mathbf{2} = r$，验签通过。（4 分）\par
+（b）由 $ks \equiv H(M) + xr\pmod q$ 直接解出长期私钥：\textbf{$x \equiv (ks - H(M))r^{-1}\pmod q$}。代回本题数据：$2^{-1}\bmod 23 = 12$，$x = (9\times 20 - 5)\times 12\bmod 23 = 175\times 12\bmod 23 = 14\times 12\bmod 23 = 168\bmod 23 = \mathbf{7}$，与原私钥完全一致。（2 分）}
+\subq{2}{\textbf{存在性伪造：}攻击者任选一个签名值 $s\in\mathbb{Z}_n^*$，用公开公钥算 $m = s^e\bmod n$，则 $(m,s)$ 必然通过验签（尽管 $m$ 通常无语义）。\par
+\textbf{乘积伪造：}已知两条合法签名 $s_1 = m_1^d\bmod n$ 与 $s_2 = m_2^d\bmod n$，利用指数乘法同态性构造新消息 $m=m_1 m_2\bmod n$ 与签名 $s = s_1 s_2\bmod n$，显然 $s^e = s_1^e s_2^e \equiv m_1 m_2 = m\pmod n$，成功伪造新签名。\par
+\textbf{加 Hash 防御原因：}改为 $s=H(m)^d\bmod n$ 后，任选 $s$ 算出 $h=s^e\bmod n$ 时，因 Hash 单向性无法反求满足 $H(m)=h$ 的原像 $m$；且 Hash 不具备乘法同态性（$H(m_1 m_2)\neq H(m_1)H(m_2)$），乘积伪造同时失效。（3 分）}
+\subq{3}{由签名方程 $ak \equiv b + cx\pmod q$，存在整数 $t$ 使 $ak = b + cx + tq$。因 $g$ 为 $q$ 阶元（$g^q\equiv 1\pmod p$），且 $r\equiv g^k\pmod p$、$y\equiv g^x\pmod p$，故
+\[
+r^a \equiv (g^k)^a = g^{ak} = g^{b+cx+tq} = g^b (g^x)^c (g^q)^t \equiv g^b y^c \cdot 1^t \equiv g^b y^c \pmod p
+\]
+验签等式成立，证毕。（3 分）}
+
+\headq{九}{第 8 章基本密码协议的隐私与欺骗分析}{10}
+\subq{1}{\textbf{公开密钥核验目的：}防止对局过程中某一方篡改牌面、发重复牌或未按协议使用同一把密钥加解密，事后公开双方密钥即可逐一重演验证整局公平性。\par
+\textbf{两类漏洞：}（1）若未在每张牌消息中附带唯一随机串，明文空间固定且很小，对方可凭历史统计或明文结构辨认/伪造牌面；（2）若所选可交换加密（如朴素 RSA/模幂）保留了二次剩余等代数性质（例如某牌的勒让德符号在加密前后保持不变），窃听或对手方无需解密即可提前区分出部分好牌（如大王/A）并专挑好牌发给自己。（3 分）}
+\subq{2}{（a）Alice 后发言，看到 Bob 报出 $b_1$ 后，只需根据自己想要的最终结果 $r$ 反选 $b_2 = r\oplus b_1$，即可 100\% 操纵抛币结果。\par
+（b）$f$ 须满足\textbf{单向性}（Bob 拿到 $y=f(x)$ 无法反求 $x$ 及其奇偶性，防止 Bob 提前作弊）和\textbf{抗碰撞性/单射性}（Alice 无法找到奇偶性相反的另一原像 $x'$ 使 $f(x')=f(x)$，防止 Alice 事后反悔）。\textbf{抛币入井：}协议中双方无法同时得知结果，总有一方（此处为 Alice）先看到结果但已被锁定无法更改，如同硬币落入井底、井边人先看清正反却无法伸手翻面。（3 分）}
+\subq{3}{\textbf{去掉 $R$ 的欺骗方式：}若 Alice 仅发送 $c = E_K(b)$，在明文仅有 $0/1$ 两种极短取值时，Alice 只需离线寻找另一把密钥 $K'$ 使 $D_{K'}(c) = \bar{b}$（在密钥空间远大于明文空间时极易找到），展示时根据需要交出 $K$ 或 $K'$ 即可任意篡改承诺值，彻底破坏\textbf{捆绑性}。加入 Bob 的长随机串 $R$ 后，Alice 几乎不可能找到另一密钥 $K'$ 既解出 $\bar{b}$ 又恰好还原同一随机串 $R$。\par
+\textbf{1-out-of-2 OT 两项安全目标：}（1）\textbf{发送方安全性（对 Bob 的限制）}：接收方 Bob 最多只能获知所选的那 $1$ 条消息，对另一条消息一无所知；（2）\textbf{接收方隐私性（对 Alice 的限制）}：发送方 Alice 无法获知 Bob 究竟选择了哪一条消息。（4 分）}
+
+\headq{十}{零知识证明：洞穴故事、图同构与并行离散对数协议}{10}
+\subq{1}{\textbf{单轮流程：}1.\ Victor 留在入口 $A$，Peggy 独自进入洞穴随机选择从 $C$ 或 $D$ 走到密门一侧；2.\ Victor 走到分叉点 $B$，随机喊出指令“从 $C$ 出来”或“从 $D$ 出来”；3.\ Peggy 按指令从指定通道走出（若所在侧与指令相反，须念咒语开门穿过）；4.\ 重复上述过程 $t$ 轮。\par
+\textbf{Cut-and-Choose 思想：}如同分蛋糕“一人切、一人选”，Peggy 事先选路径（切）、Victor 事后随机定出口（选），将承诺与挑战拆由互不信任的双方执行。\par
+\textbf{欺骗概率：}不知咒语的欺骗者无法穿门，每轮只有 $1/2$ 概率恰巧猜中 Victor 喊的方向从原路返回；各轮独立，连续蒙混通过 $t$ 轮的概率仅为 $(1/2)^t$。（3 分）}
+\subq{2}{设 Peggy 在同一轮中同时交出两个同构映射：证明 $G\cong C$ 的 $\sigma_1 = \pi$，以及证明 $H\cong C$ 的 $\sigma_2 = \pi\varphi^{-1}$（满足 $\sigma_2(H)=C=\sigma_1(G)$）。Victor 只需将两映射复合计算
+\[
+\sigma_2^{-1} \circ \sigma_1 = (\pi\varphi^{-1})^{-1} \circ \pi = \varphi \pi^{-1} \circ \pi = \varphi
+\]
+即可直接还原 Peggy 原本保密的同构映射 $\varphi$（彻底破坏零知识性）。因此每轮只能二选一挑战，且每轮须重新随机选取置换 $\pi$。（3 分）}
+\subq{3}{（a）\textbf{欺骗构造方法：}Peggy 在发承诺前先猜一串不全为 $0$ 的挑战 $\tilde{b}_1,\dots,\tilde{b}_t$，并为每个位置选随机数 $u_i$，按如下方式伪造承诺：
+\[
+h_i \equiv \begin{cases} A^{u_i}\pmod p, & \tilde{b}_i = 0 \\ B A^{-u_i}\pmod p, & \tilde{b}_i = 1 \end{cases}
+\]
+若实际挑战恰与猜测一致，则对 $b_i=0$ 交 $r_i=u_i$（显然 $A^{r_i}\equiv h_i$）；记最小 $1$ 位置为 $j$，对每个 $b_i=1$ 交 $S_i = (u_j - u_i)\bmod(p-1)$，最后交 $Z = u_j$。验证：$h_i h_j^{-1}\equiv (BA^{-u_i})(BA^{-u_j})^{-1}\equiv A^{u_j-u_i}\equiv A^{S_i}\pmod p$，$B h_j^{-1}\equiv B(BA^{-u_j})^{-1}\equiv A^{u_j}\equiv A^Z\pmod p$，全部通过！（2 分）\par
+（b）\textbf{提取证明与概率上界：}若同一批承诺 $h_1,\dots,h_t$ 能通过两串不同挑战，必存在某个下标 $i$ 在两串挑战中一次为 $0$、一次为 $1$。为 $0$ 时满足 $A^{r_i}\equiv h_i\pmod p$；为 $1$ 时满足 $A^{S_i}\equiv h_i h_j^{-1}\pmod p$ 且 $A^Z\equiv B h_j^{-1}\pmod p$，两式相除得 $A^{Z - S_i}\equiv (B h_j^{-1})(h_i h_j^{-1})^{-1} \equiv B h_i^{-1}\pmod p$。再与 $A^{r_i}\equiv h_i\pmod p$ 相乘即得
+\[
+A^{r_i + Z - S_i} \equiv h_i \cdot B h_i^{-1} \equiv B \pmod p
+\]
+从而立刻解出秘密指数 $x \equiv (r_i + Z - S_i)\bmod(p-1)$。因此不知 $x$ 的欺骗者对同一批承诺最多只能押中\textbf{唯一一串}挑战，蒙混过关概率不超过 $1/2^t$。（2 分）}
+
+\end{document}

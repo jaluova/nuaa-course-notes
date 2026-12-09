@@ -1,0 +1,118 @@
+% 使用 XeLaTeX 编译
+\documentclass[UTF8,10.5pt,fontset=none]{ctexart}
+\usepackage[a4paper,left=19mm,right=19mm,top=19mm,bottom=18mm,headheight=14pt,headsep=5mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\usepackage{amsmath,unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage{array,booktabs,fancyhdr,lastpage,needspace}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\newcommand{\examfoot}{\fontsize{9}{12}\selectfont 第 \thepage{} 页\enspace / \enspace 共 \pageref*{LastPage} 页}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{9}{12}\selectfont 《现代密码学》期末模拟试卷（B 卷）}
+\fancyhead[R]{\fontsize{9}{12}\selectfont 参考答案}
+\fancyfoot[C]{\examfoot}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.17}
+\raggedbottom
+
+\newcommand{\headq}[3]{\par\Needspace{4\baselineskip}\addvspace{8pt}
+  {\bfseries #1、#2}\hfill{\small（#3 分）}\par\nobreak\vspace{3pt}}
+\newcommand{\subq}[2]{\par\vspace{2.4pt}\hangindent=2.2em\hangafter=1
+  \makebox[2.2em][l]{（#1）}#2\par}
+
+\hypersetup{pdftitle={现代密码学期末模拟试卷（B卷）—— 参考答案}}
+
+\begin{document}
+\thispagestyle{plain}
+
+\begin{center}
+  {\fontsize{15}{20}\selectfont\bfseries 《现代密码学》期末模拟试卷（B 卷）参考答案}
+\end{center}
+\vspace{2pt}
+
+\headq{一}{密码体制对比、攻击模型与 Hill 加密}{10}
+\subq{1}{对称密码加解密\textbf{速度快}，但需要安全信道预先分发共享密钥（$N$ 人通信需 $O(N^2)$ 把密钥）；公钥密码\textbf{无需秘密信道分发公钥}（每人仅 $1$ 对密钥），但模幂运算慢。\textbf{混合加密}：先随机生成一次性对称会话密钥 $K_S$，用 $K_S$ 快速对称加密长明文，再用接收方公钥加密短小的 $K_S$，两者一并发送。（4 分）}
+\subq{2}{由弱到强依次为：\textbf{唯密文攻击（COA） $\to$ 已知明文攻击（KPA） $\to$ 选择明文攻击（CPA） $\to$ 选择密文攻击（CCA）}。（2 分）}
+\subq{3}{\texttt{H}$=7$，\texttt{I}$=8$，排成行向量 $m=(7,8)$。加密：
+\[
+  c = (7,8)\begin{pmatrix} 3 & 2 \\ 4 & 3 \end{pmatrix} = (21+32,\; 14+24) = (53, 38) \equiv (1, 12) \pmod{26} \implies \text{密文为 }\mathbf{\texttt{BM}}
+\]
+求逆矩阵：$\det(K)=3\times 3 - 2\times 4 = 1$（逆元为 $1$），伴随矩阵主对角互换、副对角变号得：
+\[
+  K^{-1} \equiv \begin{pmatrix} 3 & -2 \\ -4 & 3 \end{pmatrix} \equiv \begin{pmatrix} \mathbf{3} & \mathbf{24} \\ \mathbf{22} & \mathbf{3} \end{pmatrix} \pmod{26} \qquad\text{（4 分）}
+\]}
+
+\headq{二}{流密码：4 级 LFSR 读图、周期分析与破译条件}{12}
+\subq{1}{寄存器最右端 $c_0$ 输出当前位 $k_i$，新反馈位进入最左端 $c_3$，由 $c_3$ 与 $c_0$ 异或得到，故递推式为 $\mathbf{k_{i+4} = k_{i+3} \oplus k_i}$。特征多项式为 $\mathbf{f(x) = x^4 + x + 1}$（按课件习惯也可对应写为 $1+x+x^4$）。（4 分）}
+\subq{2}{初态 $(c_3,c_2,c_1,c_0)=\texttt{1001}$，逐拍移位（最右输出，新 $c_3=c_3\oplus c_0$）：
+$\texttt{1001}\to\texttt{0100}\to\texttt{0010}\to\texttt{0001}\to\texttt{1000}\to\texttt{1100}\to\texttt{1110}\to\texttt{1111}\to\texttt{0111}\to\texttt{1011}\to\texttt{0101}\to\texttt{1010}\to\texttt{1101}\to\texttt{0110}\to\texttt{0011}\to\texttt{1001}$。\\
+一个完整周期的输出序列为 \textbf{\texttt{100100011110101}}，周期长度 $T=\mathbf{15}=2^4-1$，达到 $4$ 级 LFSR 最大周期，\textbf{是 $m$ 序列}。（5 分）}
+\subq{3}{至少需要连续截获 $\mathbf{2n=8}$ 比特明密文对。思路：将 $8$ 比特明密文逐位异或得到连续 $8$ 比特密钥流 $k_1\cdots k_8$；前 $4$ 位确定初态，后 $4$ 位代入 $k_{i+4}=a_3 k_{i+3}\oplus a_2 k_{i+2}\oplus a_1 k_{i+1}\oplus a_0 k_i$（$i=1,2,3,4$）列出 $4$ 个模 $2$ 线性方程，唯一解出 $4$ 个反馈系数。（3 分）}
+
+\headq{三}{分组密码：ECB / CFB 模式与局部运算分析}{12}
+\subq{1}{图 1 为 \textbf{ECB（电码本）模式}：核心缺陷是相同明文分组永远产生相同密文分组，容易暴露明文统计规律与轮廓，且各块独立、易遭块替换/重排/重放攻击。\\
+图 2 为 \textbf{CFB（密码反馈）模式}：整块（$t=64$）加密 $y_i=x_i\oplus E_k(y_{i-1})$（$y_0=\mathrm{IV}$），解密 $x_i=y_i\oplus E_k(y_{i-1})$。当密文 $y_2$ 发生 $1$ 比特翻转时，\textbf{$x_2$ 仅对应 $1$ 比特出错，而 $y_2$ 送入下一轮 $E_k$ 导致 $x_3$ 整块出错}，后续块自动恢复。（6 分）}
+\subq{2}{$\mathtt{D4}=(1101\,0100)_2$，最高位为 $1$：
+\begin{align*}
+  \mathtt{02}\cdot\mathtt{D4} &= (1010\,1000)_2 \oplus (0001\,1011)_2 = (1011\,0011)_2 = \mathbf{\mathtt{B3}} \\
+  \mathtt{03}\cdot\mathtt{D4} &= (\mathtt{02}\cdot\mathtt{D4})\oplus\mathtt{D4} = (1011\,0011)_2 \oplus (1101\,0100)_2 = (0110\,0111)_2 = \mathbf{\mathtt{67}}
+\end{align*}
+\textbf{Feistel 无需 $F$ 可逆的原因}：每轮加密为 $L_i=R_{i-1},\ R_i=L_{i-1}\oplus F(R_{i-1},K_i)$。解密已知 $(L_i,R_i)$ 时，直接取 $R_{i-1}=L_i$，再把 $L_i$ \textbf{正向}送入同一个 $F(L_i,K_i)$ 与 $R_i$ 异或即还原 $L_{i-1}=R_i\oplus F(L_i,K_i)$，全程无需计算 $F^{-1}$。（6 分）}
+
+\headq{四}{公钥密码：ElGamal 计算、RSA 正确性证明与广播攻击}{16}
+\subq{1}{（a）公钥 $y=2^5\bmod 19 = 32\bmod 19 = \mathbf{13}$。加密：$C_1=2^4\bmod 19 = \mathbf{16}$；先算 $y^4=13^4\bmod 19$，$13^2=169\equiv 17\equiv -2\pmod{19}$，故 $13^4\equiv (-2)^2=4\pmod{19}$，因此 $C_2=6\times 4\bmod 19 = \mathbf{5}$，密文对为 $\mathbf{(16,5)}$。\\
+解密：算 $C_1^x = 16^5 \equiv (-3)^5 = -243 \equiv 4 \pmod{19}$，求逆元 $4^{-1}\bmod 19 = 5$（$4\times 5=20\equiv 1$），得 $M = C_2\cdot(C_1^x)^{-1} = 5\times 5\bmod 19 = \mathbf{6}$。\\
+（b）因共用随机数 $k$，两条密文乘的掩码 $y^k$ 完全相同，故 $C_{22}\cdot C_{21}^{-1} \equiv (M_2 y^k)(M_1 y^k)^{-1} \equiv M_2 M_1^{-1}\pmod p$，已知 $M_1$ 直接得 $M_2 \equiv M_1\cdot C_{22}\cdot C_{21}^{-1}\pmod p$。（8 分）}
+\subq{2}{（a）由 $ed\equiv 1\pmod{\varphi(n)}$ 知存在整数 $k$ 使 $ed = 1 + k(p-1)(q-1)$，只需证 $M^{ed}\equiv M\pmod p$ 与 $M^{ed}\equiv M\pmod q$ 均成立：\\
+\quad 情形一（$\gcd(M,n)=1$）：由欧拉定理 $M^{\varphi(n)}\equiv 1\pmod n$，故 $M^{ed}=M\cdot(M^{\varphi(n)})^k\equiv M\pmod n$。\\
+\quad 情形二（$\gcd(M,n)\neq 1$）：不妨设 $p\mid M$ 且 $q\nmid M$（若 $p,q$ 均整除 $M$ 则 $M=0$ 显然成立）。模 $p$ 下 $M\equiv 0\Rightarrow M^{ed}\equiv 0\equiv M\pmod p$；模 $q$ 下由费马小定理 $M^{q-1}\equiv 1\pmod q$，故 $M^{ed}=M\cdot(M^{q-1})^{k(p-1)}\equiv M\pmod q$。因 $\gcd(p,q)=1$，由中国剩余定理必有 $M^{ed}\equiv M\pmod{pq}$。\\
+（b）\textbf{低指数广播攻击}：截获 $C_i\equiv M^3\pmod{n_i}\;(i=1,2,3)$，因 $n_1,n_2,n_3$ 两两互素，用 CRT 唯一解出 $X\in[0,n_1 n_2 n_3)$ 使 $X\equiv M^3\pmod{n_1 n_2 n_3}$；又 $M<n_i\Rightarrow M^3<n_1 n_2 n_3$（未发生取模回绕），故整数域上精确相等 $X=M^3$，直接开立方 $M=\sqrt[3]{X}$。\textbf{防范}：发送前对明文加独立随机填充/时间戳（如 OAEP），或增大加密指数（如 $e=65537$）。（8 分）}
+
+\headq{五}{NS 改进协议分析与 CRT 门限秘密共享}{14}
+\subq{1}{第 (2) 步 $B$ 用自己主密钥 $K_B$ 加密生成的新鲜随机数 $N_b$ 给 $A$，经 KDC 打包进第 (5) 步票据 $E_{K_B}(K_S\parallel ID_A\parallel N_b)$ 中。第 (5) 步 $B$ 解密核对 $N_b$ 是否等于自己本次刚发出的那个随机数：若攻击者重放包含旧密钥 $K_S^{\text{old}}$ 的旧第 (5) 步，里面的旧随机数与本次新 $N_b$ 不符（且攻击者不知道 $K_B$ 无法伪造新票据），$B$ 会当场识破并拒绝！（6 分）}
+\subq{2}{（a）对 $(2,3)$ 门限与递增模数 $7<11<13$：最小 $2$ 个之积 $N=7\times 11=77$，最大 $1$ 个之积 $M=13$，故合法区间为 $\mathbf{13 < S < 77}$。原因：保证任意 $2$ 人模数之积 $\ge 77 > S$ 可唯一确定 $S$；而任意 $1$ 人模数 $\le 13 < S$ 无法直接读出 $S$。\\
+（b）联立 $S\equiv 3\pmod 7,\ S\equiv 1\pmod{11}$，$M_{\text{总}}=77$：
+$M_1=11$，求 $11^{-1}\equiv 4^{-1}\equiv 2\pmod 7$；$M_2=7$，求 $7^{-1}\equiv 8\pmod{11}$（$7\times 8=56\equiv 1$）。\\
+故 $S \equiv (3\times 11\times 2 + 1\times 7\times 8)\bmod 77 = (66+56)\bmod 77 = 122\bmod 77 = \mathbf{45}$（落在 $(13,77)$ 内，验算 $45\bmod 7=3,\ 45\bmod 11=1$，正确！）。（8 分）}
+
+\headq{六}{Hash 生日攻击与后缀 MAC 漏洞分析}{12}
+\subq{1}{对 $n=40$ 位 Hash（空间 $m=2^{40}$）：\\
+\textbf{第 I 类生日攻击}（撞固定目标）：$k_1 \approx \ln 2 \cdot 2^{40} \approx 0.69\cdot 2^{40}$，量级 $\mathbf{O(2^{40})}$；\\
+\textbf{第 II 类生日攻击}（任找一对碰撞）：$k_2 \approx \sqrt{2\ln 2}\cdot 2^{20} \approx 1.17\cdot 2^{20}$（约 $1.23\times 10^6$ 次），量级 $\mathbf{O(2^{20})}$。\\
+\textbf{相差平方根的原因}：第 I 类每采 $1$ 个消息只能和固定目标比 $1$ 次（共 $k$ 次比较）；第 II 类采 $k$ 个消息可两两自由配对，产生 $\binom{k}{2}\approx k^2/2$ 对碰撞机会，因此只要 $k^2\sim 2^n$ 即 $k\sim 2^{n/2}$ 即可过半概率撞车。（6 分）}
+\subq{2}{\textbf{后缀 MAC 退化原因}：迭代 Hash 逐块压缩，攻击者不需要知道密钥 $K$，先离线对不含密钥的消息做第 II 类生日攻击，仅需约 $2^{160/2}=2^{80}$ 次计算就能找到一对碰撞消息 $M\neq M'$ 使 $H(M)=H(M')$（处于相同中间状态）。由于两消息压缩完后中间状态完全相同，后面再拼上同一密钥 $K$ 必然得到相同结果 $H(M\parallel K)=H(M'\parallel K)$！因此攻击者可拿合法的 $M$ 骗取认证码后直接替换成伪造消息 $M'$，使 $128$ 位密钥的实际安全性退化至 $2^{80}$。\\
+\textbf{HMAC 改进点}：密钥与消息先用 $(K^+\oplus\mathrm{ipad})$ 混入内层，再用独立的 $(K^+\oplus\mathrm{opad})$ 在外层嵌套第二轮哈希，使攻击者无法离线对底层压缩函数做无密钥碰撞替换。（6 分）}
+
+\headq{七}{数字签名验签正确性证明（变体与椭圆曲线）}{12}
+\subq{1}{\textbf{变体签名验签证明}：由 $s\equiv xr+kh\pmod{p-1}$ 知存在整数 $t$ 使 $s = xr+kh + t(p-1)$。将右边 $y=g^x\bmod p,\ r=g^k\bmod p$ 统一化为底数 $g$：
+\[
+  y^r\cdot r^h \equiv (g^x)^r(g^k)^h = g^{xr+kh} = g^{s - t(p-1)} = g^s \cdot (g^{p-1})^{-t} \pmod p
+\]
+由费马小定理 $g^{p-1}\equiv 1\pmod p$，得 $y^r\cdot r^h \equiv g^s \pmod p$，验签恒成立。\\
+\textbf{先 Hash 再签名的原因}：（1）防止裸签名（如教科书 RSA）的存在性伪造与乘积伪造 $s_1 s_2=(m_1 m_2)^d$；（2）把任意长消息压缩成固定短摘要，大幅提升签名速度。（6 分）}
+\subq{2}{\textbf{SM2 验签证明}：由签名式 $s\equiv (1+d_A)^{-1}(k - r\cdot d_A)\pmod n$ 两边同乘 $(1+d_A)$：
+\[
+  s(1+d_A) \equiv k - r\cdot d_A \pmod n \implies s + (r+s)d_A \equiv k \pmod n
+\]
+又 $t=(r+s)\bmod n$，故 $s + t d_A \equiv k \pmod n$（即 $s + t d_A = k + c\cdot n,\ c\in\mathbb{Z}$）。将公钥 $P_A=d_A G$ 代入验签点运算并利用基点阶为 $n$（$nG=O$）：
+\[
+  sG + tP_A = sG + t(d_A G) = (s + t d_A)G = (k + cn)G = kG + c(nG) = kG
+\]
+故点 $(x'_1,y'_1)=(x_1,y_1)$，从而 $(e+x'_1)\bmod n = (e+x_1)\bmod n = r$，验签必通过。（6 分）}
+
+\headq{八}{图同构零知识证明与百万富翁协议分析}{12}
+\subq{1}{（a）若同一轮 Peggy 对同一个 $C$ 同时给出 $b=0$ 的 $\pi$（$C=\pi(G)$）和 $b=1$ 的 $\sigma=\pi\varphi^{-1}$（$C=\sigma(H)$），则 Victor 直接计算复合映射 $\varphi = \sigma^{-1}\circ\pi$（即先取 $\sigma^{-1}$ 再与 $\pi$ 复合），立刻还原出 Peggy 保密的同构映射 $\varphi$，彻底破坏零知识性！\\
+（b）\textbf{骗过一轮的方法}：不知 $\varphi$ 的 Peggy 提前赌 Victor 会出哪个挑战——若赌 $b=0$，就从 $G$ 随机置换出 $C=\pi(G)$ 发过去；若赌 $b=1$，就从 $H$ 随机置换出 $C=\sigma(H)$ 发过去。只要赌中就能交出合法映射混过该轮（概率 $1/2$），赌错必然穿帮。各轮独立，连续骗过 $t$ 轮的概率为 $\mathbf{(1/2)^t}$。（6 分）}
+\subq{2}{（a）当 $u=i$ 时，$c+i=E_{PK_B}(x)$，故 Bob 解密得到的第 $i$ 项 $y_i=x$，模 $p$ 后 $z_i=x\bmod p$。Bob 仅把第 $j+1$ 项及以后全部加 $1$：因此 Alice 看收到的第 $i$ 项，若它\textbf{仍等于 $x\bmod p$}，说明没被加 $1$，即 $i\le j$；若它等于 $(x\bmod p)+1$，说明被加了 $1$，即 $i>j$。\\
+（b）\textbf{要求 $|z_a-z_b|>1$ 的原因}：防止原本相邻或差 $1$ 的两项在后面某项加 $1$ 之后变成相等的数，避免 Alice 通过检查序列里出现重复/异常值来反推加 $1$ 的分界位置（从而泄露 Bob 的具体身价 $j$）。\\
+\textbf{两类敌手区别}：\textbf{半诚实敌手}严格按协议步骤诚实执行，但会记录并企图从中间交互数据中窥探对方隐私；\textbf{恶意敌手}则会主动偏离协议（如篡改输入虚报身价、发送非法消息或中途拒发中断协议）。（6 分）}
+
+\end{document}

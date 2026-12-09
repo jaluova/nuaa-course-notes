@@ -1,0 +1,150 @@
+% 使用 XeLaTeX 编译。图形均由 TikZ 绘制，无需外部素材。
+\documentclass[UTF8,11pt,fontset=none]{ctexart}
+\usepackage[a4paper,left=20mm,right=20mm,top=20mm,bottom=18mm,headheight=14pt,headsep=5mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\usepackage{amsmath,unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage{enumitem,fancyhdr,lastpage,needspace,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\newcommand{\examfoot}{\fontsize{9}{12}\selectfont 第 \thepage{} 页\enspace / \enspace 共 \pageref*{LastPage} 页}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{9}{12}\selectfont 南京航空航天大学\enspace·\enspace 《密码学》模拟练习}
+\fancyhead[R]{\fontsize{9}{12}\selectfont 第 2 块：分组密码}
+\fancyfoot[C]{\examfoot}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.16}
+\raggedbottom
+
+\newcommand{\headq}[3]{\par\Needspace{3.5\baselineskip}\addvspace{10pt}
+  {\bfseries #1、#2}\hfill{\small #3 分}\par\nobreak\vspace{4pt}}
+\newcommand{\subq}[2]{\par\vspace{3pt}\hangindent=2.2em\hangafter=1
+  \makebox[2.2em][l]{（#1）}#2\par}
+\newcommand{\diagramcaption}[1]{\par\vspace{3pt}{\small #1}\par}
+
+\tikzset{
+  examwire/.style={draw, line width=.55pt},
+  exampath/.style={examwire,-{Latex[length=1.75mm,width=1.2mm]}},
+  exambox/.style={draw,line width=.55pt,minimum height=7mm,minimum width=12mm,inner sep=1.5pt,align=center},
+  examxor/.style={circle,draw,line width=.55pt,inner sep=0pt,minimum size=5.1mm,path picture={%
+    \draw[line width=.48pt] ($(path picture bounding box.center)+(-1.75mm,-1.75mm)$)--($(path picture bounding box.center)+(1.75mm,1.75mm)$);
+    \draw[line width=.48pt] ($(path picture bounding box.center)+(-1.75mm,1.75mm)$)--($(path picture bounding box.center)+(1.75mm,-1.75mm)$);}},
+  every picture/.style={font=\small}
+}
+
+\hypersetup{pdftitle={《密码学》专题模拟练习 —— 第 2 块：分组密码}}
+
+\begin{document}
+
+\begin{center}
+  {\fontsize{14}{18}\selectfont\bfseries 《密码学》专题模拟练习 —— 第 2 块：分组密码}
+\end{center}
+\vspace{4pt}
+
+\headq{一}{分组密码工作模式辨析与错误传播（题型 A）}{15}
+下列示意图为分组密码四种工作模式中的两种（以 64 位 DES 为例，明文分组为 $x=(x_1x_2\cdots x_n)$，密文分组为 $y=(y_1y_2\cdots y_n)$，密钥为 $k$，初始向量为 $\mathrm{IV}$）。
+\par\vspace{8pt}
+\noindent\begin{minipage}[t]{.48\linewidth}
+\centering
+\begin{tikzpicture}[x=0.95cm,y=0.95cm]
+ \node[exambox,minimum width=34mm] (reg) at (0,0) {64 位移位寄存器};
+ \node[exambox,minimum width=16mm] (des) at (0,-1.10) {$\mathrm{DES}_{k}$};
+ \node[exambox,minimum width=34mm] (take) at (0,-2.24) {选取最左边的 $t$ 位};
+ \node[examxor] (xor) at (0,-3.42) {};
+ \node[inner sep=0pt] (xin) at (-3.05,-3.42) {$x_i$};
+ \node[inner sep=0pt] (yout) at (3.05,-3.42) {$y_i$};
+ \draw[exampath] (reg.south)--node[right,font=\footnotesize]{（64 位）}(des.north);
+ \draw[exampath] (des.south)--node[right,font=\footnotesize]{（64 位）}(take.north);
+ \draw[exampath] (take.south)--node[left,font=\footnotesize]{（$t$ 位）}(xor.north);
+ \draw[exampath,shorten <=4pt] (xin.east)--node[above,font=\footnotesize]{（$t$ 位）}(xor.west);
+ \draw[exampath,shorten >=4pt] (xor.east)--node[above,pos=0.38,font=\footnotesize]{（$t$ 位）}(yout.west);
+ \fill (1.95,-3.42) circle (1.4pt);
+ \draw[exampath] (1.95,-3.42)--(2.70,-3.42)|-(reg.east);
+ \draw[exampath] (reg.west)--(-2.60,0);
+ \path (-3.35,0.35) rectangle (3.35,-3.75);
+\end{tikzpicture}
+\diagramcaption{图 1}
+\end{minipage}\hfill%
+\begin{minipage}[t]{.48\linewidth}
+\centering
+\begin{tikzpicture}[x=0.95cm,y=0.95cm]
+ \node[exambox,minimum width=34mm] (reg) at (0,0) {64 位移位寄存器};
+ \node[exambox,minimum width=16mm] (des) at (0,-1.10) {$\mathrm{DES}_{k}$};
+ \node[exambox,minimum width=34mm] (take) at (0,-2.24) {选取最左边的 $t$ 位};
+ \node[examxor] (xor) at (0,-3.42) {};
+ \node[inner sep=0pt] (xin) at (-3.05,-3.42) {$x_i$};
+ \node[inner sep=0pt] (yout) at (3.05,-3.42) {$y_i$};
+ \draw[exampath] (reg.south)--node[right,font=\footnotesize]{（64 位）}(des.north);
+ \draw[exampath] (des.south)--node[right,font=\footnotesize]{（64 位）}(take.north);
+ \draw[exampath] (take.south)--node[left,font=\footnotesize]{（$t$ 位）}(xor.north);
+ \draw[exampath,shorten <=4pt] (xin.east)--node[above,font=\footnotesize]{（$t$ 位）}(xor.west);
+ \draw[exampath,shorten >=4pt] (xor.east)--node[above,font=\footnotesize]{（$t$ 位）}(yout.west);
+ \fill (0,-2.91) circle (1.4pt);
+ \draw[exampath] (0,-2.91)--(2.70,-2.91)|-(reg.east);
+ \draw[exampath] (reg.west)--(-2.60,0);
+ \path (-3.35,0.35) rectangle (3.35,-3.75);
+\end{tikzpicture}
+\diagramcaption{图 2}
+\end{minipage}
+
+\vspace{6pt}
+\subq{1}{分别写出图 1、图 2 对应的工作模式名称，并写出各自（按整块反馈时）的加密与解密表达式；}
+\subq{2}{假设传输过程中第 $2$ 块密文 $y_2$ 发生 $1$ 比特翻转，分析在 \textbf{CBC、CFB（整块反馈）、OFB} 三种模式下，解密后分别会影响哪些明文块？并简述原因。}
+
+\vspace{8pt}
+\headq{二}{AES 结构、Feistel 单轮与局部运算（题型 B）}{15}
+\subq{1}{写出 AES 的分组长度；密钥长度为 $128$ 位时对应的轮数；按顺序写出普通轮的 $4$ 步变换名称，并说明最后一轮跳过哪一步。}
+\subq{2}{Feistel 结构单轮变换为 $L_i = R_{i-1},\ R_i = L_{i-1} \oplus F(R_{i-1}, K_i)$。请写出已知 $(L_i, R_i)$ 与子密钥 $K_i$ 反求 $(L_{i-1}, R_{i-1})$ 的表达式，并说明为何轮函数 $F$ 无需可逆。}
+\subq{3}{DES 的某 S 盒收到 $6$ 比特输入 \texttt{101101}，写出对应的行号与列号（十进制）；另在 AES 列混合的有限域 $\mathrm{GF}(2^8)$ 字节乘法（不可约多项式对应 $\mathtt{1B}$）下，计算 $\mathtt{02}\cdot\mathtt{9A}$ 与 $\mathtt{03}\cdot\mathtt{9A}$ 的十六进制结果。}
+
+\vspace{8pt}
+\headq{三}{二重 DES 中途相遇攻击与三重 DES（题型 C）}{10}
+\subq{1}{设二重 DES 加密为 $C = E_{K_2}(E_{K_1}(P))$，已知若干明密文对 $(P, C)$。请简述\textbf{中途相遇攻击}的基本步骤，说明其时间与空间复杂度量级，并解释为何两把 $56$ 位密钥没有达到 $2^{112}$ 的安全强度。}
+\subq{2}{写出两密钥三重 DES（EDE 模式）的加密表达式及有效密钥位数，并说明中间一步为何采用解密 $D_{K_2}$ 而非加密 $E_{K_2}$。}
+
+\newpage
+\begin{center}
+  {\fontsize{13}{17}\selectfont\bfseries 参考答案与解析}
+\end{center}
+\vspace{4pt}
+
+{\bfseries 一、分组密码工作模式辨析与错误传播（题型 A）}\par\vspace{3pt}
+\subq{1}{图 1 为 \textbf{CFB（密文反馈）模式}，图 2 为 \textbf{OFB（输出反馈）模式}。按整块反馈（$t=64$）时：\par
+\textbf{CFB：}初值 $y_0 = \mathrm{IV}$；加密 $y_i = x_i \oplus E_k(y_{i-1})$；解密 $x_i = y_i \oplus E_k(y_{i-1})$。\par
+\textbf{OFB：}初值 $S_0 = \mathrm{IV}$，密钥流 $S_i = E_k(S_{i-1})$；加密 $y_i = x_i \oplus S_i$；解密 $x_i = y_i \oplus S_i$。\par
+（注：CFB 与 OFB 解密时均使用加密函数 $E_k$，无需用到解密函数 $D_k$。）}
+\subq{2}{设传输中仅 $y_2$ 发生 $1$ 比特翻转（记为 $y_2'$），其余密文块均完好，代入各模式解密式：\par
+\textbf{CBC}（$x_i = D_k(y_i) \oplus y_{i-1}$）：影响 \textbf{$x_2$ 与 $x_3$}（共 $2$ 块）。其中 $x_2 = D_k(y_2') \oplus y_1$ 中 $y_2'$ 进入 $D_k$，受雪崩效应影响导致 $x_2$ \textbf{整块出错}；$x_3 = D_k(y_3) \oplus y_2'$ 中 $y_2'$ 仅做异或，故 $x_3$ \textbf{仅对应 $1$ 比特出错}；$x_4$ 及以后正常。\par
+\textbf{CFB（整块反馈）}（$x_i = y_i \oplus E_k(y_{i-1})$）：影响 \textbf{$x_2$ 与 $x_3$}（共 $2$ 块）。其中 $x_2 = y_2' \oplus E_k(y_1)$ 中 $y_2'$ 仅做异或，故 $x_2$ \textbf{仅对应 $1$ 比特出错}；$x_3 = y_3 \oplus E_k(y_2')$ 中 $y_2'$ 进入 $E_k$，故 $x_3$ \textbf{整块出错}；$x_4$ 及以后正常（若为 $t$ 位反馈，后续受影响 $\lceil 64/t \rceil$ 块）。\par
+\textbf{OFB}（$x_i = y_i \oplus S_i$）：\textbf{仅影响 $x_2$}（无错误传播）。$S_i$ 只由 $\mathrm{IV}$ 与 $k$ 递推生成，不依赖密文，故仅 $x_2$ \textbf{对应 $1$ 比特出错}，$x_3$ 及以后均正常。}
+
+\vspace{10pt}
+{\bfseries 二、AES 结构、Feistel 单轮与局部运算（题型 B）}\par\vspace{3pt}
+\subq{1}{AES 分组长度固定为 \textbf{128 位}；密钥长度为 $128$ 位时对应 \textbf{10 轮}（192/256 位分别对应 12/14 轮）。普通轮按顺序执行 $4$ 步变换：\textbf{字节代换（SubBytes）$\to$ 行移位（ShiftRows）$\to$ 列混合（MixColumns）$\to$ 轮密钥加（AddRoundKey）}；最后一轮跳过\textbf{列混合}。}
+\subq{2}{已知 $(L_i, R_i)$ 与 $K_i$ 反求前一步：\par
+\[
+  R_{i-1} = L_i,\qquad L_{i-1} = R_i \oplus F(L_i, K_i)
+\]
+\textbf{原因：}由于 $R_{i-1}=L_i$ 已知，解密时仍\textbf{正向}计算 $F(L_i, K_i)$ 并与 $R_i$ 异或即可消去 $F(R_{i-1}, K_i)$ 恢复 $L_{i-1}$，全程无需计算 $F^{-1}$，因此轮函数 $F$ 无需可逆。}
+\subq{3}{DES S 盒输入 \texttt{101101}：首尾 $2$ 位 $(11)_2 = 3$（\textbf{第 $3$ 行}），中间 $4$ 位 $(0110)_2 = 6$（\textbf{第 $6$ 列}）。\par
+AES 列混合 $\mathrm{GF}(2^8)$ 乘法：$\mathtt{9A} = \texttt{1001\,1010}$，左移 $1$ 位得 \texttt{0011\,0100}（原最高位溢出 $1$），异或 $\mathtt{1B}=\texttt{0001\,1011}$ 得 $\texttt{0010\,1111} = \mathtt{2F}$，即 $\mathtt{02}\cdot\mathtt{9A} = \mathtt{2F}$；\par
+$\mathtt{03}\cdot\mathtt{9A} = (\mathtt{02}\cdot\mathtt{9A}) \oplus \mathtt{9A} = \mathtt{2F} \oplus \mathtt{9A} = \texttt{0010\,1111} \oplus \texttt{1001\,1010} = \texttt{1011\,0101} = \mathtt{B5}$。}
+
+\vspace{10pt}
+{\bfseries 三、二重 DES 中途相遇攻击与三重 DES（题型 C）}\par\vspace{3pt}
+\subq{1}{将 $C = E_{K_2}(E_{K_1}(P))$ 改写为中间值等式 $X = E_{K_1}(P) = D_{K_2}(C)$。步骤：\par
+1.\ \textbf{建表：}枚举全部 $2^{56}$ 个 $K_1$，计算 $X = E_{K_1}(P_1)$ 并存表 $(X, K_1)$；\par
+2.\ \textbf{查表碰撞：}枚举 $K_2$，计算 $X' = D_{K_2}(C_1)$ 并查表匹配相同 $X$；\par
+3.\ \textbf{过滤误报：}对命中候选 $(K_1, K_2)$ 用其余 $1\sim 2$ 对明密文 $(P_2, C_2)$ 验证筛出真密钥。\par
+\textbf{复杂度与原因：}时间复杂度约 $O(2^{56})$（最多约 $2^{56}+2^{56}=2^{57}$ 次加解密），空间复杂度 $O(2^{56})$。中途相遇以空间换时间，将两把密钥嵌套穷举的\textbf{相乘}（$2^{56}\times 2^{56}=2^{112}$）拆成两段并列搜索的\textbf{相加}（$2^{56}+2^{56}=2^{57}$），故远达不到 $2^{112}$ 的安全强度。}
+\subq{2}{两密钥三重 DES（EDE 模式）加密表达式为 $C = E_{K_1}(D_{K_2}(E_{K_1}(P)))$，有效密钥长度为 \textbf{112 位}（两把独立 $56$ 位 DES 密钥）。中间一步采用解密 $D_{K_2}$ 是为了\textbf{向下兼容单重 DES}：当令 $K_1 = K_2$ 时，中间的 $D_{K_1}$ 与前一步 $E_{K_1}$ 相互抵消，即 $E_{K_1}(D_{K_1}(E_{K_1}(P))) = E_{K_1}(P)$，直接退化为单重 DES。}
+
+\end{document}

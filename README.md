@@ -11,6 +11,7 @@
 | [信息安全数学基础](infosec-math/README.md) | 群、环、域、数论与密码学基础 | [笔记](infosec-math/notes/) · [期末复习](infosec-math/期末复习/) · [习题](infosec-math/problems/) |
 | [算法设计与分析](algorithms/README.md) | 分治、动态规划、贪心、回溯与 C++ 实现 | [笔记](algorithms/notes/) · [期末复习](algorithms/期末复习/) · [算法代码](algorithms/code/) |
 | [软件工程原理与应用 I](software-engineering/README.md) | DFD、UML、PDL、基本路径测试、软件度量与配置管理 | [期末复习](software-engineering/期末复习/) · [专题练习](software-engineering/专题练习/) · [模拟卷](software-engineering/期末模拟卷/) · [课件](software-engineering/课件/) |
+| [现代密码学](modern-cryptography/README.md) | 流密码、DES/AES、RSA/ECC、门限秘密共享、Hash/HMAC、数字签名、零知识证明与 MPC | [期末复习](modern-cryptography/01-复习重点与笔记/) · [专题练习](modern-cryptography/02-分章节专题练习/) · [模拟卷](modern-cryptography/03-综合模拟试卷/) · [LaTeX 源码](modern-cryptography/src/) |
 
 ## 目录
 
@@ -20,7 +21,8 @@ nuaa-course-notes/
 ├── databases/              # 数据库原理
 ├── infosec-math/            # 信息安全数学基础
 ├── algorithms/              # 算法设计与分析
-└── software-engineering/    # 软件工程原理与应用 I
+├── software-engineering/    # 软件工程原理与应用 I
+└── modern-cryptography/     # 现代密码学
 ```
 
 复习可以从各课程的「期末复习」目录开始，再按需查笔记、代码和原始资料。每门课保留原有目录结构与说明。

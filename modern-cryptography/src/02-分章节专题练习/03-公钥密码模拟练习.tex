@@ -1,0 +1,117 @@
+% 使用 XeLaTeX 编译。
+\documentclass[UTF8,11pt,fontset=none]{ctexart}
+\usepackage[a4paper,left=20mm,right=20mm,top=20mm,bottom=18mm,headheight=14pt,headsep=5mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\usepackage{amsmath,unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage{enumitem,fancyhdr,lastpage,needspace}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\newcommand{\examfoot}{\fontsize{9}{12}\selectfont 第 \thepage{} 页\enspace / \enspace 共 \pageref*{LastPage} 页}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{9}{12}\selectfont 南京航空航天大学\enspace·\enspace 《密码学》模拟练习}
+\fancyhead[R]{\fontsize{9}{12}\selectfont 第 3 块：公钥密码}
+\fancyfoot[C]{\examfoot}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.16}
+\raggedbottom
+
+\newcommand{\headq}[3]{\par\Needspace{4\baselineskip}\addvspace{10pt}
+  {\bfseries #1、#2}\hfill{\small #3 分}\par\nobreak\vspace{4pt}}
+\newcommand{\subq}[2]{\par\vspace{3pt}\hangindent=2.2em\hangafter=1
+  \makebox[2.2em][l]{（#1）}#2\par}
+
+\hypersetup{pdftitle={《密码学》专题模拟练习 —— 第 3 块：公钥密码}}
+
+\begin{document}
+
+\begin{center}
+  {\fontsize{14}{18}\selectfont\bfseries 《密码学》专题模拟练习 —— 第 3 块：公钥密码}
+\end{center}
+\vspace{4pt}
+
+\headq{一}{RSA 参数计算与共模攻击（题型 A）}{15}
+设 RSA 公钥密码体制选取素数 $p=7,\ q=13$，公开加密指数 $e=5$。
+\subq{1}{计算模数 $n$、欧拉函数 $\varphi(n)$ 及私钥 $d$；}
+\subq{2}{对明文 $M=10$ 进行加密求密文 $C$，并写出用私钥 $d$ 对 $C$ 解密恢复 $M$ 的表达式与验证结果；}
+\subq{3}{若两个用户共享同一模数 $n$，公钥指数 $e_1, e_2$ 满足 $\gcd(e_1, e_2)=1$，发送方用两人公钥对同一明文 $M$ 分别加密得 $C_1, C_2$。简述攻击者如何在不知私钥的情况下恢复明文 $M$（共模攻击原理）。}
+\subq{4}{简述 RSA 的\textbf{低加密指数广播攻击}（以 $e=3$ 发给三个不同模数用户为例）与\textbf{选择密文攻击}（利用 RSA 乘法同态性）的基本原理，并写出对应防范思路。}
+
+\headq{二}{有限域 ElGamal 加解密与安全性（题型 B）}{15}
+设 ElGamal 公钥密码体制采用素数 $p=19$、原根 $g=2$，接收方选私钥 $x=5$。
+\subq{1}{计算接收方的公钥 $y$；}
+\subq{2}{发送方选取随机数 $k=6$，对明文 $M=14$ 加密，求密文对 $(C_1, C_2)$；并写出接收方利用私钥 $x$ 解密恢复 $M$ 的过程；}
+\subq{3}{若发送方加密两条不同明文 $M_1, M_2$ 时重复使用了同一个随机数 $k$，攻击者截获两条密文 $(C_{11}, C_{12})$ 和 $(C_{21}, C_{22})$ 且已知 $M_1$，如何直接求出 $M_2$？}
+
+\headq{三}{椭圆曲线 ECC 点运算与加密（题型 C）}{15}
+考虑有限域 $\mathbb{F}_{13}$ 上的椭圆曲线 $E_{13}(1,1): y^2 \equiv x^3 + x + 1 \pmod{13}$，取基点 $G=(1,4)$。
+\subq{1}{计算倍点 $2G$ 与点加 $3G = 2G + G$；}
+\subq{2}{设接收方私钥 $n_B = 3$，求公钥 $P_B = n_B G$；}
+\subq{3}{发送方选随机数 $k = 2$，对明文点 $P_m = (4,2)$ 进行椭圆曲线 ElGamal 加密，求密文点对 $(C_1, C_2)$，并写出接收方的解密公式。}
+
+\headq{四}{带乱序的 Merkle-Hellman 背包密码（题型 D）}{15}
+设超递增背包向量为 $A'=(2,3,7,15,31)$，取模数 $m=61$、乘数 $w=17$。
+\subq{1}{计算变换后向量 $B = (b_1,b_2,b_3,b_4,b_5)$（其中 $b_i = w\cdot a'_i \bmod m$）；再按置换 $\pi$ 将 $B$ 乱序为公钥背包 $A = (b_3, b_1, b_5, b_2, b_4)$，写出公钥 $A$；}
+\subq{2}{用公钥 $A$ 对 $5$ 位明文 $M = \texttt{10110}$ 加密，求密文 $C$；}
+\subq{3}{求出 $w^{-1} \bmod 61$，并写出完整的解密与逆置换恢复明文 $M$ 的步骤。}
+
+\newpage
+\begin{center}
+  {\fontsize{13}{17}\selectfont\bfseries 参考答案与解析}
+\end{center}
+\vspace{4pt}
+
+{\bfseries 一、RSA 参数计算与共模攻击（题型 A）}\par\vspace{3pt}
+\subq{1}{$n = pq = 7\times 13 = \mathbf{91}$，$\varphi(n) = (p-1)(q-1) = 6\times 12 = \mathbf{72}$。解 $5d \equiv 1 \pmod{72}$，得 $d = \mathbf{29}$（验证：$5\times 29 = 145 = 2\times 72 + 1$）。}
+\subq{2}{加密：$C = M^e \bmod n = 10^5 \bmod 91$。因 $10^2 = 100 \equiv 9$，$10^4 \equiv 81 \equiv -10$，故 $C \equiv (-10)\times 10 = -100 \equiv \mathbf{82} \pmod{91}$。\par
+解密表达式：$M = C^d \bmod n = 82^{29} \bmod 91$。\par
+验证：$82 \equiv -9$，$(-9)^2 = 81 \equiv -10$，$(-9)^3 \equiv (-10)(-9) = 90 \equiv -1 \pmod{91}$，因此 $82^{29} = (82^3)^9\cdot 82^2 \equiv (-1)^9\cdot(-10) = \mathbf{10} \pmod{91}$。}
+\subq{3}{\textbf{共模攻击：}已知 $C_1 \equiv M^{e_1} \pmod n$、$C_2 \equiv M^{e_2} \pmod n$ 且 $\gcd(e_1,e_2)=1$。攻击者用扩展欧几里得算法求出整数 $r, s$（一正一负），使 $r e_1 + s e_2 = 1$；再计算
+\[
+  C_1^r \cdot C_2^s \equiv M^{r e_1 + s e_2} = M^1 \equiv M \pmod n
+\]
+（负指数项先求模 $n$ 乘法逆元再取正次幂），即可在不知双方私钥的情况下直接恢复明文 $M$。}
+\subq{4}{\textbf{低加密指数广播攻击：}以 $e=3$ 发给三个不同模数 $n_1,n_2,n_3$ 同一明文 $M$ 为例，攻击者截获 $C_i \equiv M^3 \pmod{n_i}$（$i=1,2,3$），利用中国剩余定理（CRT）合并出 $C \equiv M^3 \pmod{n_1 n_2 n_3}$。因 $M < n_i$，必有 $M^3 < n_1 n_2 n_3$，对 $C$ 直接在整数域开立方根即可得明文 $M$。（\textbf{防范：}发送前对明文加入随机填充或时间戳，如 OAEP，避免相同明文直接取小幂。）\par
+\textbf{选择密文攻击（利用乘法同态性）：}攻击者欲破译目标密文 $C \equiv M^e \pmod n$，选随机数 $r$（$\gcd(r,n)=1$），构造伪装密文 $C' = C\cdot r^e \equiv (Mr)^e \pmod n$ 诱使对方用私钥解密，得 $M' = (C')^d \equiv Mr \pmod n$，再乘 $r^{-1} \bmod n$ 即剥出 $M = M'\cdot r^{-1} \bmod n$。（\textbf{防范：}同样采用 OAEP 等随机化填充破坏密文的乘法同态结构。）}
+
+\vspace{10pt}
+{\bfseries 二、有限域 ElGamal 加解密与安全性（题型 B）}\par\vspace{3pt}
+\subq{1}{接收方公钥 $y = g^x \bmod p = 2^5 \bmod 19 = 32 \bmod 19 = \mathbf{13}$。}
+\subq{2}{加密：$C_1 = g^k \bmod p = 2^6 \bmod 19 = 64 \bmod 19 = \mathbf{7}$；$y^k = 13^6 \equiv (-6)^6 = ((-6)^2)^3 \equiv (-2)^3 = -8 \equiv 11 \pmod{19}$，故 $C_2 = M\cdot y^k \bmod 19 = 14\times 11 \bmod 19 = 154 \bmod 19 = \mathbf{2}$，密文对为 $(7, 2)$。\par
+解密：接收方先算 $C_1^x = 7^5 \bmod 19 = 11$，再求逆元 $11^{-1} \bmod 19 = 7$（$11\times 7 = 77 = 4\times 19 + 1$），最后计算 $M = C_2 \cdot (C_1^x)^{-1} \bmod 19 = 2\times 7 \bmod 19 = \mathbf{14}$。}
+\subq{3}{因复用同一随机数 $k$，两份密文使用同一临时面具 $y^k$：$C_{12} \equiv M_1 y^k \pmod p$，$C_{22} \equiv M_2 y^k \pmod p$。由已知 $M_1$ 先求出 $y^k \equiv C_{12}\cdot M_1^{-1} \pmod p$，再求
+\[
+  M_2 \equiv C_{22}\cdot (y^k)^{-1} \equiv M_1 \cdot C_{22} \cdot C_{12}^{-1} \pmod p
+\]
+即可直接还原 $M_2$。}
+
+\vspace{10pt}
+{\bfseries 三、椭圆曲线 ECC 点运算与加密（题型 C）}\par\vspace{3pt}
+\subq{1}{\textbf{倍点 $2G$}（$G=(1,4),\ a=1,\ p=13$）：
+$\lambda \equiv \frac{3\cdot 1^2 + 1}{2\cdot 4} = 4\cdot 8^{-1} \equiv 4\times 5 = 20 \equiv 7 \pmod{13}$；\par
+$x_3 \equiv 7^2 - 1 - 1 = 47 \equiv 8 \pmod{13}$，$y_3 \equiv 7(1-8) - 4 = -53 \equiv 12 \pmod{13}$，故 $2G = \mathbf{(8, 12)}$。\par
+\textbf{点加 $3G = 2G + G$}：
+$\lambda \equiv \frac{4 - 12}{1 - 8} = \frac{-8}{-7} \equiv 8\times 2 = 16 \equiv 3 \pmod{13}$；\par
+$x_3 \equiv 3^2 - 8 - 1 = 0 \pmod{13}$，$y_3 \equiv 3(8-0) - 12 = 12 \pmod{13}$，故 $3G = \mathbf{(0, 12)}$。}
+\subq{2}{接收方公钥 $P_B = n_B G = 3G = \mathbf{(0, 12)}$。}
+\subq{3}{加密：$C_1 = kG = 2G = \mathbf{(8, 12)}$。先算 $2P_B$（$P_B=(0,12)$）：$\lambda \equiv \frac{3\cdot 0^2+1}{2\cdot 12} = 1\cdot (-2)^{-1} \equiv 6 \pmod{13}$，$x \equiv 6^2 - 0 - 0 = 36 \equiv 10$，$y \equiv 6(0-10)-12 = -72 \equiv 6 \pmod{13}$，得 $2P_B=(10,6)$。\par
+再算 $C_2 = P_m + 2P_B = (4,2) + (10,6)$：$\lambda \equiv \frac{6-2}{10-4} = 4\cdot 6^{-1} \equiv 4\times 11 = 44 \equiv 5 \pmod{13}$，$x \equiv 5^2 - 4 - 10 = 11$，$y \equiv 5(4-11) - 2 = -37 \equiv 2 \pmod{13}$，故 $C_2 = \mathbf{(11, 2)}$。\par
+解密公式：$P_m = C_2 - n_B C_1$。（注：ECC 安全要点包括必须选取非奇异曲线 $4a^3+27b^2\not\equiv 0\pmod p$、加密随机数 $k$ 绝不可重用，以及因 ECDLP 无经典亚指数攻击而在同等安全强度下密钥远短于 RSA。）}
+
+\vspace{10pt}
+{\bfseries 四、带乱序的 Merkle-Hellman 背包密码（题型 D）}\par\vspace{3pt}
+\subq{1}{计算 $b_i = 17 a'_i \bmod 61$：$b_1 = 34,\ b_2 = 51,\ b_3 = 119\bmod 61 = 58,\ b_4 = 255\bmod 61 = 11,\ b_5 = 527\bmod 61 = 39$，故 $B = (34, 51, 58, 11, 39)$；按置换排得公钥 $A = (b_3, b_1, b_5, b_2, b_4) = \mathbf{(58, 34, 39, 51, 11)}$。}
+\subq{2}{明文 $M = \texttt{10110}$ 选中公钥第 $1,3,4$ 项：$C = 58 + 39 + 51 = \mathbf{148}$。}
+\subq{3}{由扩展欧几里得算法：$61=3\times 17+10$，$17=1\times 10+7$，$10=1\times 7+3$，$7=2\times 3+1$，倒代回得 $1 = 18\times 17 - 5\times 61$，故 $w^{-1} \equiv \mathbf{18} \pmod{61}$。\par
+计算 $S' = C\cdot w^{-1} \bmod 61 = 148\times 18 \equiv 26\times 18 = 468 \equiv \mathbf{41} \pmod{61}$。\par
+对超递增背包 $A'=(2,3,7,15,31)$ 从大到小贪心拆分 $41$：$41 = 31 + 7 + 3$，得到原序向量 $x' = (0, 1, 1, 0, 1)$。\par
+最后按公钥下标顺序 $(b_3, b_1, b_5, b_2, b_4)$ 逆置换读取 $(x'_3, x'_1, x'_5, x'_2, x'_4) = (1, 0, 1, 1, 0)$，成功恢复明文 $M = \texttt{10110}$。}
+
+\end{document}

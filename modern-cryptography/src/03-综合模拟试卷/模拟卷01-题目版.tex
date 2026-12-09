@@ -1,0 +1,153 @@
+% 使用 XeLaTeX 编译。图形均由 TikZ 绘制，无需外部素材。
+\documentclass[UTF8,10.5pt,fontset=none]{ctexart}
+\usepackage[a4paper,left=19mm,right=19mm,top=19mm,bottom=18mm,headheight=14pt,headsep=5mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\usepackage{amsmath,unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage{array,fancyhdr,lastpage,needspace,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\newcommand{\examfoot}{\fontsize{9}{12}\selectfont 第 \thepage{} 页\enspace / \enspace 共 \pageref*{LastPage} 页}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{9}{12}\selectfont 南京航空航天大学\enspace·\enspace《密码学》期末全真模拟试卷（一）}
+\fancyhead[R]{\fontsize{9}{12}\selectfont 题目卷}
+\fancyfoot[C]{\examfoot}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.15}
+\raggedbottom
+
+\newcommand{\headq}[3]{\par\Needspace{4\baselineskip}\addvspace{9pt}
+  {\bfseries #1、#2}\hfill{\small（#3 分）}\par\nobreak\vspace{3.5pt}}
+\newcommand{\subq}[2]{\par\vspace{2.5pt}\hangindent=2.2em\hangafter=1
+  \makebox[2.2em][l]{（#1）}#2\par}
+\newcommand{\diagramcaption}[1]{\par\vspace{2pt}{\small #1}\par}
+
+\tikzset{
+  examwire/.style={draw, line width=.55pt},
+  exampath/.style={examwire,-{Latex[length=1.7mm,width=1.15mm]}},
+  exambox/.style={draw,line width=.55pt,minimum height=6.5mm,minimum width=12mm,inner sep=1.5pt,align=center},
+  examxor/.style={circle,draw,line width=.55pt,inner sep=0pt,minimum size=4.8mm,path picture={%
+    \draw[line width=.45pt] ($(path picture bounding box.center)+(-1.65mm,-1.65mm)$)--($(path picture bounding box.center)+(1.65mm,1.65mm)$);
+    \draw[line width=.45pt] ($(path picture bounding box.center)+(-1.65mm,1.65mm)$)--($(path picture bounding box.center)+(1.65mm,-1.65mm)$);}},
+  every picture/.style={font=\small}
+}
+
+\hypersetup{pdftitle={南京航空航天大学《密码学》期末全真模拟试卷（一）—— 题目卷}}
+
+\begin{document}
+\thispagestyle{plain}
+
+\begin{center}
+  {\fontsize{15}{20}\selectfont\bfseries 南京航空航天大学《密码学》期末全真模拟试卷（一）}\\[4pt]
+  {\small 考试形式：闭卷 \qquad 满分：100 分 \qquad 建议时长：120 分钟}\\[6pt]
+  {\small 姓名：\underline{\hspace{28mm}} \qquad 学号：\underline{\hspace{30mm}} \qquad 班级：\underline{\hspace{24mm}}}\\[7pt]
+  \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|}
+    \hline
+    题号 & 一 & 二 & 三 & 四 & 五 & 六 & 七 & 八 & 九 & 十 & 总分 \\
+    \hline
+    得分 & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{0000} \\
+    \hline
+  \end{tabular}
+\end{center}
+\vspace{4pt}
+
+\headq{一}{密码学基础概念与古典密码}{8}
+\subq{1}{根据柯克霍夫（Kerckhoffs）原则，在假定密码算法公开的前提下，一个密码体制的安全性应完全取决于什么？}
+\subq{2}{指出以下安全攻击分别破坏了信息安全的哪一项基本特性（机密性、完整性、可用性、认证性、抗抵赖性）：a.\ 窃听网络明文传输；b.\ 篡改已发送的电子合同金额；c.\ 发动拒绝服务攻击使服务器宕机；d.\ 发件人事后否认曾发送过该报文。}
+\subq{3}{已知模 $26$ 仿射密码的加密变换为 $E(x) = (5x + 8) \bmod 26$（字母 \texttt{A}$\sim$\texttt{Z} 依次对应 $0\sim 25$）。求明文 \texttt{NU} 对应的密文，并写出对应的解密表达式 $D(y)$。}
+
+\headq{二}{流密码：LFSR 破译与非线性组合序列}{10}
+\subq{1}{某流密码采用 $3$ 级线性反馈移位寄存器（LFSR）产生密钥流，明密文逐位模 $2$ 加。现截获长为 $8$ 比特的明文与密文对：$M = \texttt{10101101}$，对应密文 $C = \texttt{11011001}$。设递推关系为 $z_{i+3} = a z_i \oplus b z_{i+1} \oplus c z_{i+2}$（$a,b,c\in\{0,1\}$），求密钥流 $z_1\cdots z_8$、反馈系数 $(a,b,c)$、特征多项式 $f(x)$ 及从左到右 $(c_2,c_1,c_0)$ 的初态。}
+\subq{2}{若将上述 $3$ 级 $m$ 序列（记为 $\{x_i\}$）与另一个 $4$ 级 $m$ 序列（记为 $\{y_i\}$）通过非线性函数 $z_i = x_i y_i$ 组合输出，求组合序列 $\{z_i\}$ 的最大可能周期，并简述此类非线性组合序列需重点防范何种分析隐患。}
+
+\headq{三}{分组密码：工作模式分析与局部运算}{10}
+下列示意图为分组密码的两种工作模式（以 $64$ 位 DES 为例，明文分组 $x=(x_1\cdots x_n)$，密文分组 $y=(y_1\cdots y_n)$，密钥 $k$，初值 $\mathrm{IV}$）。
+\par\vspace{5pt}
+\noindent\begin{minipage}[t]{.48\linewidth}
+\centering
+\begin{tikzpicture}[x=0.86cm,y=0.86cm]
+ \node[exambox,minimum width=29mm] (reg) at (0,0) {64 位移位寄存器};
+ \node[examxor] (xor) at (0,-1.18) {};
+ \node[inner sep=0pt] (xin) at (-2.45,-1.18) {$x_i$};
+ \node[exambox,minimum width=14mm] (des) at (0,-2.32) {$\mathrm{DES}_{k}$};
+ \node[inner sep=0pt] (yout) at (2.70,-3.22) {$y_i$};
+ \draw[exampath] (reg.south)--(xor.north);
+ \draw[exampath,shorten <=3pt] (xin.east)--(xor.west);
+ \draw[exampath] (xor.south)--(des.north);
+ \draw[exampath,shorten >=3pt] (des.south)--(0,-3.22)--(yout.west);
+ \fill (1.85,-3.22) circle (1.35pt);
+ \draw[exampath] (1.85,-3.22)--(2.30,-3.22)|-(reg.east);
+ \path (-2.85,0.38) rectangle (3.00,-3.50);
+\end{tikzpicture}
+\diagramcaption{图 1}
+\end{minipage}\hfill%
+\begin{minipage}[t]{.48\linewidth}
+\centering
+\begin{tikzpicture}[x=0.86cm,y=0.86cm]
+ \node[exambox,minimum width=29mm] (reg) at (0,0) {64 位移位寄存器};
+ \node[exambox,minimum width=14mm] (des) at (0,-1.05) {$\mathrm{DES}_{k}$};
+ \node[exambox,minimum width=29mm] (take) at (0,-2.12) {选取最左边的 $t$ 位};
+ \node[examxor] (xor) at (0,-3.22) {};
+ \node[inner sep=0pt] (xin) at (-2.70,-3.22) {$x_i$};
+ \node[inner sep=0pt] (yout) at (2.70,-3.22) {$y_i$};
+ \draw[exampath] (reg.south)--node[right,font=\scriptsize]{（64 位）}(des.north);
+ \draw[exampath] (des.south)--node[right,font=\scriptsize]{（64 位）}(take.north);
+ \draw[exampath] (take.south)--node[left,pos=0.28,font=\scriptsize]{（$t$ 位）}(xor.north);
+ \draw[exampath,shorten <=3pt] (xin.east)--node[above,font=\scriptsize]{（$t$ 位）}(xor.west);
+ \draw[exampath,shorten >=3pt] (xor.east)--node[above,font=\scriptsize]{（$t$ 位）}(yout.west);
+ \fill (0,-2.72) circle (1.35pt);
+ \draw[exampath] (0,-2.72)--(2.30,-2.72)|-(reg.east);
+ \draw[exampath] (reg.west)--(-2.30,0);
+ \path (-2.95,0.38) rectangle (2.95,-3.50);
+\end{tikzpicture}
+\diagramcaption{图 2}
+\end{minipage}
+\vspace{3pt}
+\subq{1}{分别写出图 1、图 2 的工作模式名称，以及各自按整块（$t=64$）工作时的加密与解密表达式；若传输中密文 $y_2$ 发生 $1$ 比特翻转，分析图 1、图 2 解密后分别影响哪些明文块及各自影响程度。}
+\subq{2}{DES 某 S 盒收到 $6$ 比特输入 \texttt{011010}，写出查表的行号与列号（十进制）；在 AES 列混合字节运算（模不可约多项式对应 $\mathtt{1B}$）下，计算 $\mathtt{02}\cdot\mathtt{B7}$ 与 $\mathtt{03}\cdot\mathtt{B7}$ 的十六进制结果。}
+
+\headq{四}{二重 DES 中途相遇攻击与三重 DES}{8}
+\subq{1}{设二重 DES 为 $C = E_{K_2}(E_{K_1}(P))$。简述中途相遇攻击的基本步骤，并说明为何两把 $56$ 位密钥未达到 $2^{112}$ 安全强度（给出时间与空间复杂度量级）。}
+\subq{2}{写出两密钥三重 DES（EDE 模式）的加密表达式及有效密钥位数，并解释中间一步为何采用解密 $D_{K_2}$ 而非加密 $E_{K_2}$。}
+
+\headq{五}{RSA 参数计算与安全性漏洞分析}{12}
+\subq{1}{设 RSA 体制选取 $p=5,\ q=19,\ e=7$，计算模数 $n$、欧拉函数 $\varphi(n)$ 及私钥 $d$；对明文 $M=6$ 求密文 $C$，并写出解密恢复 $M$ 的表达式。}
+\subq{2}{若两个用户共用模数 $n$、公钥指数 $e_1,e_2$ 互素，如何发起\textbf{共模攻击}直接恢复共同加密的明文 $M$？}
+\subq{3}{已知 RSA 存在\textbf{选择密文攻击}（利用乘法同态性），请写出攻击者构造伪装密文 $C'$ 破译目标密文 $C = M^e \bmod n$ 的完整步骤，并指出如何防范。}
+
+\headq{六}{椭圆曲线 ECC 点运算、加密与漏洞}{12}
+考虑有限域 $\mathbb{F}_{11}$ 上的椭圆曲线 $E_{11}(1,6): y^2 \equiv x^3 + x + 6 \pmod{11}$，基点 $G=(2,4)$。
+\subq{1}{验证曲线参数满足非奇异条件 $4a^3+27b^2\not\equiv 0\pmod{11}$，并说明选到奇异曲线的危害；}
+\subq{2}{计算 $2G$ 与 $3G$；设接收方私钥 $n_B = 3$（即公钥 $P_B = 3G$），发送方取随机数 $k=2$ 对明文点 $P_m=(5,2)$ 进行椭圆曲线 ElGamal 加密，求密文点对 $(C_1, C_2)$ 并写出解密公式；}
+\subq{3}{若发送方复用同一随机数 $k$ 加密两个不同明文点 $P_{m1}, P_{m2}$，会导致什么安全后果？与 RSA 相比，ECC 的核心密钥优势是什么？}
+
+\headq{七}{带乱序的 Merkle-Hellman 背包密码}{10}
+设超递增背包向量 $A'=(1,3,6,13,27)$，取模数 $m=53$、乘数 $w=15$。
+\subq{1}{计算中间向量 $B=(b_1,b_2,b_3,b_4,b_5)$（其中 $b_i = w a'_i \bmod m$），再按置换乱序构造公钥 $A=(b_4,b_2,b_5,b_1,b_3)$；}
+\subq{2}{用公钥 $A$ 对明文 $M=\texttt{01101}$ 加密求密文 $C$；}
+\subq{3}{计算 $w^{-1}\bmod 53$，并写出解密及逆置换恢复明文 $M$ 的过程。}
+
+\headq{八}{Needham-Schroeder 协议分析与 CRT 门限}{10}
+\subq{1}{在传统 Needham-Schroeder（NS）协议中，第 $3$ 步为 $A\to B:\ E_{K_B}(K_S\parallel ID_A)$，随后进行 $E_{K_S}(N_2)$ 与 $E_{K_S}(f(N_2))$ 的挑战–应答。若旧会话密钥 $K_S^{\text{old}}$ 泄露，攻击者如何重放旧第 $3$ 步攻破 $B$？简述教材引入 $N_b$ 的改进方法。}
+\subq{2}{设计基于中国剩余定理（CRT）的 $(2,4)$ 门限方案，模数取 $d_1=5,\ d_2=7,\ d_3=9,\ d_4=11$。写出允许秘密 $S$ 的合法区间 $M < S < N$；若收集到两份份额 $(1, 7)$ 与 $(2, 9)$，利用 CRT 恢复未知秘密 $S$。}
+
+\headq{九}{Hash、HMAC 设计与离散对数签名证明}{10}
+\subq{1}{某 Hash 函数输出为 $n$ 比特，为何生日攻击找强碰撞的复杂度为 $O(2^{n/2})$？简述为何 HMAC 要采用内外两层嵌套哈希而不直接用单层 $H(K\parallel M)$。}
+\subq{2}{考虑如下离散对数签名方案：素数 $p$、原根 $g$、私钥 $x$、公钥 $y=g^x\bmod p$；对消息摘要 $h$ 选随机整数 $k$（$\gcd(k,p-1)=1$），生成签名 $r = g^k \bmod p$、$s = (xr + kh) \bmod (p-1)$，验签条件为 $g^s \equiv y^r r^h \pmod p$。\par
+（a）\textbf{证明}该验签等式对合法签名恒成立；\par
+（b）取 $p=11,\ g=2,\ x=4,\ h=7,\ k=3$，手算签名 $(r,s)$ 并代入验签等式检验；\par
+（c）若对不同摘要 $h_1,h_2$ 复用同一随机数 $k$，写出恢复私钥 $x$ 的思路。}
+
+\headq{十}{零知识证明与安全多方计算协议分析}{10}
+\subq{1}{在离散对数零知识证明中（公开 $p, g, y=g^x\bmod p$），$P$ 先发承诺 $T=g^r\bmod p$，$V$ 随机发挑战 $b\in\{0,1\}$；若 $b=0$ 则 $P$ 返回 $s=r$（验 $g^s\equiv T$），若 $b=1$ 则 $P$ 返回 $s=(r+x)\bmod(p-1)$（验 $g^s\equiv T\cdot y$）。说明不知道 $x$ 的欺骗者如何押注 $b=1$ 蒙混过关，以及为何重复 $t$ 轮后欺骗成功概率仅为 $2^{-t}$。}
+\subq{2}{在基于公钥加密的姚期智百万富翁协议中，$A$（身价 $i$）选随机数 $x$ 发 $E_B(x)-i$ 给 $B$（身价 $j$），$B$ 对 $u=1,\dots,10$ 逐项解密模 $p$ 得 $z_u$，再从第 $j+1$ 项起加 $1$ 后发回给 $A$。说明 $A$ 如何根据第 $i$ 项的值判断两人财富大小关系，并简述该协议在哪种敌手模型（半诚实 / 恶意）下成立。}
+
+\end{document}

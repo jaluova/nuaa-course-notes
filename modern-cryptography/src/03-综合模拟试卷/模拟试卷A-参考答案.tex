@@ -1,0 +1,134 @@
+% 使用 XeLaTeX 编译
+\documentclass[UTF8,10.5pt,fontset=none]{ctexart}
+\usepackage[a4paper,left=19mm,right=19mm,top=19mm,bottom=18mm,headheight=14pt,headsep=5mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\usepackage{amsmath,unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage{array,booktabs,fancyhdr,lastpage,needspace}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\newcommand{\examfoot}{\fontsize{9}{12}\selectfont 第 \thepage{} 页\enspace / \enspace 共 \pageref*{LastPage} 页}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{9}{12}\selectfont 《现代密码学》期末模拟试卷（A 卷）}
+\fancyhead[R]{\fontsize{9}{12}\selectfont 参考答案}
+\fancyfoot[C]{\examfoot}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.17}
+\raggedbottom
+
+\newcommand{\headq}[3]{\par\Needspace{4\baselineskip}\addvspace{8pt}
+  {\bfseries #1、#2}\hfill{\small（#3 分）}\par\nobreak\vspace{3pt}}
+\newcommand{\subq}[2]{\par\vspace{2.4pt}\hangindent=2.2em\hangafter=1
+  \makebox[2.2em][l]{（#1）}#2\par}
+
+\hypersetup{pdftitle={现代密码学期末模拟试卷（A卷）—— 参考答案}}
+
+\begin{document}
+\thispagestyle{plain}
+
+\begin{center}
+  {\fontsize{15}{20}\selectfont\bfseries 《现代密码学》期末模拟试卷（A 卷）参考答案}
+\end{center}
+\vspace{2pt}
+
+\headq{一}{密码学基础与古典加密}{10}
+\subq{1}{安全性应完全取决于\textbf{密钥的保密性}。原因：实际通信中算法一旦公开或泄露，更换整套硬件/软件算法成本极高，而更换密钥非常迅速且低成本；公开算法也便于全球密码学者充分审查其安全性。（3 分）}
+\subq{2}{a.\ \textbf{机密性}；\quad b.\ \textbf{完整性}；\quad c.\ \textbf{抗抵赖性（不可否认性）}。（3 分）}
+\subq{3}{\texttt{O}$=14$，\texttt{K}$=10$。加密：$E(14)=(7\times 14+3)\bmod 26=101\bmod 26=23$（\texttt{X}）；$E(10)=(7\times 10+3)\bmod 26=73\bmod 26=21$（\texttt{V}），故密文为 \textbf{\texttt{XV}}。\\
+求逆元：$7\times 15=105\equiv 1\pmod{26}$，故 $7^{-1}\equiv 15\pmod{26}$。解密表达式：
+\[
+  D(y) = 15(y - 3) \bmod 26 = (15y + 7)\bmod 26 \qquad\text{（4 分）}
+\]}
+
+\headq{二}{流密码：LFSR 已知明文破译与非线性组合分析}{12}
+\subq{1}{逐位异或求密钥流：$Z = M\oplus C = \texttt{11001011}\oplus\texttt{01110010} = \mathbf{\texttt{10111001}}$。\\
+取前 $2n=6$ 位 $z_1\cdots z_6 = \texttt{101110}$ 代入 $z_{i+3}=az_i\oplus bz_{i+1}\oplus cz_{i+2}$：
+\[
+\begin{cases}
+  i=1: & a\cdot 1 \oplus b\cdot 0 \oplus c\cdot 1 = 1 \implies a \oplus c = 1 \\
+  i=2: & a\cdot 0 \oplus b\cdot 1 \oplus c\cdot 1 = 1 \implies b \oplus c = 1 \\
+  i=3: & a\cdot 1 \oplus b\cdot 1 \oplus c\cdot 1 = 0 \implies a \oplus b \oplus c = 0
+\end{cases}
+\]
+由第 2、3 式相消得 $a=1$；代入第 1 式得 $c=0$；代入第 2 式得 $b=1$。故反馈系数 $\mathbf{(a,b,c)=(1,1,0)}$，递推式 $z_{i+3}=z_i\oplus z_{i+1}$，特征多项式为 $f(x)=1+x^2+x^3$（按降幂也可写作 $x^3+x+1$，与递推式一致即可），初态为 $(z_1,z_2,z_3)=\texttt{101}$。（7 分）}
+\subq{2}{充要条件：特征多项式为 $\mathbb{F}_2$ 上的 $3$ 次\textbf{本原多项式}，且\textbf{初态非全零}。\\
+最大周期：$3$ 级 $m$ 序列周期 $p_1=2^3-1=7$，$4$ 级 $m$ 序列周期 $p_2=2^4-1=15$，组合序列最大可能周期为 $\mathrm{lcm}(7,15)=\mathbf{105}$。\\
+安全隐患：面临\textbf{相关攻击}（例如 $w_i=x_i y_i$ 与 $x_i,y_i$ 各有 $75\%$ 的一致率，输出暴露统计相关性，攻击者可分治破译各子寄存器；需选用相关免疫函数防范）。（5 分）}
+
+\headq{三}{分组密码：工作模式分析与二重 DES 中途相遇攻击}{12}
+\subq{1}{图 1 为 \textbf{CBC（密码分组链接）模式}：加密 $y_i=E_k(x_i\oplus y_{i-1})$（$y_0=\mathrm{IV}$），解密 $x_i=D_k(y_i)\oplus y_{i-1}$。若 $y_2$ 错 1 位，则 \textbf{$x_2$ 整块出错，$x_3$ 对应 1 比特出错}，其余块不受影响。\\
+图 2 为 \textbf{OFB（输出反馈）模式}：设 $S_0=\mathrm{IV},\ S_i=E_k(S_{i-1})$，加密 $y_i=x_i\oplus S_i$，解密 $x_i=y_i\oplus S_i$。因反馈不经过密文，\textbf{无错误传播}，仅 \textbf{$x_2$ 对应 1 比特出错}。（6 分）}
+\subq{2}{\textbf{中途相遇攻击步骤}：已知明密文对 $(P_1,C_1)$，（1）穷举全部 $2^{56}$ 个 $K_1$ 计算中间值 $X=E_{K_1}(P_1)$ 并按键值存表；（2）穷举 $K_2$ 计算 $X'=D_{K_2}(C_1)$ 查表寻找碰撞 $X'=X$；（3）用第 2 对 $(P_2,C_2)$ 过滤约 $2^{48}$ 个假候选锁死真密钥。时间复杂度与空间复杂度均仅约 $\mathbf{O(2^{56})}$（而非 $2^{112}$）。\\
+\textbf{两密钥 3DES（EDE）}：$C=E_{K_1}(D_{K_2}(E_{K_1}(P)))$；中间采用解密 $D_{K_2}$ 是为了\textbf{向下兼容单重 DES}（令 $K_1=K_2$ 时 $E_{K_1}$ 与 $D_{K_1}$ 抵消，退化为单重 $E_{K_1}(P)$）。（6 分）}
+
+\headq{四}{公钥密码：RSA 与椭圆曲线 ECC 计算及漏洞分析}{16}
+\subq{1}{$n=5\times 11=\mathbf{55}$，$\varphi(n)=4\times 10=\mathbf{40}$。由 $3d\equiv 1\pmod{40}$ 且 $3\times 27=81\equiv 1$，得私钥 $\mathbf{d=27}$。\\
+加密：$C=7^3\bmod 55 = 343\bmod 55 = \mathbf{13}$；解密表达式：$M=C^{27}\bmod 55$。\\
+\textbf{共模攻击}：因 $\gcd(e_1,e_2)=1$，用扩展欧几里得算法求出整数 $r,s$ 使 $re_1+se_2=1$；计算 $C_1^r C_2^s \equiv M^{re_1+se_2} = M^1 = M \pmod n$（若 $r<0$，则先求 $C_1^{-1}\bmod n$ 再取 $|r|$ 次幂）即可直接恢复明文。（8 分）}
+\subq{2}{\textbf{算 $2G$}（$G=(2,7),\ a=1,\ p=11$）：
+\[
+  \lambda = (3\times 2^2 + 1)(2\times 7)^{-1} \equiv 13\times 14^{-1} \equiv 2\times 3^{-1} \equiv 2\times 4 = 8 \pmod{11}
+\]
+$x_3=(8^2-2-2)\bmod 11 = 60\bmod 11 = \mathbf{5}$，$y_3=(8(2-5)-7)\bmod 11 = -31\bmod 11 = \mathbf{2}$，故 $\mathbf{2G=(5,2)}$。\\
+\textbf{算 $3G=2G+G=(5,2)+(2,7)$}：
+\[
+  \lambda = (7-2)(2-5)^{-1} \equiv 5\times (-3)^{-1} \equiv 5\times 8^{-1} \equiv 5\times 7 = 35 \equiv 2 \pmod{11}
+\]
+$x_3=(2^2-5-2)\bmod 11 = -3\bmod 11 = \mathbf{8}$，$y_3=(2(5-8)-2)\bmod 11 = -8\bmod 11 = \mathbf{3}$，故 $\mathbf{3G=(8,3)}$。\\
+\textbf{短密钥优势}：大整数分解存在\textbf{亚指数级}经典求解算法，而一般椭圆曲线离散对数难题（ECDLP）目前已知最佳通用攻击仍是指数级的 $O(\sqrt{p})$，因此同等安全强度下 ECC 所需密钥长度远短于 RSA。（8 分）}
+
+\headq{五}{密钥分配协议分析与 Shamir 门限秘密共享}{14}
+\subq{1}{（a）原始版第 (3) 步 $E_{K_B}(K_S\parallel ID_A)$ 不含新鲜性标识。攻击者把截获的旧第 (3) 步 $E_{K_B}(K_S^{\text{old}}\parallel ID_A)$ 重放给 $B$，$B$ 解密误以为是新会话并发出 $E_{K_S^{\text{old}}}(N_2)$；攻击者手持已破译的 $K_S^{\text{old}}$ 轻松算回 $E_{K_S^{\text{old}}}(f(N_2))$，成功冒充 $A$。\\
+（b）改进版在密文中绑定了时间戳 $T$，$B$ 解密后检查 $|\text{当前时间}-T|$ 是否在允许窗口内，过期的旧消息会被直接拒收。但若发方时钟超前，攻击者可提前截获带“未来时间戳”的合法报文，等到 $B$ 的本地时钟追上 $T$ 时再重放（等待重放攻击）。\\
+（c）\textbf{时间戳、一次性随机数（Nonce）、挑战–应答随机问答}均能保证新鲜性；\textbf{TCP 三次握手不能}，因为它只用于建立传输层会话连接，无法认证应用层密文载荷是不是被重放的旧报文。（8 分）}
+\subq{2}{代入 $f(x)=(7+2x+3x^2)\bmod 13$ 得三份份额：
+$f(1)=12\Rightarrow\mathbf{(1,12)}$；$f(2)=(7+4+12)\bmod 13=10\Rightarrow\mathbf{(2,10)}$；$f(3)=(7+6+27)\bmod 13=40\bmod 13=1\Rightarrow\mathbf{(3,1)}$。\\
+用拉格朗日插值在 $x=0$ 处恢复：
+\begin{align*}
+  \ell_1(0) &= \frac{(0-2)(0-3)}{(1-2)(1-3)} = \frac{6}{2} = 3,\quad
+  \ell_2(0) = \frac{(0-1)(0-3)}{(2-1)(2-3)} = \frac{3}{-1} = -3 \equiv 10,\quad
+  \ell_3(0) = \frac{(0-1)(0-2)}{(3-1)(3-2)} = \frac{2}{2} = 1 \\
+  S = f(0) &\equiv 12\times 3 + 10\times (-3) + 1\times 1 = 36 - 30 + 1 = \mathbf{7} \pmod{13}\quad\text{（与原秘密一致，6 分）}
+\end{align*}}
+
+\headq{六}{Hash 生日攻击近似估算与 HMAC 设计分析}{12}
+\subq{1}{（a）$k=40$ 个样本共构成 $\binom{40}{2}=\frac{40\times 39}{2}=780$ 对，至少碰撞一次的概率：
+\[
+  P \approx 1 - e^{-\frac{k(k-1)}{2m}} = 1 - e^{-\frac{780}{1000}} = 1 - e^{-0.78} \approx 1 - 0.458 = \mathbf{0.542}\;(54.2\%)
+\]
+（b）对 $n$ 比特 Hash（$m=2^n$），令 $1 - e^{-\frac{k^2}{2\cdot 2^n}} = 0.5$，解得 $k \approx \sqrt{2\ln 2\cdot 2^n} \approx \mathbf{1.17\cdot 2^{n/2}}$（量级 $\mathbf{O(2^{n/2})}$）。因生日攻击把抗强碰撞安全强度直接砍半，故要达到 $2^{128}$ 强度需 $n/2\ge 128$，即输出至少 $256$ 位。（6 分）}
+\subq{2}{\textbf{前缀 MAC 缺陷}：迭代型 Hash 按块链式压缩，攻击者截获 $h=H(K\parallel M)$ 后，即使不知道密钥 $K$，也可直接把 $h$ 当作内部状态继续往后拼接任意扩展数据 $M'$，直接算出 $H(K\parallel M\parallel \mathrm{pad}\parallel M')$，完成\textbf{长度扩展攻击}伪造合法 MAC。\\
+\textbf{HMAC 的防线}：先通过 $K^+\oplus\mathrm{ipad}$ 与 $K^+\oplus\mathrm{opad}$ 派生两把独立子密钥，内层算完 $h_{\text{in}}=H((K^+\oplus\mathrm{ipad})\parallel M)$ 后，外层用独立的初始向量 $\mathrm{IV}$ 与 $(K^+\oplus\mathrm{opad})$ 再套一层哈希。攻击者拿到最终输出已无法获知内层中间链值，彻底堵住长度扩展攻击。（6 分）}
+
+\headq{七}{数字签名验签正确性证明}{12}
+\subq{1}{\textbf{ElGamal 验签证明}：由合法签名满足 $s\equiv k^{-1}(h-xr)\pmod{p-1}$，两边同乘 $k$ 并移项得 $xr+ks \equiv h\pmod{p-1}$，即存在整数 $t$ 使 $xr+ks = h + t(p-1)$。将 $y=g^x\bmod p$ 与 $r=g^k\bmod p$ 统一化为同底 $g$：
+\[
+  y^r \cdot r^s \equiv (g^x)^r (g^k)^s = g^{xr+ks} = g^{h+t(p-1)} = g^h \cdot (g^{p-1})^t \pmod p
+\]
+因 $p$ 为素数且 $\gcd(g,p)=1$，由费马小定理有 $g^{p-1}\equiv 1\pmod p$，故 $y^r\cdot r^s \equiv g^h \pmod p$，验签恒成立。（5 分）}
+\subq{2}{\textbf{DSA 验签证明}：由签名式 $s\equiv k^{-1}(h+xr)\pmod q$ 及 $w=s^{-1}\bmod q$，得：
+\[
+  u_1 + xu_2 \equiv hw + xrw = (h+xr)s^{-1} \equiv (ks)s^{-1} \equiv k \pmod q
+\]
+故存在整数 $t$ 使得 $u_1 + xu_2 = k + tq$。代入 $g^{u_1}y^{u_2}\bmod p$ 并统一化为底数 $g$：
+\[
+  g^{u_1}y^{u_2} \equiv g^{u_1}(g^x)^{u_2} = g^{u_1+xu_2} = g^{k+tq} = g^k\cdot (g^q)^t \pmod p
+\]
+由生成元阶为 $q$ 知 $g^q\equiv 1\pmod p$，因此 $g^{u_1}y^{u_2} \equiv g^k \pmod p$。两边再取 $\bmod\,q$，即得 $v=(g^{u_1}y^{u_2}\bmod p)\bmod q = (g^k\bmod p)\bmod q = r$，证毕。\\
+\textbf{泄露 $k$ 后果}：攻击者直接由 $ks\equiv h+xr\pmod q$ 移项解出长期私钥 $x\equiv (ks-h)r^{-1}\pmod q$，签名者身份彻底沦陷。（7 分）}
+
+\headq{八}{零知识证明：洞穴故事与协议欺诈分析}{12}
+\subq{1}{\textbf{三性质}：完备性、可靠性、零知识性。\\
+\textbf{洞穴一轮流程}：Victor 停在入口 $A$，Peggy 独自进入洞穴任选 $C$ 或 $D$ 一侧；随后 Victor 走到分叉口 $B$ 随机喊出指令“从 $C$（或 $D$）出来”；若 Peggy 知道咒语，无论刚才进了哪侧都能打开密门按指令走出。\\
+\textbf{欺骗概率}：不知咒语的骗子打不开密门，只有恰好选对了与 Victor 喊出方向一致的那一侧才能走出来，单轮撞中概率为 $1/2$；每轮独立随机，连续 $t$ 轮全部撞中的欺骗概率为 $\mathbf{(1/2)^t}$。（6 分）}
+\subq{2}{（a）\textbf{押注 $b=1$ 伪造方法}：不知 $x$ 的 Peggy 先随机选一个数 $s$，倒推构造假承诺 $T \equiv g^s \cdot y^{-1} \pmod p$ 发给 Victor；若 Victor 果然发来挑战 $b=1$，Peggy 直接交出 $s$，Victor 检验 $T\cdot y \equiv (g^s y^{-1})\cdot y \equiv g^s \pmod p$ 竟然顺利通过！（若押 $b=0$ 则按正常选 $r$ 发 $T=g^r$ 即可。）\\
+（b）\textbf{不能同一轮回答两个挑战}：若同一承诺 $T$ 同时给出 $b=0$ 的应答 $s_0=r$ 和 $b=1$ 的应答 $s_1=(r+x)\bmod (p-1)$，Victor 立刻算 $x\equiv (s_1-s_0)\bmod (p-1)$ 彻底窃取秘密 $x$，破坏零知识性！也正因不知 $x$ 的骗子无法对同一个 $T$ 同时准备好两条应答，只能押中其中一条，所以单轮欺骗成功概率恰好为 $\mathbf{1/2}$。（6 分）}
+
+\end{document}

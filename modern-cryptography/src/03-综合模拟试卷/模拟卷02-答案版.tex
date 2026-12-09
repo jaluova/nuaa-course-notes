@@ -1,0 +1,99 @@
+% 使用 XeLaTeX 编译。
+\documentclass[UTF8,10.5pt,fontset=none]{ctexart}
+\usepackage[a4paper,left=18mm,right=18mm,top=17mm,bottom=16mm,headheight=14pt,headsep=4mm,footskip=9mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\usepackage{amsmath,unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage{array,fancyhdr,lastpage,needspace}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\newcommand{\examfoot}{\fontsize{9}{12}\selectfont 第 \thepage{} 页\enspace / \enspace 共 \pageref*{LastPage} 页}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{9}{12}\selectfont 南京航空航天大学\enspace·\enspace《密码学》期末全真模拟试卷（二）}
+\fancyhead[R]{\fontsize{9}{12}\selectfont 参考答案与评分要点}
+\fancyfoot[C]{\examfoot}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.06}
+\raggedbottom
+
+\newcommand{\headq}[3]{\par\Needspace{4\baselineskip}\addvspace{3.5pt}
+  {\bfseries #1、#2}\hfill{\small（#3 分）}\par\nobreak\vspace{1.5pt}}
+\newcommand{\subq}[2]{\par\vspace{1.1pt}\hangindent=2.2em\hangafter=1
+  \makebox[2.2em][l]{（#1）}#2\par}
+
+\hypersetup{pdftitle={南京航空航天大学《密码学》期末全真模拟试卷（二）—— 参考答案}}
+
+\begin{document}
+
+\begin{center}
+  {\fontsize{14}{18}\selectfont\bfseries 《密码学》期末全真模拟试卷（二）—— 参考答案与解析}
+\end{center}
+\vspace{1pt}
+
+\headq{一}{密码学基础概念与古典密码}{8}
+\subq{1}{对称密码加解密使用同一密钥，\textbf{运算速度极快}，但存在密钥分发困难、$N$ 人两两通信需维护 $O(N^2)$ 把密钥的问题；公钥密码公私钥分离，\textbf{无需秘密信道即可分发公钥}（每人仅需 $1$ 对密钥），但大整数模幂等运算较慢。\textbf{混合加密：}发送方随机生成对称会话密钥 $K_S$，用对称密码高速加密长明文，再用接收方公钥加密 $K_S$ 并随密文一同发送，兼顾分发便利与加密速度。（3 分）}
+\subq{2}{由弱到强依次为：1.\ \textbf{唯密文攻击（COA）}：仅掌握密文；2.\ \textbf{已知明文攻击（KPA）}：掌握部分明文及对应密文；3.\ \textbf{选择明文攻击（CPA）}：可任选明文获取对应密文；4.\ \textbf{选择密文攻击（CCA）}：可任选密文获取对应解密结果。（2 分）}
+\subq{3}{明文 \texttt{HI} 对应向量 $P = (7,8)^T$，加密 $KP\bmod 26 = \bigl(\begin{smallmatrix}3\cdot 7+5\cdot 8\\ 1\cdot 7+2\cdot 8\end{smallmatrix}\bigr)\bmod 26 = \bigl(\begin{smallmatrix}61\\ 23\end{smallmatrix}\bigr)\bmod 26 = \bigl(\begin{smallmatrix}9\\ 23\end{smallmatrix}\bigr)$，对应密文 \textbf{\texttt{JX}}。因 $\det(K)=3\cdot 2-5\cdot 1=1$，解密矩阵 $K^{-1}\bmod 26 = \bigl(\begin{smallmatrix}2 & -5\\ -1 & 3\end{smallmatrix}\bigr)\bmod 26 = \bigl(\begin{smallmatrix}\mathbf{2} & \mathbf{21}\\ \mathbf{25} & \mathbf{3}\end{smallmatrix}\bigr)$。（3 分）}
+
+\headq{二}{流密码：4 级 LFSR 电路分析与线性破译条件}{10}
+\subq{1}{由图可知反馈仅接自 $c_3$ 与 $c_0$，故递推式为 $k_{i+4} = k_{i+3} \oplus k_i$，特征多项式 $f(x) = \mathbf{1 + x + x^4}$。（3 分）}
+\subq{2}{状态转移：$\texttt{0011}\to\texttt{1001}\to\texttt{0100}\to\texttt{0010}\to\texttt{0001}\to\texttt{1000}\to\texttt{1100}\to\texttt{1110}\to\texttt{1111}\to\texttt{0111}\to\texttt{1011}\to\texttt{0101}\to\texttt{1010}\to\texttt{1101}\to\texttt{0110}\to\texttt{0011}$，一个周期输出序列为 \textbf{\texttt{110010001111010}}，最小周期 $T = \mathbf{15} = 2^4-1$，\textbf{是} $m$ 序列。\textbf{充要条件：}$f(x)$ 为 $\mathbb{F}_2$ 上的 $n$ 次\textbf{本原多项式}（且初态非全零）。（4 分）}
+\subq{3}{至少需要截获 $2n = \mathbf{8}$ 比特连续明密文对。先将明密文逐位异或得到 $8$ 位连续密钥流 $k_1\cdots k_8$，前 $4$ 位即给出初态，再将其代入递推式 $k_{i+4} = a_0 k_i \oplus a_1 k_{i+1} \oplus a_2 k_{i+2} \oplus a_3 k_{i+3}$（$i=1,2,3,4$）列出 $4$ 元线性方程组，即可唯一解出全部反馈系数。（3 分）}
+
+\headq{三}{分组密码：ECB / CFB 模式分析与 Feistel / AES 结构}{10}
+\subq{1}{图 1 为 \textbf{ECB（电子密码本）}模式，加密 $y_i = E_k(x_i)$、解密 $x_i = D_k(y_i)$；缺陷是相同明文块产生相同密文块，易暴露统计规律且易遭重放或块替换。\par
+图 2 为 \textbf{CFB（密文反馈）}模式，整块加密 $y_i = x_i \oplus E_k(y_{i-1})$、解密 $x_i = y_i \oplus E_k(y_{i-1})$（$y_0=\mathrm{IV}$）。若 $y_2$ 翻转 $1$ 比特，解密时 $y_2$ 直接异或恢复 $x_2$ 并送入下一级 $E_k(y_2)$ 恢复 $x_3$，故\textbf{影响 $x_2$ 与 $x_3$}：$x_2$ 仅对应 $1$ 比特出错，$x_3$ 整块出错。（6 分）}
+\subq{2}{逆变换：$R_{i-1} = L_i$，$L_{i-1} = R_i \oplus F(L_i, K_i)$。因解密仍只需正向计算 $F(L_i, K_i)$ 并利用异或自反性抵消左半部分，故 $F$ 无需可逆。AES-128 分组长度 \textbf{128 位}、共 \textbf{10 轮}；普通轮依次为\textbf{字节代换、行移位、列混合、轮密钥加}，末轮省略\textbf{列混合}。（4 分）}
+
+\headq{四}{RSA 计算与低指数广播攻击}{10}
+\subq{1}{$n = 7\times 11 = \mathbf{77}$，$\varphi(n) = 6\times 10 = \mathbf{60}$；解 $17d\equiv 1\pmod{60}$ 得 $d = \mathbf{53}$（$17\times 53 = 901 = 15\times 60 + 1$）。\par
+加密：$8^2=64\equiv -13,\ 8^4\equiv 169\equiv 15,\ 8^8\equiv 225\equiv 71,\ 8^{16}\equiv 36$，故 $C = 8^{17}\bmod 77 = 36\times 8\bmod 77 = \mathbf{57}$；解密表达式 $M = C^d\bmod n = 57^{53}\bmod 77$。（5 分）}
+\subq{2}{\textbf{广播攻击步骤：}1.\ 联立同余方程组 $X \equiv C_i \pmod{n_i}$（$i=1,2,3$），由中国剩余定理（CRT）唯一解出 $X \in [0, n_1 n_2 n_3)$；2.\ 因 $M < n_1,n_2,n_3$，必有 $M^3 < n_1 n_2 n_3$，即 $C_i \equiv M^3 \pmod{n_i}$ 在模 $n_1n_2n_3$ 下未发生整数约减，故 $X = M^3$；3.\ 直接在整数域开立方 $M = \sqrt[3]{X}$ 即恢复明文。\textbf{防范：}增大公钥指数（如常用 $e=65537$）或每次加密引入独立随机填充（如 OAEP）。（5 分）}
+
+\headq{五}{ElGamal 公钥加密与随机数复用漏洞}{10}
+\subq{1}{$y = 3^6 \bmod 17 = 729 \bmod 17 = \mathbf{15}$。（2 分）}
+\subq{2}{加密：$C_1 = 3^5\bmod 17 = 243\bmod 17 = \mathbf{5}$；$y^k = 15^5 \equiv (-2)^5 = -32 \equiv 2 \pmod{17}$；$C_2 = 12\times 2\bmod 17 = \mathbf{7}$。密文为 $(C_1,C_2) = \mathbf{(5, 7)}$。\par
+解密：先算共享掩码 $s = C_1^x = 5^6\bmod 17$（$5^2=25\equiv 8,\ 5^4\equiv 64\equiv 13,\ 5^6\equiv 13\times 8 = 104\equiv 2$），再求逆元 $s^{-1} = 2^{-1}\bmod 17 = \mathbf{9}$，得 $M = C_2\cdot s^{-1}\bmod 17 = 7\times 9\bmod 17 = 63\bmod 17 = \mathbf{12}$。（5 分）}
+\subq{3}{复用同一随机数 $k$ 时，两次加密的掩码 $y^k$ 完全相同，两式相除（乘逆元）可消去 $y^k$：$\frac{C_{22}}{C_{21}} \equiv \frac{M_2 y^k}{M_1 y^k} \equiv M_2 M_1^{-1} \pmod p$，故已知 $M_1$ 时可直接算出 $M_2 = C_{22}\cdot C_{21}^{-1}\cdot M_1 \bmod p$。（3 分）}
+
+\headq{六}{椭圆曲线 ECC 点运算与 ECDH 密钥交换}{10}
+\subq{1}{$4a^3 + 27b^2 = 4(2)^3 + 27(2)^2 = 32 + 108 = 140 \equiv \mathbf{4} \not\equiv 0 \pmod{17}$，满足非奇异条件。（2 分）}
+\subq{2}{求 $P_A = 2G$：$\lambda \equiv (3\cdot 5^2 + 2)(2\cdot 1)^{-1} = 77\cdot 2^{-1} \equiv 9\times 9 = 81 \equiv 13 \pmod{17}$，$x_2 \equiv 13^2 - 10 = 159 \equiv 6$，$y_2 \equiv 13(5-6)-1 = -14 \equiv 3 \implies P_A = 2G = \mathbf{(6, 3)}$。\par
+求 $P_B = 3G = 2G + G$：$\lambda \equiv (3-1)(6-5)^{-1} = 2$，$x_3 \equiv 2^2 - 6 - 5 = -7 \equiv 10$，$y_3 \equiv 2(6-10)-3 = -11 \equiv 6 \implies P_B = 3G = \mathbf{(10, 6)}$。\par
+共享密钥点 $K = 2P_B = 2(10,6)$：$\lambda \equiv (3\cdot 100 + 2)(12)^{-1} \equiv 13\times 10 = 130 \equiv 11$，$x_K \equiv 11^2 - 20 = 101 \equiv 16$，$y_K \equiv 11(10-16)-6 = -72 \equiv 13 \implies K = \mathbf{(16, 13)}$（注：$3P_A$ 同样得 $(16,13)$）。（5 分）}
+\subq{3}{ECDLP 是已知基点 $G$ 与点 $Q=kG$ 时反求整数 $k$ 的困难问题。由于目前对一般椭圆曲线上的 ECDLP 不存在亚指数时间经典求解算法，只能使用 $O(\sqrt{p})$ 的通用搜索攻击，因此\textbf{达到相同安全强度时 ECC 的密钥长度远短于 RSA}。（3 分）}
+
+\headq{七}{带乱序的 Merkle-Hellman 背包密码}{10}
+\subq{1}{计算 $b_i = 19 a'_i\bmod 79$ 得 $B = (38, 16, 13, 45, 30)$；按 $(b_3,b_1,b_5,b_2,b_4)$ 乱序重排得公钥 $A = \mathbf{(13, 38, 30, 16, 45)}$。（3 分）}
+\subq{2}{明文 $M=\texttt{10110}$ 选中公钥第 $1,3,4$ 项，密文 $C = 13 + 30 + 16 = \mathbf{59}$。（2 分）}
+\subq{3}{由扩展欧几里得算法求 $19^{-1}\bmod 79 = \mathbf{25}$（$19\times 25 = 475 = 6\times 79 + 1$）。\par
+解密：$S' = 59\times 25\bmod 79 = 1475\bmod 79 = \mathbf{53}$；对超递增向量 $A'=(2,5,9,19,39)$ 从大到小贪心拆分 $53 = 39 + 9 + 5$，得原序向量 $x' = (0,1,1,0,1)$；按公钥下标逆置换读取 $(x'_3,x'_1,x'_5,x'_2,x'_4) = (1,0,1,1,0)$，恢复明文 $M = \texttt{10110}$。（5 分）}
+
+\headq{八}{Shamir 门限秘密共享与 Diffie-Hellman 中间人攻击}{12}
+\subq{1}{（a）代入 $f(x)=(11+4x+2x^2)\bmod 19$：$f(1)=17$，$f(2)=27\bmod 19=8$，$f(3)=41\bmod 19=3$，三份份额依次为 $\mathbf{(1, 17)}$、$\mathbf{(2, 8)}$、$\mathbf{(3, 3)}$。\par
+（b）计算拉格朗日插值基函数在 $x=0$ 处的值：
+$l_1(0) = \frac{(0-2)(0-3)}{(1-2)(1-3)} = \frac{6}{2} = 3$，$l_2(0) = \frac{(0-1)(0-3)}{(2-1)(2-3)} = \frac{3}{-1} \equiv 16\pmod{19}$，$l_3(0) = \frac{(0-1)(0-2)}{(3-1)(3-2)} = \frac{2}{2} = 1$；\par
+恢复秘密 $S = (17\times 3 + 8\times 16 + 3\times 1)\bmod 19 = (51 + 128 + 3)\bmod 19 = 182\bmod 19 = \mathbf{11}$。（7 分）}
+\subq{2}{DH 流程：Alice 选秘密 $a$ 发 $A=g^a\bmod p$，Bob 选秘密 $b$ 发 $B=g^b\bmod p$，双方各自计算共享密钥 $K = B^a \equiv A^b \equiv g^{ab}\pmod p$。\par
+\textbf{中间人攻击：}Mallory 截获 $A$ 与 $B$，选自己的随机数 $c$，向 Alice 冒充 Bob 回传 $g^c\bmod p$，向 Bob 冒充 Alice 发送 $g^c\bmod p$，从而分别建立 $K_{AM}=g^{ac}$ 与 $K_{BM}=g^{bc}$ 窃听并转发篡改通信。\textbf{根因：}DH 协议缺少\textbf{身份认证}机制；\textbf{防范：}用数字签名或 CA 公钥证书对交换的公钥参数进行认证。（5 分）}
+
+\headq{九}{Hash 性质、MAC 对比与 DSA 签名证明}{10}
+\subq{1}{三大安全性质：1.\ \textbf{单向性（抗原像）}；2.\ \textbf{弱抗碰撞性（抗第二原像）}；3.\ \textbf{强抗碰撞性}。\par
+\textbf{区别：}密钥类型方面，MAC 使用通信双方\textbf{共享的对称密钥}，数字签名使用\textbf{非对称密钥}（私钥签名、公钥验证）；抗抵赖性方面，MAC 因双方共持同一密钥故\textbf{无法抗抵赖}，数字签名只有签名者持有私钥故\textbf{具备抗抵赖性}。（4 分）}
+\subq{2}{（a）由 $s \equiv k^{-1}(H(M)+xr)\pmod q$ 与 $w \equiv s^{-1}\pmod q$ 得 $u_1 + x u_2 \equiv (H(M)+xr)s^{-1} \equiv k \pmod q$，即 $u_1 + x u_2 = k + tq$（$t\in\mathbb{Z}$）。因 $g$ 的阶为 $q$（$g^q\equiv 1\pmod p$）且 $y=g^x\bmod p$，故 $g^{u_1}y^{u_2} \equiv g^{u_1+xu_2} = g^{k+tq} = g^k (g^q)^t \equiv g^k \pmod p$，两边再模 $q$ 即得 $v = (g^{u_1}y^{u_2}\bmod p)\bmod q = (g^k\bmod p)\bmod q = r$，证毕。\par
+（b）复用 $k$ 时两个签名的 $r$ 相同，由 $k s_1 \equiv H(M_1)+xr\pmod q$ 与 $k s_2 \equiv H(M_2)+xr\pmod q$ 相减消去 $xr$，得 $k = (H(M_1)-H(M_2))(s_1-s_2)^{-1}\bmod q$；再代回任意一式即恢复私钥 $x = (k s_1 - H(M_1))r^{-1}\bmod q$。（6 分）}
+
+\headq{十}{图同构零知识证明与安全多方计算}{10}
+\subq{1}{三个基本性质：\textbf{完备性、可靠性、零知识性}。该说法\textbf{错误}：零知识性严格要求交互结束后，验证者除了确认“证明者确实知道秘密（命题为真）”之外，不能获取关于秘密本身的\textbf{任何}额外信息（哪怕一点也不行）。（3 分）}
+\subq{2}{单轮步骤：1.\ 承诺：$P$ 随机打乱 $G_1$ 顶点编号构造同构图 $G_3$ 并发送给 $V$；2.\ 挑战：$V$ 随机发挑战 $b\in\{0,1\}$；3.\ 应答：若 $b=0$ 则 $P$ 给出 $G_1\to G_3$ 的同构映射，若 $b=1$ 则给出 $G_3\to G_2$ 的同构映射；4.\ 检验：$V$ 验证映射确实成立。\par
+若 $P$ 不知 $\pi$（$G_1\to G_2$），则对于构造出的任何 $G_3$ 他最多只掌握与 $G_1$ 或 $G_2$ 之一的同构（否则复合即得 $G_1\to G_2$），每轮只能提前赌对一半挑战、成功率至多 $1/2$，连续 $t$ 轮全部押中的概率仅为 $(1/2)^t$。（4 分）}
+\subq{3}{除正确性外核心安全目标是\textbf{隐私性}（除比较大小结果外，双方均无法获知对方的具体财富值）。与只按协议照做但会收集视图推导信息的半诚实敌手不同，\textbf{恶意敌手}可以任意偏离协议，例如篡改本地输入、发送伪造的中间消息、或获知有利信息后中途恶意中止协议等。（3 分）}
+
+\end{document}

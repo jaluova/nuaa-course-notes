@@ -1,0 +1,158 @@
+% 使用 XeLaTeX 编译。图形均由 TikZ 绘制，无需外部素材。
+\documentclass[UTF8,10.5pt,fontset=none]{ctexart}
+\usepackage[a4paper,left=19mm,right=19mm,top=19mm,bottom=18mm,headheight=14pt,headsep=5mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\usepackage{amsmath,unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage{array,booktabs,fancyhdr,lastpage,needspace,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\newcommand{\examfoot}{\fontsize{9}{12}\selectfont 第 \thepage{} 页\enspace / \enspace 共 \pageref*{LastPage} 页}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{9}{12}\selectfont 《现代密码学》期末模拟试卷（A 卷）}
+\fancyhead[R]{\fontsize{9}{12}\selectfont 题目卷}
+\fancyfoot[C]{\examfoot}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.16}
+\raggedbottom
+
+\newcommand{\headq}[3]{\par\Needspace{4\baselineskip}\addvspace{9pt}
+  {\bfseries #1、#2}\hfill{\small（#3 分）}\par\nobreak\vspace{3pt}}
+\newcommand{\subq}[2]{\par\vspace{2.4pt}\hangindent=2.2em\hangafter=1
+  \makebox[2.2em][l]{（#1）}#2\par}
+\newcommand{\diagramcaption}[1]{\par\vspace{2pt}{\small #1}\par}
+
+\tikzset{
+  examwire/.style={draw, line width=.55pt},
+  exampath/.style={examwire,-{Latex[length=1.7mm,width=1.15mm]}},
+  exambox/.style={draw,line width=.55pt,minimum height=6.5mm,minimum width=13mm,inner sep=2pt,align=center},
+  examxor/.style={circle,draw,line width=.55pt,inner sep=0pt,minimum size=4.6mm,path picture={%
+    \draw[line width=.45pt] ($(path picture bounding box.center)+(-1.6mm,0)$)--($(path picture bounding box.center)+(1.6mm,0)$);
+    \draw[line width=.45pt] ($(path picture bounding box.center)+(0,-1.6mm)$)--($(path picture bounding box.center)+(0,1.6mm)$);}},
+  every picture/.style={font=\small}
+}
+
+\hypersetup{pdftitle={现代密码学期末模拟试卷（A卷）—— 题目卷}}
+
+\begin{document}
+\thispagestyle{plain}
+
+\begin{center}
+  {\fontsize{15}{20}\selectfont\bfseries 《现代密码学》期末模拟试卷（A 卷）}\\[3pt]
+  {\small 考试形式：闭卷 \qquad 满分：100 分 \qquad 建议时长：120 分钟}\\[5pt]
+  {\small 姓名：\underline{\hspace{28mm}} \qquad 学号：\underline{\hspace{30mm}} \qquad 班级：\underline{\hspace{24mm}}}\\[6pt]
+  \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}
+    \hline
+    题号 & 一 & 二 & 三 & 四 & 五 & 六 & 七 & 八 & 总分 \\
+    \hline
+    得分 & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{0000} \\
+    \hline
+  \end{tabular}
+\end{center}
+\vspace{3pt}
+
+\headq{一}{密码学基础与古典加密}{10}
+\subq{1}{根据柯克霍夫（Kerckhoffs）原则，在算法公开的前提下，密码系统的安全性应当取决于什么？为什么实际中不靠“保密算法”来保证安全？}
+\subq{2}{指出下列场景分别主要涉及信息安全的哪项特性（机密性、完整性、可用性、抗抵赖性）：a.\ 防止明文聊天内容被窃听；b.\ 防止转账金额在传输中被恶意篡改；c.\ 防止发送者事后否认发过某份电子订单。}
+\subq{3}{已知模 $26$ 仿射密码加密变换为 $E(x)=(7x+3)\bmod 26$（字母 \texttt{A}$\sim$\texttt{Z} 对应 $0\sim 25$）。求明文 \texttt{OK} 对应的密文，并写出解密表达式 $D(y)$。}
+
+\headq{二}{流密码：LFSR 已知明文破译与非线性组合分析}{12}
+\subq{1}{某流密码采用 $3$ 级线性反馈移位寄存器（LFSR）生成密钥流 $\{z_i\}$，递推式为 $z_{i+3}=a z_i \oplus b z_{i+1} \oplus c z_{i+2}$（$a,b,c\in\{0,1\}$）。现截获一段长 $8$ 比特的明文 $M=\texttt{11001011}$ 及对应密文 $C=\texttt{01110010}$。求密钥流 $z_1\cdots z_8$、反馈系数 $(a,b,c)$，并写出对应的特征多项式与初态。}
+\subq{2}{要使上述 $3$ 级 LFSR 产生最大周期 $2^3-1=7$ 的 $m$ 序列，其特征多项式与初态应满足什么条件？若将此 $3$ 级 $m$ 序列与另一个 $4$ 级 $m$ 序列通过非线性函数 $w_i=x_i y_i$ 组合输出，求组合序列的最大可能周期，并简述其面临的主要安全隐患。}
+
+\headq{三}{分组密码：工作模式分析与二重 DES 中途相遇攻击}{12}
+下图给出分组密码的两种经典工作模式示意图（以 $64$ 位分组密码 $E_k$ 为例，初值为 $\mathrm{IV}$）：
+\par\vspace{4pt}
+\noindent\begin{minipage}[t]{.48\linewidth}
+\centering
+\begin{tikzpicture}[x=0.84cm,y=0.84cm]
+ \node[exambox,minimum width=26mm] (reg) at (0,0) {64 位移位寄存器};
+ \node[examxor] (xor) at (0,-1.15) {};
+ \node[inner sep=0pt] (xin) at (-2.35,-1.15) {$x_i$};
+ \node[exambox,minimum width=13mm] (ek) at (0,-2.28) {$E_{k}$};
+ \node[inner sep=0pt] (yout) at (2.55,-3.15) {$y_i$};
+ \draw[exampath] (reg.south)--(xor.north);
+ \draw[exampath,shorten <=2pt] (xin.east)--(xor.west);
+ \draw[exampath] (xor.south)--(ek.north);
+ \draw[exampath,shorten >=2pt] (ek.south)--(0,-3.15)--(yout.west);
+ \fill (1.75,-3.15) circle (1.3pt);
+ \draw[exampath] (1.75,-3.15)--(2.20,-3.15)|-(reg.east);
+ \path (-2.7,0.35) rectangle (2.8,-3.40);
+\end{tikzpicture}
+\diagramcaption{图 1}
+\end{minipage}\hfill%
+\begin{minipage}[t]{.48\linewidth}
+\centering
+\begin{tikzpicture}[x=0.84cm,y=0.84cm]
+ \node[exambox,minimum width=26mm] (reg) at (0,0) {64 位移位寄存器};
+ \node[exambox,minimum width=13mm] (ek) at (0,-1.05) {$E_{k}$};
+ \node[exambox,minimum width=24mm] (take) at (0,-2.10) {取最左 $t$ 位};
+ \node[examxor] (xor) at (0,-3.15) {};
+ \node[inner sep=0pt] (xin) at (-2.45,-3.15) {$x_i$};
+ \node[inner sep=0pt] (yout) at (2.45,-3.15) {$y_i$};
+ \draw[exampath] (reg.south)--(ek.north);
+ \draw[exampath] (ek.south)--(take.north);
+ \draw[exampath] (take.south)--(xor.north);
+ \draw[exampath,shorten <=2pt] (xin.east)--(xor.west);
+ \draw[exampath,shorten >=2pt] (xor.east)--(yout.west);
+ \fill (0,-2.65) circle (1.3pt);
+ \draw[exampath] (0,-2.65)--(2.15,-2.65)|-(reg.east);
+ \path (-2.7,0.35) rectangle (2.8,-3.40);
+\end{tikzpicture}
+\diagramcaption{图 2}
+\end{minipage}
+\vspace{2pt}
+\subq{1}{分别写出图 1、图 2 对应的工作模式名称，以及整块工作（$t=64$）时的加密与解密关系式；若传输中密文块 $y_2$ 发生 $1$ 比特翻转，分别分析图 1 与图 2 解密后会影响哪些明文块、影响程度如何？}
+\subq{2}{为扩大 DES 密钥空间，有人提出二重加密 $C=E_{K_2}(E_{K_1}(P))$。请结合\textbf{中途相遇攻击}说明为何该方案的安全性远达不到 $2^{112}$（指出攻击步骤与大致时间、空间复杂度），并写出两密钥三重 DES（EDE 模式）的加密表达式及中间一步使用解密 $D_{K_2}$ 的目的。}
+
+\headq{四}{公钥密码：RSA 与椭圆曲线 ECC 计算及漏洞分析}{16}
+\subq{1}{在 RSA 体制中，选取 $p=5,\ q=11,\ e=3$。求模数 $n$、$\varphi(n)$ 及私钥 $d$；对明文 $M=7$ 计算密文 $C$，并写出解密表达式。若两个用户共用同一模数 $n$、分别采用互素公钥指数 $e_1,e_2$ 加密同一明文 $M$ 得 $C_1,C_2$，简述攻击者如何在不分解 $n$ 的情况下直接恢复 $M$。}
+\subq{2}{考虑有限域 $\mathbb{F}_{11}$ 上的椭圆曲线 $E_{11}(1,6):\ y^2\equiv x^3+x+6\pmod{11}$，已知基点 $G=(2,7)$（提示：倍点斜率 $\lambda=(3x_1^2+a)(2y_1)^{-1}\bmod p$，异点相加斜率 $\lambda=(y_2-y_1)(x_2-x_1)^{-1}\bmod p$，结果 $x_3=(\lambda^2-x_1-x_2)\bmod p,\ y_3=(\lambda(x_1-x_3)-y_1)\bmod p$）。\\
+计算 $2G$ 与 $3G$；并简述与 RSA 相比，ECC 在同等安全强度下为何能使用短得多的密钥。}
+
+\headq{五}{密钥分配协议分析与 Shamir 门限秘密共享}{14}
+\subq{1}{某对称密钥分配协议（Needham-Schroeder）的原始版与时间戳改进版如下：
+\begin{align*}
+\text{原始版：}\quad & (1)\ A\to\mathrm{KDC}: ID_A\parallel ID_B\parallel N_1;\quad
+(2)\ \mathrm{KDC}\to A: E_{K_A}[K_S\parallel ID_B\parallel N_1\parallel E_{K_B}(K_S\parallel ID_A)];\\
+& (3)\ A\to B: E_{K_B}(K_S\parallel ID_A);\quad
+(4)\ B\to A: E_{K_S}(N_2);\quad
+(5)\ A\to B: E_{K_S}(f(N_2)).\\
+\text{改进版：}\quad & \text{在第 (2)、(3) 步的密文中均加入时间戳 } T\text{，即第 (3) 步改为 } A\to B: E_{K_B}(K_S\parallel ID_A\parallel T).
+\end{align*}
+（a）若攻击者截获过旧会话记录并破解了旧会话密钥 $K_S^{\text{old}}$，说明其如何攻破原始版中的 $B$；\\
+（b）改进版加入时间戳 $T$ 如何防范该重放攻击？但若网络中发方时钟超前，仍会引入什么新风险？\\
+（c）在\textbf{时间戳、一次性随机数（Nonce）、挑战–应答随机问答、TCP 三次握手}四项中，哪些能保证消息的新鲜性？说明不能保证的那一项为何不行。}
+\subq{2}{在有限域 $\mathbb{F}_{13}$ 上构建 Shamir $(3,5)$ 门限方案，取秘密 $S=7$、多项式 $f(x)=(7+2x+3x^2)\bmod 13$。计算 $x=1,2,3$ 对应的三份份额 $(x_i, f(x_i))$；再仅用这三份份额，利用拉格朗日插值公式写出恢复秘密 $S=f(0)\bmod 13$ 的完整过程。}
+
+\headq{六}{Hash 生日攻击近似估算与 HMAC 设计分析}{12}
+\subq{1}{设某 Hash 函数输出空间大小为 $m$（例如 $n$ 比特摘要对应 $m=2^n$），利用 $1-x\approx e^{-x}$ 一阶近似：\\
+（a）若对 $m=1000$ 的空间随机采样 $k=40$ 个输入，写出两两之间“至少发生一次碰撞”的概率近似表达式（保留 $e$ 的幂次即可，已知 $e^{-0.78}\approx 0.458$）；\\
+（b）对一般 $n$ 比特 Hash 函数，写出第 II 类生日攻击（任找一对碰撞）达到 $50\%$ 成功率所需采样次数 $k$ 的近似表达式与量级，并说明为什么想要达到 $128$ 位抗碰撞安全强度，摘要长度需要达到 $256$ 位。}
+\subq{2}{如果直接把密钥拼在消息前面构造消息认证码 $\mathrm{MAC}_K(M)=H(K\parallel M)$（底层 $H$ 为迭代型 Hash），会面临什么典型安全缺陷？请结合 $\mathrm{HMAC}_K(M)=H\bigl((K^+\oplus\mathrm{opad})\parallel H((K^+\oplus\mathrm{ipad})\parallel M)\bigr)$ 说明两层嵌套构造是如何消除该隐患的。}
+
+\headq{七}{数字签名验签正确性证明}{12}
+下列给出两种经典离散对数数字签名方案的签验公式，请按所给算式证明合法签名必能通过验签：
+\subq{1}{\textbf{ElGamal 签名}：公开素数 $p$、原根 $g$、公钥 $y=g^x\bmod p$（私钥 $x$）。对摘要 $h=H(m)$ 选随机 $k$（$\gcd(k,p-1)=1$），生成签名 $r=g^k\bmod p$、$s=k^{-1}(h-xr)\bmod (p-1)$。验证方检验 $y^r\cdot r^s \equiv g^h \pmod p$。\textbf{证明}合法签名必能通过该验签等式。}
+\subq{2}{\textbf{DSA 签名}：公开大素数 $p$、素因子 $q\mid (p-1)$、$q$ 阶生成元 $g$（满足 $g^q\equiv 1\pmod p$）、公钥 $y=g^x\bmod p$（私钥 $x$）。对摘要 $h=H(m)$ 选随机 $k\in(0,q)$，生成签名 $r=(g^k\bmod p)\bmod q$、$s=k^{-1}(h+xr)\bmod q$。验证方算 $w=s^{-1}\bmod q$、$u_1=hw\bmod q$、$u_2=rw\bmod q$、$v=(g^{u_1}y^{u_2}\bmod p)\bmod q$，检验 $v\stackrel{?}{=}r$。\textbf{证明}合法签名必有 $v=r$；另简述若某次签名中临时随机数 $k$ 泄露，会对私钥 $x$ 造成什么后果。}
+
+\headq{八}{零知识证明：洞穴故事与协议欺诈分析}{12}
+\subq{1}{简述零知识证明必须满足的三个基本性质；结合\textbf{阿里巴巴洞穴故事}（入口 $A$、分叉口 $B$、左右通道 $C,D$ 间有咒语密门），说明 Peggy 向 Victor 证明自己知道咒语但不泄露咒语的一轮流程，并说明不知咒语的欺骗者连续通过 $t$ 轮测试的概率为何是 $(1/2)^t$。}
+\subq{2}{给出如下基于离散对数的单轮零知识证明协议：公开素数 $p$、原根 $g$ 与 $y=g^x\bmod p$，Peggy 欲向 Victor 证明自己知道秘密 $x$：
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item 第 1 步：Peggy 选随机数 $r$，计算承诺 $T=g^r\bmod p$ 发给 Victor；
+  \item 第 2 步：Victor 随机抛硬币发送挑战 $b\in\{0,1\}$；
+  \item 第 3 步：若 $b=0$，Peggy 发 $s=r$，Victor 检验 $g^s\equiv T\pmod p$；若 $b=1$，Peggy 发 $s=(r+x)\bmod (p-1)$，Victor 检验 $g^s\equiv T\cdot y\pmod p$。
+\end{itemize}
+（a）若 Peggy \textbf{不知道 $x$}，写出她通过提前猜中 $b=1$ 来伪造承诺 $T$ 与应答 $s$ 从而骗过这一轮验证的具体方法；\\
+（b）为什么不能允许 Victor 在同一轮中要求 Peggy 同时给出 $b=0$ 和 $b=1$ 两个应答？并说明单轮欺骗成功的概率为何为 $1/2$。}
+
+\end{document}

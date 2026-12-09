@@ -1,0 +1,91 @@
+% 使用 XeLaTeX 编译。
+\documentclass[UTF8,11pt,fontset=none]{ctexart}
+\usepackage[a4paper,left=20mm,right=20mm,top=20mm,bottom=18mm,headheight=14pt,headsep=5mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\usepackage{amsmath,unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage{enumitem,fancyhdr,lastpage,needspace}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\newcommand{\examfoot}{\fontsize{9}{12}\selectfont 第 \thepage{} 页\enspace / \enspace 共 \pageref*{LastPage} 页}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{9}{12}\selectfont 南京航空航天大学\enspace·\enspace 《密码学》模拟练习}
+\fancyhead[R]{\fontsize{9}{12}\selectfont 第 6 块：零知识证明与安全多方计算}
+\fancyfoot[C]{\examfoot}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.15}
+\raggedbottom
+
+\newcommand{\headq}[3]{\par\Needspace{4\baselineskip}\addvspace{8pt}
+  {\bfseries #1、#2}\hfill{\small #3 分}\par\nobreak\vspace{4pt}}
+\newcommand{\subq}[2]{\par\vspace{3pt}\hangindent=2.2em\hangafter=1
+  \makebox[2.2em][l]{（#1）}#2\par}
+
+\hypersetup{pdftitle={《密码学》专题模拟练习 —— 第 6 块：零知识证明与安全多方计算}}
+
+\begin{document}
+
+\begin{center}
+  {\fontsize{14}{18}\selectfont\bfseries 《密码学》专题模拟练习 —— 第 6 块：零知识证明与安全多方计算}
+\end{center}
+\vspace{2pt}
+
+\headq{一}{零知识证明三大性质与图同构协议（题型 A）}{15}
+\subq{1}{写出零知识证明必须同时满足的\textbf{三个基本性质}并分别简述其含义；辨析判断题：“只要验证者在协议结束后没有得到证明者的全部秘密，该协议就是零知识证明”是否正确？为什么？}
+\subq{2}{已知两个同构图 $G_1, G_2$，证明者 $P$ 知道它们之间的同构映射，验证者 $V$ 欲验证此事。请写出\textbf{图同构零知识证明}的单轮交互步骤，并说明为何不诚实的证明者单轮蒙混过关的概率为 $1/2$，独立重复 $t$ 轮后的欺骗成功概率是多少。}
+
+\headq{二}{离散对数零知识证明（老师作业重点 · 题型 B）}{15}
+设大素数 $p$、生成元 $g$ 与公开值 $y = g^x \bmod p$ 均公开，证明者 $P$ 欲向验证者 $V$ 证明自己知道秘密 $x$ 而不泄露 $x$。单轮协议如下：
+\par\vspace{2pt}
+\hspace*{2.2em}1.\ $P$ 随机选 $r \in \{1,\dots,p-2\}$，计算承诺 $T = g^r \bmod p$ 发送给 $V$；\par
+\hspace*{2.2em}2.\ $V$ 随机选择挑战位 $b \in \{0, 1\}$ 发送给 $P$；\par
+\hspace*{2.2em}3.\ 若 $b = 0$，$P$ 返回 $s = r$，$V$ 检验 $g^s \equiv T \pmod p$；若 $b = 1$，$P$ 返回 $s = (r + x) \bmod (p-1)$，$V$ 检验 $g^s \equiv T\cdot y \pmod p$。
+\subq{1}{说明诚实的 $P$ 为何无论遇到 $b=0$ 还是 $b=1$ 都能通过检验（完备性）；}
+\subq{2}{若攻击者\textbf{不知道 $x$}，他如何提前押注挑战位 $b = 1$ 来伪造 $(T, s)$ 骗过验证者？并说明他为何无法同时应对 $b=0$ 与 $b=1$（即单轮蒙混概率仅为 $1/2$）；}
+\subq{3}{若同一轮承诺 $T$ 下，$P$ 被迫同时给出了 $b=0$ 的应答 $s_0$ 与 $b=1$ 的应答 $s_1$，验证者如何立即算出秘密 $x$？}
+
+\headq{三}{安全多方计算与姚期智百万富翁问题（题型 C）}{15}
+两位百万富翁 $A$（身价 $i$）与 $B$（身价 $j$），$1 \le i, j \le 10$，欲在不向对方透露具体财产数额的前提下比较谁更富有（$B$ 拥有公钥加密体制 $(E_B, D_B)$）。
+\subq{1}{简述基于公钥加密的百万富翁协议流程（提示：$A$ 选大随机数 $x$ 发 $c = E_B(x) - i$ 给 $B$，$B$ 对 $u=1,\dots,10$ 逐个解密并模素数 $p$ 得 $z_u$，从第 $j+1$ 项起加 $1$ 后发回给 $A$）；}
+\subq{2}{协议最后，$A$ 检查返回序列中的第 $i$ 项：若等于 $x \bmod p$ 说明什么关系？若等于 $(x \bmod p) + 1$ 又说明什么关系？为什么 $A$ 和 $B$ 都无法获知对方的具体身价？}
+\subq{3}{简述安全多方计算中\textbf{半诚实模型（诚实但好奇）}与\textbf{恶意模型}的区别，并指出上述百万富翁协议是在哪种模型下安全的。}
+
+\newpage
+\begin{center}
+  {\fontsize{13}{17}\selectfont\bfseries 参考答案与解析}
+\end{center}
+\vspace{4pt}
+
+{\bfseries 一、零知识证明三大性质与图同构协议（题型 A）}\par\vspace{2pt}
+\subq{1}{\textbf{三大基本性质：}（1）\textbf{完备性：}如果命题为真，诚实的证明者总能使诚实的验证者相信并接受；\par
+（2）\textbf{可靠性：}如果命题为假，不诚实的证明者能骗过验证者的概率可忽略不计；\par
+（3）\textbf{零知识性：}验证者在交互结束后除了确信“命题为真”之外，得不到关于秘密的任何额外知识。\par
+\textbf{判断题：错误（$\times$）。}仅未得到“全部秘密”不足以构成零知识证明；零知识性要求不能泄露哪怕一丁点关于秘密的额外部分信息。}
+\subq{2}{\textbf{图同构单轮步骤：}1.\ $P$ 随机选取顶点置换对 $G_1$（或 $G_2$）重标号生成同构图 $H$ 并发送给 $V$；2.\ $V$ 随机选择挑战位 $b\in\{1,2\}$ 发给 $P$；3.\ $P$ 给出 $H$ 与 $G_b$ 之间的同构映射；4.\ $V$ 验证该映射是否保边对应。\par
+\textbf{欺骗概率分析：}若 $P$ 不知道 $G_1\cong G_2$，则只能由其中一个图生成 $H$，至多只知道 $H$ 与那一侧图的映射；由于 $V$ 独立等概率二选一，单轮蒙混成功的概率为 $1/2$，独立重复 $t$ 轮后欺骗成功概率降至 $(1/2)^t = 2^{-t}$。}
+
+\vspace{6pt}
+{\bfseries 二、离散对数零知识证明（题型 B）}\par\vspace{2pt}
+\subq{1}{\textbf{完备性：}遇到 $b=0$ 时，$P$ 返回 $s=r$，$V$ 算 $g^s = g^r \equiv T \pmod p$，成立；遇到 $b=1$ 时，$P$ 返回 $s=(r+x)\bmod(p-1)$，由费马小定理 $g^{p-1}\equiv 1\pmod p$ 得 $g^s \equiv g^{r+x} = g^r g^x \equiv T\cdot y \pmod p$，同样成立。故诚实 $P$ 必能通过检验。}
+\subq{2}{\textbf{押注 $b=1$ 的伪造方法：}不知 $x$ 的攻击者先任选随机数 $s$，再倒推承诺 $T = g^s \cdot y^{-1} \bmod p$ 发送给 $V$；只要 $V$ 恰巧问 $b=1$，直接给出 $s$ 就满足 $T\cdot y \equiv g^s \pmod p$，轻松过关。\par
+\textbf{为何无法兼顾两种挑战：}若 $V$ 改问 $b=0$，攻击者须交出满足 $g^{s_0}\equiv T \pmod p$ 的 $s_0$；但同时掌握 $s_0$ 与 $s$ 即可算得 $x\equiv s-s_0\pmod{p-1}$（等价攻破离散对数难题），因此每轮只能提前二选一押注，单轮蒙混成功概率仅为 $1/2$。}
+\subq{3}{在同一承诺 $T$ 下同时获得 $s_0 = r$ 与 $s_1 \equiv r + x \pmod{p-1}$，验证者两式相减立即算得秘密：
+\[
+  x \equiv (s_1 - s_0) \bmod (p-1)
+\]}
+
+\vspace{6pt}
+{\bfseries 三、安全多方计算与姚期智百万富翁问题（题型 C）}\par\vspace{2pt}
+\subq{1}{\textbf{协议流程：}1.\ $A$ 选大随机数 $x$，用 $B$ 的公钥计算 $E_B(x)$，将 $c = E_B(x) - i$ 发送给 $B$；2.\ $B$ 对 $u=1,\dots,10$ 逐个用私钥解密计算 $y_u = D_B(c+u)$，选适当大素数 $p$ 计算 $z_u = y_u \bmod p$（保证各 $z_u$ 彼此相差至少 $2$）；3.\ $B$ 保持前 $j$ 项不变、从第 $j+1$ 项起每项加 $1$，将新序列 $(z_1,\dots,z_j, z_{j+1}+1,\dots,z_{10}+1)$ 连同 $p$ 发回 $A$；4.\ $A$ 查看第 $i$ 项并与 $x\bmod p$ 比较。}
+\subq{2}{因 $u=i$ 时 $y_i = D_B(E_B(x)-i+i) = x$，故 $z_i = x\bmod p$。若返回序列第 $i$ 项等于 $x\bmod p$，说明未落入加 $1$ 区间，即 $\mathbf{i \le j}$；若等于 $(x\bmod p)+1$，说明落入加 $1$ 区间，即 $\mathbf{i > j}$。\par
+\textbf{隐私性原因：}$B$ 不知道 $x$，在 $10$ 个随机解出的数里分辨不出哪一个是真 $x$，故不知 $i$；$A$ 没有 $B$ 的私钥，对其余 $u\neq i$ 项的随机值无从判断哪一项开始加了 $1$，故也不知 $j$。}
+\subq{3}{\textbf{半诚实模型（诚实但好奇）：}参与方严格按照协议步骤执行，但会保留交互记录试图推断对方隐私；\textbf{恶意模型：}参与方可能任意偏离协议、篡改输入或伪造中间报文，甚至中途退出以窃密或破坏计算。上述百万富翁协议是在\textbf{半诚实模型}下安全的。}
+
+\end{document}

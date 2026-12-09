@@ -1,0 +1,187 @@
+% 使用 XeLaTeX 编译。图形均由 TikZ 绘制，无需外部素材。
+\documentclass[UTF8,10.5pt,fontset=none]{ctexart}
+\usepackage[a4paper,left=19mm,right=19mm,top=19mm,bottom=18mm,headheight=14pt,headsep=5mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\usepackage{amsmath,unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage{array,booktabs,fancyhdr,lastpage,needspace,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\newcommand{\examfoot}{\fontsize{9}{12}\selectfont 第 \thepage{} 页\enspace / \enspace 共 \pageref*{LastPage} 页}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{9}{12}\selectfont 南京航空航天大学\enspace·\enspace《密码学》期末全真模拟试卷（三·补漏综合卷）}
+\fancyhead[R]{\fontsize{9}{12}\selectfont 题目卷}
+\fancyfoot[C]{\examfoot}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.15}
+\raggedbottom
+
+\newcommand{\headq}[3]{\par\Needspace{4\baselineskip}\addvspace{8pt}
+  {\bfseries #1、#2}\hfill{\small（#3 分）}\par\nobreak\vspace{3pt}}
+\newcommand{\subq}[2]{\par\vspace{2.2pt}\hangindent=2.2em\hangafter=1
+  \makebox[2.2em][l]{（#1）}#2\par}
+\newcommand{\diagramcaption}[1]{\par\vspace{2pt}{\small #1}\par}
+
+\tikzset{
+  examwire/.style={draw, line width=.55pt},
+  exampath/.style={examwire,-{Latex[length=1.7mm,width=1.15mm]}},
+  exambox/.style={draw,line width=.55pt,minimum height=6.5mm,minimum width=14mm,inner sep=2pt,align=center},
+  examxor/.style={circle,draw,line width=.55pt,inner sep=0pt,minimum size=4.6mm,path picture={%
+    \draw[line width=.45pt] ($(path picture bounding box.center)+(-1.6mm,0)$)--($(path picture bounding box.center)+(1.6mm,0)$);
+    \draw[line width=.45pt] ($(path picture bounding box.center)+(0,-1.6mm)$)--($(path picture bounding box.center)+(0,1.6mm)$);}},
+  every picture/.style={font=\small}
+}
+
+\hypersetup{pdftitle={南京航空航天大学《密码学》期末全真模拟试卷（三·补漏综合卷）—— 题目卷}}
+
+\begin{document}
+\thispagestyle{plain}
+
+\begin{center}
+  {\fontsize{15}{20}\selectfont\bfseries 南京航空航天大学《密码学》期末全真模拟试卷（三）}\\[3pt]
+  {\small （针对课后作业、课件与课堂重点查漏补缺综合卷）}\\[4pt]
+  {\small 考试形式：闭卷 \qquad 满分：100 分 \qquad 建议时长：120 分钟}\\[5pt]
+  {\small 姓名：\underline{\hspace{28mm}} \qquad 学号：\underline{\hspace{30mm}} \qquad 班级：\underline{\hspace{24mm}}}\\[6pt]
+  \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|}
+    \hline
+    题号 & 一 & 二 & 三 & 四 & 五 & 六 & 七 & 八 & 九 & 十 & 总分 \\
+    \hline
+    得分 & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{0000} \\
+    \hline
+  \end{tabular}
+\end{center}
+\vspace{3pt}
+
+\headq{一}{密码体制可交换性与古典密码破译}{8}
+\subq{1}{对于任意密码体制 $\mathcal{S}=(\mathcal{M},\mathcal{C},\mathcal{K},\mathcal{E},\mathcal{D})$，已知对任意明文 $m\in\mathcal{M}$ 均有 $D_{k_d}(E_{k_e}(m))=m$。试问 $E_{k_e}(D_{k_d}(m))=m$（即加密与解密可交换）是否也一定成立？若不一定，举一个简单反例，并说明加解密可交换的充要条件。}
+\subq{2}{已知模 $26$ 的 $2\times 2$ 希尔（Hill）密码满足 $C \equiv A M \pmod{26}$（字母 \texttt{A}$\sim$\texttt{Z} 依次对应 $0\sim 25$，每两个相邻字母排成一列向量）。现截获明文 \texttt{HELP} 及其对应密文 \texttt{DLLE}，利用已知明文攻击求出加密矩阵 $A\bmod 26$。}
+
+\headq{二}{流密码：LFSR 状态分析、$m$ 序列性质与钟控序列}{10}
+\subq{1}{设某密钥流由 $m=2s$ 级线性反馈移位寄存器（LFSR）产生，其前 $m+2$ 比特为交替序列 $(10)^{s+1}$（即 $\texttt{1010}\cdots\texttt{10}$）。问第 $m+3$ 比特有无可能是 $0$？请说明理由；另简述“特征多项式不可约”与“本原多项式”在生成 $m$ 序列时的区别，并写出 $n$ 级 $m$ 序列的 Golomb 三条伪随机性质（$0/1$ 个数、游程分布、异相自相关值）。}
+\subq{2}{基本钟控序列产生器如下图所示。设控制序列 $\{a_k\}$ 为 $2$ 级 $m$ 序列，一个周期为 \texttt{110}（$a_1 a_2 a_3\cdots = \texttt{110\,110}\cdots$）；被控序列 $\{b_k\}$ 为 $3$ 级 $m$ 序列，一个周期为 \texttt{1010011}（初态对应输出 $c_0 = b_0 = 1$）。时钟规则为：第 $k$ 拍（$k\ge 1$），若 $a_k=1$ 则 LFSR2 移位 $1$ 次并输出新位，若 $a_k=0$ 则 LFSR2 不移位、重复输出当前位。
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=0.9cm]
+  \node[exambox,minimum width=18mm] (l1) at (0,0.85) {LFSR1};
+  \node[exambox,minimum width=14mm] (andg) at (3.2,0.45) {与门（$\wedge$）};
+  \node[exambox,minimum width=18mm] (l2) at (6.4,0.45) {LFSR2};
+  \node[inner sep=0pt] (clk) at (0,-0.25) {时钟脉冲 $\mathrm{CLK}$};
+  \node[inner sep=0pt] (out) at (8.8,0.45) {输出 $c_k$};
+  \draw[exampath] (clk.north)--(l1.south);
+  \draw[exampath] (l1.east)--node[above,font=\scriptsize]{$a_k$}(1.75,0.85)|-([yshift=1.4mm]andg.west);
+  \draw[exampath] (clk.east)--(1.75,-0.25)|-([yshift=-1.4mm]andg.west);
+  \draw[exampath] (andg.east)--node[above,font=\scriptsize]{受控时钟}(l2.west);
+  \draw[exampath] (l2.east)--(out.west);
+\end{tikzpicture}
+\end{center}
+\vspace{-2pt}
+\hspace*{2.2em}（a）求钟控输出序列 $\{c_k\}$ 的最小周期 $T$，并写出推导依据；\\
+\hspace*{2.2em}（b）按上述规则写出前 $10$ 拍输出 $c_1 c_2 \cdots c_{10}$；\\
+\hspace*{2.2em}（c）简述 J-K 触发器非线性序列存在何种安全漏洞，以及 Pless 生成器是如何规避该漏洞的。}
+
+\headq{三}{分组密码：DES 核心参数、互补性、弱密钥与对合证明}{8}
+\subq{1}{写出 DES 算法的分组长度、密钥总长度与有效密钥长度（说明其余比特的作用）、迭代轮数；说明轮函数 $F$ 中扩展置换 $E$ 与 $8$ 个 S 盒各自的输入输出比特数，并说明初始置换 $\mathrm{IP}$ 与逆初始置换 $\mathrm{IP}^{-1}$ 是否提升 DES 的密码学安全性。}
+\subq{2}{DES 满足\textbf{互补性} $E_{\bar{k}}(\bar{x}) = \overline{E_k(x)}$（上横线表示逐比特取反），解释该性质为何能使选择明文穷举攻击的工作量减半；简述什么是 DES 的\textbf{弱密钥}及其对加密/解密的影响；另定义左右交换 $T(L,R)=(R,L)$ 与单轮异或 $F_{K_i}(L,R)=(L\oplus f(R,K_i), R)$，验证 $T^2=I$ 与 $F_{K_i}^2=I$（对合性），并说明它如何保证 DES 加解密可共用同一算法结构。}
+
+\headq{四}{RSA 与 ElGamal 加密正确性证明及强素数分析}{10}
+\subq{1}{在 RSA 公钥体制中，设 $n=pq$（$p,q$ 为不同奇素数），$ed\equiv 1\pmod{\varphi(n)}$，密文 $C = M^e\bmod n$。\textbf{严格证明}对任意明文 $M\in\{0,1,\dots,n-1\}$ 均有 $C^d\equiv M\pmod n$（提示：需分别讨论 $\gcd(M,n)=1$ 与 $\gcd(M,n)\neq 1$ 两种情形，不可仅默认互素套用欧拉定理）。}
+\subq{2}{说明实际选取 RSA 参数 $p,q$ 时，为何要求 $p,q$ 为\textbf{强素数}且 $|p-q|$ 不能过小（指出各自主要防范的整数分解攻击）。}
+\subq{3}{在有限域 ElGamal 加密体制中，公开素数 $p$、原根 $g$ 与公钥 $y=g^x\bmod p$（私钥 $x$）；对明文 $M\in\mathbb{Z}_p^*$ 选随机数 $k$ 加密得 $C_1 = g^k\bmod p,\ C_2 = M y^k\bmod p$。\textbf{证明}接收方计算 $C_2\cdot(C_1^x)^{-1}\bmod p$ 必可正确恢复明文 $M$。}
+
+\headq{五}{椭圆曲线 ECC 全点集求解与点运算}{10}
+考虑有限域 $\mathbb{F}_{11}$ 上的椭圆曲线 $E_{11}(3,2):\ y^2 \equiv x^3 + 3x + 2 \pmod{11}$。
+\subq{1}{先列出 $\mathbb{F}_{11}$ 上的全部二次剩余及其对应的平方根；再逐一代入 $x=0,1,\dots,10$，求出曲线 $E_{11}(3,2)$ 上的\textbf{全部点}（切勿遗漏特殊点），并写出该椭圆曲线群的阶（总点数）。}
+\subq{2}{取曲线上的点 $G=(2,4)$，计算倍点 $2G$ 与点加 $3G = 2G + G$；另写出椭圆曲线 ElGamal 体制中由密文 $(C_1,C_2)=(kG,\,P_m+kP_B)$（其中 $P_B = n_B G$）利用私钥 $n_B$ 解密恢复 $P_m$ 的正确性证明。}
+
+\headq{六}{Needham-Schroeder 协议改进脉络、新鲜性与公钥证书}{10}
+\subq{1}{在 Needham-Schroeder（NS）对称密钥分配协议的\textbf{改进一}（引入时间戳 $T$）中：
+\begin{align*}
+\text{第 1 步}\quad A \to \mathrm{KDC}:\quad & ID_A \parallel ID_B \\
+\text{第 2 步}\quad \mathrm{KDC} \to A:\quad & E_{K_A}\bigl[K_S \parallel ID_B \parallel T \parallel E_{K_B}[K_S \parallel ID_A \parallel T]\bigr] \\
+\text{第 3 步}\quad A \to B:\quad & E_{K_B}[K_S \parallel ID_A \parallel T]
+\end{align*}
+说明时间戳 $T$ 如何防范旧会话密钥重放攻击，但指出当网络中各方时钟不同步（发方时钟超前）时该改进为何仍存在安全漏洞；另简述\textbf{改进三}（在有效时间 $T_B$ 内保留票据）的设计目的。}
+\subq{2}{在密钥分配与认证协议中，以下四项机制哪些可用于保证消息的\textbf{新鲜性（抗重放）}？哪些不能？请逐一简述理由：\textbf{时间戳、一次性随机数（Nonce）、挑战-应答随机问答、TCP 三次握手}。}
+\subq{3}{写出证书管理机构 $\mathrm{CA}$ 为用户 $A$ 签发的公钥证书 $C_A$ 的标准表达式，以及接收方 $B$ 利用 $\mathrm{CA}$ 公钥验证证书的公式，并说明证书中时间戳 $T$ 的作用；另写出一种利用公钥加密对电子邮件\textbf{同时提供保密性与认证性}的单向认证协议传输格式。}
+
+\headq{七}{两类生日攻击、后缀 MAC、CBC-MAC 与缺陷 Hash 攻破}{12}
+\subq{1}{设密码学 Hash 函数输出长度为 $n$ 比特。分别写出\textbf{第 I 类生日攻击}（给定固定 $x_1$ 寻找 $x'\neq x_1$ 使 $H(x')=H(x_1)$）与\textbf{第 II 类生日攻击}（任找一对 $x_1\neq x_2$ 使 $H(x_1)=H(x_2)$）达到 $0.5$ 成功概率时所需查询次数的数量级，并简述为何第 II 类只需 $O(2^{n/2})$。}
+\subq{2}{若基于迭代型 Hash 直接构造\textbf{后缀 MAC}：$\mathrm{MAC}_K(M)=H(M\parallel K)$，分析攻击者如何利用 Hash 碰撞实施消息替换攻击（说明当底层 Hash 为 $160$ 位 SHA-1、密钥 $K$ 长 $128$ 位时，实际安全强度为何退化至 $2^{80}$ 而非 $2^{128}$）；另结合下图简述基于分组密码的 \textbf{CBC-MAC（数据认证算法 DAA）} 由明文分组 $D_1,D_2,\dots,D_N$ 计算最终认证码的过程。
+\begin{center}
+\begin{tikzpicture}[x=0.95cm,y=0.85cm]
+  \node[inner sep=0pt] (d1) at (0,1.2) {$D_1$};
+  \node[exambox,minimum width=12mm] (e1) at (0,0) {$E_K$};
+  \node[examxor] (x2) at (2.2,0) {};
+  \node[inner sep=0pt] (d2) at (2.2,1.2) {$D_2$};
+  \node[exambox,minimum width=12mm] (e2) at (3.6,0) {$E_K$};
+  \node (dots) at (5.1,0) {$\cdots$};
+  \node[examxor] (xn) at (6.5,0) {};
+  \node[inner sep=0pt] (dn) at (6.5,1.2) {$D_N$};
+  \node[exambox,minimum width=12mm] (en) at (8.0,0) {$E_K$};
+  \node[inner sep=0pt,anchor=west] (mac) at (9.85,0) {$\mathrm{MAC}$（取左 $m$ 位）};
+  \draw[exampath] (d1.south)--(e1.north);
+  \draw[exampath] (e1.east)--node[below,font=\scriptsize]{$O_1$}(x2.west);
+  \draw[exampath] (d2.south)--(x2.north);
+  \draw[exampath] (x2.east)--(e2.west);
+  \draw[exampath] (e2.east)--(dots.west);
+  \draw[exampath] (dots.east)--(xn.west);
+  \draw[exampath] (dn.south)--(xn.north);
+  \draw[exampath] (xn.east)--(en.west);
+  \draw[exampath] (en.east)--node[below,font=\scriptsize]{$O_N$}(mac.west);
+\end{tikzpicture}
+\end{center}}
+\subq{3}{某方案试图用公钥加密算法 RSA 构造两分组迭代哈希函数：$H(B_1,B_2)=\mathrm{RSA}(\mathrm{RSA}(B_1)\oplus B_2)$。\textbf{证明}对任意给定消息 $(B_1,B_2)$ 及任选分组 $C_1\neq B_1$，攻击者均可直接构造出 $C_2$ 使 $H(C_1,C_2)=H(B_1,B_2)$，从而攻破该哈希函数；另简述 MD5（小端存储）在大端架构机器上执行 $32$ 位模 $2^{32}$ 加法前应对输入字 $X=x_1 x_2 x_3 x_4$ 做何调整。}
+
+\headq{八}{数字签名：DSA 数值计算、RSA 存在性伪造与统一签名证明}{12}
+\subq{1}{在 DSA 数字签名标准中，公开素数 $p=47$、素因子 $q=23$（$q\mid p-1$）、$q$ 阶生成元 $g = 2^2\bmod 47 = 4$；签名方私钥 $x=7$，公钥 $y = 4^7\bmod 47 = 28$。\\
+（a）对摘要 $H(M)=5$，选取临时随机数 $k=9$，计算签名对 $(r,s)$，并写出接收方计算 $w,u_1,u_2,v$ 完成验签的完整数值过程；\\
+（b）若某次签名中临时随机数 $k$ 不慎泄露，写出攻击者仅凭公开的 $(r,s)$ 和 $H(M)$ 恢复长期私钥 $x$ 的公式，并用本题数据代回验证 $x=7$。}
+\subq{2}{针对未加 Hash 的“教科书式”RSA 数字签名 $s = m^d\bmod n$，分别写出攻击者实施\textbf{存在性伪造}与\textbf{两条签名乘积伪造}的步骤，并说明改用 $s = H(m)^d\bmod n$ 后为何可抵御上述伪造。}
+\subq{3}{对于广义离散对数数字签名族（大素数 $p$、素因子 $q\mid(p-1)$、$q$ 阶生成元 $g$ 满足 $g^q\equiv 1\pmod p$、私钥 $x$、公钥 $y=g^x\bmod p$、随机数 $k$ 满足 $r=g^k\bmod p$），签名方程统一写作 $ak \equiv b + cx \pmod q$（$a,b,c$ 为由 $H(m),r,s$ 确定的公开系数）。\textbf{证明}合法签名必满足验签等式 $r^a \equiv g^b y^c \pmod p$。}
+
+\headq{九}{第 8 章基本密码协议的隐私与欺骗分析}{10}
+\subq{1}{在基于可交换加密（$E_A(E_B(M))=E_B(E_A(M))$）的两方\textbf{智力扑克协议}中，Bob 加密 $52$ 张牌发给 Alice，Alice 任选 $5$ 张发回 Bob 解密（Bob 的牌），再另选 $5$ 张二次加密 $E_A(E_B(w_i))$ 发给 Bob，Bob 脱去 $E_B$ 发回 Alice 解密（Alice 的牌）。说明协议结束时为何要求双方公开密钥进行核验；并分析若加密牌面时未附带唯一随机串，或所用加密函数泄露二次剩余等代数性质，会导致何种安全漏洞。}
+\subq{2}{在\textbf{掷硬币协议}中：（a）若简单规定“Bob 先报随机位 $b_1$，Alice 后报随机位 $b_2$，以 $b_1\oplus b_2$ 定正反”，Alice 如何操纵结果？（b）在改用基于单向函数的掷硬币协议（Alice 选随机数 $x$ 发 $y=f(x)$，Bob 猜 $x$ 奇偶，Alice 最后公开 $x$）中，单向函数 $f$ 需满足什么安全特性才能兼顾双方公平？并简述“抛币入井”的含义。}
+\subq{3}{在基于对称加密的\textbf{数字承诺协议}中（Bob 发随机串 $R$ 给 Alice，Alice 选随机密钥 $K$ 发 $E_K(R\parallel b)$ 承诺比特 $b$，展示时公开 $K$），若删去 Bob 发送的随机串 $R$（Alice 仅发 $E_K(b)$），分析 Alice 可能如何破坏承诺的\textbf{捆绑性}实施欺骗；另写出 \textbf{1-out-of-2 不经意传输（OT）协议}必须同时满足的两项核心安全目标。}
+
+\headq{十}{零知识证明：洞穴故事、图同构与并行离散对数协议}{10}
+\subq{1}{结合下方\textbf{阿里巴巴洞穴示意图}（$C,D$ 之间有需咒语开启的密门），简述 Peggy 向 Victor 证明自己知道咒语的一轮交互流程，解释其背后的“一人切、一人选（Cut-and-Choose）”思想，并说明不知道咒语的欺骗者连续通过 $t$ 轮验证的概率为何是 $(1/2)^t$。
+\begin{center}
+\begin{tikzpicture}[x=0.95cm,y=0.88cm]
+  % 外围洞壁（上方入口 A，中间分叉 B，下方环形通道 C/D 及密门）
+  \draw[line width=.6pt] (-0.48,1.72)--(-0.48,0.88) .. controls (-1.95,0.68) and (-2.15,-1.18) .. (-0.28,-1.38);
+  \draw[line width=.6pt] (0.48,1.72)--(0.48,0.88) .. controls (1.95,0.68) and (2.15,-1.18) .. (0.28,-1.38);
+  \draw[line width=.6pt] (0,0.44) .. controls (-1.05,0.22) and (-1.12,-0.68) .. (-0.28,-0.82);
+  \draw[line width=.6pt] (0,0.44) .. controls (1.05,0.22) and (1.12,-0.68) .. (0.28,-0.82);
+  % 底部密门
+  \draw[line width=1.1pt] (-0.28,-1.38)--(-0.28,-0.82);
+  \draw[line width=1.1pt] (0.28,-1.38)--(0.28,-0.82);
+  \draw[line width=.8pt,dashed] (-0.28,-1.10)--(0.28,-1.10);
+  \node[font=\scriptsize] at (0,-1.65) {咒语密门};
+  % 标注 A, B, C, D（全部避开洞壁，无重叠）
+  \fill (0,1.52) circle (1.3pt);
+  \node[font=\small] at (0,1.90) {$A$（入口）};
+  \fill (0,0.78) circle (1.3pt);
+  \draw[line width=.45pt,-{Latex[length=1.4mm,width=1mm]}] (1.45,1.18)--(0.12,0.82);
+  \node[font=\small,anchor=west] at (1.48,1.20) {$B$（分叉点）};
+  \node[font=\small] at (-1.18,-0.32) {$C$};
+  \node[font=\small] at (1.18,-0.32) {$D$};
+\end{tikzpicture}
+\end{center}}
+\subq{2}{在\textbf{图同构零知识证明}中（公开同构图 $G,H$，Peggy 掌握秘密同构 $H=\varphi(G)$，并选随机置换 $\pi$ 发 $C=\pi(G)$ 给 Victor），解释为何 Victor 在同一轮中只能二选一挑战（证明 $G\cong C$ 或证明 $H\cong C$），而\textbf{不能要求 Peggy 在同一轮同时回答两个问题}（写出复合映射如何泄露 $\varphi$）。}
+\subq{3}{在课件的\textbf{$t$ 轮并行离散对数零知识证明协议}中（公开素数 $p$ 与 $A,B$，Peggy 欲证知晓 $x$ 使 $A^x\equiv B\pmod p$）：\\
+1.\ Peggy 选 $t$ 个随机数 $r_1,\dots,r_t<p-1$，计算并发送承诺 $h_i = A^{r_i}\bmod p$；\\
+2.\ 双方抛硬币产生 $t$ 位随机挑战 $b_1,\dots,b_t\in\{0,1\}$；\\
+3.\ 对 $b_i=0$ 的位置，Peggy 发送 $r_i$，Victor 验 $A^{r_i}\equiv h_i\pmod p$；对 $b_i=1$ 的位置，Peggy 发送 $S_i = (r_i - r_j)\bmod (p-1)$（$j$ 为使 $b_j=1$ 的最小下标），Victor 验 $A^{S_i}\equiv h_i h_j^{-1}\pmod p$；\\
+4.\ 最后 Peggy 发送 $Z = (x - r_j)\bmod (p-1)$，Victor 验 $A^Z \equiv B h_j^{-1}\pmod p$。\\
+（a）若 Peggy \textbf{不知道 $x$}，写出她通过提前猜测一串挑战 $b_1,\dots,b_t$ 构造伪造承诺 $h_i$ 与应答 $(r_i,S_i,Z)$ 以通过验证的方法；\\
+（b）\textbf{证明}若同一批承诺 $h_1,\dots,h_t$ 能同时通过两串不同的挑战，即可直接算出秘密指数 $x$，由此说明不知 $x$ 的欺骗者单次协议蒙混过关的概率不超过 $1/2^t$。}
+
+\end{document}

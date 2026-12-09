@@ -1,0 +1,106 @@
+% 使用 XeLaTeX 编译。
+\documentclass[UTF8,11pt,fontset=none]{ctexart}
+\usepackage[a4paper,left=20mm,right=20mm,top=20mm,bottom=18mm,headheight=14pt,headsep=5mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\usepackage{amsmath,unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage{enumitem,fancyhdr,lastpage,needspace}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\newcommand{\examfoot}{\fontsize{9}{12}\selectfont 第 \thepage{} 页\enspace / \enspace 共 \pageref*{LastPage} 页}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{9}{12}\selectfont 南京航空航天大学\enspace·\enspace 《密码学》模拟练习}
+\fancyhead[R]{\fontsize{9}{12}\selectfont 第 4 块：密钥分配与秘密分割}
+\fancyfoot[C]{\examfoot}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.16}
+\raggedbottom
+
+\newcommand{\headq}[3]{\par\Needspace{4\baselineskip}\addvspace{10pt}
+  {\bfseries #1、#2}\hfill{\small #3 分}\par\nobreak\vspace{4pt}}
+\newcommand{\subq}[2]{\par\vspace{3pt}\hangindent=2.2em\hangafter=1
+  \makebox[2.2em][l]{（#1）}#2\par}
+
+\hypersetup{pdftitle={《密码学》专题模拟练习 —— 第 4 块：密钥分配与秘密分割}}
+
+\begin{document}
+
+\begin{center}
+  {\fontsize{14}{18}\selectfont\bfseries 《密码学》专题模拟练习 —— 第 4 块：密钥分配与秘密分割}
+\end{center}
+\vspace{4pt}
+
+\headq{一}{Needham-Schroeder（NS）对称密钥分配协议及改进（题型 A）}{15}
+在传统 Needham-Schroeder 对称密钥分配协议中，用户 $A,B$ 分别与可信密钥分配中心 $\mathrm{KDC}$ 共享长期密钥 $K_A, K_B$，欲协商会话密钥 $K_S$。协议流程如下（$N_1, N_2$ 为一次性随机数，$f$ 为约定变换如减 $1$）：
+\[
+\begin{aligned}
+  \text{1.}\;& A \to \mathrm{KDC}:\ ID_A \parallel ID_B \parallel N_1 \\
+  \text{2.}\;& \mathrm{KDC} \to A:\ E_{K_A}\big[\, K_S \parallel ID_B \parallel N_1 \parallel E_{K_B}(K_S \parallel ID_A) \,\big] \\
+  \text{3.}\;& A \to B:\ E_{K_B}(K_S \parallel ID_A) \\
+  \text{4.}\;& B \to A:\ E_{K_S}(N_2) \\
+  \text{5.}\;& A \to B:\ E_{K_S}\big(f(N_2)\big)
+\end{aligned}
+\]
+\subq{1}{分别说明第 $1$、$2$ 步中 $N_1$ 的作用、第 $2$ 步内层 $E_{K_B}(K_S \parallel ID_A)$ 的作用，以及第 $4$、$5$ 步挑战–应答的作用；}
+\subq{2}{指出原协议存在的\textbf{旧会话密钥重放攻击}漏洞：若过去某次旧的会话密钥 $K_S^{\text{old}}$ 泄露，攻击者 $E$ 截获并保存过旧的第 $3$ 步密文，如何攻破 $B$？}
+\subq{3}{简述课本对 NS 协议的改进思路（为何要求在找 $\mathrm{KDC}$ 之前先让 $B$ 生成并发送一个一次性随机数 $N_b$，从而防止重放攻击）。}
+
+\headq{二}{Shamir $(t, n)$ 门限秘密共享方案（题型 B）}{15}
+在有限域 $\mathrm{GF}(17)$ 上构建一个 $(3, 5)$ 门限的 Shamir 秘密共享方案，设秘密 $S = 6$，分发者选取的 $2$ 次秘密多项式为：
+\[
+  f(x) = (6 + 4x + 2x^2) \bmod 17
+\]
+\subq{1}{分别计算 $x = 1, 2, 3, 4, 5$ 时分发给 $5$ 位参与者的子密钥份额 $(x_i, y_i)$；}
+\subq{2}{现由持有横坐标 $x = 1, 2, 4$ 的 $3$ 位参与者合作，利用拉格朗日插值公式重构秘密 $S = f(0) \bmod 17$（写出每一项插值基函数值及最终求和验证）；}
+\subq{3}{为何任意只有 $2$ 位参与者合谋无法确定秘密 $S$？}
+
+\headq{三}{基于中国剩余定理（CRT）的 $(t, n)$ 门限方案（题型 C）}{15}
+设计一个基于中国剩余定理（CRT）的 $(2, 3)$ 门限秘密共享方案，选取两两互素的模数 $d_1 = 5,\ d_2 = 7,\ d_3 = 11$。
+\subq{1}{根据方案要求，写出允许选取的秘密值 $S$ 的合法区间 $M < S < N$（给出 $M, N$ 的具体数值及计算依据）；}
+\subq{2}{若取合法秘密 $S = 23$，写出 $3$ 位参与者各自保存的份额 $(k_i, d_i)$（其中 $k_i = S \bmod d_i$）；}
+\subq{3}{现由第 $1$ 位与第 $3$ 位参与者合作，沿用第（2）问求得的份额 $(k_1,d_1)=(3,5)$ 与 $(k_3,d_3)=(1,11)$，利用中国剩余定理重构秘密 $S$；并简述为何仅凭 $1$ 份份额 $(1,11)$ 无法唯一确定 $S$。}
+
+\newpage
+\begin{center}
+  {\fontsize{13}{17}\selectfont\bfseries 参考答案与解析}
+\end{center}
+\vspace{4pt}
+
+{\bfseries 一、Needham-Schroeder（NS）对称密钥分配协议及改进（题型 A）}\par\vspace{3pt}
+\subq{1}{\textbf{第 $1$、$2$ 步的 $N_1$：}$A$ 发出的一次性随机数；$A$ 解开第 $2$ 步核对 $N_1$ 原样返回，以确认会话密钥 $K_S$ 是 $\mathrm{KDC}$ 针对本次请求新签发的，防止重放攻击。\par
+\textbf{第 $2$ 步内层 $E_{K_B}(K_S \parallel ID_A)$：}$\mathrm{KDC}$ 为 $B$ 签发的密封转交票据，仅 $B$ 可用 $K_B$ 解开（$A$ 无法伪造或篡改），供 $B$ 安全获得 $K_S$ 并确认通信对方身份为 $A$。\par
+\textbf{第 $4$、$5$ 步挑战–应答：}$B$ 发送 $E_{K_S}(N_2)$ 发起随机挑战，对方返回 $E_{K_S}(f(N_2))$，用于向 $B$ 证明对方当前在线且确实掌握 $K_S$。}
+\subq{2}{\textbf{旧会话密钥重放漏洞：}第 $3$ 步票据 $E_{K_B}(K_S \parallel ID_A)$ 中不含任何由 $B$ 生成的新鲜性凭证。若某次旧会话密钥 $K_S^{\text{old}}$ 事后泄露，攻击者 $E$ 可重放当年截获的旧第 $3$ 步密文 $E_{K_B}(K_S^{\text{old}} \parallel ID_A)$ 给 $B$；$B$ 无法分辨新旧，解出 $K_S^{\text{old}}$ 后发送第 $4$ 步挑战 $E_{K_S^{\text{old}}}(N_2)$；由于 $E$ 掌握 $K_S^{\text{old}}$，可直接解出 $N_2$ 并回传 $E_{K_S^{\text{old}}}(f(N_2))$ 通过第 $5$ 步验证，从而成功冒充 $A$。}
+\subq{3}{\textbf{改进思路：}在 $A$ 联系 $\mathrm{KDC}$ 之前，先让 $B$ 生成一次性随机数 $N_b$（与 $ID_A$ 一起用 $K_B$ 加密）经 $A$ 转交给 $\mathrm{KDC}$；$\mathrm{KDC}$ 签发第 $2$ 步时把 $N_b$ 一并封入给 $B$ 的票据 $E_{K_B}(K_S \parallel ID_A \parallel N_b)$。$B$ 解开第 $3$ 步时检查其中的 $N_b$ 是否与自己刚刚发出的一致；旧票据不包含新的 $N_b$ 且攻击者无 $K_B$ 无法伪造，因此无法重放。（另一种常见做法是在票据中加入时间戳 $T$，但需要全网时钟同步。）}
+
+\vspace{5pt}
+{\bfseries 二、Shamir $(t, n)$ 门限秘密共享方案（题型 B）}\par\vspace{2pt}
+\subq{1}{分别将 $x = 1,2,3,4,5$ 代入 $f(x) = (6 + 4x + 2x^2) \bmod 17$，得 $5$ 份子密钥份额：$(1, 12),\ (2, 5),\ (3, 2),\ (4, 3),\ (5, 8)$。}
+\subq{2}{持有份额 $(1,12),\ (2,5),\ (4,3)$，套用拉格朗日插值公式 $S = f(0) \equiv \sum_{i} y_i \prod_{j\neq i}\frac{-x_j}{x_i - x_j} \pmod{17}$：\par
+$\ell_1(0) = \frac{(-2)(-4)}{(1-2)(1-4)} = \frac{8}{3} \equiv 8\times 6 = 48 \equiv \mathbf{14} \pmod{17}$（$3\times 6 = 18 \equiv 1$）；\par
+$\ell_2(0) = \frac{(-1)(-4)}{(2-1)(2-4)} = \frac{4}{-2} = -2 \equiv \mathbf{15} \pmod{17}$；\par
+$\ell_3(0) = \frac{(-1)(-2)}{(4-1)(4-2)} = \frac{2}{6} = \frac{1}{3} \equiv \mathbf{6} \pmod{17}$。\par
+加权求和还原：$S \equiv 12\times 14 + 5\times 15 + 3\times 6 = 168 + 75 + 18 = 261 \equiv \mathbf{6} \pmod{17}$（$17\times 15 = 255$）。}
+\subq{3}{$2$ 次多项式共有 $3$ 个未知系数，至少需要 $3$ 个点才能唯一确定；仅有 $2$ 个点时，对于任意猜测的秘密值 $S \in \{0,1,\dots,16\}$，均存在唯一一条同时经过这 $2$ 个点及 $(0, S)$ 的 $2$ 次多项式，因此 $2$ 人合谋无法缩小秘密 $S$ 的可能范围。}
+
+\vspace{5pt}
+{\bfseries 三、基于中国剩余定理（CRT）的 $(t, n)$ 门限方案（题型 C）}\par\vspace{2pt}
+\subq{1}{对 $(t,n)$ 门限与升序两两互素模数 $d_1 < d_2 < \dots < d_n$，上界 $N$ 为最小的 $t$ 个模数之积，下界 $M$ 为最大的 $t-1$ 个模数之积。本题 $(2,3)$ 门限：\par
+$N = d_1 d_2 = 5\times 7 = \mathbf{35}$，$M = d_3 = \mathbf{11}$，故秘密值的合法区间为 $\mathbf{11 < S < 35}$。}
+\subq{2}{将 $S = 23$ 分别模各模数：$k_1 = 23 \bmod 5 = 3$，$k_2 = 23 \bmod 7 = 2$，$k_3 = 23 \bmod 11 = 1$，因此 $3$ 份份额分别为 $\mathbf{(3,5),\ (2,7),\ (1,11)}$。}
+\subq{3}{由份额 $(3,5)$ 与 $(1,11)$ 列同余方程组 $\begin{cases} S \equiv 3 \pmod 5 \\ S \equiv 1 \pmod{11} \end{cases}$。\par
+取 $M_{\text{总}} = 5\times 11 = 55$，$M_1 = 11,\ M_3 = 5$；求逆元得 $y_1 = 11^{-1} \bmod 5 = 1$，$y_3 = 5^{-1} \bmod 11 = 9$（$5\times 9 = 45 \equiv 1 \pmod{11}$）。\par
+代入中国剩余定理公式：
+\[
+  S = (3\times 11\times 1 + 1\times 5\times 9) \bmod 55 = (33 + 45) \bmod 55 = 78 \bmod 55 = \mathbf{23}
+\]
+仅凭 $1$ 份份额 $(1,11)$ 时，在合法区间 $11 < S < 35$ 内满足 $S \equiv 1 \pmod{11}$ 的解有 $12,\ 23,\ 34$ 共 $3$ 个（模数 $11 \le M$ 无法跨区间唯一锁定），故不能唯一确定 $S$。}
+
+\end{document}
