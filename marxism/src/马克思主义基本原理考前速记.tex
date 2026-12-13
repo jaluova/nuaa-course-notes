@@ -1,0 +1,369 @@
+\documentclass[10pt,a4paper]{ctexart}
+
+\usepackage[margin=1.55cm,top=1.6cm,bottom=1.65cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[
+  BoldFont=lmroman10-bold.otf,
+  ItalicFont=lmroman10-italic.otf,
+  BoldItalicFont=lmroman10-bolditalic.otf
+]
+\setsansfont{lmsans10-regular.otf}[
+  BoldFont=lmsans10-bold.otf
+]
+\setCJKmainfont{FandolSong-Regular.otf}[
+  BoldFont=FandolHei-Regular.otf,
+  ItalicFont=FandolKai-Regular.otf
+]
+\setCJKsansfont{FandolHei-Regular.otf}
+
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{titlesec}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+
+% Page style (clean monochrome)
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small 《马克思主义基本原理》考前速记手册（期末闭卷速查版）}
+\rhead{\small 精准题型 $\cdot$ 全书脉络 $\cdot$ 易混速查 $\cdot$ 简答与高频辨析}
+\cfoot{\small 第 \thepage\ 页 / 共 \pageref{LastPage} 页}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Section formatting (clean monochrome academic)
+\titleformat{\section}
+  {\large\bfseries\sffamily}
+  {\thesection.}{0.5em}{}[\vspace{-0.4em}\rule{\textwidth}{0.8pt}]
+\titlespacing*{\section}{0pt}{7pt}{4.5pt}
+
+\titleformat{\subsection}
+  {\normalsize\bfseries\sffamily}
+  {\thesubsection}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{5.5pt}{2.5pt}
+
+% Compact lists
+\setlist[itemize]{nosep,leftmargin=1.35em,itemsep=1.2pt}
+\setlist[enumerate]{nosep,leftmargin=1.55em,itemsep=1.5pt}
+
+% Monochrome callout box
+\newtcolorbox{notebox}[1][]{
+  enhanced,
+  breakable,
+  colback=black!3,
+  colframe=black!65,
+  boxrule=0.6pt,
+  arc=2pt,
+  left=7pt,right=7pt,top=4.5pt,bottom=4.5pt,
+  fonttitle=\bfseries\sffamily\small,
+  coltitle=black,
+  colbacktitle=black!10,
+  title={#1}
+}
+
+\renewcommand{\arraystretch}{1.18}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+
+\begin{document}
+
+% ============================================================
+% PAGE 1: Exam Intelligence + 4-Act Map + Material Analysis & Bianxi
+% ============================================================
+\begin{center}
+  {\LARGE\bfseries\sffamily 《马克思主义基本原理》考前速记手册}\\[3pt]
+  {\small 依据：练习题库（131 单选 + 12 简答）与课堂重点汇总整理（纯线下闭卷）}
+\end{center}
+\vspace{-4pt}
+
+\section{精准考试情报与全书四幕逻辑总图}
+
+\begin{notebox}[试卷结构与模块权重总览（课堂重点汇总）]
+\begin{itemize}
+  \item \textbf{四大题型（共 100 分）}：\textbf{单选} $20\times 2 = \mathbf{40}$ \textbf{分} $+$ \textbf{辨析题} $3\times 5 = \mathbf{15}$ \textbf{分} $+$ \textbf{简答题} $3\times 5 = \mathbf{15}$ \textbf{分} $+$ \textbf{材料分析题}（两问 $15+15$）$= \mathbf{30}$ \textbf{分}。
+  \item \textbf{三大板块权重}：\textbf{马哲（第 1--3 章）占 60\%--70\%}（绝对大头！）$\cdot$ 政经（第 4--5 章）占 20\%--30\% $\cdot$ 科社（第 6--7 章）占 10\%--20\%。
+  \item \textbf{题库定位}：小题库是“复习拐杖/指路牌”，不会原题照搬，会\textbf{改头换面、排列组合}；务必顺带看同板块配对概念。
+\end{itemize}
+\end{notebox}
+
+\vspace{3pt}
+\begin{center}
+\begin{tikzpicture}[
+  box/.style={draw=black!85, line width=0.7pt, rounded corners=2pt, fill=black!3,
+              text width=3.65cm, align=center, inner sep=4.5pt, minimum height=1.68cm, font=\small},
+  arr/.style={-{Stealth[length=5pt]}, line width=0.8pt, black!80}
+]
+  \node[box] (m1) {\textbf{第一幕（绪论+第1章）}\\[1.5pt]{\footnotesize 唯物论与辩证法}\\{\scriptsize 哲学核心大头（共占 60--70\%）}};
+  \node[box, right=0.55cm of m1] (m2) {\textbf{第二幕（第2章）}\\[1.5pt]{\footnotesize 认识论}\\{\scriptsize 实践、感性/理性、真理价值}};
+  \node[box, right=0.55cm of m2] (m3) {\textbf{第三幕（第3章）}\\[1.5pt]{\footnotesize 唯物史观}\\{\scriptsize 三层小楼、动力、群众史观}};
+  \node[box, right=0.55cm of m3] (m4) {\textbf{第四幕（第4--7章）}\\[1.5pt]{\footnotesize 政经（20--30\%）+ 科社}\\{\scriptsize 剩余价值 $\to$ 危机 $\to$ 未来}};
+
+  \draw[arr] (m1) -- (m2);
+  \draw[arr] (m2) -- (m3);
+  \draw[arr] (m3) -- (m4);
+\end{tikzpicture}
+\end{center}
+
+\vspace{3pt}
+\section{主观题批改口径与高分模板（辨析 15 分 $+$ 材料分析 30 分）}
+
+\begin{notebox}[辨析题（3 题 $\times$ 5 分，共 15 分）—— 先辨后析拿分铁律]
+\begin{itemize}
+  \item \textbf{给分拆解}：判断对错约 \textbf{1 分} $+$ 说明理由约 \textbf{4 分}。\textbf{哪怕命题是对的，也必须写清对的理由}，只甩一个“对”拿不到高分！
+  \item \textbf{防零分策略}：判断错了原则上扣全分，但若理由分析合理，老师仍会酌情给 1--2 分——\textbf{无论会不会，绝不空卷！}
+\end{itemize}
+\end{notebox}
+
+\vspace{3pt}
+\begin{center}
+\begin{tikzpicture}[
+  stepbox/.style={draw=black!85, line width=0.7pt, rounded corners=2pt, fill=black!3,
+                  text width=4.95cm, align=left, inner sep=5pt, minimum height=2.05cm, font=\small},
+  arr/.style={-{Stealth[length=5.5pt]}, line width=0.85pt, black!85}
+]
+  \node[stepbox] (s1) {\textbf{第一步：对号入座找原理}\\[2pt]
+    {\footnotesize 读长材料归纳要点。\textbf{原理不唯一}（辩证法/认识论/史观强相关皆可），\textbf{强相关放最前主打}，弱相关补后面。}};
+  \node[stepbox, right=0.6cm of s1] (s2) {\textbf{第二步：完整再现原理（7--8 分）}\\[2pt]
+    {\footnotesize 只写原理名最多给 2 分！用准确简洁的语言把主打原理的核心内容论述全面、充分（拿满前半段 7--8 分）。}};
+  \node[stepbox, right=0.6cm of s2] (s3) {\textbf{第三步：无缝对接材料（7--8 分）}\\[2pt]
+    {\footnotesize \textbf{最拉分！}逐条把原理小点与材料具体细节拆开对应分析；严禁“原理一段、抄材料一段”两张皮。}};
+
+  \draw[arr] (s1) -- (s2);
+  \draw[arr] (s2) -- (s3);
+\end{tikzpicture}
+\end{center}
+
+\vspace{3pt}
+\begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+材料分析两问（共用材料） & 低分雷区（课堂高频提醒） & 高分写法与硬指标 \\
+\midrule
+第一问（15 分，原理分析）\newline 如：体现了哪些原理？ &
+\textbf{只列原理名（仅 2 分）}或\textbf{两张皮}：写完原理后只摘抄几句材料、笼统写“印证了上述原理”。 &
+\textbf{拆条无缝缝合}：如先完整概括实践决定认识 4 点（7--8 分），再逐句拆解材料里哪处体现\textbf{来源}、哪处体现\textbf{动力}、哪处体现\textbf{检验标准}（7--8 分）。 \\
+\addlinespace[3pt]
+第二问（15 分，小作文）\newline 开放性命题谈看法/贡献 &
+\textbf{字数不够（仅 200--300 字）}或\textbf{口水文章}：通篇喊社论空口号、大而空、毫无个人视角。 &
+\textbf{硬指标：最少 500--800 字}！结合自身专业（计算机/工科）或现实痛点，分 2--3 个具体角度写出有自己思考的实在观点。 \\
+\bottomrule
+\end{tabularx}
+
+\newpage
+% ============================================================
+% PAGE 2: Act 1
+% ============================================================
+\section{四幕高频易混对子与经典例子速查（专为 40 分活单选防坑）}
+
+\subsection{第一幕：绪论与第一章（唯物论 $+$ 辩证法）}
+
+\begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{4.9cm}}
+\toprule
+核心板块 & 必记结论与配对辨析（防换考） & 题库原例 / 高频经典例 \\
+\midrule
+马克思主义来源与特征 &
+经济根源：\textbf{资本主义生产力与生产关系的矛盾运动}。三大来源（\textbf{课堂高频考点}）：德古典哲学、英古典政治经济学（完善\textbf{劳动价值论}；\textbf{剩余价值论}为马克思独创）、空想社会主义。最鲜明特征：\textbf{实践性}（往年旧卷）；生命力根源：\textbf{以实践为基础的科学性与革命性的统一}；科学世界观：\textbf{辩证唯物主义和历史唯物主义}。 &
+“哲学家们只是用不同的方式解释世界，而问题在于改变世界”（实践性）；BBC“千年思想家”榜首（马克思）；创立主因：社会历史条件与个人努力相互作用。 \\
+\addlinespace[3pt]
+哲学基本问题两轴 &
+\textbf{（课堂高频必考）}第一方面（谁决定谁）$\to$ 唯物 vs 唯心（\textbf{主观唯心}：人的心/感觉；\textbf{客观唯心}：神/道/理/绝对精神，\textbf{往年旧卷避坑：别把主观唯心当全部唯心}）。第二方面（能否认识）$\to$ 可知论 vs 不可知论（\textbf{唯心主义也有可知论}）。唯物主义三形态：古代朴素 $\to$ 形而上学 $\to$ 辩证唯物。 &
+主观唯心：“仁者心动”、笛卡尔“我思故我在”、心外无物、存在即被感知；客观唯心：理在事先、绝对精神；朴素唯物：五行/水/气。 \\
+\addlinespace[3pt]
+物质、运动与静止 &
+世界真正统一性：\textbf{物质性}。唯一特性：\textbf{客观实在性}；根本属性：\textbf{运动}。\textbf{绝对运动与相对静止统一}；只认动不认静 $=$ 诡辩论；只认静不认动 $=$ 形而上学不变论。意识内容客观、形式主观，受主体状况影响；能反作用于物质，但\textbf{不能代替物质}（往年旧卷）。 &
+“坐地日行八万里”（动静统一）；“不能两次踏进同一河流”（辩证法）vs“一次也不能”（诡辩论）；“刻舟求剑”（不变论）；“仁者心动”（精神是运动主体）；治霾“天帮忙与人努力”（尊重规律是前提）。 \\
+\addlinespace[3pt]
+辩证法总特征与新旧事物 &
+总特征（\textbf{课堂常考}）：\textbf{联系}和\textbf{发展}。辩证法与形而上学斗争焦点：是否承认\textbf{矛盾是事物发展的源泉和动力}。区分新旧事物唯一标准：\textbf{是否符合规律、具有强大生命力}（不看出现早晚/形式新旧/多数人承认）。 &
+缺钉子丢马掌导致亡国（普遍联系）；《复兴文库》“不能忘记过去”（历史现实未来相通）；“沉舟侧畔千帆过”（新替旧）。 \\
+\addlinespace[3pt]
+三大规律分工表 &
+\textbf{对立统一} $\to$ \textbf{源泉和动力}；\textbf{量变质变} $\to$ \textbf{形式和状态}（坚持\textbf{适度原则}）；\textbf{否定之否定} $\to$ \textbf{方向和道路}（螺旋上升，实质\textbf{扬弃 $=$ 既克服又保留}）。 &
+$90\%^5 \approx 59\%$（量变引起质变）；《百喻经》愚人吃盐（适度原则）；看山是山$\to$不是山$\to$还是山（否定之否定）。 \\
+\addlinespace[3pt]
+矛盾两属性与主次区分 &
+\textbf{同一性}（相对、有条件）：相互依存、相互转化；\textbf{斗争性}（绝对、无条件）：相互排斥（\textbf{易换考}）。精髓：\textbf{普遍性（共性）与特殊性（个性）辩证关系}。\textbf{主要矛盾}用来排任务优先级；\textbf{矛盾主要方面}用来定性整体利弊（\textbf{高频辨析}）。 &
+中医“带瘤生存”、中美关系“冤家聚头”（同一性与斗争性）；“白马非马”（割裂共性与个性）；AI“利大于弊”（主要方面）；大一到大四重心变化（阶段主要矛盾）。 \\
+\bottomrule
+\end{tabularx}
+
+\newpage
+% ============================================================
+% PAGE 3: Act 2 + Act 3
+% ============================================================
+\subsection{第二幕：第二章（认识论）}
+
+\begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{4.9cm}}
+\toprule
+核心板块 & 必记结论与信号词区分 & 题库原例 / 避坑提醒 \\
+\midrule
+两条路线与实践四作用 &
+唯物反映论（物$\to$思想）vs 唯心先验论（思想$\to$物）。首次把科学实践观引入认识论的是\textbf{马克思主义哲学}；社会生活本质上是\textbf{实践的}。实践四作用信号词：\textbf{来源}（从0到1获得真知）、\textbf{动力}（需要/问题/推向前进）、\textbf{检验标准}（证明真理性）、\textbf{目的归宿}（学以致用）。 &
+“纸上得来终觉浅”（\textbf{来源}）；袁隆平“田里种出水稻”（\textbf{来源}）；搬运夫与哲学家分工（后天实践）；恩格斯“技术需要比十所大学更能推动科学”（\textbf{动力}）；马克思“在实践中证明思维真理性”（\textbf{检验标准}）。 \\
+\addlinespace[3pt]
+直接现实性与感性/理性辩证关系 &
+实践高于理论认识因为具有\textbf{直接现实性}（把想法变现实）。\textbf{感性认识}（现象、直接具体）vs \textbf{理性认识}（本质、间接抽象），\textbf{二者都来自实践}。\textbf{（课堂高频大题）}理性认识\textbf{依赖于}感性认识；感性认识\textbf{有待于发展和深化为}理性认识；二者相互渗透。第二次飞跃（理性返归实践）更重要。 &
+企业家“你们仅是知道，我做到了”（直接现实性）；“按规律办，在实践中加深认识”（理性返归实践）；避坑：别选“理性认识来自书本”。 \\
+\addlinespace[3pt]
+真理两重性与价值两尺度 &
+真理客观、具体、一元（同一对象真理只有一个）。\textbf{绝对性与相对性}（课堂高频）：同一真理两重属性，客观内容不可推翻（绝对）vs 特定条件下广度深度有限、有待深化（相对）。实践两尺度：合规律性 $=$ \textbf{真理尺度}；合目的性/主体尺度 $=$ \textbf{价值尺度}（价值即客体对主体的有用性和效益性）。 &
+伽利略平反（真理终将战胜谬误）；爱迪生“一次没失败”（整个实践过程一部分）；“此亦一是非，彼亦一是非”（否认真理客观标准）；AI 效用争论（价值性评价）。 \\
+\bottomrule
+\end{tabularx}
+
+\vspace{5pt}
+\subsection{第三幕：第三章（唯物史观）}
+
+\vspace{2pt}
+\begin{center}
+\begin{tikzpicture}[
+  floor/.style={draw=black!85, line width=0.7pt, rounded corners=2pt, fill=black!3,
+                minimum width=10.2cm, minimum height=0.82cm, align=center, font=\small},
+  arr/.style={-{Stealth[length=5pt]}, line width=0.75pt, black!85}
+]
+  \node[floor] (f3) {\textbf{三楼：上层建筑}（国家政权、法律制度、路线方针政策、意识形态）};
+  \node[floor, below=0.56cm of f3] (f2) {\textbf{二楼：生产关系 / 经济基础}（最基础的社会关系；\textbf{生产资料所有制}起决定作用）};
+  \node[floor, below=0.56cm of f2] (f1) {\textbf{一楼：生产力}（劳动者 $+$ \textbf{生产工具} $+$ 劳动对象；社会存在里\textbf{生产方式}起决定作用）};
+
+  \draw[arr] ($(f1.north)+(-2.4,0)$) -- node[left=3pt, font=\footnotesize\bfseries] {决定（手推磨$\to$封建）} ($(f2.south)+(-2.4,0)$);
+  \draw[arr] ($(f2.north)+(-2.4,0)$) -- node[left=3pt, font=\footnotesize\bfseries] {决定} ($(f3.south)+(-2.4,0)$);
+
+  \draw[arr] ($(f3.south)+(2.4,0)$) -- node[right=3pt, font=\footnotesize] {能动反作用（好政策促经济）} ($(f2.north)+(2.4,0)$);
+  \draw[arr] ($(f2.south)+(2.4,0)$) -- node[right=3pt, font=\footnotesize] {反作用（适合促发展/否则阻碍）} ($(f1.north)+(2.4,0)$);
+\end{tikzpicture}
+\end{center}
+
+\vspace{2pt}
+\begin{itemize}
+  \item \textbf{旧唯物主义是“半截子”}：自然观唯物，社会历史观唯心。\textbf{英雄史观}的理论出发点是“社会意识决定社会存在”。
+  \item \textbf{社会意识相对独立性最突出表现}：\textbf{对社会存在具有能动的反作用}（其余三点见第 5 页简答第 7 题）。
+  \item \textbf{社会发展的“根本动力” vs “直接动力”（高频辨析陷阱！）}：\textbf{社会基本矛盾}（生产力与生产关系、经济基础与上层建筑的矛盾）是\textbf{一切社会}（含阶级社会、社会主义社会）发展的\textbf{根本动力}；\textbf{阶级斗争}只是阶级社会发展的\textbf{直接动力}；\textbf{改革}只是社会主义社会发展的\textbf{直接动力}。
+  \item \textbf{群众史观必记单选}：理解人类社会发展的钥匙是\textbf{劳动发展史}；人民群众创造历史的根本原因是\textbf{社会生产力的体现者}（不是人多）；既是“剧中人”又是“剧作者”（历史唯物主义）；“以人民为中心”的理论基础是人民群众创造历史原理；唯物史观\textbf{不否认杰出人物的作用}，但杰出人物不能决定历史根本走向。
+  \item \textbf{人的本质}：不是抽象的，在其现实性上是一切社会关系的总和，\textbf{随着社会关系的变化而变化}。
+  \item \textbf{科技革命（Q10）}：蒸汽、电力、自动走锭纺纱机比革命家更危险 $\to$ \textbf{科技革命导致社会政治革命}。
+\end{itemize}
+
+\newpage
+% ============================================================
+% PAGE 4: Act 4
+% ============================================================
+\subsection{第四幕：第四至七章（政治经济学 $+$ 科学社会主义）}
+
+{\small\renewcommand{\arraystretch}{1.11}
+\begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{5.1cm}}
+\toprule
+核心板块 & 必记核心结论（防换考） & 题库高频点 / 必避坑 \\
+\midrule
+商品、劳动与基本矛盾 &
+商品本质因素：\textbf{价值}；使用价值与价值\textbf{对立统一}。理解政经的枢纽：\textbf{劳动二重性}（\textbf{具体劳动}产使用价值；\textbf{抽象劳动}形成价值，须借助具体劳动支出）。私有制商品经济基本矛盾：\textbf{私人劳动与社会劳动的矛盾}。 &
+“劳动是财富之父，土地是财富之母” $\to$ 劳动须与自然物结合创物质财富（土地不创价值）。\textbf{（高频辨析）AI/无人工厂未违背劳动价值论}（机器人凝结人类高级脑力劳动）。 \\
+\addlinespace[2pt]
+剩余价值与资本分类 &
+划分\textbf{不变资本 $c$ 与可变资本 $v$}揭示了\textbf{剩余价值的真正来源}。工人劳动时间 $=$ 必要劳动时间（产劳动力价值）$+$ 剩余劳动时间（产剩余价值）。三招：\textbf{绝对}（加班延工时）、\textbf{相对}（全社会提效缩必要时间）、\textbf{超额}（个别企业提效，个别价值低于社会价值）。 &
+\textbf{两把尺子分类}：$c$（设备+原料）vs $v$（工资）；\textbf{固定资本}（设备）vs \textbf{流动资本}（原料+工资）。同时属生产、不变、固定资本的是\textbf{机器设备}。 \\
+\addlinespace[2pt]
+危机与资本主义政治 &
+机器人推广 $\to$ 资本有机构成提高 $\to$ \textbf{相对过剩人口}重要原因。经济危机实质：\textbf{生产相对过剩}；周期性原因：\textbf{资本主义基本矛盾运动的特点}。民主“形式平等事实不平等”根因：\textbf{私有制限制}。 &
+1857/1929 危机与电气/电子革命 $\to$ 科技创新推动社会经济跨越式发展（排除带“根本”的错项）。意识形态核心：\textbf{政治思想和法律思想}；理论基础按题库原口径记 \textbf{D. 私有财产神圣不可侵犯}。 \\
+\addlinespace[2pt]
+垄断、国家干预与新变化 &
+自由竞争$\to$垄断属于\textbf{总的量变过程中的部分质变}；根本标志：\textbf{垄断占统治地位}。\textbf{金融资本} $=$ 垄断银行资本 $+$ 垄断工业资本融合。金融寡头统治：\textbf{经济靠“参与制”}（层层控股），\textbf{政治靠“个人联合”}。当代国际垄断主要形式：\textbf{跨国公司}；二战后私人垄断新形式：\textbf{混合联合企业}；瓜分世界产生\textbf{国际垄断同盟}。 &
+\textbf{国家垄断资本主义}：国家与垄断资本融合，基础是\textbf{私人垄断资本}，最主要形式是\textbf{国家调节经济}，实质是\textbf{维护垄断资产阶级整体和长远利益}，\textbf{未改变剥削地位}；当代 5 大新变化（所有制股份法人化、劳资、中产阶层稳定器、宏观调控、新政党），\textbf{职工持股未使工人成资本家}；金融膨胀条件：\textbf{金融自由化和金融创新}；全球化现实基础（题库）：\textbf{国际贸易的高度发展}。 \\
+\addlinespace[2pt]
+社会主义与共产主义 &
+空想鼻祖：\textbf{莫尔《乌托邦》}；欧文公社失败根因：\textbf{超越历史发展阶段}。科社诞生标志：\textbf{《共产党宣言》}；理论依据：\textbf{唯物史观和剩余价值学说}。列宁依据\textbf{经济政治发展不平衡规律}提出\textbf{一国或数国首先胜利论}（落后国先进入社会主义根因：\textbf{革命客观形势与条件}）。第一次专政尝试：\textbf{1871 巴黎公社}（首个政权为十月革命）。 &
+社会主义阶段划分标准：\textbf{生产力发展}；根本任务：\textbf{解放和发展生产力}；根本目的：\textbf{消灭剥削、消除两极分化、共同富裕}；\textbf{改革不是根本动力}。资本主义前 $=$ \textbf{人的依赖性}，资本主义 $=$ \textbf{物的依赖性}。消灭三大差别关键：\textbf{消灭利益差别}。必然/自由王国 $=$ \textbf{两种状态}（\textbf{高频辨析：必然既是自由限度又是根据}）；人与社会发展\textbf{互为前提和基础}。 \\
+\bottomrule
+\end{tabularx}
+}
+
+\vspace{5pt}
+\begin{center}
+\begin{tikzpicture}[
+  cell/.style={draw=black!75, line width=0.6pt, minimum height=0.66cm, align=center, font=\footnotesize, inner sep=3pt},
+  hdr/.style={cell, fill=black!8, font=\footnotesize\bfseries}
+]
+  \node[hdr, text width=4.0cm] (h0) {资本分类交叉速查};
+  \node[hdr, text width=5.1cm, right=0pt of h0] (h1) {固定资本（一次买、多年周转）};
+  \node[hdr, text width=6.1cm, right=0pt of h1] (h2) {流动资本（每轮生产耗尽/重发）};
+
+  \node[hdr, text width=4.0cm, below=0pt of h0] (r1) {不变资本 $c$（转移旧价值）};
+  \node[cell, text width=5.1cm, right=0pt of r1] (c11) {\textbf{机器设备}、厂房（题库 Q11 考点）};
+  \node[cell, text width=6.1cm, right=0pt of c11] (c12) {原料、燃料、辅助材料};
+
+  \node[hdr, text width=4.0cm, below=0pt of r1] (r2) {可变资本 $v$（创造剩余价值）};
+  \node[cell, text width=5.1cm, right=0pt of r2] (c21) {---};
+  \node[cell, text width=6.1cm, right=0pt of c21] (c22) {\textbf{工人工资 / 劳动力}（属流动、不属不变！）};
+\end{tikzpicture}
+\end{center}
+
+\newpage
+% ============================================================
+% PAGE 5: All 12 Short-Answer Skeletons + 5 High-Freq Bianxi/Extra
+% ============================================================
+\section{12 道简答题极简骨架 $+$ 高频辨析补充（整页速背）}
+
+{\footnotesize
+\begin{enumerate}[label=\textbf{\arabic*.}, itemsep=1.5pt, leftmargin=1.45em]
+  \item \textbf{主观能动性与客观规律性的辩证关系}：
+    \textbf{区别}——主观能动性是意识能动反映并反作用于客观；客观规律性不以人的意志为转移，只能尊重不能创造或消灭。
+    \textbf{联系}——(1) \textbf{尊重客观规律}是发挥主观能动性的前提；(2) 充分发挥主观能动性才能更好地\textbf{认识和利用规律}；(3) 正确发挥主观能动性还需依赖\textbf{一定条件}（实践途径、物质条件）。
+
+  \item \textbf{矛盾的特殊性及其具体表现}：
+    \textbf{含义}——不同事物、同一事物不同方面、不同发展阶段的矛盾各具特点。
+    \textbf{三表现}——(1) \textbf{性质特殊}（根本 vs 非根本矛盾）；(2) \textbf{地位特殊}（主要/次要矛盾、矛盾的主要/次要方面 $\to$ 坚持\textbf{两点论、重点论}，反对一点论、均衡论）；(3) \textbf{解决方式特殊}。
+
+  \item \textbf{辩证的否定观}：
+    事物通过内在矛盾运动实现的\textbf{自我否定、自我发展、自我完善}；\textbf{两特点}——(1) 事物\textbf{发展的环节}；(2) 新旧事物\textbf{联系的环节}；\textbf{实质}——\textbf{扬弃}，即\textbf{既克服又保留}。
+
+  \item \textbf{实践与认识的关系}：
+    \textbf{实践是认识的基础，对认识起决定作用}——(1) 认识产生的\textbf{来源}；(2) 认识发展的\textbf{动力}；(3) 检验真理的\textbf{唯一标准}；(4) 认识的\textbf{目的和归宿}。\textit{（配对可补：认识对实践也有能动反作用。）}
+
+  \item \textbf{为什么说实践是检验真理的唯一标准？}：
+    由\textbf{真理的本性}和\textbf{实践的特点}决定。真理是主观与客观相符合，纯客观事物与纯理论都无法把主客观对照起来；实践具有\textbf{“主观见之于客观”}的特点，兼具主观性和客观性，可作为检验真理的唯一标准。
+
+  \item \textbf{实践检验标准的确定性和不确定性}：
+    \textbf{确定性（绝对性）}——(1) 实践是检验真理的\textbf{唯一标准}；(2) 能检验\textbf{一切认识}，当前验不了将来也会被实践裁决。
+    \textbf{不确定性（相对性）}——一定历史阶段的具体实践有\textbf{历史局限性}，往往不能一次充分证明或驳倒；检验真理是一个\textbf{持续过程}，验过的还要继续接受检验。
+    \textbf{统一意义}——防唯心主义随意性，避形而上学绝对化。
+
+  \item \textbf{社会意识相对独立性的具体表现}：
+    (1) 与社会存在发展\textbf{不完全同步性}（落后或超前）；(2) 与经济发展水平\textbf{不平衡性}；(3) 具有\textbf{历史继承性}；(4) 对社会存在具有\textbf{能动的反作用}（最突出表现）。
+
+  \item \textbf{为什么说人民群众是历史的创造者？}：
+    以劳动人民为主体、占人口绝大多数、对历史发展起决定作用的社会力量。\textbf{三大贡献}——(1) 社会\textbf{物质财富}的创造者；(2) 社会\textbf{精神财富}的创造者；(3) \textbf{社会变革}的决定力量。\textbf{制约}——受到\textbf{一定社会历史条件的制约}。
+
+  \item \textbf{科学技术在社会发展中的作用}：
+    推动经济社会发展的强大杠杆——(1) 深刻影响\textbf{生产方式}；(2) 重大影响\textbf{生活方式}；(3) 促进\textbf{思维方式}变革。\textbf{双刃剑}——带来积极作用的同时，也带来环境污染、食品安全等问题。
+
+  \item \textbf{价值规律的内容、形式和作用}：
+    \textbf{内容}——商品价值量由\textbf{社会必要劳动时间}决定；交换以价值量为基础，实行\textbf{等价交换}。\textbf{表现形式}——\textbf{价格围绕价值上下波动}。\textbf{作用}——\textbf{积极}：(1) 自发调节生产资料和劳动力在各部门的分配比例；(2) 自发刺激社会生产力发展；(3) 自发调节社会收入分配。\textbf{消极}：资源浪费、阻碍技术进步、导致收入两极分化等。
+
+  \item \textbf{经济全球化的动因}：
+    (1) \textbf{科技进步与生产力迅猛发展}（物质基础和根本推动力）；(2) \textbf{跨国公司的发展}（适宜的企业组织形式）；(3) \textbf{各国经济体制变革与国际经济组织发展}（体制和组织保障）；(4) \textbf{冷战结束}（打破两个平行世界市场，客观上提供条件）。
+
+  \item \textbf{“两个必然”和“两个绝不会”的关系}：
+    \textbf{两个必然}——资本主义必然灭亡、社会主义必然胜利（依据：资本主义基本矛盾不可调和）。\textbf{两个绝不会}——旧社会形态在所能容纳的全部生产力发挥出来以前绝不会灭亡；新生产关系在物质存在条件在旧社会胎胞里成熟之前绝不会出现。\textbf{辩证统一}——前者揭示\textbf{必然趋势}，后者阐明\textbf{实现条件}，共同构成科学社会主义理论基石。
+\end{enumerate}
+}
+
+\vspace{3pt}
+\begin{notebox}[补充：课堂高频辨析与常考原理（防辨析/简答超题库）]
+{\footnotesize
+\begin{itemize}
+  \item \textbf{【常考原理】感性认识与理性认识的辩证关系}：(1) 理性认识\textbf{依赖于}感性认识（认识从现象入手）；(2) 感性认识\textbf{有待于发展和深化为}理性认识（现象肤浅且有假象，须深入本质和规律）；(3) 二者相互渗透（割裂则犯经验论或唯理论错误）。
+  \item \textbf{【高频原理】真理的绝对性与相对性}：同一真理的两重属性，客观内容不可推翻（绝对性）与一定条件下广度深度有限、有待深化（相对性）辩证统一，真理永远在由相对走向绝对的过程中。
+  \item \textbf{【高频辨析】“阶级斗争是阶级社会发展的根本动力” $\to$ 错！}\textbf{社会基本矛盾}才是\textbf{一切社会}（含阶级社会）发展的\textbf{根本动力}；阶级斗争只是阶级社会发展的\textbf{直接动力}（同理，改革也是社会主义发展的直接动力而非根本动力）。
+  \item \textbf{【高频辨析】“信息社会/无人工厂/AI 时代‘知识价值论’取代了‘劳动价值论’” $\to$ 错！}机器人与 AI 从设计、编程、制造到维护，背后凝结的都是\textbf{人类高级脑力劳动}（复杂劳动的物化延伸），只是低级重复操作劳动被淘汰，并未违背马克思劳动价值论。
+  \item \textbf{【高频辨析】“必然既是自由的限度，又是自由的根据” $\to$ 对！}自由是\textbf{对必然（客观规律）的认识和对客观世界的改造}。尚未认识或未完全掌握规律时，必然制约人的活动，构成\textbf{自由的限度}；充分认识并掌握规律后，人能自觉利用规律改造世界，必然成为\textbf{自由的根据}。
+\end{itemize}
+}
+\end{notebox}
+
+\end{document}

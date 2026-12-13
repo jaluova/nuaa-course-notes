@@ -1,0 +1,358 @@
+\documentclass[10pt,a4paper]{ctexart}
+
+\usepackage[margin=1.4cm,top=1.55cm,bottom=1.5cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[
+  BoldFont=lmroman10-bold.otf,
+  ItalicFont=lmroman10-italic.otf,
+  BoldItalicFont=lmroman10-bolditalic.otf
+]
+\setsansfont{lmsans10-regular.otf}[
+  BoldFont=lmsans10-bold.otf
+]
+\setmonofont{lmmono10-regular.otf}
+\setCJKmainfont{FandolSong-Regular.otf}[
+  BoldFont=FandolHei-Regular.otf,
+  ItalicFont=FandolKai-Regular.otf
+]
+\setCJKsansfont{FandolHei-Regular.otf}
+
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{titlesec}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+
+% ---------------------------------------------------------
+% 页面样式：黑白简洁学术风
+% ---------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize 《马克思主义基本原理》核心 14 题·几段式考前速记手册}
+\rhead{\footnotesize 期末闭卷速览 $\cdot$ 几段式骨架 $\cdot$ 硬词踩分 $\cdot$ 考场避坑}
+\cfoot{\footnotesize 第 \thepage\ 页 / 共 \pageref{LastPage} 页}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+
+% 节标题样式
+\titleformat{\section}
+  {\normalsize\bfseries\sffamily}
+  {\thesection、}{0.2em}{}[\vspace{-0.45em}\rule{\textwidth}{0.75pt}]
+\titlespacing*{\section}{0pt}{5pt}{4pt}
+
+% 紧凑列表
+\setlist[itemize]{nosep,leftmargin=1.3em,itemsep=1pt}
+\setlist[enumerate]{nosep,leftmargin=1.5em,itemsep=1pt}
+
+% ---------------------------------------------------------
+% 题卡容器（黑白极简，单题不跨页断裂）
+% ---------------------------------------------------------
+\newtcolorbox{qcard}[2]{
+  enhanced,
+  breakable=false,
+  colback=white,
+  colframe=black!75,
+  colbacktitle=black!8,
+  coltitle=black,
+  fonttitle=\bfseries\sffamily\small,
+  title={第 #1 题：#2},
+  boxrule=0.6pt,
+  titlerule=0.45pt,
+  arc=1.5pt,
+  left=6pt,
+  right=6pt,
+  top=4pt,
+  bottom=4pt,
+  toptitle=3pt,
+  bottomtitle=3pt,
+  before skip=4.5pt,
+  after skip=4.5pt
+}
+
+% 区块标签与避坑框
+\newcommand{\cnum}[1]{\tikz[baseline=(char.base)]{\node[shape=circle,draw=black!80,inner sep=0.5pt,line width=0.45pt](char){\tiny\sffamily #1};}\hspace{1pt}}
+\newcommand{\taglbl}[1]{\textbf{\sffamily【#1】}}
+\newcommand{\pitfall}[1]{%
+  \vspace{2pt}%
+  \begin{tcolorbox}[
+    enhanced,
+    colback=black!4,
+    colframe=black!4,
+    borderline west={1.6pt}{0pt}{black!80},
+    arc=0pt,
+    boxrule=0pt,
+    left=5pt,right=4pt,top=2.5pt,bottom=2.5pt,
+    before skip=1.5pt,after skip=0pt
+  ]
+  \footnotesize\taglbl{考场避坑}#1
+  \end{tcolorbox}%
+}
+
+\newcommand{\analogy}[1]{%
+  \vspace{1.5pt}%
+  {\footnotesize\taglbl{邪修速记 / 程序员类比}#1}\par
+}
+
+\begin{document}
+
+% =========================================================
+% 顶部标题栏
+% =========================================================
+\begin{center}
+  {\Large\bfseries\sffamily 《马克思主义基本原理》核心 14 题·几段式考前速记手册}\\[2.5pt]
+  {\footnotesize 复习路线：先记\textbf{一图总览表}里的“几段式骨架” $\rightarrow$ 逐题只背\textbf{加粗硬词} $\rightarrow$ 靠\textbf{程序员类比}防忘 $\rightarrow$ 考前扫清\textbf{灰色避坑条}}
+\end{center}
+\vspace{-4pt}
+
+% =========================================================
+% 第一部分：一图总览速查表
+% =========================================================
+\section{14 题一图总览速查表}
+
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{1.16}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{>{\centering\arraybackslash\bfseries}p{0.62cm} >{\raggedright\arraybackslash}p{2.95cm} >{\raggedright\arraybackslash}p{5.55cm} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{题号} & \textbf{题目简称} & \textbf{几段式口诀} & \textbf{最易踩坑 / 串台点} \\
+\midrule
+01 & 主观能动性与客观规律性 & \textbf{二段式}：区别（各定义）$\rightarrow$ 联系（前提/利用/条件） & 严禁写“反作用于/改变规律”（规律是 \texttt{const}）；别漏“依赖一定条件” \\
+02 & 矛盾的特殊性及表现 & \textbf{三段式}：三不同 $\rightarrow$ 性/地/解 $\rightarrow$ 具体问题具体分析 & 别漏“三不同”；地位下必写“两点论重点论统一，反一点论均衡论”；结尾用原话 \\
+03 & 辩证的否定观 & \textbf{三段式}：自我否定 $\rightarrow$ 发展/联系两环节 $\rightarrow$ 实质扬弃 & 别漏“自我否定”和“新旧事物联系的环节”；写“扬弃”必展开“既克服又保留” \\
+04 & 实践与认识的关系 & \textbf{三段式}：基础决定 $\rightarrow$ 来/动/标/目 $\rightarrow$ 能动反作用 & 总纲写“基础、决定作用”；别漏“动力”“目的和归宿”；别单写“促进” \\
+05 & 实践是检验真理唯一标准 & \textbf{三段式}：双决定 $\rightarrow$ 真理本性(符合缺桥) $\rightarrow$ 直接现实性 & 写“相符合”不写融合；必写“纯理论纯客观都无法检验”；必写“直接现实性/主观见之于客观” \\
+06 & 实践标准的确定与不确定 & \textbf{三段式}：确定(唯一+最终) $\rightarrow$ 不确(局限+过程) $\rightarrow$ 统一 & \textbf{防与第 8 题串台}（本题主语是“检验标准”）；别漏“唯一标准”“继续接受检验” \\
+07 & 感性认识与理性认识 & \textbf{三段式}：初级/高级区分 $\rightarrow$ 依赖/深化/渗透 $\rightarrow$ 统一于实践 & 别只写“同时存在”，必写“相互渗透、相互包含”；别漏“都统一于实践” \\
+08 & 真理的绝对性与相对性 & \textbf{四段式}：同真两属 $\rightarrow$ 含义 $\rightarrow$ 依存/包含/转化 $\rightarrow$ 反两主义 & \textbf{防与第 6 题串台}（本题主语是“真理本身”）；必写“同一客观真理的两重属性（不是两个真理）” \\
+09 & 社会意识相对独立性 & \textbf{四点式}：两不（不同步/不平衡）+ 一继 + 一反(最突出) & 最易漏“历史继承性”；\cnum{2}写“不平衡性”；\cnum{4}写“能动反作用(最突出)”，别单写“促进” \\
+10 & 人民群众是历史创造者 & \textbf{三段式}：定义 $\rightarrow$ 物质/精神/社会变革 $\rightarrow$ 受历史条件制约 & \textbf{防与第 11 题串台}（“社会变革”归本题）；别漏“受一定社会历史条件制约” \\
+11 & 科学技术在社会发展中的作用 & \textbf{三段式}：强大杠杆 $\rightarrow$ 生产/生活/思维三方式 $\rightarrow$ 双刃剑 & \textbf{防与第 10 题串台}（第 3 条是“思维方式变革”非社会变革）；别漏“强大杠杆” \\
+12 & 价值规律内容、形式与作用 & \textbf{四段式}：社必/等价 $\rightarrow$ 价格波动 $\rightarrow$ 3 自发 $\leftrightarrow$ 3 镜像消极 & 背正推反（配$\leftrightarrow$废、促$\leftrightarrow$阻技术、分$\leftrightarrow$两极分化）；别漏“社会必要劳动时间” \\
+13 & 经济全球化的动因 & \textbf{四柱式}：科生基 $\rightarrow$ 跨企形 $\rightarrow$ 体组保 $\rightarrow$ 冷战破两市场 & 第 4 点是“冷战结束”非“二战后”，必写“打破两个平行世界市场”；\cnum{3}别漏体制变革 \\
+14 & “两个必然”与“两个绝不会” & \textbf{三段式}：必然(含依据) $\rightarrow$ 绝不会(原话) $\rightarrow$ 辩证统一(趋势+条件) & 别漏“两个必然”依据（资本主义基本矛盾不可调和）；记住“必然=趋势，绝不会=条件” \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\vspace{4pt}
+
+% 考场高危串台对照表（紧跟总览表，构成完整第 1 页速查纸）
+\section{考场高危串台 \& 漏词终极对照}
+
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{1.18}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}p{4.8cm} >{\raggedright\arraybackslash}p{4.8cm} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{易混组合} & \textbf{左边是谁 / 核心抓手} & \textbf{右边是谁 / 核心抓手} & \textbf{一句话防串台} \\
+\midrule
+第 6 题 vs 第 8 题 & \textbf{实践标准}的确定/不确定（唯一+最终 / 局限+过程） & \textbf{真理本身}的绝对/相对（同真两属：客观不翻 / 条件扩展） & 6 题说\textbf{“尺子/检验”}，8 题说\textbf{“答案/真理”} \\
+第 10 题 vs 第 11 题 & \textbf{人民群众}：物质财富 + 精神财富 + \textbf{社会变革} & \textbf{科学技术}：生产方式 + 生活方式 + \textbf{思维方式变革} & 人推\textbf{社会变革}，科技推\textbf{思维方式变革} \\
+第 1/4/9 题反作用 & 1 题：反作用于\textbf{客观世界}（严禁写改变规律） & 4/9 题：认识对实践 / 社会意识对社会存在：\textbf{能动反作用} & 一律写\textbf{能动的反作用}（先进促、落后阻），别单写“促进” \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\newpage
+
+% =========================================================
+% 第二部分：14 道核心简答题逐题速记
+% =========================================================
+\section{14 道核心简答题逐题速记}
+
+% ---------- 题 1 ----------
+\begin{qcard}{1}{简述主观能动性与客观规律性的辩证关系}
+\taglbl{几段式结构}二段式（先分后合）：\textbf{区别（各自定义） $\rightarrow$ 联系（3 点：前提 / 利用 / 条件）}\par
+\taglbl{标准踩分点（背加粗硬词）}
+\begin{enumerate}
+  \item \textbf{区别}：\textbf{客观规律}是事物内部固有的本质联系，\textbf{不以人的意志为转移}，只能\textbf{尊重}，不能\textbf{创造或消灭}；\textbf{主观能动性}指意识\textbf{能动反映客观世界}并\textbf{能动反作用于客观世界}的能力。
+  \item \textbf{联系（3 点）}：\cnum{1}\textbf{尊重客观规律}是发挥主观能动性的\textbf{前提}；\cnum{2}\textbf{发挥主观能动性}才能更好地\textbf{认识和利用规律}；\cnum{3}正确发挥主观能动性还\textbf{依赖一定条件}（实践途径、一定物质条件和手段）。
+\end{enumerate}
+\analogy{客观规律 = 底层只读 \texttt{const} 物理引擎（改不了源码）；主观能动性 = 写代码调 API 改造客观世界。口诀：\textbf{“规只读、能改世；先尊前提、再认用、别忘靠条件。”}}
+\pitfall{绝对不能写“反作用于客观规律”或“改变/消灭规律”——规律是 \texttt{const} 不能改，反作用对象是\textbf{客观世界}，对规律只能\textbf{认识和利用}；第 3 点极易漏写\textbf{“依赖一定条件”}。}
+\end{qcard}
+
+% ---------- 题 2 ----------
+\begin{qcard}{2}{简述矛盾的特殊性及其具体表现}
+\taglbl{几段式结构}三段式（帽子-躯干-鞋子）：\textbf{定义（三不同） $\rightarrow$ 3 表现（性质 / 地位 / 解决方式） $\rightarrow$ 总方法论（具体问题具体分析）}\par
+\taglbl{标准踩分点（背加粗硬词）}
+\begin{enumerate}
+  \item \textbf{定义（帽子）}：\textbf{不同事物}的矛盾、\textbf{同一事物不同发展阶段}的矛盾、\textbf{同一矛盾不同方面}各有其特点。
+  \item \textbf{具体表现（3 点）}：\cnum{1}\textbf{性质特殊}（区分\textbf{根本矛盾}与\textbf{非根本矛盾}）；\cnum{2}\textbf{地位特殊}（区分\textbf{主要/次要矛盾}、\textbf{矛盾的主要/次要方面} $\rightarrow$ 必须\textbf{坚持两点论和重点论的统一，反对一点论和均衡论}）；\cnum{3}\textbf{解决方式特殊}（不同性质矛盾用不同方法解决）。
+  \item \textbf{总方法论（鞋子）}：坚持\textbf{具体问题具体分析}。
+\end{enumerate}
+\analogy{不同 Bug、同服务不同版本、同故障的根因与表象各不相同，不能套一个 \texttt{fix()} 通杀；先判 P0/P1（性质），再抓核心瓶颈兼顾全局（两点论+重点论），最后对症修复（具体问题具体分析）。口诀：\textbf{“三不同戴帽，性-地-解三柱；地位配两点重点，鞋穿具体分析。”}}
+\pitfall{别漏开头定义\textbf{“三不同”}；地位特殊下必写\textbf{“坚持两点论和重点论的统一，反对一点论和均衡论”}；结尾必须写原话\textbf{“具体问题具体分析”}，别用大白话替代。}
+\end{qcard}
+
+% ---------- 题 3 ----------
+\begin{qcard}{3}{简述辩证的否定观}
+\taglbl{几段式结构}三段式：\textbf{性质（自我否定） $\rightarrow$ 两特点（发展环节 + 联系环节） $\rightarrow$ 实质（扬弃）}\par
+\taglbl{标准踩分点（背加粗硬词）}
+\begin{enumerate}
+  \item \textbf{性质}：事物通过\textbf{内在矛盾运动}实现的\textbf{自我否定}、\textbf{自我发展}、\textbf{自我完善}。
+  \item \textbf{两个特点（两环节）}：\cnum{1}是事物\textbf{发展的环节}（新事物产生、旧事物灭亡的根本途径）；\cnum{2}是\textbf{新旧事物联系的环节}（新事物孕育于旧事物之中，保留其积极合理因素）。
+  \item \textbf{实质}：\textbf{扬弃}，即\textbf{既克服又保留}（克服过时消极的东西，保留合理积极的东西）。
+\end{enumerate}
+\analogy{不是 \texttt{rm -rf} 暴力全删（形而上学否定），而是大版本 \texttt{refactor} 重构：由内部需求驱动（自我否定），既迭代新版本（发展环节）又兼容旧内核（联系环节），删屎山留精华（扬弃）。口诀：\textbf{“内在自我否定，发展联系两环节，实质扬弃＝既克服又保留。”}}
+\pitfall{别只写“旧退新进”漏掉\textbf{“自我否定”}和\textbf{“新旧事物联系的环节”}；写\textbf{“扬弃”}务必顺手展开\textbf{“既克服又保留”}。}
+\end{qcard}
+
+% ---------- 题 4 ----------
+\begin{qcard}{4}{简述实践与认识的关系}
+\taglbl{几段式结构}三段式（总-分-补）：\textbf{总纲（基础与决定） $\rightarrow$ 4 表现（来/动/标/目） $\rightarrow$ 补充（能动反作用）}\par
+\taglbl{标准踩分点（背加粗硬词）}
+\begin{enumerate}
+  \item \textbf{总纲}：\textbf{实践是认识的基础}，对认识起\textbf{决定作用}。
+  \item \textbf{决定作用的 4 表现}：\cnum{1}实践是认识的\textbf{来源}；\cnum{2}实践是认识发展的\textbf{动力}；\cnum{3}实践是\textbf{检验真理的唯一标准}；\cnum{4}实践是认识的\textbf{目的和归宿}。
+  \item \textbf{补充}：认识对实践具有\textbf{能动的反作用}（正确认识推动实践发展，错误认识阻碍实践发展）。
+\end{enumerate}
+\analogy{写代码跑线上（实践）决定你对系统的认知（认识）：需求从生产来（来源）、线上故障逼你升级技术（动力）、跑过单测上线才算真（标准）、学技术最终为了业务落地（目的）；反过来架构设计指导编码（能动反作用）。口诀：\textbf{“基础决定挂总纲，来动标目四件套，末尾补句能动反。”}}
+\pitfall{总纲写\textbf{“基础、决定作用”}（别写“很重要”）；四表现口诀\textbf{“来、动、标、目”}，最易漏\textbf{“动力”}和\textbf{“目的和归宿”}；反作用写\textbf{“能动的反作用”}，别单写“促进”（错误认识会阻碍实践）。}
+\end{qcard}
+
+% ---------- 题 5 ----------
+\begin{qcard}{5}{为什么说实践是检验真理的唯一标准？}
+\taglbl{几段式结构}三段式（总-两翼）：\textbf{总起（双决定） $\rightarrow$ 真理本性（主客观相符合） $\rightarrow$ 实践特点（直接现实性）}\par
+\taglbl{标准踩分点（背加粗硬词）}
+\begin{enumerate}
+  \item \textbf{总起}：由\textbf{真理的本性}和\textbf{实践的特点}决定。
+  \item \textbf{真理本性}：真理是\textbf{主观与客观相符合}的认识；\textbf{纯理论}（主观圈内打转）和\textbf{纯客观事物}（不会开口说话）\textbf{都无法检验}，必须有一个把主客观联系起来的\textbf{桥梁}。
+  \item \textbf{实践特点}：实践具有\textbf{直接现实性}（即\textbf{“主观见之于客观”}）的特点，兼具\textbf{主观性}和\textbf{客观性}，能把主观认识化为客观现实并对照验证。
+\end{enumerate}
+\analogy{验证一份设计文档（主观）符不符合硬件真相（客观），干看文档（纯理论）或干盯芯片（纯客观）都不行，唯一桥梁是编译烧录跑 Benchmark（实践 = 主观见之于客观的直接现实性）。口诀：\textbf{“本性加特点，符合缺桥梁；纯理纯物皆不验，直接现实主见客。”}}
+\pitfall{写\textbf{“相符合”}（别写“融合”）；必写\textbf{“纯理论和纯客观事物都无法检验”}；必带两个硬词：\textbf{“直接现实性”}和\textbf{“主观见之于客观”}。}
+\end{qcard}
+
+% ---------- 题 6 ----------
+\begin{qcard}{6}{试述实践检验标准的确定性和不确定性}
+\taglbl{几段式结构}三段式（两面+统一）：\textbf{确定性/绝对性（2 点） $\rightarrow$ 不确定性/相对性（2 点） $\rightarrow$ 辩证统一}\par
+\taglbl{标准踩分点（背加粗硬词）}
+\begin{enumerate}
+  \item \textbf{确定性（绝对性）}：\cnum{1}实践是检验真理的\textbf{唯一标准}，再无其他标准；\cnum{2}实践\textbf{最终能检验一切认识}（当前不能证实的，最终会被以后实践裁决）。
+  \item \textbf{不确定性（相对性）}：\cnum{1}一定历史阶段的\textbf{具体实践具有局限性}；\cnum{2}检验真理\textbf{是一个过程}，不是一次完成的，\textbf{已检验过的真理还要继续接受检验}。
+  \item \textbf{辩证统一}：坚持\textbf{确定性与不确定性的统一}，防止\textbf{唯心主义的随意性}和\textbf{形而上学的绝对化}。
+\end{enumerate}
+\analogy{CI 测试流水线 = 检验标准。确定性 = 代码对错\textbf{唯一}靠测试说话，且迭代下去迟早测出所有 Bug；不确定性 = 当前用例覆盖率有限，且过 v1 测试的代码到 v2 还得跑回归测试（持续过程）。口诀：\textbf{“确定唯一加最终，不确局限加过程，统一防随意防僵化。”}}
+\pitfall{严防和\textbf{第 8 题（真理的绝对性与相对性）}串台——本题主语是\textbf{“实践标准/检验”}；确定性别漏\textbf{“唯一标准”}；不确定性别漏\textbf{“检验是一个过程、还要继续接受检验”}。}
+\end{qcard}
+
+% ---------- 题 7 ----------
+\begin{qcard}{7}{简述感性认识与理性认识的辩证关系}
+\taglbl{几段式结构}三段式（区分-3 联系-收底）：\textbf{区分（现象/初级 vs 本质规律/高级） $\rightarrow$ 3 联系（依赖/深化/渗透） $\rightarrow$ 共同基础（统一于实践）}\par
+\taglbl{标准踩分点（背加粗硬词）}
+\begin{enumerate}
+  \item \textbf{区分}：\textbf{感性认识}是对事物\textbf{现象}的\textbf{初级}认识；\textbf{理性认识}是对事物\textbf{本质和规律}的\textbf{高级}认识。
+  \item \textbf{联系（3 点）}：\cnum{1}\textbf{理性认识依赖于感性认识}；\cnum{2}\textbf{感性认识有待于发展和深化为理性认识}；\cnum{3}\textbf{二者相互渗透、相互包含}。
+  \item \textbf{共同基础}：二者\textbf{都统一于实践}（都来源于实践）。
+\end{enumerate}
+\analogy{感性 = 原始监控日志（初级现象），理性 = 归纳出的故障根因与模型（高级本质）。建模依赖日志，日志必须提炼成模型，打埋点时又带着模型假设（相互渗透），两者全来自线上运行（实践）。口诀：\textbf{“现象初级本质高，依赖深化互渗透，最后统统归实践。”}}
+\pitfall{区分顺手带\textbf{“初级/高级”}；3 联系口诀\textbf{“依赖、深化、渗透”}——第 3 条必写\textbf{“相互渗透、相互包含”}（别只写“同时存在”或“辩证统一”）；别漏结尾\textbf{“二者都统一于实践”}。}
+\end{qcard}
+
+% ---------- 题 8 ----------
+\begin{qcard}{8}{简述真理的绝对性与相对性的辩证关系}
+\taglbl{几段式结构}四段式：\textbf{总定位（同真两属） $\rightarrow$ 各自含义 $\rightarrow$ 3 关系（依存/包含/转化） $\rightarrow$ 方法论（反两主义）}\par
+\taglbl{标准踩分点（背加粗硬词）}
+\begin{enumerate}
+  \item \textbf{总定位}：绝对性和相对性是\textbf{同一客观真理的两重属性}（\textbf{不是两个真理}）。
+  \item \textbf{含义}：\textbf{绝对性}指真理的\textbf{客观内容确定不可推翻}；\textbf{相对性}指\textbf{一定条件和范围内的正确反映}，广度和深度\textbf{有待扩展和深化}。
+  \item \textbf{辩证关系（3 点）}：\textbf{相互依存}、\textbf{相互包含}、\textbf{由相对向绝对辩证转化}。
+  \item \textbf{方法论}：反对\textbf{绝对主义}和\textbf{相对主义}，做到\textbf{既坚持又发展}。
+\end{enumerate}
+\analogy{牛顿力学不是“另一个真理”，它是同一物理真理的两面：低速宏观核心推不翻（绝对性），高速微观域需相对论/量子力学扩展（相对性），像迭代逼近 $\pi$ 一样从相对趋近绝对。口诀：\textbf{“同一真理两属性，客观不翻条件扩；依存包含向绝转，反绝反相坚且发。”}}
+\pitfall{总定位必写\textbf{“同一客观真理的两重属性（不是两个真理）”}；严防和\textbf{第 6 题（实践标准的确定性与不确定性）}串台——本题主语是\textbf{“真理本身”}。}
+\end{qcard}
+
+% ---------- 题 9 ----------
+\begin{qcard}{9}{试述社会意识相对独立性的具体表现}
+\taglbl{几段式结构}一段四点式：\textbf{两不（不同步 + 不平衡） $\rightarrow$ 一继（历史继承性） $\rightarrow$ 一反（能动反作用·最突出）}\par
+\taglbl{标准踩分点（背加粗硬词）}
+\begin{enumerate}
+  \item 社会意识与社会存在发展的\textbf{不完全同步性}（超前或滞后）；
+  \item 社会意识与经济发展水平的\textbf{不平衡性}；
+  \item 社会意识具有\textbf{历史继承性}；
+  \item 社会意识对社会存在具有\textbf{能动的反作用}（这是\textbf{最突出的表现}，先进促进、落后阻碍）。
+\end{enumerate}
+\analogy{社会意识像异步缓存进程：与主库不同步（超前/延迟），弱硬件也能跑出神级算法（不平衡），新版本必 \texttt{inherit} 历史代码（历史继承），缓存策略反过来深刻影响主库性能（能动反作用·最突出）。口诀：\textbf{“两不、一继、一反（最突出）。”}}
+\pitfall{最容易漏第 3 点\textbf{“历史继承性”}；第 2 点必写\textbf{“不平衡性”}；第 4 点必写\textbf{“能动的反作用（最突出表现）”}，别单写“推进社会进步”（落后意识会阻碍）。}
+\end{qcard}
+
+% ---------- 题 10 ----------
+\begin{qcard}{10}{为什么说人民群众是历史的创造者？}
+\taglbl{几段式结构}三段式（定义-3 支柱-制约）：\textbf{定义 $\rightarrow$ 3 表现（物质财富 / 精神财富 / 社会变革） $\rightarrow$ 历史条件制约}\par
+\taglbl{标准踩分点（背加粗硬词）}
+\begin{enumerate}
+  \item \textbf{定义}：以\textbf{劳动人民为主体}、占\textbf{人口绝大多数}、对\textbf{社会历史发展起决定作用}的社会力量。
+  \item \textbf{3 表现}：\cnum{1}\textbf{社会物质财富的创造者}；\cnum{2}\textbf{社会精神财富的创造者}；\cnum{3}\textbf{社会变革的决定力量}。
+  \item \textbf{制约}：人民群众创造历史的活动\textbf{受到一定社会历史条件的制约}。
+\end{enumerate}
+\analogy{开源社区广大开发者（劳动主体、多数）既产出基础设施代码（物质财富），又产出文档文化（精神财富），更是推动架构换代（社会变革）的决定力量——但也受限于当时的算力与硬件时代（社会历史条件制约）。口诀：\textbf{“主体多数定历史，物质精神社会变，末尾别忘条件限。”}}
+\pitfall{\textbf{“社会变革”}是本题专属词，别和第 11 题科技作用串台；别漏最后一句\textbf{“受到一定社会历史条件的制约”}。}
+\end{qcard}
+
+% ---------- 题 11 ----------
+\begin{qcard}{11}{简述科学技术在社会发展中的作用}
+\taglbl{几段式结构}三段式（定调-正 3 方式-反面）：\textbf{总定位（强大杠杆） $\rightarrow$ 积极（生产/生活/思维三方式） $\rightarrow$ 反面（双刃剑）}\par
+\taglbl{标准踩分点（背加粗硬词）}
+\begin{enumerate}
+  \item \textbf{总定位}：科技革命是推动经济和社会发展的\textbf{强大杠杆}。
+  \item \textbf{积极作用（3 方式）}：\cnum{1}深刻影响\textbf{生产方式}；\cnum{2}重大影响\textbf{生活方式}；\cnum{3}促进\textbf{思维方式变革}。
+  \item \textbf{反面}：是一把\textbf{双刃剑}（带来积极作用的同时也会引发\textbf{环境污染、食品安全}等问题）。
+\end{enumerate}
+\analogy{科技 = 高倍率杠杆，直接改写怎么干活（生产方式）、怎么生活（生活方式）、怎么思考（思维方式）；但也像 AI / 核能，用不好会反噬（双刃剑）。口诀：\textbf{“强大杠杆定基调，生产生活思维三方式，反手补刀双刃剑。”}}
+\pitfall{别漏总定位\textbf{“强大杠杆”}；积极面严格记\textbf{“三方式（生产/生活/思维）”}，第 3 条是\textbf{“思维方式变革”}，千万别串台写成“社会变革”！}
+\end{qcard}
+
+% ---------- 题 12 ----------
+\begin{qcard}{12}{简述价值规律的内容、形式和作用}
+\taglbl{几段式结构}四段式：\textbf{内容（社必+等价） $\rightarrow$ 形式（价格波动） $\rightarrow$ 积极（3 自发） $\rightarrow$ 消极（3 镜像后果）}\par
+\taglbl{标准踩分点（背加粗硬词）}
+\begin{enumerate}
+  \item \textbf{内容}：商品\textbf{价值量}由生产商品的\textbf{社会必要劳动时间}决定；商品交换以\textbf{价值量}为基础，实行\textbf{等价交换}。
+  \item \textbf{形式}：商品\textbf{价格围绕价值上下波动}。
+  \item \textbf{积极（3 自发）}：\cnum{1}\textbf{自发调节生产资料和劳动力}在各部门的分配比例；\cnum{2}\textbf{自发刺激社会生产力发展}；\cnum{3}\textbf{自发调节社会收入分配}。
+  \item \textbf{消极（3 镜像）}：\cnum{1}导致\textbf{社会资源浪费}；\cnum{2}\textbf{阻碍技术进步}（技术垄断保密）；\cnum{3}导致\textbf{收入两极分化}。
+\end{enumerate}
+\analogy{市场无中心化的自动负载均衡：按行业平均耗时定价（社会必要劳动时间），实时报价绕基准抖动（价格绕价值波动）。无全局调度器的贪心算法带出三组完美镜像：\textbf{调配置$\leftrightarrow$浪费、促生产力$\leftrightarrow$阻碍技术进步、调分配$\leftrightarrow$两极分化}。口诀：\textbf{“社必定价等价换，价格绕值上下晃；三自发对三镜像，背正推反零遗漏。”}}
+\pitfall{作用是完美对称的 3 组镜像（调配置$\leftrightarrow$浪费、促生产力$\leftrightarrow$阻碍技术进步、调收入分配$\leftrightarrow$两极分化），背正推反最省力；内容别漏\textbf{“社会必要劳动时间”}和\textbf{“等价交换”}。}
+\end{qcard}
+
+% ---------- 题 13 ----------
+\begin{qcard}{13}{简述经济全球化的动因}
+\taglbl{几段式结构}一段四柱式（底层$\rightarrow$主体$\rightarrow$制度$\rightarrow$外部）：\textbf{\cnum{1}科技与生产力 $\rightarrow$ \cnum{2}跨国公司 $\rightarrow$ \cnum{3}体制变革与国际组织 $\rightarrow$ \cnum{4}冷战结束}\par
+\taglbl{标准踩分点（背加粗硬词）}
+\begin{enumerate}
+  \item \textbf{科技进步和生产力迅猛发展}（\textbf{物质基础和根本推动力}）；
+  \item \textbf{跨国公司的发展}（\textbf{适宜的企业组织形式}）；
+  \item \textbf{各国经济体制变革}和\textbf{国际经济组织发展}（\textbf{体制和组织保障}）；
+  \item \textbf{冷战结束}，\textbf{打破两个平行的世界市场}（\textbf{客观条件}）。
+\end{enumerate}
+\analogy{全球经济联网靠四层栈：底层算力带宽飙升（科技+生产力）、全球分布式节点（跨国公司）、统一协议和组织（各国体制变革+国际经济组织）、拆掉东西方物理防火墙（冷战结束，打破两个平行市场）。口诀：\textbf{“科生基、跨企形、体组保、冷战破两市场。”}}
+\pitfall{第 4 点是\textbf{“冷战结束”}不是“二战之后”，且必写\textbf{“打破两个平行的世界市场”}；第 3 点别漏\textbf{“各国经济体制变革”}和\textbf{“国际经济组织”}（不只限于贸易组织）；第 1 点顺手带\textbf{“生产力迅猛发展”}。}
+\end{qcard}
+
+% ---------- 题 14 ----------
+\begin{qcard}{14}{简述“两个必然”和“两个绝不会”的关系}
+\taglbl{几段式结构}三段式（释甲-释乙-论关系）：\textbf{“两个必然”（含义+依据） $\rightarrow$ “两个绝不会”（原话） $\rightarrow$ 辩证关系（趋势 vs 条件）}\par
+\taglbl{标准踩分点（背加粗硬词）}
+\begin{enumerate}
+  \item \textbf{“两个必然”}：\textbf{资本主义必然灭亡}、\textbf{社会主义必然胜利}（根本依据：\textbf{资本主义基本矛盾不可调和}）。
+  \item \textbf{“两个绝不会”}：旧社会形态在\textbf{所能容纳的全部生产力发挥出来以前绝不会灭亡}；新的更高生产关系在它的\textbf{物质存在条件在旧社会胎胞里成熟以前绝不会出现}。
+  \item \textbf{关系}：二者\textbf{辩证统一}（有内在联系）、\textbf{不矛盾}；前者揭示历史发展的\textbf{必然趋势}，后者阐明实现转变的\textbf{客观条件}，共同构成\textbf{科学社会主义的理论基石}。
+\end{enumerate}
+\analogy{旧单体架构因底层耦合矛盾不可调和，必然被云原生替代（两个必然 = 趋势）；但在它还能扛并发、新中间件没成熟前，不会立刻下线（两个绝不会 = 条件）。口诀：\textbf{“资灭社胜基矛盾，力尽才亡胎熟生；必然趋势绝条件，辩证统一科社基。”}}
+\pitfall{别漏“两个必然”的依据（\textbf{资本主义基本矛盾不可调和}）；关系核心四连击：\textbf{必然＝趋势，绝不会＝条件，辩证统一不矛盾，科社理论基石}。}
+\end{qcard}
+
+\end{document}
