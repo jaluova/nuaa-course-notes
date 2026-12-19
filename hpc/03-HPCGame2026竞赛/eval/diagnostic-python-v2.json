@@ -1,0 +1,266 @@
+[
+  {
+    "id": "diag_v2_01_reverse_tokens",
+    "prompt": "Write a Python function `reverse_tokens(text)` that splits text on arbitrary whitespace, reverses the token order, and joins tokens with one ASCII space. Preserve each token exactly, including case and punctuation. Empty or whitespace-only input returns ''. Reply with one complete Python code block.",
+    "tests": [
+      "assert reverse_tokens('one two three') == 'three two one'",
+      "assert reverse_tokens('  A\\tB\\nC  ') == 'C B A'",
+      "assert reverse_tokens('') == ''",
+      "assert reverse_tokens(' \\t\\n ') == ''",
+      "assert reverse_tokens('你好, World!') == 'World! 你好,'"
+    ]
+  },
+  {
+    "id": "diag_v2_02_ascii_caesar",
+    "prompt": "Write a Python function `ascii_caesar(text, shift)` that shifts only ASCII letters by the integer shift, wrapping modulo 26 and preserving upper/lower case. All other characters, including non-ASCII letters, remain unchanged. Reply with one complete Python code block.",
+    "tests": [
+      "assert ascii_caesar('AbZ-9', 1) == 'BcA-9'",
+      "assert ascii_caesar('aAzZ', -1) == 'zZyY'",
+      "assert ascii_caesar('Hello!', 52) == 'Hello!'",
+      "assert ascii_caesar('é中Z', 27) == 'é中A'",
+      "assert ascii_caesar('', -100) == ''"
+    ]
+  },
+  {
+    "id": "diag_v2_03_is_subsequence",
+    "prompt": "Write a Python function `is_subsequence(needle, text)` that returns True if all characters of needle occur in text in the same order, not necessarily contiguously. Comparisons are case-sensitive. The empty needle is a subsequence of every string. Use time linear in the combined string lengths. Reply with one complete Python code block.",
+    "tests": [
+      "assert is_subsequence('ace', 'abcde') is True",
+      "assert is_subsequence('aec', 'abcde') is False",
+      "assert is_subsequence('', '') is True",
+      "assert is_subsequence('aa', 'a') is False",
+      "assert is_subsequence('A', 'a') is False"
+    ]
+  },
+  {
+    "id": "diag_v2_04_count_overlapping",
+    "prompt": "Write a Python function `count_overlapping(text, pattern)` that counts every starting position where the nonempty pattern occurs in text, allowing overlaps. Comparisons are case-sensitive. Define the result for an empty pattern to be 0. Reply with one complete Python code block.",
+    "tests": [
+      "assert count_overlapping('aaaa', 'aa') == 3",
+      "assert count_overlapping('ababa', 'aba') == 2",
+      "assert count_overlapping('aAa', 'aa') == 0",
+      "assert count_overlapping('', 'x') == 0",
+      "assert count_overlapping('abc', '') == 0"
+    ]
+  },
+  {
+    "id": "diag_v2_05_interleave_lists",
+    "prompt": "Write a Python function `interleave_lists(a, b)` that returns a new list taking one item from a then one from b repeatedly, appending the leftover tail of the longer input. Do not modify either input. Reply with one complete Python code block.",
+    "tests": [
+      "assert interleave_lists([1, 2, 3], ['x', 'y']) == [1, 'x', 2, 'y', 3]",
+      "assert interleave_lists([], [4, 5]) == [4, 5]",
+      "assert interleave_lists([None], [0, False]) == [None, 0, False]",
+      "assert interleave_lists([], []) == []",
+      "a = [1, 2]; b = [3]; r = interleave_lists(a, b); assert a == [1, 2] and b == [3] and r == [1, 3, 2] and r is not a and r is not b"
+    ]
+  },
+  {
+    "id": "diag_v2_06_stable_partition",
+    "prompt": "Write a Python function `stable_partition(values, threshold)` that returns a tuple (below, rest) of new lists. below contains the values strictly less than threshold; rest contains all other values. Preserve input order in each list and do not modify values. Inputs are integers. Reply with one complete Python code block.",
+    "tests": [
+      "assert stable_partition([3, 1, 4, 2], 3) == ([1, 2], [3, 4])",
+      "assert stable_partition([0, -1, -2, 0], 0) == ([-1, -2], [0, 0])",
+      "assert stable_partition([], 5) == ([], [])",
+      "assert stable_partition([2, 2], 2) == ([], [2, 2])",
+      "v = [5, 1, 4]; r = stable_partition(v, 4); assert v == [5, 1, 4] and r == ([1], [5, 4])"
+    ]
+  },
+  {
+    "id": "diag_v2_07_window_sums",
+    "prompt": "Write a Python function `window_sums(values, k)` returning sums of all consecutive length-k windows in order. k is a positive integer. Return [] when k exceeds len(values). Do not modify values. Use O(len(values)) time for integer inputs. Reply with one complete Python code block.",
+    "tests": [
+      "assert window_sums([1, 2, 3, 4], 2) == [3, 5, 7]",
+      "assert window_sums([-2, 3, -1], 1) == [-2, 3, -1]",
+      "assert window_sums([2, 4], 3) == []",
+      "assert window_sums([], 1) == []",
+      "v = [4, -3, 2, 1]; assert window_sums(v, 3) == [3, 0] and v == [4, -3, 2, 1]"
+    ]
+  },
+  {
+    "id": "diag_v2_08_kth_smallest",
+    "prompt": "Write a Python function `kth_smallest(values, k)` returning the k-th smallest integer, with duplicates counted separately. k is one-based and guaranteed to satisfy 1 <= k <= len(values). Do not modify values. Reply with one complete Python code block.",
+    "tests": [
+      "assert kth_smallest([4, 1, 3, 2], 2) == 2",
+      "assert kth_smallest([5, 5, 1], 3) == 5",
+      "assert kth_smallest([-4, -1, -3], 1) == -4",
+      "assert kth_smallest([9], 1) == 9",
+      "v = [3, 1, 2]; assert kth_smallest(v, 2) == 2 and v == [3, 1, 2]"
+    ]
+  },
+  {
+    "id": "diag_v2_09_index_records",
+    "prompt": "Write a Python function `index_records(records, key)` returning a dict mapping record[key] to the entire record. Every record is a dict containing key and its value is hashable. If values repeat, keep the last record for that value. Do not modify the input list or any record. Reply with one complete Python code block.",
+    "tests": [
+      "assert index_records([{'id': 1, 'x': 'a'}, {'id': 2, 'x': 'b'}], 'id') == {1: {'id': 1, 'x': 'a'}, 2: {'id': 2, 'x': 'b'}}",
+      "assert index_records([{'id': 1, 'x': 2}, {'id': 1, 'x': 3}], 'id') == {1: {'id': 1, 'x': 3}}",
+      "assert index_records([], 'id') == {}",
+      "assert index_records([{'tag': None}], 'tag') == {None: {'tag': None}}",
+      "records = [{'id': 2}, {'id': 1}]; r = index_records(records, 'id'); assert records == [{'id': 2}, {'id': 1}] and r == {2: {'id': 2}, 1: {'id': 1}}"
+    ]
+  },
+  {
+    "id": "diag_v2_10_group_anagrams",
+    "prompt": "Write a Python function `group_anagrams(words)` returning a list of lists grouping strings that have exactly the same case-sensitive character multiset. Group order follows first occurrence of each group, and item order within groups follows input order. Keep duplicate words. Do not modify words. Reply with one complete Python code block.",
+    "tests": [
+      "assert group_anagrams(['eat', 'tea', 'tan', 'ate', 'nat', 'bat']) == [['eat', 'tea', 'ate'], ['tan', 'nat'], ['bat']]",
+      "assert group_anagrams(['', '', 'a']) == [['', ''], ['a']]",
+      "assert group_anagrams(['ab', 'aab', 'ba', 'aba']) == [['ab', 'ba'], ['aab', 'aba']]",
+      "assert group_anagrams(['A', 'a']) == [['A'], ['a']]",
+      "w = ['ba', 'ab', 'ba']; assert group_anagrams(w) == [['ba', 'ab', 'ba']] and w == ['ba', 'ab', 'ba']"
+    ]
+  },
+  {
+    "id": "diag_v2_11_sparse_dot",
+    "prompt": "Write a Python function `sparse_dot(a, b)` computing the dot product of two sparse vectors represented by dictionaries from integer indices to integer values. Missing indices have value zero. Do not modify either dictionary. Reply with one complete Python code block.",
+    "tests": [
+      "assert sparse_dot({0: 2, 2: 3}, {1: 4, 2: 5}) == 15",
+      "assert sparse_dot({}, {0: 2}) == 0",
+      "assert sparse_dot({1: -2, 4: 3}, {1: 5, 4: -1}) == -13",
+      "assert sparse_dot({1000000: 7}, {1000000: 0}) == 0",
+      "a = {2: 3}; b = {2: 4, 9: 2}; assert sparse_dot(a, b) == 12 and a == {2: 3} and b == {2: 4, 9: 2}"
+    ]
+  },
+  {
+    "id": "diag_v2_12_tally_bigrams",
+    "prompt": "Write a Python function `tally_bigrams(items)` returning a dictionary counting each adjacent pair of items, represented as a tuple key. Pairs may overlap. Items are hashable. Inputs shorter than two items produce {}. Do not modify items. Reply with one complete Python code block.",
+    "tests": [
+      "assert tally_bigrams(['a', 'b', 'a', 'b']) == {('a', 'b'): 2, ('b', 'a'): 1}",
+      "assert tally_bigrams([1, 1, 1]) == {(1, 1): 2}",
+      "assert tally_bigrams([]) == {}",
+      "assert tally_bigrams([None]) == {}",
+      "v = [None, 'x', None]; assert tally_bigrams(v) == {(None, 'x'): 1, ('x', None): 1} and v == [None, 'x', None]"
+    ]
+  },
+  {
+    "id": "diag_v2_13_ceil_div",
+    "prompt": "Write a Python function `ceil_div(a, b)` returning the mathematical ceiling of a/b exactly for arbitrary Python integers a and nonzero b, including negative values and very large magnitudes. Do not use floating-point arithmetic. Reply with one complete Python code block.",
+    "tests": [
+      "assert ceil_div(7, 3) == 3",
+      "assert ceil_div(-7, 3) == -2",
+      "assert ceil_div(7, -3) == -2",
+      "assert ceil_div(-7, -3) == 3",
+      "assert ceil_div(10**100 + 1, 10**100) == 2 and ceil_div(0, -7) == 0"
+    ]
+  },
+  {
+    "id": "diag_v2_14_factorial_mod",
+    "prompt": "Write a Python function `factorial_mod(n, modulus)` returning n! modulo modulus, where n is a nonnegative integer and modulus is a positive integer. Handle n up to 10000 without recursion-depth failure. Reply with one complete Python code block.",
+    "tests": [
+      "assert factorial_mod(0, 7) == 1",
+      "assert factorial_mod(5, 7) == 1",
+      "assert factorial_mod(6, 11) == 5",
+      "assert factorial_mod(10000, 97) == 0",
+      "assert factorial_mod(0, 1) == 0"
+    ]
+  },
+  {
+    "id": "diag_v2_15_sum_multiples",
+    "prompt": "Write a Python function `sum_multiples(n, a, b)` returning the sum of all positive integers <= n divisible by a or b, counting each number once. n is nonnegative; a and b are positive integers. Handle n up to 10**12 without iterating over every integer up to n. Python standard-library imports are allowed. Reply with one complete Python code block.",
+    "tests": [
+      "assert sum_multiples(10, 3, 5) == 33",
+      "assert sum_multiples(12, 3, 3) == 30",
+      "assert sum_multiples(0, 2, 7) == 0",
+      "assert sum_multiples(10, 4, 6) == 18",
+      "assert sum_multiples(10**12, 1, 2) == 500000000000500000000000"
+    ]
+  },
+  {
+    "id": "diag_v2_16_hamming_distance",
+    "prompt": "Write a Python function `hamming_distance(a, b)` returning the number of differing bits in the binary representations of nonnegative integers a and b, treating absent leading bits as zero. Integers may be arbitrarily large. Reply with one complete Python code block.",
+    "tests": [
+      "assert hamming_distance(1, 4) == 2",
+      "assert hamming_distance(0, 0) == 0",
+      "assert hamming_distance(15, 0) == 4",
+      "assert hamming_distance(7, 7) == 0",
+      "assert hamming_distance((1 << 1000) + 1, 1) == 1"
+    ]
+  },
+  {
+    "id": "diag_v2_17_min_coins",
+    "prompt": "Write a Python function `min_coins(coins, amount)` returning the minimum number of coins needed to total amount, with unlimited use of each positive integer coin denomination. amount is a nonnegative integer. Return -1 if impossible and 0 for amount zero. Do not modify coins. Reply with one complete Python code block.",
+    "tests": [
+      "assert min_coins([1, 3, 4], 6) == 2",
+      "assert min_coins([2], 3) == -1",
+      "assert min_coins([], 0) == 0",
+      "assert min_coins([], 5) == -1",
+      "c = [5, 2, 2]; assert min_coins(c, 9) == 3 and c == [5, 2, 2]"
+    ]
+  },
+  {
+    "id": "diag_v2_18_max_nonadjacent_sum",
+    "prompt": "Write a Python function `max_nonadjacent_sum(values)` returning the largest sum obtainable by choosing a subset of integer list items with no two chosen indices adjacent. The list is linear, not circular. Choosing no items is allowed and yields 0. Do not modify values. Reply with one complete Python code block.",
+    "tests": [
+      "assert max_nonadjacent_sum([2, 7, 9, 3, 1]) == 12",
+      "assert max_nonadjacent_sum([-5, -1]) == 0",
+      "assert max_nonadjacent_sum([]) == 0",
+      "assert max_nonadjacent_sum([5]) == 5",
+      "v = [4, 1, 1, 4]; assert max_nonadjacent_sum(v) == 8 and v == [4, 1, 1, 4]"
+    ]
+  },
+  {
+    "id": "diag_v2_19_max_compatible_intervals",
+    "prompt": "Write a Python function `max_compatible_intervals(intervals)` returning the maximum number of pairwise nonoverlapping intervals selectable from a list of [start, end] pairs. All intervals are half-open [start, end) with integer start < end. Thus an interval ending at t is compatible with one starting at t. Do not modify the input or its inner lists. Reply with one complete Python code block.",
+    "tests": [
+      "assert max_compatible_intervals([[0, 10], [0, 2], [2, 4], [4, 6]]) == 3",
+      "assert max_compatible_intervals([]) == 0",
+      "assert max_compatible_intervals([[1, 2], [1, 2]]) == 1",
+      "assert max_compatible_intervals([[-3, -1], [-1, 0], [0, 2]]) == 3",
+      "v = [[3, 4], [0, 3], [1, 2]]; assert max_compatible_intervals(v) == 2 and v == [[3, 4], [0, 3], [1, 2]]"
+    ]
+  },
+  {
+    "id": "diag_v2_20_count_grid_paths",
+    "prompt": "Write a Python function `count_grid_paths(rows, cols, blocked)` returning the number of paths from (0, 0) to (rows-1, cols-1), moving only one cell right or down each step. rows and cols are positive integers; blocked is a set of blocked (row, col) coordinates inside the grid. A blocked start or end yields 0. Handle a 30x30 grid efficiently and return an exact integer. Do not modify blocked. Reply with one complete Python code block.",
+    "tests": [
+      "assert count_grid_paths(3, 3, {(1, 1)}) == 2",
+      "assert count_grid_paths(1, 1, set()) == 1",
+      "assert count_grid_paths(2, 2, {(0, 0)}) == 0 and count_grid_paths(2, 2, {(1, 1)}) == 0",
+      "assert count_grid_paths(30, 30, set()) == 30067266499541040",
+      "b = {(0, 1), (1, 0)}; assert count_grid_paths(2, 2, b) == 0 and b == {(0, 1), (1, 0)}"
+    ]
+  },
+  {
+    "id": "diag_v2_21_parse_hms",
+    "prompt": "Write a Python function `parse_hms(text)` parsing a time exactly in ASCII HH:MM:SS format into the number of seconds since midnight. Hours must be 00..23 and minutes/seconds 00..59. Reject any other input string, including missing leading zeros or surrounding whitespace, by raising ValueError. Reply with one complete Python code block.",
+    "tests": [
+      "assert parse_hms('00:00:00') == 0",
+      "assert parse_hms('23:59:59') == 86399",
+      "assert parse_hms('01:02:03') == 3723",
+      "for bad in ['24:00:00', '00:60:00', '00:00:60']:\n    try:\n        parse_hms(bad)\n    except ValueError:\n        pass\n    else:\n        raise AssertionError('invalid range accepted')",
+      "for bad in ['1:02:03', ' 01:02:03', '０１:02:03', '01:02:03\\n']:\n    try:\n        parse_hms(bad)\n    except ValueError:\n        pass\n    else:\n        raise AssertionError('invalid format accepted')"
+    ]
+  },
+  {
+    "id": "diag_v2_22_parse_int_csv",
+    "prompt": "Write a Python function `parse_int_csv(text)` returning integers parsed from comma-separated fields after stripping whitespace from each field. A whitespace-only whole string returns []. Otherwise each field must be an optional ASCII + or - sign followed by one or more ASCII decimal digits; reject empty fields or any other characters with ValueError. Reply with one complete Python code block.",
+    "tests": [
+      "assert parse_int_csv('1, -2, +03') == [1, -2, 3]",
+      "assert parse_int_csv(' \\t ') == []",
+      "assert parse_int_csv('0') == [0]",
+      "for bad in ['1,,2', ',1', '1,']:\n    try:\n        parse_int_csv(bad)\n    except ValueError:\n        pass\n    else:\n        raise AssertionError('empty field accepted')",
+      "for bad in ['1_000', '１２', '+', '1.0']:\n    try:\n        parse_int_csv(bad)\n    except ValueError:\n        pass\n    else:\n        raise AssertionError('invalid integer accepted')"
+    ]
+  },
+  {
+    "id": "diag_v2_23_normalize_absolute_path",
+    "prompt": "Write a Python function `normalize_absolute_path(path)` lexically normalizing an absolute POSIX-style path. path always starts with '/'. Collapse repeated slashes, remove '.' components, and resolve '..' by removing a preceding ordinary component if present; '..' at the root stays at the root. Return exactly one leading slash and no trailing slash except for root. Ordinary component names, including spaces, are preserved. Do not access the filesystem. Reply with one complete Python code block.",
+    "tests": [
+      "assert normalize_absolute_path('/a//b/./c/../') == '/a/b'",
+      "assert normalize_absolute_path('/../../x') == '/x'",
+      "assert normalize_absolute_path('////') == '/'",
+      "assert normalize_absolute_path('/a/../b/../') == '/'",
+      "assert normalize_absolute_path('//a b/.../c') == '/a b/.../c'"
+    ]
+  },
+  {
+    "id": "diag_v2_24_evaluate_rpn",
+    "prompt": "Write a Python function `evaluate_rpn(tokens)` evaluating a valid reverse Polish notation expression. Each token is either a signed base-10 integer string or one of '+', '-', '*'. Operators are binary; subtraction uses the earlier stack operand minus the later operand. Input is guaranteed to leave exactly one result. Do not use eval or modify tokens. Reply with one complete Python code block.",
+    "tests": [
+      "assert evaluate_rpn(['2', '3', '+', '4', '*']) == 20",
+      "assert evaluate_rpn(['10', '3', '-']) == 7",
+      "assert evaluate_rpn(['-2', '3', '*', '+4', '+']) == -2",
+      "assert evaluate_rpn(['7']) == 7",
+      "t = ['5', '2', '1', '+', '-']; assert evaluate_rpn(t) == 2 and t == ['5', '2', '1', '+', '-']"
+    ]
+  }
+]

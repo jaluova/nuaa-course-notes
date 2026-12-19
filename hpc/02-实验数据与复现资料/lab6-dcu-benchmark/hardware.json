@@ -1,0 +1,18 @@
+{
+  "name": "DCU",
+  "vendor": "Hygon",
+  "arch": "GPGPU",
+  "notes": "DCU峰值算力/带宽因型号而异(K100_AI/BW100/BW1000等)。以下为 K100_AI 课堂实测峰值参考（rocBLAS GEMM / memcpy 带宽）。若你使用其他型号，请先运行 01/02 脚本实测，将实测值填入 student_todos.py。",
+  "peak_tflops_measured": {
+    "fp32": 25.9,
+    "fp16": 102.4,
+    "bf16": 102.4,
+    "int8": 384.0
+  },
+  "hbm_bandwidth_measured_GBps": 827.9,
+  "hbm_capacity_GB": 64,
+  "memory_type": "HBM2e",
+  "cuda_compat": true,
+  "toolkit": "DTK 25.04+",
+  "fp64_support": false
+}

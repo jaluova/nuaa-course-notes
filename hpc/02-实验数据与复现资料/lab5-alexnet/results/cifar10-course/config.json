@@ -1,0 +1,52 @@
+{
+  "name": "cifar10-course",
+  "dataset": {
+    "name": "cifar10",
+    "train_samples": 50000,
+    "test_samples": 10000,
+    "train_class_counts": [
+      5000,
+      5000,
+      5000,
+      5000,
+      5000,
+      5000,
+      5000,
+      5000,
+      5000,
+      5000
+    ],
+    "test_class_counts": [
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000
+    ],
+    "classes": 10,
+    "input_shape": [
+      3,
+      224,
+      224
+    ],
+    "split": "official train/test; no extra SVHN split; no subsampling"
+  },
+  "head": "course",
+  "initialization": "random",
+  "epochs": 10,
+  "batch_size": 128,
+  "workers": 2,
+  "learning_rate": 0.01,
+  "momentum": 0.9,
+  "seed": 42,
+  "precision": "float32",
+  "full_dataset": true,
+  "source_sha256": "09e67c626797d7347a7983ee88da484972b7856b4aecc1e7307582f286aeb931",
+  "torch": "2.7.1",
+  "torchvision": "0.22.0"
+}

@@ -1,0 +1,67 @@
+{
+  "suite": "diagnostic-python-v1",
+  "created_date": "2026-10-11",
+  "version": 1,
+  "purpose": "Evaluation-only synthetic diagnostic suite extending beyond the five built-in practice tasks.",
+  "authorship": "Codex-assisted diagnostic prompts and assertions; no reference solutions supplied; excluded from training.",
+  "problem_file": "eval/diagnostic-python-v1.json",
+  "problem_file_sha256": "cb357596facd91d464b7b8723afadc1f9307af1a7275d26e11e6f926de96fb3b",
+  "problem_count": 30,
+  "assertion_count": 150,
+  "categories": {
+    "strings": [
+      "diag_v1_01_common_prefix",
+      "diag_v1_02_run_lengths",
+      "diag_v1_03_first_unique_index",
+      "diag_v1_04_is_rotation",
+      "diag_v1_05_normalize_spaces"
+    ],
+    "lists": [
+      "diag_v1_06_stable_unique",
+      "diag_v1_07_rotate_right",
+      "diag_v1_08_chunk_list",
+      "diag_v1_09_merge_sorted",
+      "diag_v1_10_flatten_once"
+    ],
+    "dicts_sets": [
+      "diag_v1_11_merge_counts",
+      "diag_v1_12_invert_groups",
+      "diag_v1_13_group_by_length",
+      "diag_v1_14_multiset_intersection",
+      "diag_v1_15_different_keys"
+    ],
+    "numbers": [
+      "diag_v1_16_gcd_ints",
+      "diag_v1_17_is_prime_int",
+      "diag_v1_18_digit_sum",
+      "diag_v1_19_integer_sqrt",
+      "diag_v1_20_fibonacci_mod"
+    ],
+    "algorithms": [
+      "diag_v1_21_binary_search_first",
+      "diag_v1_22_insertion_position",
+      "diag_v1_23_balanced_brackets",
+      "diag_v1_24_merge_intervals",
+      "diag_v1_25_transpose_matrix"
+    ],
+    "structured": [
+      "diag_v1_26_parse_pairs",
+      "diag_v1_27_moving_average",
+      "diag_v1_28_consecutive_ranges",
+      "diag_v1_29_top_k_frequent",
+      "diag_v1_30_shortest_distance"
+    ]
+  },
+  "frozen_before_first_school_model_evaluation": true,
+  "training_data_use_allowed": false,
+  "official_or_hidden_competition_problems": false,
+  "no_overlap_with_official_builtin_function_names": true,
+  "actual_training_dataset_overlap_checked": false,
+  "held_out_from_pretraining_or_csn_claimed": false,
+  "official_evaluator": "official/ai/self_eval.py",
+  "original_official_evaluator_sha256": "638dff753f724860780d81b343422f4ee49066eeed4ce6c0f5553cb422c155a6",
+  "run_environment": "Designated school job, one K100_AI, official fixed service and evaluator.",
+  "local_validation": "Static JSON and Python 3.10 assertion syntax; unchanged official loader accepted all 30 items. No local model inference or generated solution execution.",
+  "metric_scope": "Report this 30-question diagnostic separately from the previous 5-question practice result. This is not a formal score or a representative benchmark estimate.",
+  "evaluation_completed": false
+}

@@ -1,0 +1,33 @@
+{
+  "checked_at": "2026-10-28T05:24:19.910997+00:00",
+  "hostname": "alexnet-lab-1793158581-worker-0",
+  "python": "3.10.12 (main, Aug 15 2025, 14:32:43) [GCC 11.4.0]",
+  "executable": "/usr/bin/python3",
+  "platform": "Linux-4.18.0-553.el8_10.x86_64-x86_64-with-glibc2.35",
+  "cpu": "Intel(R) Xeon(R) Gold 6458Q",
+  "cpu_threads": 64,
+  "packages": {
+    "numpy": "1.25.0",
+    "scipy": "1.15.3",
+    "torch": "2.7.1",
+    "torchvision": "0.22.0",
+    "PIL": "12.1.1"
+  },
+  "issues": [],
+  "gpu": [
+    {
+      "index": 0,
+      "name": "K100_AI",
+      "memory_gib": 63.98
+    }
+  ],
+  "free_disk_gib": 1286488.91,
+  "source_sha256": "09e67c626797d7347a7983ee88da484972b7856b4aecc1e7307582f286aeb931",
+  "ram_gib": 503.05,
+  "runtime": {
+    "cuda": null,
+    "hip": "6.3.26045"
+  },
+  "accelerator_probe": "passed",
+  "status": "ready"
+}

@@ -1,0 +1,332 @@
+[
+  {
+    "id": "diag_v1_01_common_prefix",
+    "prompt": "Write a Python function `common_prefix(words)` that returns the longest common prefix of a list of strings, comparing characters case-sensitively. Return an empty string for an empty list. Reply with the complete function definition only.",
+    "tests": [
+      "assert common_prefix(['flower', 'flow', 'flight']) == 'fl'",
+      "assert common_prefix(['interview', 'internet', 'internal']) == 'inter'",
+      "assert common_prefix(['solo']) == 'solo'",
+      "assert common_prefix(['', 'x']) == ''",
+      "assert common_prefix([]) == ''"
+    ]
+  },
+  {
+    "id": "diag_v1_02_run_lengths",
+    "prompt": "Write a Python function `run_lengths(s)` that returns a list of (character, count) tuples for consecutive runs in string s. Preserve case and run order; separated runs of the same character stay separate. Reply with the complete function definition only.",
+    "tests": [
+      "assert run_lengths('aaabbcca') == [('a', 3), ('b', 2), ('c', 2), ('a', 1)]",
+      "assert run_lengths('') == []",
+      "assert run_lengths('AaA') == [('A', 1), ('a', 1), ('A', 1)]",
+      "assert run_lengths('11100') == [('1', 3), ('0', 2)]",
+      "assert run_lengths('z') == [('z', 1)]"
+    ]
+  },
+  {
+    "id": "diag_v1_03_first_unique_index",
+    "prompt": "Write a Python function `first_unique_index(s)` that returns the index of the first character appearing exactly once in string s, or -1 if none exists. Comparisons are case-sensitive. Reply with the complete function definition only.",
+    "tests": [
+      "assert first_unique_index('swiss') == 1",
+      "assert first_unique_index('aabbcd') == 4",
+      "assert first_unique_index('AaA') == 1",
+      "assert first_unique_index('aabb') == -1",
+      "assert first_unique_index('') == -1"
+    ]
+  },
+  {
+    "id": "diag_v1_04_is_rotation",
+    "prompt": "Write a Python function `is_rotation(a, b)` that returns True exactly when string b is a cyclic rotation of string a. Equal strings count as rotations, including two empty strings. Comparisons are case-sensitive. Reply with the complete function definition only.",
+    "tests": [
+      "assert is_rotation('abc', 'cab') is True",
+      "assert is_rotation('', '') is True",
+      "assert is_rotation('aab', 'aba') is True",
+      "assert is_rotation('abc', 'acb') is False",
+      "assert is_rotation('ab', 'aba') is False"
+    ]
+  },
+  {
+    "id": "diag_v1_05_normalize_spaces",
+    "prompt": "Write a Python function `normalize_spaces(s)` that strips leading and trailing whitespace and replaces every nonempty run of whitespace with one ordinary space. Preserve all non-whitespace characters and their case. Reply with the complete function definition only.",
+    "tests": [
+      "assert normalize_spaces('  alpha   beta  ') == 'alpha beta'",
+      "assert normalize_spaces('a\\t b\\nc') == 'a b c'",
+      "assert normalize_spaces(' \\t\\n ') == ''",
+      "assert normalize_spaces('Hello,   WORLD!') == 'Hello, WORLD!'",
+      "assert normalize_spaces('') == ''"
+    ]
+  },
+  {
+    "id": "diag_v1_06_stable_unique",
+    "prompt": "Write a Python function `stable_unique(nums)` that returns a new list containing each integer in nums once, in first-occurrence order. Do not modify nums. Reply with the complete function definition only.",
+    "tests": [
+      "assert stable_unique([3, 1, 3, 2, 1]) == [3, 1, 2]",
+      "assert stable_unique([]) == []",
+      "assert stable_unique([0, -1, 0, -1, 2]) == [0, -1, 2]",
+      "assert stable_unique([5, 5, 5]) == [5]",
+      "assert (lambda xs: (stable_unique(xs), xs))([3, 1, 3, 2]) == ([3, 1, 2], [3, 1, 3, 2])"
+    ]
+  },
+  {
+    "id": "diag_v1_07_rotate_right",
+    "prompt": "Write a Python function `rotate_right(nums, k)` that returns a new list obtained by cyclically rotating integer list nums right by nonnegative integer k positions. Return [] for empty input and do not modify nums. Reply with the complete function definition only.",
+    "tests": [
+      "assert rotate_right([1, 2, 3, 4], 1) == [4, 1, 2, 3]",
+      "assert rotate_right([1, 2, 3], 4) == [3, 1, 2]",
+      "assert rotate_right([], 100) == []",
+      "assert rotate_right([1, 2], 0) == [1, 2]",
+      "assert (lambda xs: (rotate_right(xs, 2), xs))([1, 2, 3]) == ([2, 3, 1], [1, 2, 3])"
+    ]
+  },
+  {
+    "id": "diag_v1_08_chunk_list",
+    "prompt": "Write a Python function `chunk_list(items, size)` that returns consecutive non-overlapping chunks of a list, each of length size except possibly the last. size is a positive integer. Preserve item order and do not modify items. Reply with the complete function definition only.",
+    "tests": [
+      "assert chunk_list([1, 2, 3, 4, 5], 2) == [[1, 2], [3, 4], [5]]",
+      "assert chunk_list([], 3) == []",
+      "assert chunk_list([1, 2], 5) == [[1, 2]]",
+      "assert chunk_list([1, 2], 1) == [[1], [2]]",
+      "assert (lambda xs: (chunk_list(xs, 2), xs))([0, 0, -1, -1]) == ([[0, 0], [-1, -1]], [0, 0, -1, -1])"
+    ]
+  },
+  {
+    "id": "diag_v1_09_merge_sorted",
+    "prompt": "Write a Python function `merge_sorted(a, b)` that merges two lists of integers already sorted in nondecreasing order, returning a sorted new list with all duplicates preserved. Do not modify either input. Reply with the complete function definition only.",
+    "tests": [
+      "assert merge_sorted([1, 3, 5], [2, 4, 6]) == [1, 2, 3, 4, 5, 6]",
+      "assert merge_sorted([], []) == []",
+      "assert merge_sorted([], [1, 1]) == [1, 1]",
+      "assert merge_sorted([-3, 0, 2], [-2, 0, 4]) == [-3, -2, 0, 0, 2, 4]",
+      "assert (lambda a, b: (merge_sorted(a, b), a, b))([2, 2], [2]) == ([2, 2, 2], [2, 2], [2])"
+    ]
+  },
+  {
+    "id": "diag_v1_10_flatten_once",
+    "prompt": "Write a Python function `flatten_once(groups)` that concatenates a list of lists into a new list, flattening exactly one level. Items inside each inner list may themselves be lists and must then remain intact. Do not modify groups. Reply with the complete function definition only.",
+    "tests": [
+      "assert flatten_once([[1, 2], [], [3]]) == [1, 2, 3]",
+      "assert flatten_once([]) == []",
+      "assert flatten_once([[], []]) == []",
+      "assert flatten_once([[[1, 2]], [3]]) == [[1, 2], 3]",
+      "assert (lambda groups: (flatten_once(groups), groups))([['a'], ['b', 'c']]) == (['a', 'b', 'c'], [['a'], ['b', 'c']])"
+    ]
+  },
+  {
+    "id": "diag_v1_11_merge_counts",
+    "prompt": "Write a Python function `merge_counts(a, b)` that returns a new dictionary adding integer values for matching string keys in dictionaries a and b. Include every key present in either input, even if its resulting value is zero. Do not modify the inputs. Reply with the complete function definition only.",
+    "tests": [
+      "assert merge_counts({'a': 2, 'b': 1}, {'b': 3, 'c': 4}) == {'a': 2, 'b': 4, 'c': 4}",
+      "assert merge_counts({}, {}) == {}",
+      "assert merge_counts({'x': 1}, {'x': -1}) == {'x': 0}",
+      "assert merge_counts({}, {'x': -2}) == {'x': -2}",
+      "assert (lambda a, b: (merge_counts(a, b), a, b))({'a': 1}, {'a': 2}) == ({'a': 3}, {'a': 1}, {'a': 2})"
+    ]
+  },
+  {
+    "id": "diag_v1_12_invert_groups",
+    "prompt": "Write a Python function `invert_groups(mapping)` that takes a dictionary with string keys and integer values and returns a dictionary mapping each integer value to a list of its original keys. Within each output list preserve the input dictionary's insertion order. Reply with the complete function definition only.",
+    "tests": [
+      "assert invert_groups({'a': 2, 'b': 1, 'c': 2}) == {2: ['a', 'c'], 1: ['b']}",
+      "assert invert_groups({}) == {}",
+      "assert invert_groups({'x': 0}) == {0: ['x']}",
+      "assert invert_groups({'z': -1, 'a': -1}) == {-1: ['z', 'a']}",
+      "assert invert_groups({'a': 1, 'b': 2, 'c': 3}) == {1: ['a'], 2: ['b'], 3: ['c']}"
+    ]
+  },
+  {
+    "id": "diag_v1_13_group_by_length",
+    "prompt": "Write a Python function `group_by_length(words)` that returns a dictionary mapping string length to a list of all input strings of that length. Preserve input order and duplicates within each group. Reply with the complete function definition only.",
+    "tests": [
+      "assert group_by_length(['ab', 'x', '', 'cd', 'x']) == {2: ['ab', 'cd'], 1: ['x', 'x'], 0: ['']}",
+      "assert group_by_length([]) == {}",
+      "assert group_by_length(['', '']) == {0: ['', '']}",
+      "assert group_by_length(['cat', 'dog', 'a']) == {3: ['cat', 'dog'], 1: ['a']}",
+      "assert group_by_length(['A', 'b']) == {1: ['A', 'b']}"
+    ]
+  },
+  {
+    "id": "diag_v1_14_multiset_intersection",
+    "prompt": "Write a Python function `multiset_intersection(a, b)` that returns the multiset intersection of two integer lists as a sorted list. Each integer appears the minimum of its occurrence counts in a and b. Do not modify either input. Reply with the complete function definition only.",
+    "tests": [
+      "assert multiset_intersection([1, 1, 2, 3], [1, 2, 2]) == [1, 2]",
+      "assert multiset_intersection([], [1]) == []",
+      "assert multiset_intersection([4, 4, 4], [4, 4]) == [4, 4]",
+      "assert multiset_intersection([-1, 0, -1], [-1, -1, 0, 2]) == [-1, -1, 0]",
+      "assert (lambda a, b: (multiset_intersection(a, b), a, b))([1, 2], [3, 4]) == ([], [1, 2], [3, 4])"
+    ]
+  },
+  {
+    "id": "diag_v1_15_different_keys",
+    "prompt": "Write a Python function `different_keys(a, b)` that returns a sorted list of string keys present in exactly one input dictionary or having unequal values in the two dictionaries. A missing key is different from a present key whose value is None. Do not modify the inputs. Reply with the complete function definition only.",
+    "tests": [
+      "assert different_keys({'a': 1, 'b': 2}, {'b': 3, 'c': 4}) == ['a', 'b', 'c']",
+      "assert different_keys({}, {}) == []",
+      "assert different_keys({'a': None}, {'b': None}) == ['a', 'b']",
+      "assert different_keys({'z': 1, 'a': 2}, {'z': 1, 'a': 2}) == []",
+      "assert (lambda a, b: (different_keys(a, b), a, b))({'x': None}, {'x': 0}) == (['x'], {'x': None}, {'x': 0})"
+    ]
+  },
+  {
+    "id": "diag_v1_16_gcd_ints",
+    "prompt": "Write a Python function `gcd_ints(a, b)` that returns the nonnegative greatest common divisor of two integers, including negative inputs and zeros. Define gcd_ints(0, 0) as 0. Reply with the complete function definition only.",
+    "tests": [
+      "assert gcd_ints(54, 24) == 6",
+      "assert gcd_ints(-54, 24) == 6",
+      "assert gcd_ints(-18, -30) == 6",
+      "assert gcd_ints(0, 9) == 9",
+      "assert gcd_ints(0, 0) == 0"
+    ]
+  },
+  {
+    "id": "diag_v1_17_is_prime_int",
+    "prompt": "Write a Python function `is_prime_int(n)` that returns True if integer n is prime, otherwise False. All integers less than 2 are not prime. Reply with the complete function definition only.",
+    "tests": [
+      "assert is_prime_int(-7) is False",
+      "assert is_prime_int(1) is False",
+      "assert is_prime_int(2) is True",
+      "assert is_prime_int(49) is False",
+      "assert is_prime_int(97) is True"
+    ]
+  },
+  {
+    "id": "diag_v1_18_digit_sum",
+    "prompt": "Write a Python function `digit_sum(n)` that returns the sum of the decimal digits of the absolute value of integer n. Reply with the complete function definition only.",
+    "tests": [
+      "assert digit_sum(-105) == 6",
+      "assert digit_sum(0) == 0",
+      "assert digit_sum(999) == 27",
+      "assert digit_sum(100000) == 1",
+      "assert digit_sum(12345) == 15"
+    ]
+  },
+  {
+    "id": "diag_v1_19_integer_sqrt",
+    "prompt": "Write a Python function `integer_sqrt(n)` that returns the greatest integer r satisfying r*r <= n for any nonnegative integer n. Handle very large integers exactly and efficiently; Python standard-library imports are allowed. Reply with the complete function definition only.",
+    "tests": [
+      "assert integer_sqrt(0) == 0",
+      "assert integer_sqrt(1) == 1",
+      "assert integer_sqrt(15) == 3",
+      "assert integer_sqrt(16) == 4",
+      "assert integer_sqrt(10**40 - 1) == 10**20 - 1"
+    ]
+  },
+  {
+    "id": "diag_v1_20_fibonacci_mod",
+    "prompt": "Write a Python function `fibonacci_mod(n, modulus)` that returns the nth Fibonacci number modulo modulus, with F(0)=0 and F(1)=1. n is a nonnegative integer and modulus is a positive integer. Reply with the complete function definition only.",
+    "tests": [
+      "assert fibonacci_mod(0, 7) == 0",
+      "assert fibonacci_mod(1, 7) == 1",
+      "assert fibonacci_mod(10, 1000) == 55",
+      "assert fibonacci_mod(20, 7) == 3",
+      "assert fibonacci_mod(100, 1) == 0"
+    ]
+  },
+  {
+    "id": "diag_v1_21_binary_search_first",
+    "prompt": "Write a Python function `binary_search_first(nums, target)` that returns the first index of target in a nondecreasing integer list nums, or -1 if absent. Use logarithmic-time search and do not modify nums. Reply with the complete function definition only.",
+    "tests": [
+      "assert binary_search_first([-1, 2, 2, 2, 4], 2) == 1",
+      "assert binary_search_first([], 5) == -1",
+      "assert binary_search_first([1, 3], 2) == -1",
+      "assert binary_search_first([0, 0], 0) == 0",
+      "assert (lambda xs: (binary_search_first(xs, 5), xs))([5]) == (0, [5])"
+    ]
+  },
+  {
+    "id": "diag_v1_22_insertion_position",
+    "prompt": "Write a Python function `insertion_position(nums, target)` that returns the leftmost index where target could be inserted into a nondecreasing integer list nums while preserving order. Return an index from 0 through len(nums), using logarithmic-time search. Do not modify nums. Reply with the complete function definition only.",
+    "tests": [
+      "assert insertion_position([1, 3, 3, 6], 3) == 1",
+      "assert insertion_position([], 2) == 0",
+      "assert insertion_position([1, 3], 0) == 0",
+      "assert insertion_position([1, 3], 9) == 2",
+      "assert (lambda xs: (insertion_position(xs, 2), xs))([1, 3]) == (1, [1, 3])"
+    ]
+  },
+  {
+    "id": "diag_v1_23_balanced_brackets",
+    "prompt": "Write a Python function `balanced_brackets(s)` that returns True exactly when all parentheses (), square brackets [] and braces {} in string s are balanced and properly nested. Ignore all other characters. An empty string is balanced. Reply with the complete function definition only.",
+    "tests": [
+      "assert balanced_brackets('') is True",
+      "assert balanced_brackets('a(b[c]{d})') is True",
+      "assert balanced_brackets('([)]') is False",
+      "assert balanced_brackets('((') is False",
+      "assert balanced_brackets(']') is False"
+    ]
+  },
+  {
+    "id": "diag_v1_24_merge_intervals",
+    "prompt": "Write a Python function `merge_intervals(intervals)` that merges overlapping or touching closed integer intervals, returning a list of [start, end] lists sorted by start. Every input interval has start <= end. Do not modify the input. Reply with the complete function definition only.",
+    "tests": [
+      "assert merge_intervals([[5, 7], [1, 3], [3, 6]]) == [[1, 7]]",
+      "assert merge_intervals([]) == []",
+      "assert merge_intervals([[1, 2], [4, 5]]) == [[1, 2], [4, 5]]",
+      "assert merge_intervals([[-3, -1], [-1, 0]]) == [[-3, 0]]",
+      "assert (lambda xs: (merge_intervals(xs), xs))([[2, 3], [1, 10]]) == ([[1, 10]], [[2, 3], [1, 10]])"
+    ]
+  },
+  {
+    "id": "diag_v1_25_transpose_matrix",
+    "prompt": "Write a Python function `transpose_matrix(matrix)` that returns the transpose of a rectangular list of row lists as a new list of lists. Return [] for [] or for rows of zero length. Do not modify the input. Reply with the complete function definition only.",
+    "tests": [
+      "assert transpose_matrix([[1, 2, 3], [4, 5, 6]]) == [[1, 4], [2, 5], [3, 6]]",
+      "assert transpose_matrix([]) == []",
+      "assert transpose_matrix([[], []]) == []",
+      "assert transpose_matrix([[1, 2, 3]]) == [[1], [2], [3]]",
+      "assert (lambda matrix: (transpose_matrix(matrix), matrix))([[1], [2]]) == ([[1, 2]], [[1], [2]])"
+    ]
+  },
+  {
+    "id": "diag_v1_26_parse_pairs",
+    "prompt": "Write a Python function `parse_pairs(text)` that parses semicolon-separated key=value fields into a dictionary of strings. Ignore empty or whitespace-only fields, strip surrounding whitespace from keys and values, and split each nonempty field at its first '=' only. Keys are nonempty and every nonempty field contains '='. Later duplicate keys overwrite earlier values. Reply with the complete function definition only.",
+    "tests": [
+      "assert parse_pairs('a=1;b=two') == {'a': '1', 'b': 'two'}",
+      "assert parse_pairs('') == {}",
+      "assert parse_pairs('; a = 3 ;; b= ;') == {'a': '3', 'b': ''}",
+      "assert parse_pairs('x=1;x=2') == {'x': '2'}",
+      "assert parse_pairs('token=a=b') == {'token': 'a=b'}"
+    ]
+  },
+  {
+    "id": "diag_v1_27_moving_average",
+    "prompt": "Write a Python function `moving_average(nums, window)` that returns the arithmetic mean of each consecutive full window of the numeric list nums. window is a positive integer. Include no partial windows; return [] when len(nums) < window. Do not modify nums. Reply with the complete function definition only.",
+    "tests": [
+      "assert moving_average([1, 2, 3, 4], 2) == [1.5, 2.5, 3.5]",
+      "assert moving_average([1, 2, 3, 4], 3) == [2.0, 3.0]",
+      "assert moving_average([], 1) == []",
+      "assert moving_average([-2, 2], 2) == [0.0]",
+      "assert (lambda xs: (moving_average(xs, 1), xs))([1, -2]) == ([1.0, -2.0], [1, -2])"
+    ]
+  },
+  {
+    "id": "diag_v1_28_consecutive_ranges",
+    "prompt": "Write a Python function `consecutive_ranges(nums)` that converts a strictly increasing list of distinct integers into a list of inclusive (start, end) tuples for maximal consecutive runs. A singleton run is represented as (x, x). Reply with the complete function definition only.",
+    "tests": [
+      "assert consecutive_ranges([1, 2, 3, 5, 7, 8]) == [(1, 3), (5, 5), (7, 8)]",
+      "assert consecutive_ranges([]) == []",
+      "assert consecutive_ranges([-2, -1, 0, 2]) == [(-2, 0), (2, 2)]",
+      "assert consecutive_ranges([9]) == [(9, 9)]",
+      "assert consecutive_ranges([1, 3, 5]) == [(1, 1), (3, 3), (5, 5)]"
+    ]
+  },
+  {
+    "id": "diag_v1_29_top_k_frequent",
+    "prompt": "Write a Python function `top_k_frequent(nums, k)` that returns up to k distinct integers from nums ordered by descending frequency, breaking ties by ascending integer value. k is nonnegative; return [] for k=0 or empty nums. Do not modify nums. Reply with the complete function definition only.",
+    "tests": [
+      "assert top_k_frequent([3, 1, 3, 2, 2, 2, 1], 2) == [2, 1]",
+      "assert top_k_frequent([], 3) == []",
+      "assert top_k_frequent([-1, -1, 2, 2, 0], 3) == [-1, 2, 0]",
+      "assert top_k_frequent([4, 4], 5) == [4]",
+      "assert (lambda xs: (top_k_frequent(xs, 0), xs))([1, 2]) == ([], [1, 2])"
+    ]
+  },
+  {
+    "id": "diag_v1_30_shortest_distance",
+    "prompt": "Write a Python function `shortest_distance(graph, start, goal)` that returns the fewest directed edges from integer node start to integer node goal in an unweighted graph given as a dictionary of adjacency lists. Nodes absent as keys have no outgoing edges. Return -1 when unreachable, and 0 whenever start equals goal. Handle cycles without looping and do not modify graph. Reply with the complete function definition only.",
+    "tests": [
+      "assert shortest_distance({1: [2, 3], 2: [4], 3: [4], 4: []}, 1, 4) == 2",
+      "assert shortest_distance({}, 1, 2) == -1",
+      "assert shortest_distance({1: [2], 2: [1, 3], 3: []}, 1, 3) == 2",
+      "assert shortest_distance({1: [2]}, 1, 2) == 1",
+      "assert (lambda graph: (shortest_distance(graph, 9, 9), graph))({1: []}) == (0, {1: []})"
+    ]
+  }
+]

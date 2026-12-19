@@ -1,0 +1,70 @@
+{
+  "status": "completed",
+  "completed_at": "2026-11-03T10:13:36.410106+00:00",
+  "validation_only": false,
+  "roofline": {
+    "peak_tflops": 17.28,
+    "peak_bandwidth_gbps": 818.8,
+    "ridge_point": 21.104054714215927,
+    "data_source": "measured_01_02",
+    "validation_only": false,
+    "source_files": [
+      "results/peak_flops.json",
+      "results/bandwidth.json"
+    ],
+    "units": {
+      "performance": "TFLOP/s",
+      "bandwidth": "GB/s (decimal)",
+      "oi": "FLOP/byte"
+    },
+    "status": "completed"
+  },
+  "notes": [
+    "All arithmetic intensity/traffic estimates are mathematical models, not HBM counters.",
+    "FP32 roof uses this run measurements; theoretical and classroom peaks remain comparison references.",
+    "Training FLOPs are estimated as 3x forward; no classifier training or accuracy claim."
+  ],
+  "required_stages": [
+    "00",
+    "01",
+    "02",
+    "03",
+    "04",
+    "05"
+  ],
+  "int8": "measured",
+  "environment": {
+    "status": "ready",
+    "validation_only": false,
+    "python": "3.10.12 (main, Aug 15 2025, 14:32:43) [GCC 11.4.0]",
+    "packages": {
+      "torch": "2.7.1+das.opt1.dtk2604.20260206.g04100de4",
+      "torchvision": "0.22.0+das.opt1.dtk2604.20260210.g2a371b9c",
+      "numpy": "1.25.0",
+      "matplotlib": "3.10.8"
+    },
+    "hostname": "train-261103-181200-1793700727-worker-0",
+    "platform": "Linux-4.18.0-553.el8_10.x86_64-x86_64-with-glibc2.35",
+    "cpu_model": "Intel(R) Xeon(R) Gold 6458Q",
+    "visible_cpu_threads": 64,
+    "allocation_cgroup_raw": {},
+    "allocation_note": "Visible host CPU/RAM is not necessarily the allocated job quota.",
+    "hip_version": "6.3.26045",
+    "cuda_version": null,
+    "device": {
+      "name": "K100_AI",
+      "memory_GiB": 63.984375,
+      "cu_count": 128
+    },
+    "DTK_HOME": null,
+    "device_correctness_probe": "passed",
+    "hy_smi": {
+      "returncode": 0,
+      "output": "\n================================= System Management Interface ==================================\n================================================================================================\nHCU     Temp     AvgPwr     Perf     PwrCap     VRAM%      HCU%      Mode     \n0       47.0C    137.0W     auto     350.0W     1%         0.0%      Normal   \n================================================================================================\n======================================== End of SMI Log ========================================\n\n"
+    },
+    "hipcc": {
+      "returncode": 0,
+      "output": "dcc version: 25.10.0-0\nclang version 17.0.0 (http://10.4.0.1/dcutoolkit/driverruntime/llvm-project.git ff5bf917a679c83afe927af051a20b86fef7b07d)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/dtk-26.04/llvm/bin\n"
+    }
+  }
+}

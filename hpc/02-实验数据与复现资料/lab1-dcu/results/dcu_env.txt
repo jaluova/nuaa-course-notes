@@ -1,0 +1,41 @@
+# DCU 平台环境记录（实验一 · 原始证据）
+# 来源：2026-09-20 在智算融合平台训练作业容器内实测输出，逐字粘贴
+
+## 主机与平台
+容器名   train-260920-201919-1789906479-worker-0
+工作目录 /fs0/AI/<student_id>/scow/ai/appData/muxing-job-20260920-122043
+uname -m x86_64
+nproc    7
+Model name: Intel(R) Xeon(R) Gold 6458Q
+
+## 工具链
+hipcc    /opt/dtk/bin/hipcc
+g++      /usr/bin/g++
+gcc      /usr/bin/gcc
+make     /usr/bin/make
+mpicc    /opt/mpi/bin/mpicc
+mpirun   /opt/mpi/bin/mpirun
+python3  /usr/bin/python3
+
+dcc version: 25.10.0-0
+clang version 17.0.0 (dcutoolkit/driverruntime/llvm-project)
+Target: x86_64-unknown-linux-gnu
+
+## 加速卡（hy-smi）
+## HCU  Temp  AvgPwr  Perf  PwrCap  VRAM%  HCU%  Mode
+## 0    48.0C 127.0W  auto  350.0W  0%     0.0%  Normal
+
+## 程序自报设备属性（dcu_sum 打印）
+设备[0]: K100_AI | 显存 63.98 GB | 计算单元 128 | warp 64 | arch gfx928:sramecc+:xnack-
+
+## 首次单点验证（N=1000000, reps=5, threads=256）
+# 归约趟数=3 首趟block数=1954 结果=500000500000 理论值=500000500000 OK
+dcu_kernel,1000000,256,0.041920,0.042400,0.043904,500000500000,1
+dcu_e2e,1000000,256,0.356820,0.359903,0.359704,500000500000,1
+dcu_h2d,1000000,256,0.308478,0.308957,0.309469,-,1
+# H2D 带宽约 24.15 GB/s（按最优传输时间算）
+
+## 编译警告（不影响结果，已在源码中加 return; 消除）
+dcu_sum.cu:51:1: warning: void function is missing a return statement [-Wreturn-type]
+  出现在 reduce_blocks 核函数的收尾大括号处，为 clang/HIP 对 __global__ void 的误报，
+  kernel 已在 gfx906/gfx926/gfx928/gfx936/gfx938 与 host 各目标上正常生成。

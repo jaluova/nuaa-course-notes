@@ -1,0 +1,61 @@
+{
+  "suite": "diagnostic-python-v2",
+  "created_date": "2026-10-13",
+  "version": 2,
+  "problem_file": "eval/diagnostic-python-v2.json",
+  "problem_file_sha256": "d5204c5a43c54c3b2998b0953251e3119b41933ad97da3828648d227a0bc3f11",
+  "problem_count": 24,
+  "test_snippet_count": 120,
+  "categories": {
+    "strings": [
+      "diag_v2_01_reverse_tokens",
+      "diag_v2_02_ascii_caesar",
+      "diag_v2_03_is_subsequence",
+      "diag_v2_04_count_overlapping"
+    ],
+    "sequences": [
+      "diag_v2_05_interleave_lists",
+      "diag_v2_06_stable_partition",
+      "diag_v2_07_window_sums",
+      "diag_v2_08_kth_smallest"
+    ],
+    "mappings": [
+      "diag_v2_09_index_records",
+      "diag_v2_10_group_anagrams",
+      "diag_v2_11_sparse_dot",
+      "diag_v2_12_tally_bigrams"
+    ],
+    "integers": [
+      "diag_v2_13_ceil_div",
+      "diag_v2_14_factorial_mod",
+      "diag_v2_15_sum_multiples",
+      "diag_v2_16_hamming_distance"
+    ],
+    "algorithms": [
+      "diag_v2_17_min_coins",
+      "diag_v2_18_max_nonadjacent_sum",
+      "diag_v2_19_max_compatible_intervals",
+      "diag_v2_20_count_grid_paths"
+    ],
+    "parsing": [
+      "diag_v2_21_parse_hms",
+      "diag_v2_22_parse_int_csv",
+      "diag_v2_23_normalize_absolute_path",
+      "diag_v2_24_evaluate_rpn"
+    ]
+  },
+  "authorship": "Codex-assisted prompts and test snippets; no reference solutions supplied.",
+  "purpose": "Additional previously unmeasured local diagnostic, frozen before school evaluation; baseline must be measured before choosing a new candidate.",
+  "created_after_reviewing_v1_failures": true,
+  "statistically_independent_or_representative_claimed": false,
+  "training_data_use_allowed": false,
+  "model_answers_must_not_be_added_to_training": true,
+  "official_or_hidden_competition_problems": false,
+  "no_overlap_with_v1_or_builtin_function_names": true,
+  "actual_training_dataset_overlap_checked": false,
+  "pretraining_or_semantic_overlap_ruled_out": false,
+  "official_evaluator_original_sha256": "638dff753f724860780d81b343422f4ee49066eeed4ce6c0f5553cb422c155a6",
+  "local_validation": "JSON, Python 3.10 syntax, original official loader, distinct names, hand-reviewed literal expectations; two large arithmetic literals checked with standard-library arithmetic. No model calls or generated answer execution.",
+  "metric_scope": "Report this suite separately from v1 and builtin5; comparisons of candidates must use this same frozen suite and school runtime.",
+  "school_evaluation_completed": false
+}

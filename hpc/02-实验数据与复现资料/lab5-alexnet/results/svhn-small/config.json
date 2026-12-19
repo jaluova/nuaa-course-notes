@@ -1,0 +1,52 @@
+{
+  "name": "svhn-small",
+  "dataset": {
+    "name": "svhn",
+    "train_samples": 73257,
+    "test_samples": 26032,
+    "train_class_counts": [
+      4948,
+      13861,
+      10585,
+      8497,
+      7458,
+      6882,
+      5727,
+      5595,
+      5045,
+      4659
+    ],
+    "test_class_counts": [
+      1744,
+      5099,
+      4149,
+      2882,
+      2523,
+      2384,
+      1977,
+      2019,
+      1660,
+      1595
+    ],
+    "classes": 10,
+    "input_shape": [
+      3,
+      224,
+      224
+    ],
+    "split": "official train/test; no extra SVHN split; no subsampling"
+  },
+  "head": "small",
+  "initialization": "imagenet",
+  "epochs": 10,
+  "batch_size": 128,
+  "workers": 2,
+  "learning_rate": 0.01,
+  "momentum": 0.9,
+  "seed": 42,
+  "precision": "float32",
+  "full_dataset": true,
+  "source_sha256": "09e67c626797d7347a7983ee88da484972b7856b4aecc1e7307582f286aeb931",
+  "torch": "2.7.1",
+  "torchvision": "0.22.0"
+}

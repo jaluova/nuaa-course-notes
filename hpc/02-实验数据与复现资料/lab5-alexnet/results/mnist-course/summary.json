@@ -1,0 +1,68 @@
+{
+  "status": "completed",
+  "config": {
+    "name": "mnist-course",
+    "dataset": {
+      "name": "mnist",
+      "train_samples": 60000,
+      "test_samples": 10000,
+      "train_class_counts": [
+        5923,
+        6742,
+        5958,
+        6131,
+        5842,
+        5421,
+        5918,
+        6265,
+        5851,
+        5949
+      ],
+      "test_class_counts": [
+        980,
+        1135,
+        1032,
+        1010,
+        982,
+        892,
+        958,
+        1028,
+        974,
+        1009
+      ],
+      "classes": 10,
+      "input_shape": [
+        1,
+        224,
+        224
+      ],
+      "split": "official train/test; no extra SVHN split; no subsampling"
+    },
+    "head": "course",
+    "initialization": "random",
+    "epochs": 10,
+    "batch_size": 128,
+    "workers": 2,
+    "learning_rate": 0.01,
+    "momentum": 0.9,
+    "seed": 42,
+    "precision": "float32",
+    "full_dataset": true,
+    "source_sha256": "09e67c626797d7347a7983ee88da484972b7856b4aecc1e7307582f286aeb931",
+    "torch": "2.7.1",
+    "torchvision": "0.22.0"
+  },
+  "last": {
+    "epoch": 10,
+    "train_loss": 0.01894653467029954,
+    "train_accuracy": 0.99415,
+    "test_loss": 0.017377067437664664,
+    "test_accuracy": 0.9946,
+    "seconds": 29.495675953105092
+  },
+  "epochs": 10,
+  "train_samples": 60000,
+  "test_samples": 10000,
+  "seconds_total": 296.0732606956735,
+  "note": "Official test split evaluated each epoch as required by the course; final epoch reported; no test-based model selection."
+}

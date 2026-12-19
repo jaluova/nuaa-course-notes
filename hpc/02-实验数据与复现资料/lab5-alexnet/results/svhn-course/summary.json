@@ -1,0 +1,68 @@
+{
+  "status": "completed",
+  "config": {
+    "name": "svhn-course",
+    "dataset": {
+      "name": "svhn",
+      "train_samples": 73257,
+      "test_samples": 26032,
+      "train_class_counts": [
+        4948,
+        13861,
+        10585,
+        8497,
+        7458,
+        6882,
+        5727,
+        5595,
+        5045,
+        4659
+      ],
+      "test_class_counts": [
+        1744,
+        5099,
+        4149,
+        2882,
+        2523,
+        2384,
+        1977,
+        2019,
+        1660,
+        1595
+      ],
+      "classes": 10,
+      "input_shape": [
+        3,
+        224,
+        224
+      ],
+      "split": "official train/test; no extra SVHN split; no subsampling"
+    },
+    "head": "course",
+    "initialization": "imagenet",
+    "epochs": 10,
+    "batch_size": 128,
+    "workers": 2,
+    "learning_rate": 0.01,
+    "momentum": 0.9,
+    "seed": 42,
+    "precision": "float32",
+    "full_dataset": true,
+    "source_sha256": "09e67c626797d7347a7983ee88da484972b7856b4aecc1e7307582f286aeb931",
+    "torch": "2.7.1",
+    "torchvision": "0.22.0"
+  },
+  "last": {
+    "epoch": 10,
+    "train_loss": 0.10919013522620387,
+    "train_accuracy": 0.9674706853952524,
+    "test_loss": 0.17505804550752144,
+    "test_accuracy": 0.9553242163491088,
+    "seconds": 60.60300281830132
+  },
+  "epochs": 10,
+  "train_samples": 73257,
+  "test_samples": 26032,
+  "seconds_total": 606.9420763589442,
+  "note": "Official test split evaluated each epoch as required by the course; final epoch reported; no test-based model selection."
+}

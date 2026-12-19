@@ -1,0 +1,68 @@
+{
+  "status": "completed",
+  "config": {
+    "name": "cifar10-course",
+    "dataset": {
+      "name": "cifar10",
+      "train_samples": 50000,
+      "test_samples": 10000,
+      "train_class_counts": [
+        5000,
+        5000,
+        5000,
+        5000,
+        5000,
+        5000,
+        5000,
+        5000,
+        5000,
+        5000
+      ],
+      "test_class_counts": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "classes": 10,
+      "input_shape": [
+        3,
+        224,
+        224
+      ],
+      "split": "official train/test; no extra SVHN split; no subsampling"
+    },
+    "head": "course",
+    "initialization": "random",
+    "epochs": 10,
+    "batch_size": 128,
+    "workers": 2,
+    "learning_rate": 0.01,
+    "momentum": 0.9,
+    "seed": 42,
+    "precision": "float32",
+    "full_dataset": true,
+    "source_sha256": "09e67c626797d7347a7983ee88da484972b7856b4aecc1e7307582f286aeb931",
+    "torch": "2.7.1",
+    "torchvision": "0.22.0"
+  },
+  "last": {
+    "epoch": 10,
+    "train_loss": 0.39965526975631716,
+    "train_accuracy": 0.86232,
+    "test_loss": 0.5328830389499665,
+    "test_accuracy": 0.8219,
+    "seconds": 39.868574909865856
+  },
+  "epochs": 10,
+  "train_samples": 50000,
+  "test_samples": 10000,
+  "seconds_total": 398.7857899935916,
+  "note": "Official test split evaluated each epoch as required by the course; final epoch reported; no test-based model selection."
+}
