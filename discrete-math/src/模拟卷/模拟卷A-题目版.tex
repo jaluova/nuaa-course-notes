@@ -1,0 +1,238 @@
+% 使用 XeLaTeX 编译。图形均由 TikZ 绘制，无需外部素材。
+\documentclass[UTF8,10.5pt,fontset=none]{ctexart}
+\usepackage[a4paper,left=19mm,right=19mm,top=19mm,bottom=18mm,headheight=14pt,headsep=5mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\usepackage{amsmath,unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage{array,booktabs,enumitem,fancyhdr,lastpage,needspace,tabularx,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\newcommand{\examfoot}{\fontsize{9}{12}\selectfont 第 \thepage{} 页\enspace / \enspace 共 \pageref*{LastPage} 页}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\examfoot}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{9}{12}\selectfont 南京航空航天大学\enspace·\enspace《离散数学》期末全真模拟试卷（A 卷）}
+\fancyhead[R]{\fontsize{9}{12}\selectfont 题目卷}
+\fancyfoot[C]{\examfoot}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.15}
+\raggedbottom
+
+\newcommand{\headq}[3]{\par\Needspace{4\baselineskip}\addvspace{9pt}
+  {\bfseries #1、#2}\hfill{\small（#3 分）}\par\nobreak\vspace{3.5pt}}
+\newcommand{\subq}[2]{\par\vspace{2.5pt}\hangindent=1.9em\hangafter=1
+  \makebox[1.9em][l]{（#1）}#2\par}
+\newcommand{\subsubq}[2]{\par\vspace{1.8pt}\hangindent=3.8em\hangafter=1
+  \hspace*{1.9em}\makebox[1.9em][l]{（#1）}#2\par}
+\newcommand{\diagramcaption}[1]{\par\vspace{2pt}{\small #1}\par}
+
+\tikzset{
+  vnode/.style={circle,draw,fill=white,line width=.65pt,inner sep=0pt,minimum size=5.4mm,font=\small},
+  dotnode/.style={circle,draw,fill=black,inner sep=0pt,minimum size=4.2pt},
+  gedge/.style={draw,line width=.65pt},
+  elabel/.style={font=\footnotesize,inner sep=1.8pt,fill=white},
+  every picture/.style={font=\small}
+}
+
+\hypersetup{pdftitle={南京航空航天大学《离散数学》期末全真模拟试卷（A 卷）—— 题目卷}}
+
+\begin{document}
+\thispagestyle{plain}
+
+\begin{center}
+  {\fontsize{15}{20}\selectfont\bfseries 南京航空航天大学《离散数学》期末全真模拟试卷（A 卷）}\\[4pt]
+  {\small 回忆精选版 \quad$\vert$\quad 考试形式：闭卷 \qquad 满分：100 分 \qquad 建议时长：120 分钟}\\[6pt]
+  {\small 姓名：\underline{\hspace{28mm}} \qquad 学号：\underline{\hspace{30mm}} \qquad 班级：\underline{\hspace{24mm}}}\\[7pt]
+  \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|}
+    \hline
+    题号 & 一 & 二 & 三 & 四 & 五 & 六 & 七 & 八 & 九 & 十 & 总分 \\
+    \hline
+    得分 & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{0000} \\
+    \hline
+  \end{tabular}\\[5pt]
+  {\fontsize{8.2}{11}\selectfont 说明：本卷共十道大题（无选择、判断、填空题），证明题须先写“证：”并注明推导依据；函数与关系复合采用课程左复合约定。}
+\end{center}
+\vspace{2pt}
+
+% ===================== 一 =====================
+\headq{一}{命题符号化、真值表与主范式}{10}
+某高校数据中心制定了机房远程运维审计规则，涉及三个原子命题：$p$：值班管理员在岗；$q$：系统开启远程维护权限；$r$：审计模块触发异常日志告警。规则要求同时满足以下两条约束：约束 1“如果值班管理员在岗，则系统开启远程维护权限”；约束 2“除非审计模块触发异常日志告警，否则系统不得开启远程维护权限”。
+\subq{1}{（2 分）将两条约束合取，用 $p,q,r$ 写出规则对应的命题公式 $A$；}
+\subq{2}{（4 分）列出公式 $A$ 的真值表，指出全部成真赋值与成假赋值，并判断 $A$ 的公式类型（重言式、矛盾式或可满足式）；}
+\subq{3}{（4 分）由真值表直接写出 $A$ 的主析取范式与主合取范式（须同时给出极小项 / 极大项编码形式及展开式）。}
+
+% ===================== 二 =====================
+\headq{二}{一阶逻辑符号化与前束范式}{10}
+\subq{1}{（4 分）设个体域为全总个体域，特性谓词 $S(x)$：$x$ 是学生；$C(x)$：$x$ 是离散数学课程；二元谓词 $L(x,y)$：$x$ 喜欢 $y$；$P(x,y)$：$x$ 通过了 $y$。请将下列两句话符号化：}
+\subsubq{a}{并非所有学生都喜欢每一门离散数学课程；}
+\subsubq{b}{有些学生通过了某门他并不喜欢的离散数学课程。}
+\subq{2}{（6 分）用一阶逻辑等值演算法求公式
+\[
+  \neg\big(\forall x\, P(x) \to \exists y\, Q(x,y)\big) \lor \forall x\, R(x)
+\]
+的一个前束范式（写清换名消重名、消蕴含与否定右移、量词前置各步骤）。}
+
+% ===================== 三 =====================
+\headq{三}{集合包含与恒等式证明}{10}
+\subq{1}{（5 分）用元素法证明：对任意集合 $A, B, C$，若 $A \cup B \subseteq A \cup C$ 且 $A \cap B \subseteq A \cap C$，则 $B \subseteq C$。}
+\subq{2}{（5 分）用集合恒等式演算法证明：对任意集合 $A, B, C$，
+\[
+  (A - B) - C = A - (B \cup C) = (A - C) - (B - C).
+\]}
+
+% ===================== 四 =====================
+\headq{四}{二元关系三大闭包与偏序集哈斯图}{10}
+\subq{1}{（4 分）设集合 $A = \{1, 2, 3, 4\}$，其上二元关系 $R = \{\langle 1,2\rangle, \langle 2,3\rangle, \langle 3,2\rangle, \langle 3,4\rangle\}$。直接写出 $r(R)$、$s(R)$ 与 $t(R)$ 的集合表达式。}
+\subq{2}{（6 分）设 $D_{18} = \{1, 2, 3, 6, 9, 18\}$ 为 $18$ 的全部正因子集合，$\mid$ 为整除关系。}
+\subsubq{a}{简要说明 $\langle D_{18}, \mid \rangle$ 为偏序集，并画出其哈斯图；}
+\subsubq{b}{对子集 $B = \{2, 3, 6\}$，求出 $B$ 在 $\langle D_{18}, \mid \rangle$ 中的最大元、最小元、极大元、极小元、上界、下界、最小上界与最大下界。}
+
+% ===================== 五 =====================
+\clearpage
+\headq{五}{图论应用：Dijkstra 最短路径}{10}
+某高校部署校园无人配送车，需在 $6$ 个站点 $v_1, v_2, v_3, v_4, v_5, v_6$ 之间规划配送路线，相邻站点之间的通行耗时（单位：分钟）如带权无向图 $G$ 所示（图 1）。
+\par\vspace{5pt}
+\begin{center}
+\begin{tikzpicture}[x=1.0cm,y=0.95cm]
+  \node[vnode] (v1) at (0.0, 1.4) {$v_1$};
+  \node[vnode] (v2) at (2.6, 2.8) {$v_2$};
+  \node[vnode] (v3) at (2.6, 0.0) {$v_3$};
+  \node[vnode] (v5) at (6.0, 2.8) {$v_5$};
+  \node[vnode] (v4) at (6.0, 0.0) {$v_4$};
+  \node[vnode] (v6) at (8.6, 1.4) {$v_6$};
+
+  \draw[gedge] (v1) -- node[above left,font=\footnotesize,pos=0.5,inner sep=1.5pt] {$3$} (v2);
+  \draw[gedge] (v1) -- node[above right,font=\footnotesize,pos=0.45,inner sep=1.5pt] {$2$} (v3);
+  \draw[gedge] (v2) -- node[left,font=\footnotesize,pos=0.5,inner sep=2pt] {$2$} (v3);
+  \draw[gedge] (v2) -- node[above,font=\footnotesize,pos=0.5,inner sep=2pt] {$8$} (v5);
+  \draw[gedge] (v3) -- node[above,font=\footnotesize,pos=0.5,inner sep=2pt] {$6$} (v4);
+  \draw[gedge] (v4) -- node[right,font=\footnotesize,pos=0.5,inner sep=2pt] {$2$} (v5);
+  \draw[gedge] (v2) -- node[elabel,pos=0.26] {$4$} (v4);
+  \draw[gedge] (v3) -- node[elabel,pos=0.26] {$9$} (v5);
+  \draw[gedge] (v5) -- node[above right,font=\footnotesize,pos=0.5,inner sep=1.5pt] {$3$} (v6);
+  \draw[gedge] (v4) -- node[below right,font=\footnotesize,pos=0.5,inner sep=1.5pt] {$7$} (v6);
+  \draw[gedge] (v1) .. controls (1.3, -1.25) and (4.2, -1.25) .. node[below=2pt,font=\footnotesize,pos=0.5,inner sep=2pt] {$9$} (v4);
+\end{tikzpicture}
+\diagramcaption{图 1\enspace 校园配送网络带权图 $G$}
+\end{center}
+\vspace{2pt}
+\subq{1}{（8 分）用 Dijkstra 标号算法，以表格形式完整写出从起点 $v_1$ 到其余各站点的最短路径求解过程（标明每步确定的永久标号顶点与临时标号更新值）；}
+\subq{2}{（2 分）写出从 $v_1$ 到 $v_6$ 的最短路径及最短耗时，并简述为何本题不能用最小生成树算法代替 Dijkstra 算法。}
+
+% ===================== 六 =====================
+\headq{六}{最优二叉树与哈夫曼最佳前缀码}{10}
+某航空遥测链路需对 $7$ 种状态指令符号 $A, B, C, D, E, F, G$ 进行二进制编码，统计 $100$ 次采样中各符号出现频次（权值）如下表所示：
+\par\vspace{4pt}
+\begin{center}
+\begin{tabular}{cccccccc}
+  \toprule
+  符号 & $A$ & $B$ & $C$ & $D$ & $E$ & $F$ & $G$ \\
+  \midrule
+  频次（权值） & $3$ & $5$ & $7$ & $10$ & $16$ & $22$ & $37$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+\vspace{2pt}
+\subq{1}{（5 分）按哈夫曼算法构造最优二叉树 $T$，画出该树（约定分支处左枝标 \texttt{0}、右枝标 \texttt{1}，且较小权置左、较大权置右，标明所有分支节点权值），并计算最优二叉树的权 $W(T)$；}
+\subq{2}{（3 分）写出 $7$ 个符号对应的最佳前缀码，并说明为何该编码能无歧义译码；}
+\subq{3}{（2 分）若改用等长二进制编码（每位等长），上述 $100$ 次采样共需传输多少比特？使用最佳前缀码后平均码长是多少？编码长度比等长编码节约了百分之多少（保留两位小数）？}
+
+% ===================== 七 =====================
+\headq{七}{特殊图综合：握手定理、哈密顿图与平面图}{10}
+\subq{1}{（3 分）设无向简单连通图 $G$ 有 $n = 8$ 个顶点，且每个顶点的度数均为 $3$。求 $G$ 的边数 $m$；若 $G$ 是平面图，求其平面嵌入的面数 $r$；判断 $G$ 是否为欧拉图并说明理由。}
+\subq{2}{（3 分）图 2 给出一个 $6$ 阶无向简单图 $H$，试用哈密顿图的必要条件证明 $H$ 不是哈密顿图。}
+\par\vspace{4pt}
+\begin{center}
+\begin{tikzpicture}[x=1.0cm,y=0.95cm]
+  \node[dotnode,label=above:{$v_1$}] (v1) at (2.8, 2.5) {};
+  \node[dotnode,label=below:{$v_2$}] (v2) at (2.8, 0.0) {};
+  \node[dotnode,label=below left:{$v_3$}] (v3) at (1.2, 1.25) {};
+  \node[dotnode,label=left:{$v_6$}] (v6) at (-0.3, 2.05) {};
+  \node[dotnode,label=right:{$v_4$}] (v4) at (4.3, 1.25) {};
+  \node[dotnode,label=right:{$v_5$}] (v5) at (5.9, 1.25) {};
+
+  \draw[gedge] (v1) -- (v2);
+  \draw[gedge] (v1) -- (v3);
+  \draw[gedge] (v1) -- (v6);
+  \draw[gedge] (v2) -- (v3);
+  \draw[gedge] (v3) -- (v6);
+  \draw[gedge] (v1) -- (v4);
+  \draw[gedge] (v2) -- (v4);
+  \draw[gedge] (v1) -- (v5);
+  \draw[gedge] (v2) -- (v5);
+\end{tikzpicture}
+\diagramcaption{图 2\enspace $6$ 阶无向简单图 $H$}
+\end{center}
+\vspace{1pt}
+\subq{3}{（4 分）利用平面图欧拉公式证明：对任意不含长度为 $3$ 的圈的连通简单平面图（$n \ge 3$），必有 $m \le 2n - 4$；并由此证明完全二部图 $K_{3,3}$ 是非平面图。}
+
+% ===================== 八 =====================
+\headq{八}{组合数学：特征方程求解递推方程}{10}
+用特征方程法求解下列两道递推方程（写出完整通解、特解及代初值验算过程）：
+\subq{1}{（5 分）齐次递推：$a_n - 6a_{n-1} + 9a_{n-2} = 0$（$n \ge 2$），初值 $a_0 = 2,\; a_1 = 9$；}
+\subq{2}{（5 分）非齐次递推：$b_n - 5b_{n-1} + 6b_{n-2} = 4^n$（$n \ge 2$），初值 $b_0 = 7,\; b_1 = 28$。}
+
+% ===================== 九 =====================
+\headq{九}{代数系统：自定义双运算性质证明与结构判定}{10}
+在整数集 $\mathbb{Z}$ 上定义两个二元运算 $\oplus$ 与 $\odot$ 如下：对任意 $a, b \in \mathbb{Z}$，
+\[
+  a \oplus b = a + b - 1, \qquad a \odot b = a + b - ab.
+\]
+\subq{1}{（8 分）依次验证 $\oplus$ 与 $\odot$ 的封闭性、结合律、交换律、单位元、逆元以及 $\odot$ 对 $\oplus$ 的分配律，据此证明代数系统 $\langle \mathbb{Z}, \oplus, \odot \rangle$ 构成\textbf{含幺交换环}（明确写出加法单位元与乘法单位元）；}
+\subq{2}{（2 分）判断 $\langle \mathbb{Z}, \oplus, \odot \rangle$ 是否构成\textbf{域}，并给出严格理由。}
+
+% ===================== 十 =====================
+\headq{十}{格与有限布尔代数同构}{10}
+\subq{1}{（4 分）图 3 给出了两个 $6$ 元偏序集 $L_1, L_2$ 的哈斯图（均为格）。分别判断 $L_1$ 与 $L_2$ 是否为分配格、是否为有补格，并说明理由。}
+\par\vspace{5pt}
+\noindent\begin{minipage}[t]{.48\linewidth}
+\centering
+\begin{tikzpicture}[x=1.0cm,y=0.85cm]
+  \node[dotnode,label=below:{$0$}] (n0) at (0, 0.0) {};
+  \node[dotnode,label={[label distance=-0.5pt]below right:{$a$}}] (na) at (0, 0.9) {};
+  \node[dotnode,label=left:{$b$}]  (nb) at (-1.1, 1.8) {};
+  \node[dotnode,label=left:{$d$}]  (nd) at (-1.1, 2.7) {};
+  \node[dotnode,label=right:{$c$}] (nc) at (1.1, 2.25) {};
+  \node[dotnode,label=above:{$1$}] (n1) at (0, 3.6) {};
+
+  \draw[gedge] (n0) -- (na) -- (nb) -- (nd) -- (n1);
+  \draw[gedge] (na) -- (nc) -- (n1);
+  \path (-1.8, -0.45) rectangle (1.8, 4.05);
+\end{tikzpicture}
+\diagramcaption{图 3（a）\enspace 格 $L_1$}
+\end{minipage}\hfill%
+\begin{minipage}[t]{.48\linewidth}
+\centering
+\begin{tikzpicture}[x=1.0cm,y=0.85cm]
+  \node[dotnode,label=below:{$0$}] (m0) at (0, 0.0) {};
+  \node[dotnode,label=left:{$a$}]  (ma) at (-1.8, 1.8) {};
+  \node[dotnode,label=left:{$b$}]  (mb) at (-0.6, 1.8) {};
+  \node[dotnode,label=right:{$c$}] (mc) at (0.6, 1.8) {};
+  \node[dotnode,label=right:{$d$}] (md) at (1.8, 1.8) {};
+  \node[dotnode,label=above:{$1$}] (m1) at (0, 3.6) {};
+
+  \draw[gedge] (m0) -- (ma) -- (m1);
+  \draw[gedge] (m0) -- (mb) -- (m1);
+  \draw[gedge] (m0) -- (mc) -- (m1);
+  \draw[gedge] (m0) -- (md) -- (m1);
+  \path (-2.3, -0.45) rectangle (2.3, 4.05);
+\end{tikzpicture}
+\diagramcaption{图 3（b）\enspace 格 $L_2$}
+\end{minipage}
+\vspace{3pt}
+\subq{2}{（6 分）设 $S_{42} = \{1, 2, 3, 6, 7, 14, 21, 42\}$ 为 $42$ 的全部正因子集合，在整除关系 $\mid$ 下构成格 $\langle S_{42}, \mid \rangle$（其中 $x\land y=\gcd(x,y)$，$x\lor y=\mathrm{lcm}(x,y)$）。}
+\subsubq{a}{画出 $\langle S_{42}, \mid \rangle$ 的哈斯图，写出全下界 $0$、全上界 $1$ 及每个元素的补元；}
+\subsubq{b}{证明 $\langle S_{42}, \mid \rangle$ 是布尔代数，并构造它与三元幂集布尔代数 $\langle P(\{a,b,c\}), \subseteq \rangle$ 之间的一个同构映射 $f$（写出对应关系并说明 $f$ 为双射且保运算）。}
+
+\end{document}

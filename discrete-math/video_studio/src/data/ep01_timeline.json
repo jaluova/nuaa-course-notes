@@ -1,0 +1,832 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1440,
+  "bpm": 90.0,
+  "framesPerBeat": 20,
+  "totalFrames": 7500,
+  "totalDuration": 250.0,
+  "tts": {
+    "provider": "MiniMax Domestic",
+    "model": "speech-2.8-hd",
+    "voiceId": "Chinese (Mandarin)_Gentleman",
+    "speed": 1.0,
+    "pitch": 0
+  },
+  "scenes": [
+    {
+      "id": "s01_hook",
+      "start": 0.0,
+      "end": 19.0,
+      "startFrame": 0,
+      "endFrame": 570,
+      "durationFrames": 570,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 17.8235,
+      "tailFrames": 25,
+      "tailSec": 0.8333,
+      "audioPath": "~/.gemini/antigravity/brain/1497a905-85f5-4328-87fb-9148892da370/scratch/ep01_audio/s01_hook.mp3",
+      "subtitles": [
+        {
+          "text": "离散数学一到主析取、主合取范式",
+          "startMs": 333,
+          "endMs": 3831,
+          "localStartFrame": 10,
+          "localEndFrame": 115,
+          "globalStartFrame": 10,
+          "globalEndFrame": 115
+        },
+        {
+          "text": "很多人背了10遍口诀还是写反",
+          "startMs": 3831,
+          "endMs": 6119,
+          "localStartFrame": 115,
+          "localEndFrame": 184,
+          "globalStartFrame": 115,
+          "globalEndFrame": 184
+        },
+        {
+          "text": "¬p 到底记0还是记1？",
+          "startMs": 6499,
+          "endMs": 8934,
+          "localStartFrame": 195,
+          "localEndFrame": 268,
+          "globalStartFrame": 195,
+          "globalEndFrame": 268
+        },
+        {
+          "text": "外面用且还是用或？",
+          "startMs": 8934,
+          "endMs": 10869,
+          "localStartFrame": 268,
+          "localEndFrame": 326,
+          "globalStartFrame": 268,
+          "globalEndFrame": 326
+        },
+        {
+          "text": "其实根本不用死背",
+          "startMs": 11249,
+          "endMs": 12763,
+          "localStartFrame": 337,
+          "localEndFrame": 383,
+          "globalStartFrame": 337,
+          "globalEndFrame": 383
+        },
+        {
+          "text": "3个命题只有8种真假组合",
+          "startMs": 13083,
+          "endMs": 15833,
+          "localStartFrame": 392,
+          "localEndFrame": 475,
+          "globalStartFrame": 392,
+          "globalEndFrame": 475
+        },
+        {
+          "text": "你只要看懂这8个开关",
+          "startMs": 15833,
+          "endMs": 18056,
+          "localStartFrame": 475,
+          "localEndFrame": 542,
+          "globalStartFrame": 475,
+          "globalEndFrame": 542
+        }
+      ]
+    },
+    {
+      "id": "s02_intuition",
+      "start": 19.0,
+      "end": 67.0,
+      "startFrame": 570,
+      "endFrame": 2010,
+      "durationFrames": 1440,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 46.908,
+      "tailFrames": 22,
+      "tailSec": 0.7333,
+      "audioPath": "~/.gemini/antigravity/brain/1497a905-85f5-4328-87fb-9148892da370/scratch/ep01_audio/s02_intuition.mp3",
+      "subtitles": [
+        {
+          "text": "先用30秒看透本质",
+          "startMs": 333,
+          "endMs": 2741,
+          "localStartFrame": 10,
+          "localEndFrame": 82,
+          "globalStartFrame": 580,
+          "globalEndFrame": 652
+        },
+        {
+          "text": "极小项里面全是且",
+          "startMs": 3101,
+          "endMs": 4810,
+          "localStartFrame": 93,
+          "localEndFrame": 144,
+          "globalStartFrame": 663,
+          "globalEndFrame": 714
+        },
+        {
+          "text": "比如¬p ∧ q ∧ ¬r",
+          "startMs": 4810,
+          "endMs": 7262,
+          "localStartFrame": 144,
+          "localEndFrame": 218,
+          "globalStartFrame": 714,
+          "globalEndFrame": 788
+        },
+        {
+          "text": "想让它成真，每一项都必须是真",
+          "startMs": 7642,
+          "endMs": 10607,
+          "localStartFrame": 229,
+          "localEndFrame": 318,
+          "globalStartFrame": 799,
+          "globalEndFrame": 888
+        },
+        {
+          "text": "所以¬p 记0，q 记1，¬r 记0",
+          "startMs": 10947,
+          "endMs": 16355,
+          "localStartFrame": 328,
+          "localEndFrame": 491,
+          "globalStartFrame": 898,
+          "globalEndFrame": 1061
+        },
+        {
+          "text": "二进制010，就是m₂",
+          "startMs": 16355,
+          "endMs": 20100,
+          "localStartFrame": 491,
+          "localEndFrame": 603,
+          "globalStartFrame": 1061,
+          "globalEndFrame": 1173
+        },
+        {
+          "text": "反过来，极大项里面全是或",
+          "startMs": 20541,
+          "endMs": 24159,
+          "localStartFrame": 616,
+          "localEndFrame": 725,
+          "globalStartFrame": 1186,
+          "globalEndFrame": 1295
+        },
+        {
+          "text": "比如 p ∨ ¬q ∨ r",
+          "startMs": 24159,
+          "endMs": 26281,
+          "localStartFrame": 725,
+          "localEndFrame": 788,
+          "globalStartFrame": 1295,
+          "globalEndFrame": 1358
+        },
+        {
+          "text": "想让它成假，每一项都必须是假",
+          "startMs": 26661,
+          "endMs": 29928,
+          "localStartFrame": 800,
+          "localEndFrame": 898,
+          "globalStartFrame": 1370,
+          "globalEndFrame": 1468
+        },
+        {
+          "text": "所以 p 记0，¬q 记1，r 记0",
+          "startMs": 30268,
+          "endMs": 34031,
+          "localStartFrame": 908,
+          "localEndFrame": 1021,
+          "globalStartFrame": 1478,
+          "globalEndFrame": 1591
+        },
+        {
+          "text": "还是010，这是M₂",
+          "startMs": 34031,
+          "endMs": 37122,
+          "localStartFrame": 1021,
+          "localEndFrame": 1114,
+          "globalStartFrame": 1591,
+          "globalEndFrame": 1684
+        },
+        {
+          "text": "不用背口诀：极小项盯成真",
+          "startMs": 37522,
+          "endMs": 40919,
+          "localStartFrame": 1126,
+          "localEndFrame": 1228,
+          "globalStartFrame": 1696,
+          "globalEndFrame": 1798
+        },
+        {
+          "text": "极大项盯成假",
+          "startMs": 40919,
+          "endMs": 42879,
+          "localStartFrame": 1228,
+          "localEndFrame": 1286,
+          "globalStartFrame": 1798,
+          "globalEndFrame": 1856
+        },
+        {
+          "text": "0–7这8个坑位，两套范式刚好互为补集",
+          "startMs": 43269,
+          "endMs": 47093,
+          "localStartFrame": 1298,
+          "localEndFrame": 1413,
+          "globalStartFrame": 1868,
+          "globalEndFrame": 1983
+        }
+      ]
+    },
+    {
+      "id": "s03_method1",
+      "start": 67.0,
+      "end": 125.3333,
+      "startFrame": 2010,
+      "endFrame": 3760,
+      "durationFrames": 1750,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 57.348,
+      "tailFrames": 19,
+      "tailSec": 0.6333,
+      "audioPath": "~/.gemini/antigravity/brain/1497a905-85f5-4328-87fb-9148892da370/scratch/ep01_audio/s03_method1.mp3",
+      "subtitles": [
+        {
+          "text": "搞懂密码，直接上期末必考题型1",
+          "startMs": 333,
+          "endMs": 4046,
+          "localStartFrame": 10,
+          "localEndFrame": 121,
+          "globalStartFrame": 2020,
+          "globalEndFrame": 2131
+        },
+        {
+          "text": "给公式，求两个主范式",
+          "startMs": 4046,
+          "endMs": 6328,
+          "localStartFrame": 121,
+          "localEndFrame": 190,
+          "globalStartFrame": 2131,
+          "globalEndFrame": 2200
+        },
+        {
+          "text": "看这道经典题：(¬p→q) ∧ (p→r)",
+          "startMs": 6728,
+          "endMs": 12932,
+          "localStartFrame": 202,
+          "localEndFrame": 388,
+          "globalStartFrame": 2212,
+          "globalEndFrame": 2398
+        },
+        {
+          "text": "第一步，见箭头就消蕴含",
+          "startMs": 13312,
+          "endMs": 16533,
+          "localStartFrame": 399,
+          "localEndFrame": 496,
+          "globalStartFrame": 2409,
+          "globalEndFrame": 2506
+        },
+        {
+          "text": "¬p → q 变成 p ∨ q",
+          "startMs": 16873,
+          "endMs": 19470,
+          "localStartFrame": 506,
+          "localEndFrame": 584,
+          "globalStartFrame": 2516,
+          "globalEndFrame": 2594
+        },
+        {
+          "text": "p → r 变成¬p ∨ r",
+          "startMs": 19470,
+          "endMs": 22021,
+          "localStartFrame": 584,
+          "localEndFrame": 661,
+          "globalStartFrame": 2594,
+          "globalEndFrame": 2671
+        },
+        {
+          "text": "现在已经是合取套析取，顺手先求主合取",
+          "startMs": 22465,
+          "endMs": 26835,
+          "localStartFrame": 674,
+          "localEndFrame": 805,
+          "globalStartFrame": 2684,
+          "globalEndFrame": 2815
+        },
+        {
+          "text": "第二步，缺谁补谁",
+          "startMs": 27215,
+          "endMs": 29623,
+          "localStartFrame": 816,
+          "localEndFrame": 889,
+          "globalStartFrame": 2826,
+          "globalEndFrame": 2899
+        },
+        {
+          "text": "前面 p ∨ q 缺 r",
+          "startMs": 29963,
+          "endMs": 31802,
+          "localStartFrame": 899,
+          "localEndFrame": 954,
+          "globalStartFrame": 2909,
+          "globalEndFrame": 2964
+        },
+        {
+          "text": "裂成带 r 和带 ¬r 两项",
+          "startMs": 31802,
+          "endMs": 35053,
+          "localStartFrame": 954,
+          "localEndFrame": 1052,
+          "globalStartFrame": 2964,
+          "globalEndFrame": 3062
+        },
+        {
+          "text": "读出000和001，就是M₀、M₁",
+          "startMs": 35053,
+          "endMs": 40613,
+          "localStartFrame": 1052,
+          "localEndFrame": 1218,
+          "globalStartFrame": 3062,
+          "globalEndFrame": 3228
+        },
+        {
+          "text": "后面¬p ∨ r 缺 q",
+          "startMs": 41041,
+          "endMs": 43146,
+          "localStartFrame": 1231,
+          "localEndFrame": 1294,
+          "globalStartFrame": 3241,
+          "globalEndFrame": 3304
+        },
+        {
+          "text": "裂开读出100和110，就是M₄、M₆",
+          "startMs": 43146,
+          "endMs": 48662,
+          "localStartFrame": 1294,
+          "localEndFrame": 1460,
+          "globalStartFrame": 3304,
+          "globalEndFrame": 3470
+        },
+        {
+          "text": "第三步最爽",
+          "startMs": 49042,
+          "endMs": 50381,
+          "localStartFrame": 1471,
+          "localEndFrame": 1511,
+          "globalStartFrame": 3481,
+          "globalEndFrame": 3521
+        },
+        {
+          "text": "8个坑位去掉0、1、4、6",
+          "startMs": 50381,
+          "endMs": 53023,
+          "localStartFrame": 1511,
+          "localEndFrame": 1591,
+          "globalStartFrame": 3521,
+          "globalEndFrame": 3601
+        },
+        {
+          "text": "剩下的2、3、5、7",
+          "startMs": 53023,
+          "endMs": 54942,
+          "localStartFrame": 1591,
+          "localEndFrame": 1648,
+          "globalStartFrame": 3601,
+          "globalEndFrame": 3658
+        },
+        {
+          "text": "直接写出主析取范式",
+          "startMs": 54942,
+          "endMs": 57510,
+          "localStartFrame": 1648,
+          "localEndFrame": 1725,
+          "globalStartFrame": 3658,
+          "globalEndFrame": 3735
+        }
+      ]
+    },
+    {
+      "id": "s04_pitfall",
+      "start": 125.3333,
+      "end": 168.6667,
+      "startFrame": 3760,
+      "endFrame": 5060,
+      "durationFrames": 1300,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 42.228,
+      "tailFrames": 23,
+      "tailSec": 0.7667,
+      "audioPath": "~/.gemini/antigravity/brain/1497a905-85f5-4328-87fb-9148892da370/scratch/ep01_audio/s04_pitfall.mp3",
+      "subtitles": [
+        {
+          "text": "换个方向也一样",
+          "startMs": 333,
+          "endMs": 1807,
+          "localStartFrame": 10,
+          "localEndFrame": 54,
+          "globalStartFrame": 3770,
+          "globalEndFrame": 3814
+        },
+        {
+          "text": "但这里藏着考场头号扣分坑",
+          "startMs": 1807,
+          "endMs": 4494,
+          "localStartFrame": 54,
+          "localEndFrame": 135,
+          "globalStartFrame": 3814,
+          "globalEndFrame": 3895
+        },
+        {
+          "text": "看(p→¬q) → r",
+          "startMs": 4874,
+          "endMs": 8141,
+          "localStartFrame": 146,
+          "localEndFrame": 244,
+          "globalStartFrame": 3906,
+          "globalEndFrame": 4004
+        },
+        {
+          "text": "消掉蕴含再用德摩根",
+          "startMs": 8501,
+          "endMs": 10995,
+          "localStartFrame": 255,
+          "localEndFrame": 330,
+          "globalStartFrame": 4015,
+          "globalEndFrame": 4090
+        },
+        {
+          "text": "化简成 (p ∧ q) ∨ r",
+          "startMs": 10995,
+          "endMs": 13776,
+          "localStartFrame": 330,
+          "localEndFrame": 413,
+          "globalStartFrame": 4090,
+          "globalEndFrame": 4173
+        },
+        {
+          "text": "这次是析取套合取，顺手先求主析取",
+          "startMs": 14156,
+          "endMs": 18572,
+          "localStartFrame": 425,
+          "localEndFrame": 557,
+          "globalStartFrame": 4185,
+          "globalEndFrame": 4317
+        },
+        {
+          "text": "p ∧ q 缺 r，裂出m₆、m₇",
+          "startMs": 18989,
+          "endMs": 22976,
+          "localStartFrame": 570,
+          "localEndFrame": 689,
+          "globalStartFrame": 4330,
+          "globalEndFrame": 4449
+        },
+        {
+          "text": "单独一个 r 缺 p 和 q",
+          "startMs": 23336,
+          "endMs": 25146,
+          "localStartFrame": 700,
+          "localEndFrame": 754,
+          "globalStartFrame": 4460,
+          "globalEndFrame": 4514
+        },
+        {
+          "text": "裂出1、3、5、7 四项",
+          "startMs": 25146,
+          "endMs": 28646,
+          "localStartFrame": 754,
+          "localEndFrame": 859,
+          "globalStartFrame": 4514,
+          "globalEndFrame": 4619
+        },
+        {
+          "text": "盯紧这里：m₇出现了2次",
+          "startMs": 29026,
+          "endMs": 31934,
+          "localStartFrame": 871,
+          "localEndFrame": 958,
+          "globalStartFrame": 4631,
+          "globalEndFrame": 4718
+        },
+        {
+          "text": "必须按幂等律去重",
+          "startMs": 31934,
+          "endMs": 34033,
+          "localStartFrame": 958,
+          "localEndFrame": 1021,
+          "globalStartFrame": 4718,
+          "globalEndFrame": 4781
+        },
+        {
+          "text": "再按从小到大排好",
+          "startMs": 34033,
+          "endMs": 36391,
+          "localStartFrame": 1021,
+          "localEndFrame": 1092,
+          "globalStartFrame": 4781,
+          "globalEndFrame": 4852
+        },
+        {
+          "text": "最后0–7取补集",
+          "startMs": 36829,
+          "endMs": 38859,
+          "localStartFrame": 1105,
+          "localEndFrame": 1166,
+          "globalStartFrame": 4865,
+          "globalEndFrame": 4926
+        },
+        {
+          "text": "0、2、4就是主合取",
+          "startMs": 38859,
+          "endMs": 40865,
+          "localStartFrame": 1166,
+          "localEndFrame": 1226,
+          "globalStartFrame": 4926,
+          "globalEndFrame": 4986
+        },
+        {
+          "text": "也是全部成假赋值",
+          "startMs": 40865,
+          "endMs": 42395,
+          "localStartFrame": 1226,
+          "localEndFrame": 1272,
+          "globalStartFrame": 4986,
+          "globalEndFrame": 5032
+        }
+      ]
+    },
+    {
+      "id": "s05_app",
+      "start": 168.6667,
+      "end": 216.0,
+      "startFrame": 5060,
+      "endFrame": 6480,
+      "durationFrames": 1420,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 46.368,
+      "tailFrames": 18,
+      "tailSec": 0.6,
+      "audioPath": "~/.gemini/antigravity/brain/1497a905-85f5-4328-87fb-9148892da370/scratch/ep01_audio/s05_app.mp3",
+      "subtitles": [
+        {
+          "text": "再看期末最爱考的题型2",
+          "startMs": 333,
+          "endMs": 2557,
+          "localStartFrame": 10,
+          "localEndFrame": 77,
+          "globalStartFrame": 5070,
+          "globalEndFrame": 5137
+        },
+        {
+          "text": "文字情境选人题",
+          "startMs": 2557,
+          "endMs": 4157,
+          "localStartFrame": 77,
+          "localEndFrame": 125,
+          "globalStartFrame": 5137,
+          "globalEndFrame": 5185
+        },
+        {
+          "text": "甲、乙、丙三人派1–2人出差",
+          "startMs": 4537,
+          "endMs": 8236,
+          "localStartFrame": 136,
+          "localEndFrame": 247,
+          "globalStartFrame": 5196,
+          "globalEndFrame": 5307
+        },
+        {
+          "text": "同时满足3个条件",
+          "startMs": 8236,
+          "endMs": 9847,
+          "localStartFrame": 247,
+          "localEndFrame": 295,
+          "globalStartFrame": 5307,
+          "globalEndFrame": 5355
+        },
+        {
+          "text": "先把文字翻译成公式：甲去则乙去",
+          "startMs": 10207,
+          "endMs": 14800,
+          "localStartFrame": 306,
+          "localEndFrame": 444,
+          "globalStartFrame": 5366,
+          "globalEndFrame": 5504
+        },
+        {
+          "text": "丙去则乙不去，乙不去则甲或丙去",
+          "startMs": 14800,
+          "endMs": 20301,
+          "localStartFrame": 444,
+          "localEndFrame": 609,
+          "globalStartFrame": 5504,
+          "globalEndFrame": 5669
+        },
+        {
+          "text": "全部消掉蕴含，立刻变成3个析取式相且",
+          "startMs": 20737,
+          "endMs": 24132,
+          "localStartFrame": 622,
+          "localEndFrame": 724,
+          "globalStartFrame": 5682,
+          "globalEndFrame": 5784
+        },
+        {
+          "text": "这时候别硬算，把8种派法排成一排",
+          "startMs": 24512,
+          "endMs": 28233,
+          "localStartFrame": 735,
+          "localEndFrame": 847,
+          "globalStartFrame": 5795,
+          "globalEndFrame": 5907
+        },
+        {
+          "text": "逐条划掉违规项",
+          "startMs": 28233,
+          "endMs": 29996,
+          "localStartFrame": 847,
+          "localEndFrame": 900,
+          "globalStartFrame": 5907,
+          "globalEndFrame": 5960
+        },
+        {
+          "text": "第一条划掉4、5，第二条划掉3、7",
+          "startMs": 30356,
+          "endMs": 34542,
+          "localStartFrame": 911,
+          "localEndFrame": 1036,
+          "globalStartFrame": 5971,
+          "globalEndFrame": 6096
+        },
+        {
+          "text": "第三条划掉0",
+          "startMs": 34542,
+          "endMs": 35922,
+          "localStartFrame": 1036,
+          "localEndFrame": 1078,
+          "globalStartFrame": 6096,
+          "globalEndFrame": 6138
+        },
+        {
+          "text": "全场只剩下1、2、6 三个活口",
+          "startMs": 36302,
+          "endMs": 38454,
+          "localStartFrame": 1089,
+          "localEndFrame": 1154,
+          "globalStartFrame": 6149,
+          "globalEndFrame": 6214
+        },
+        {
+          "text": "翻译回人话：只派丙、只派乙",
+          "startMs": 38861,
+          "endMs": 42488,
+          "localStartFrame": 1166,
+          "localEndFrame": 1275,
+          "globalStartFrame": 6226,
+          "globalEndFrame": 6335
+        },
+        {
+          "text": "或者派甲和乙，3种方案一秒出全",
+          "startMs": 42488,
+          "endMs": 46563,
+          "localStartFrame": 1275,
+          "localEndFrame": 1397,
+          "globalStartFrame": 6335,
+          "globalEndFrame": 6457
+        }
+      ]
+    },
+    {
+      "id": "s06_recap",
+      "start": 216.0,
+      "end": 230.3333,
+      "startFrame": 6480,
+      "endFrame": 6910,
+      "durationFrames": 430,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 13.0866,
+      "tailFrames": 27,
+      "tailSec": 0.9,
+      "audioPath": "~/.gemini/antigravity/brain/1497a905-85f5-4328-87fb-9148892da370/scratch/ep01_audio/s06_recap.mp3",
+      "subtitles": [
+        {
+          "text": "考场做主范式，就锁死这3步",
+          "startMs": 333,
+          "endMs": 2996,
+          "localStartFrame": 10,
+          "localEndFrame": 90,
+          "globalStartFrame": 6490,
+          "globalEndFrame": 6570
+        },
+        {
+          "text": "先消蕴含，哪个顺手先求哪个",
+          "startMs": 3356,
+          "endMs": 6449,
+          "localStartFrame": 101,
+          "localEndFrame": 193,
+          "globalStartFrame": 6581,
+          "globalEndFrame": 6673
+        },
+        {
+          "text": "再补缺项，去重并升序排列",
+          "startMs": 6809,
+          "endMs": 9820,
+          "localStartFrame": 204,
+          "localEndFrame": 295,
+          "globalStartFrame": 6684,
+          "globalEndFrame": 6775
+        },
+        {
+          "text": "最后0–7取补集，直接秒出另一半",
+          "startMs": 10180,
+          "endMs": 13320,
+          "localStartFrame": 305,
+          "localEndFrame": 400,
+          "globalStartFrame": 6785,
+          "globalEndFrame": 6880
+        }
+      ]
+    },
+    {
+      "id": "s07_quiz",
+      "start": 230.3333,
+      "end": 250.0,
+      "startFrame": 6910,
+      "endFrame": 7500,
+      "durationFrames": 590,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 17.4557,
+      "tailFrames": 56,
+      "tailSec": 1.8667,
+      "audioPath": "~/.gemini/antigravity/brain/1497a905-85f5-4328-87fb-9148892da370/scratch/ep01_audio/s07_quiz.mp3",
+      "subtitles": [
+        {
+          "text": "趁热打铁，给你留3道阶梯练习题",
+          "startMs": 333,
+          "endMs": 3553,
+          "localStartFrame": 10,
+          "localEndFrame": 107,
+          "globalStartFrame": 6920,
+          "globalEndFrame": 7017
+        },
+        {
+          "text": "第1题10秒就能心算",
+          "startMs": 3913,
+          "endMs": 6056,
+          "localStartFrame": 117,
+          "localEndFrame": 182,
+          "globalStartFrame": 7027,
+          "globalEndFrame": 7092
+        },
+        {
+          "text": "第2题是期末标准计算",
+          "startMs": 6056,
+          "endMs": 8615,
+          "localStartFrame": 182,
+          "localEndFrame": 258,
+          "globalStartFrame": 7092,
+          "globalEndFrame": 7168
+        },
+        {
+          "text": "第3题是派人值班应用题",
+          "startMs": 8615,
+          "endMs": 11360,
+          "localStartFrame": 258,
+          "localEndFrame": 341,
+          "globalStartFrame": 7168,
+          "globalEndFrame": 7251
+        },
+        {
+          "text": "现在截屏动笔算一下",
+          "startMs": 11740,
+          "endMs": 13808,
+          "localStartFrame": 352,
+          "localEndFrame": 414,
+          "globalStartFrame": 7262,
+          "globalEndFrame": 7324
+        },
+        {
+          "text": "完整步骤和答案我放在评论区",
+          "startMs": 13808,
+          "endMs": 16222,
+          "localStartFrame": 414,
+          "localEndFrame": 487,
+          "globalStartFrame": 7324,
+          "globalEndFrame": 7397
+        },
+        {
+          "text": "写完直接来核对",
+          "startMs": 16222,
+          "endMs": 17689,
+          "localStartFrame": 487,
+          "localEndFrame": 531,
+          "globalStartFrame": 7397,
+          "globalEndFrame": 7441
+        }
+      ]
+    }
+  ]
+}

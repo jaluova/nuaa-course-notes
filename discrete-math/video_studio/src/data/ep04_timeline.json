@@ -1,0 +1,814 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1440,
+  "bpm": 90.0,
+  "framesPerBeat": 20,
+  "totalFrames": 6990,
+  "totalDuration": 233.0,
+  "tts": {
+    "provider": "MiniMax Domestic",
+    "model": "speech-2.8-hd",
+    "voiceId": "Chinese (Mandarin)_Gentleman",
+    "speed": 1.0,
+    "pitch": 0
+  },
+  "scenes": [
+    {
+      "id": "s01_hook",
+      "start": 0.0,
+      "end": 17.6667,
+      "startFrame": 0,
+      "endFrame": 530,
+      "durationFrames": 530,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 16.6224,
+      "tailFrames": 21,
+      "tailSec": 0.7,
+      "audioPath": "/tmp/lisan_ep04_audio/s01_hook.mp3",
+      "subtitles": [
+        {
+          "text": "二元关系这两问最爱丢分",
+          "startMs": 333,
+          "endMs": 2490,
+          "localStartFrame": 10,
+          "localEndFrame": 75,
+          "globalStartFrame": 10,
+          "globalEndFrame": 75
+        },
+        {
+          "text": "求三大闭包，字母全混",
+          "startMs": 2490,
+          "endMs": 4923,
+          "localStartFrame": 75,
+          "localEndFrame": 148,
+          "globalStartFrame": 75,
+          "globalEndFrame": 148
+        },
+        {
+          "text": "哈斯图找上确界",
+          "startMs": 5203,
+          "endMs": 6797,
+          "localStartFrame": 156,
+          "localEndFrame": 204,
+          "globalStartFrame": 156,
+          "globalEndFrame": 204
+        },
+        {
+          "text": "只在子集 B 里硬找，直接打叉",
+          "startMs": 6797,
+          "endMs": 9666,
+          "localStartFrame": 204,
+          "localEndFrame": 290,
+          "globalStartFrame": 204,
+          "globalEndFrame": 290
+        },
+        {
+          "text": "记住两句话：闭包补最少边",
+          "startMs": 9966,
+          "endMs": 12824,
+          "localStartFrame": 299,
+          "localEndFrame": 385,
+          "globalStartFrame": 299,
+          "globalEndFrame": 385
+        },
+        {
+          "text": "哈斯图，四元看框内，四界看全图",
+          "startMs": 12824,
+          "endMs": 16855,
+          "localStartFrame": 385,
+          "localEndFrame": 506,
+          "globalStartFrame": 385,
+          "globalEndFrame": 506
+        }
+      ]
+    },
+    {
+      "id": "s02_closures",
+      "start": 17.6667,
+      "end": 61.6667,
+      "startFrame": 530,
+      "endFrame": 1850,
+      "durationFrames": 1320,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 43.056,
+      "tailFrames": 18,
+      "tailSec": 0.6,
+      "audioPath": "/tmp/lisan_ep04_audio/s02_closures.mp3",
+      "subtitles": [
+        {
+          "text": "动作1：三大闭包",
+          "startMs": 333,
+          "endMs": 2535,
+          "localStartFrame": 10,
+          "localEndFrame": 76,
+          "globalStartFrame": 540,
+          "globalEndFrame": 606
+        },
+        {
+          "text": "就是给有向图打最省补丁",
+          "startMs": 2535,
+          "endMs": 4958,
+          "localStartFrame": 76,
+          "localEndFrame": 149,
+          "globalStartFrame": 606,
+          "globalEndFrame": 679
+        },
+        {
+          "text": "有序对 ⟨1,2⟩，就是 1→2 的箭头",
+          "startMs": 5238,
+          "endMs": 8586,
+          "localStartFrame": 157,
+          "localEndFrame": 258,
+          "globalStartFrame": 687,
+          "globalEndFrame": 788
+        },
+        {
+          "text": "看4点链 1→2→3→4",
+          "startMs": 8866,
+          "endMs": 12998,
+          "localStartFrame": 266,
+          "localEndFrame": 390,
+          "globalStartFrame": 796,
+          "globalEndFrame": 920
+        },
+        {
+          "text": "右侧同步 4×4 矩阵",
+          "startMs": 12998,
+          "endMs": 15454,
+          "localStartFrame": 390,
+          "localEndFrame": 464,
+          "globalStartFrame": 920,
+          "globalEndFrame": 994
+        },
+        {
+          "text": "自反闭包 r(R)，口诀照镜子",
+          "startMs": 15797,
+          "endMs": 19763,
+          "localStartFrame": 474,
+          "localEndFrame": 593,
+          "globalStartFrame": 1004,
+          "globalEndFrame": 1123
+        },
+        {
+          "text": "4点全补自环，主对角线全变 1",
+          "startMs": 19763,
+          "endMs": 23243,
+          "localStartFrame": 593,
+          "localEndFrame": 697,
+          "globalStartFrame": 1123,
+          "globalEndFrame": 1227
+        },
+        {
+          "text": "对称闭包 s(R)，口诀双行道",
+          "startMs": 23543,
+          "endMs": 26929,
+          "localStartFrame": 706,
+          "localEndFrame": 808,
+          "globalStartFrame": 1236,
+          "globalEndFrame": 1338
+        },
+        {
+          "text": "单箭头补返程",
+          "startMs": 26929,
+          "endMs": 28986,
+          "localStartFrame": 808,
+          "localEndFrame": 870,
+          "globalStartFrame": 1338,
+          "globalEndFrame": 1400
+        },
+        {
+          "text": "矩阵沿对角线对称补 1",
+          "startMs": 28986,
+          "endMs": 31501,
+          "localStartFrame": 870,
+          "localEndFrame": 945,
+          "globalStartFrame": 1400,
+          "globalEndFrame": 1475
+        },
+        {
+          "text": "传递闭包 t(R)，口诀抄捷径",
+          "startMs": 31853,
+          "endMs": 34896,
+          "localStartFrame": 956,
+          "localEndFrame": 1047,
+          "globalStartFrame": 1486,
+          "globalEndFrame": 1577
+        },
+        {
+          "text": "能多步到达的补直达边",
+          "startMs": 34896,
+          "endMs": 37493,
+          "localStartFrame": 1047,
+          "localEndFrame": 1125,
+          "globalStartFrame": 1577,
+          "globalEndFrame": 1655
+        },
+        {
+          "text": "补出 ⟨1,3⟩、⟨2,4⟩ 和 ⟨1,4⟩",
+          "startMs": 37493,
+          "endMs": 41236,
+          "localStartFrame": 1125,
+          "localEndFrame": 1237,
+          "globalStartFrame": 1655,
+          "globalEndFrame": 1767
+        },
+        {
+          "text": "右上角3个 1 补齐",
+          "startMs": 41236,
+          "endMs": 43224,
+          "localStartFrame": 1237,
+          "localEndFrame": 1297,
+          "globalStartFrame": 1767,
+          "globalEndFrame": 1827
+        }
+      ]
+    },
+    {
+      "id": "s03_closure_pitfall",
+      "start": 61.6667,
+      "end": 94.6667,
+      "startFrame": 1850,
+      "endFrame": 2840,
+      "durationFrames": 990,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 31.752,
+      "tailFrames": 27,
+      "tailSec": 0.9,
+      "audioPath": "/tmp/lisan_ep04_audio/s03_closure_pitfall.mp3",
+      "subtitles": [
+        {
+          "text": "传递闭包90%的人会漏一个大坑",
+          "startMs": 333,
+          "endMs": 3164,
+          "localStartFrame": 10,
+          "localEndFrame": 95,
+          "globalStartFrame": 1860,
+          "globalEndFrame": 1945
+        },
+        {
+          "text": "来回走，会补出自环！",
+          "startMs": 3164,
+          "endMs": 5434,
+          "localStartFrame": 95,
+          "localEndFrame": 163,
+          "globalStartFrame": 1945,
+          "globalEndFrame": 2013
+        },
+        {
+          "text": "看极简反例：集合 {1,2,3}",
+          "startMs": 5754,
+          "endMs": 8828,
+          "localStartFrame": 173,
+          "localEndFrame": 265,
+          "globalStartFrame": 2023,
+          "globalEndFrame": 2115
+        },
+        {
+          "text": "只有 1→2、2→1，两点互指",
+          "startMs": 8828,
+          "endMs": 12434,
+          "localStartFrame": 265,
+          "localEndFrame": 373,
+          "globalStartFrame": 2115,
+          "globalEndFrame": 2223
+        },
+        {
+          "text": "别以为原样就够传递",
+          "startMs": 12754,
+          "endMs": 14569,
+          "localStartFrame": 383,
+          "localEndFrame": 437,
+          "globalStartFrame": 2233,
+          "globalEndFrame": 2287
+        },
+        {
+          "text": "直接写2个有序对就扣光！",
+          "startMs": 14569,
+          "endMs": 16613,
+          "localStartFrame": 437,
+          "localEndFrame": 498,
+          "globalStartFrame": 2287,
+          "globalEndFrame": 2348
+        },
+        {
+          "text": "走两步试试：1→2→1，绕回自己",
+          "startMs": 17005,
+          "endMs": 21389,
+          "localStartFrame": 510,
+          "localEndFrame": 642,
+          "globalStartFrame": 2360,
+          "globalEndFrame": 2492
+        },
+        {
+          "text": "必补自环 ⟨1,1⟩",
+          "startMs": 21389,
+          "endMs": 23100,
+          "localStartFrame": 642,
+          "localEndFrame": 693,
+          "globalStartFrame": 2492,
+          "globalEndFrame": 2543
+        },
+        {
+          "text": "2→1→2，必补自环 ⟨2,2⟩",
+          "startMs": 23100,
+          "endMs": 26030,
+          "localStartFrame": 693,
+          "localEndFrame": 781,
+          "globalStartFrame": 2543,
+          "globalEndFrame": 2631
+        },
+        {
+          "text": "孤立点 3 不动",
+          "startMs": 26330,
+          "endMs": 27934,
+          "localStartFrame": 790,
+          "localEndFrame": 838,
+          "globalStartFrame": 2640,
+          "globalEndFrame": 2688
+        },
+        {
+          "text": "所以 t(R) 共4个有序对",
+          "startMs": 27934,
+          "endMs": 30198,
+          "localStartFrame": 838,
+          "localEndFrame": 906,
+          "globalStartFrame": 2688,
+          "globalEndFrame": 2756
+        },
+        {
+          "text": "自环绝对不能漏",
+          "startMs": 30198,
+          "endMs": 31943,
+          "localStartFrame": 906,
+          "localEndFrame": 958,
+          "globalStartFrame": 2756,
+          "globalEndFrame": 2808
+        }
+      ]
+    },
+    {
+      "id": "s04_hasse_draw",
+      "start": 94.6667,
+      "end": 136.0,
+      "startFrame": 2840,
+      "endFrame": 4080,
+      "durationFrames": 1240,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 40.068,
+      "tailFrames": 27,
+      "tailSec": 0.9,
+      "audioPath": "/tmp/lisan_ep04_audio/s04_hasse_draw.mp3",
+      "subtitles": [
+        {
+          "text": "再看整除偏序集 S₁₂",
+          "startMs": 333,
+          "endMs": 2323,
+          "localStartFrame": 10,
+          "localEndFrame": 70,
+          "globalStartFrame": 2850,
+          "globalEndFrame": 2910
+        },
+        {
+          "text": "S₁₂ 是 12 的全部正因数",
+          "startMs": 2603,
+          "endMs": 5667,
+          "localStartFrame": 78,
+          "localEndFrame": 170,
+          "globalStartFrame": 2918,
+          "globalEndFrame": 3010
+        },
+        {
+          "text": "1、2、3、4、6、12",
+          "startMs": 5667,
+          "endMs": 10416,
+          "localStartFrame": 170,
+          "localEndFrame": 312,
+          "globalStartFrame": 3010,
+          "globalEndFrame": 3152
+        },
+        {
+          "text": "竖线即能整除，谁整除谁就向上连",
+          "startMs": 10416,
+          "endMs": 14229,
+          "localStartFrame": 312,
+          "localEndFrame": 427,
+          "globalStartFrame": 3152,
+          "globalEndFrame": 3267
+        },
+        {
+          "text": "全部连线太乱，3步瘦身变哈斯图",
+          "startMs": 14529,
+          "endMs": 17703,
+          "localStartFrame": 436,
+          "localEndFrame": 531,
+          "globalStartFrame": 3276,
+          "globalEndFrame": 3371
+        },
+        {
+          "text": "第1步，删光全部自环",
+          "startMs": 17983,
+          "endMs": 20391,
+          "localStartFrame": 539,
+          "localEndFrame": 612,
+          "globalStartFrame": 3379,
+          "globalEndFrame": 3452
+        },
+        {
+          "text": "第2步，删能绕道的传递边：1→2→4",
+          "startMs": 20709,
+          "endMs": 24679,
+          "localStartFrame": 621,
+          "localEndFrame": 740,
+          "globalStartFrame": 3461,
+          "globalEndFrame": 3580
+        },
+        {
+          "text": "擦掉 1→4，5条跨层边全清空",
+          "startMs": 24679,
+          "endMs": 28028,
+          "localStartFrame": 740,
+          "localEndFrame": 841,
+          "globalStartFrame": 3580,
+          "globalEndFrame": 3681
+        },
+        {
+          "text": "第3步，默认向上连，省掉箭头",
+          "startMs": 28308,
+          "endMs": 31482,
+          "localStartFrame": 849,
+          "localEndFrame": 944,
+          "globalStartFrame": 3689,
+          "globalEndFrame": 3784
+        },
+        {
+          "text": "4层6点落成：底 1，二层 2、3",
+          "startMs": 31762,
+          "endMs": 36389,
+          "localStartFrame": 953,
+          "localEndFrame": 1092,
+          "globalStartFrame": 3793,
+          "globalEndFrame": 3932
+        },
+        {
+          "text": "三层 4、6，顶 12",
+          "startMs": 36389,
+          "endMs": 40230,
+          "localStartFrame": 1092,
+          "localEndFrame": 1207,
+          "globalStartFrame": 3932,
+          "globalEndFrame": 4047
+        }
+      ]
+    },
+    {
+      "id": "s05_eight_elements",
+      "start": 136.0,
+      "end": 193.3333,
+      "startFrame": 4080,
+      "endFrame": 5800,
+      "durationFrames": 1720,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 56.34,
+      "tailFrames": 19,
+      "tailSec": 0.6333,
+      "audioPath": "/tmp/lisan_ep04_audio/s05_eight_elements.mp3",
+      "subtitles": [
+        {
+          "text": "动作2，全片高光",
+          "startMs": 333,
+          "endMs": 2274,
+          "localStartFrame": 10,
+          "localEndFrame": 68,
+          "globalStartFrame": 4090,
+          "globalEndFrame": 4148
+        },
+        {
+          "text": "哈斯图8元素的双范围铁律",
+          "startMs": 2274,
+          "endMs": 4958,
+          "localStartFrame": 68,
+          "localEndFrame": 149,
+          "globalStartFrame": 4148,
+          "globalEndFrame": 4229
+        },
+        {
+          "text": "复用 S₁₂，朱红虚线框住子集 B",
+          "startMs": 5238,
+          "endMs": 9955,
+          "localStartFrame": 157,
+          "localEndFrame": 299,
+          "globalStartFrame": 4237,
+          "globalEndFrame": 4379
+        },
+        {
+          "text": "2、3、4、6",
+          "startMs": 9955,
+          "endMs": 12220,
+          "localStartFrame": 299,
+          "localEndFrame": 367,
+          "globalStartFrame": 4379,
+          "globalEndFrame": 4447
+        },
+        {
+          "text": "铁律1",
+          "startMs": 12520,
+          "endMs": 13545,
+          "localStartFrame": 376,
+          "localEndFrame": 406,
+          "globalStartFrame": 4456,
+          "globalEndFrame": 4486
+        },
+        {
+          "text": "极小、极大、最小、最大四元",
+          "startMs": 13545,
+          "endMs": 18093,
+          "localStartFrame": 406,
+          "localEndFrame": 543,
+          "globalStartFrame": 4486,
+          "globalEndFrame": 4623
+        },
+        {
+          "text": "只准在框内 B 里找",
+          "startMs": 18093,
+          "endMs": 20095,
+          "localStartFrame": 543,
+          "localEndFrame": 603,
+          "globalStartFrame": 4623,
+          "globalEndFrame": 4683
+        },
+        {
+          "text": "框底 2 和 3 是极小元，平起平坐",
+          "startMs": 20421,
+          "endMs": 23689,
+          "localStartFrame": 613,
+          "localEndFrame": 711,
+          "globalStartFrame": 4693,
+          "globalEndFrame": 4791
+        },
+        {
+          "text": "无最小元",
+          "startMs": 23689,
+          "endMs": 24810,
+          "localStartFrame": 711,
+          "localEndFrame": 744,
+          "globalStartFrame": 4791,
+          "globalEndFrame": 4824
+        },
+        {
+          "text": "框顶 4 和 6 是极大元，无最大元",
+          "startMs": 24810,
+          "endMs": 28332,
+          "localStartFrame": 744,
+          "localEndFrame": 850,
+          "globalStartFrame": 4824,
+          "globalEndFrame": 4930
+        },
+        {
+          "text": "铁律2",
+          "startMs": 28632,
+          "endMs": 29517,
+          "localStartFrame": 859,
+          "localEndFrame": 886,
+          "globalStartFrame": 4939,
+          "globalEndFrame": 4966
+        },
+        {
+          "text": "上界、下界、上确界 lub、下确界 glb 四界",
+          "startMs": 29517,
+          "endMs": 35268,
+          "localStartFrame": 886,
+          "localEndFrame": 1058,
+          "globalStartFrame": 4966,
+          "globalEndFrame": 5138
+        },
+        {
+          "text": "必须跳出框去全图 A 里找",
+          "startMs": 35268,
+          "endMs": 38168,
+          "localStartFrame": 1058,
+          "localEndFrame": 1145,
+          "globalStartFrame": 5138,
+          "globalEndFrame": 5225
+        },
+        {
+          "text": "盖住 B 的只有顶上 12",
+          "startMs": 38493,
+          "endMs": 41088,
+          "localStartFrame": 1155,
+          "localEndFrame": 1233,
+          "globalStartFrame": 5235,
+          "globalEndFrame": 5313
+        },
+        {
+          "text": "上界及 lub 都是 12",
+          "startMs": 41088,
+          "endMs": 44236,
+          "localStartFrame": 1233,
+          "localEndFrame": 1327,
+          "globalStartFrame": 5313,
+          "globalEndFrame": 5407
+        },
+        {
+          "text": "被 B 盖住的只有底下 1",
+          "startMs": 44236,
+          "endMs": 46689,
+          "localStartFrame": 1327,
+          "localEndFrame": 1401,
+          "globalStartFrame": 5407,
+          "globalEndFrame": 5481
+        },
+        {
+          "text": "下界及 glb 都是 1",
+          "startMs": 46689,
+          "endMs": 49225,
+          "localStartFrame": 1401,
+          "localEndFrame": 1477,
+          "globalStartFrame": 5481,
+          "globalEndFrame": 5557
+        },
+        {
+          "text": "为什么无最大元却有上确界？",
+          "startMs": 49525,
+          "endMs": 52594,
+          "localStartFrame": 1486,
+          "localEndFrame": 1578,
+          "globalStartFrame": 5566,
+          "globalEndFrame": 5658
+        },
+        {
+          "text": "最大元必须住 B 里面",
+          "startMs": 52594,
+          "endMs": 54706,
+          "localStartFrame": 1578,
+          "localEndFrame": 1641,
+          "globalStartFrame": 5658,
+          "globalEndFrame": 5721
+        },
+        {
+          "text": "上界可以住 B 外面！",
+          "startMs": 54706,
+          "endMs": 56507,
+          "localStartFrame": 1641,
+          "localEndFrame": 1695,
+          "globalStartFrame": 5721,
+          "globalEndFrame": 5775
+        }
+      ]
+    },
+    {
+      "id": "s06_recap",
+      "start": 193.3333,
+      "end": 213.0,
+      "startFrame": 5800,
+      "endFrame": 6390,
+      "durationFrames": 590,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 18.6728,
+      "tailFrames": 19,
+      "tailSec": 0.6333,
+      "audioPath": "/tmp/lisan_ep04_audio/s06_recap.mp3",
+      "subtitles": [
+        {
+          "text": "考场3步照抄",
+          "startMs": 333,
+          "endMs": 1673,
+          "localStartFrame": 10,
+          "localEndFrame": 50,
+          "globalStartFrame": 5810,
+          "globalEndFrame": 5850
+        },
+        {
+          "text": "① 求闭包：r 补自环，s 补返程",
+          "startMs": 1933,
+          "endMs": 5717,
+          "localStartFrame": 58,
+          "localEndFrame": 172,
+          "globalStartFrame": 5858,
+          "globalEndFrame": 5972
+        },
+        {
+          "text": "t 补捷径，双向边别漏自环",
+          "startMs": 5717,
+          "endMs": 9170,
+          "localStartFrame": 172,
+          "localEndFrame": 275,
+          "globalStartFrame": 5972,
+          "globalEndFrame": 6075
+        },
+        {
+          "text": "② 画哈斯图",
+          "startMs": 9430,
+          "endMs": 10699,
+          "localStartFrame": 283,
+          "localEndFrame": 321,
+          "globalStartFrame": 6083,
+          "globalEndFrame": 6121
+        },
+        {
+          "text": "去自环、去传递边、向上连",
+          "startMs": 10699,
+          "endMs": 13765,
+          "localStartFrame": 321,
+          "localEndFrame": 413,
+          "globalStartFrame": 6121,
+          "globalEndFrame": 6213
+        },
+        {
+          "text": "③ 找8元素：四元盯框内 B",
+          "startMs": 14025,
+          "endMs": 17330,
+          "localStartFrame": 421,
+          "localEndFrame": 520,
+          "globalStartFrame": 6221,
+          "globalEndFrame": 6320
+        },
+        {
+          "text": "四界看全图 A",
+          "startMs": 17330,
+          "endMs": 18906,
+          "localStartFrame": 520,
+          "localEndFrame": 567,
+          "globalStartFrame": 6320,
+          "globalEndFrame": 6367
+        }
+      ]
+    },
+    {
+      "id": "s07_quiz",
+      "start": 213.0,
+      "end": 233.0,
+      "startFrame": 6390,
+      "endFrame": 6990,
+      "durationFrames": 600,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 17.6789,
+      "tailFrames": 59,
+      "tailSec": 1.9667,
+      "audioPath": "/tmp/lisan_ep04_audio/s07_quiz.mp3",
+      "subtitles": [
+        {
+          "text": "3道阶梯题趁热练手",
+          "startMs": 333,
+          "endMs": 2485,
+          "localStartFrame": 10,
+          "localEndFrame": 75,
+          "globalStartFrame": 6400,
+          "globalEndFrame": 6465
+        },
+        {
+          "text": "第1题，10秒心算防自环坑",
+          "startMs": 2765,
+          "endMs": 6350,
+          "localStartFrame": 83,
+          "localEndFrame": 190,
+          "globalStartFrame": 6473,
+          "globalEndFrame": 6580
+        },
+        {
+          "text": "第2题，手写三大闭包",
+          "startMs": 6350,
+          "endMs": 9453,
+          "localStartFrame": 190,
+          "localEndFrame": 284,
+          "globalStartFrame": 6580,
+          "globalEndFrame": 6674
+        },
+        {
+          "text": "第3题，升级 S₂₄",
+          "startMs": 9453,
+          "endMs": 12534,
+          "localStartFrame": 284,
+          "localEndFrame": 376,
+          "globalStartFrame": 6674,
+          "globalEndFrame": 6766
+        },
+        {
+          "text": "注意上界不止一个",
+          "startMs": 12534,
+          "endMs": 14391,
+          "localStartFrame": 376,
+          "localEndFrame": 432,
+          "globalStartFrame": 6766,
+          "globalEndFrame": 6822
+        },
+        {
+          "text": "现在截屏试算，完整解析见评论区",
+          "startMs": 14691,
+          "endMs": 17912,
+          "localStartFrame": 441,
+          "localEndFrame": 537,
+          "globalStartFrame": 6831,
+          "globalEndFrame": 6927
+        }
+      ]
+    }
+  ]
+}

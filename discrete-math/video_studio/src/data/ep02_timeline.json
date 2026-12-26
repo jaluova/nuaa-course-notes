@@ -1,0 +1,823 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1440,
+  "bpm": 90.0,
+  "framesPerBeat": 20,
+  "totalFrames": 6900,
+  "totalDuration": 230.0,
+  "tts": {
+    "provider": "MiniMax Domestic",
+    "model": "speech-2.8-hd",
+    "voiceId": "Chinese (Mandarin)_Gentleman",
+    "speed": 1.0,
+    "pitch": 0
+  },
+  "scenes": [
+    {
+      "id": "s01_hook",
+      "start": 0.0,
+      "end": 14.6667,
+      "startFrame": 0,
+      "endFrame": 440,
+      "durationFrames": 440,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 13.6799,
+      "tailFrames": 19,
+      "tailSec": 0.6333,
+      "audioPath": "/tmp/lisan_ep02_audio/s01_hook.mp3",
+      "subtitles": [
+        {
+          "text": "背了十来条推理定律",
+          "startMs": 333,
+          "endMs": 2034,
+          "localStartFrame": 10,
+          "localEndFrame": 61,
+          "globalStartFrame": 10,
+          "globalEndFrame": 61
+        },
+        {
+          "text": "一见证明大题还是不知第1步写啥？",
+          "startMs": 2034,
+          "endMs": 5481,
+          "localStartFrame": 61,
+          "localEndFrame": 164,
+          "globalStartFrame": 61,
+          "globalEndFrame": 164
+        },
+        {
+          "text": "别死背定律表！",
+          "startMs": 5761,
+          "endMs": 7147,
+          "localStartFrame": 173,
+          "localEndFrame": 214,
+          "globalStartFrame": 173,
+          "globalEndFrame": 214
+        },
+        {
+          "text": "考场90%的证明题",
+          "startMs": 7407,
+          "endMs": 8935,
+          "localStartFrame": 222,
+          "localEndFrame": 268,
+          "globalStartFrame": 222,
+          "globalEndFrame": 268
+        },
+        {
+          "text": "只靠3个触发器加1个借壳大招",
+          "startMs": 8935,
+          "endMs": 11241,
+          "localStartFrame": 268,
+          "localEndFrame": 337,
+          "globalStartFrame": 268,
+          "globalEndFrame": 337
+        },
+        {
+          "text": "像推多米诺骨牌一样一路推完",
+          "startMs": 11241,
+          "endMs": 13913,
+          "localStartFrame": 337,
+          "localEndFrame": 417,
+          "globalStartFrame": 337,
+          "globalEndFrame": 417
+        }
+      ]
+    },
+    {
+      "id": "s02_triggers",
+      "start": 14.6667,
+      "end": 53.6667,
+      "startFrame": 440,
+      "endFrame": 1610,
+      "durationFrames": 1170,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 38.016,
+      "tailFrames": 19,
+      "tailSec": 0.6333,
+      "audioPath": "/tmp/lisan_ep02_audio/s02_triggers.mp3",
+      "subtitles": [
+        {
+          "text": "动作1：30秒记住3个高频触发器",
+          "startMs": 333,
+          "endMs": 3379,
+          "localStartFrame": 10,
+          "localEndFrame": 101,
+          "globalStartFrame": 450,
+          "globalEndFrame": 541
+        },
+        {
+          "text": "① 正推，假言推理 MP：有 A→B",
+          "startMs": 3639,
+          "endMs": 8330,
+          "localStartFrame": 109,
+          "localEndFrame": 250,
+          "globalStartFrame": 549,
+          "globalEndFrame": 690
+        },
+        {
+          "text": "手里有 A，立刻撞出 B",
+          "startMs": 8330,
+          "endMs": 10877,
+          "localStartFrame": 250,
+          "localEndFrame": 326,
+          "globalStartFrame": 690,
+          "globalEndFrame": 766
+        },
+        {
+          "text": "② 倒推，拒取式 MT：有 A→B",
+          "startMs": 11137,
+          "endMs": 14994,
+          "localStartFrame": 334,
+          "localEndFrame": 450,
+          "globalStartFrame": 774,
+          "globalEndFrame": 890
+        },
+        {
+          "text": "手里有 ¬B，倒推出 ¬A",
+          "startMs": 14994,
+          "endMs": 17643,
+          "localStartFrame": 450,
+          "localEndFrame": 529,
+          "globalStartFrame": 890,
+          "globalEndFrame": 969
+        },
+        {
+          "text": "③ 二选一排除，析取三段论 DS",
+          "startMs": 17953,
+          "endMs": 22190,
+          "localStartFrame": 539,
+          "localEndFrame": 666,
+          "globalStartFrame": 979,
+          "globalEndFrame": 1106
+        },
+        {
+          "text": "有 A∨B，手里有 ¬A，排除 A",
+          "startMs": 22190,
+          "endMs": 25457,
+          "localStartFrame": 666,
+          "localEndFrame": 764,
+          "globalStartFrame": 1106,
+          "globalEndFrame": 1204
+        },
+        {
+          "text": "只剩 B！",
+          "startMs": 25457,
+          "endMs": 27025,
+          "localStartFrame": 764,
+          "localEndFrame": 811,
+          "globalStartFrame": 1204,
+          "globalEndFrame": 1251
+        },
+        {
+          "text": "再补2个开包装：A∧B 拆开单拿叫化简律",
+          "startMs": 27305,
+          "endMs": 32058,
+          "localStartFrame": 819,
+          "localEndFrame": 962,
+          "globalStartFrame": 1259,
+          "globalEndFrame": 1402
+        },
+        {
+          "text": "¬(A∧B) 送进否定号变 ¬A∨¬B",
+          "startMs": 32298,
+          "endMs": 36681,
+          "localStartFrame": 969,
+          "localEndFrame": 1100,
+          "globalStartFrame": 1409,
+          "globalEndFrame": 1540
+        },
+        {
+          "text": "叫德摩根律",
+          "startMs": 36681,
+          "endMs": 38212,
+          "localStartFrame": 1100,
+          "localEndFrame": 1146,
+          "globalStartFrame": 1540,
+          "globalEndFrame": 1586
+        }
+      ]
+    },
+    {
+      "id": "s03_direct_proof",
+      "start": 53.6667,
+      "end": 104.0,
+      "startFrame": 1610,
+      "endFrame": 3120,
+      "durationFrames": 1510,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 49.068,
+      "tailFrames": 27,
+      "tailSec": 0.9,
+      "audioPath": "/tmp/lisan_ep02_audio/s03_direct_proof.mp3",
+      "subtitles": [
+        {
+          "text": "直接上题型1，直接证明法",
+          "startMs": 333,
+          "endMs": 3017,
+          "localStartFrame": 10,
+          "localEndFrame": 91,
+          "globalStartFrame": 1620,
+          "globalEndFrame": 1701
+        },
+        {
+          "text": "3条前提看着乱，结论要证 ¬w",
+          "startMs": 3017,
+          "endMs": 6537,
+          "localStartFrame": 91,
+          "localEndFrame": 196,
+          "globalStartFrame": 1701,
+          "globalEndFrame": 1806
+        },
+        {
+          "text": "口诀只有一句",
+          "startMs": 6817,
+          "endMs": 8174,
+          "localStartFrame": 205,
+          "localEndFrame": 245,
+          "globalStartFrame": 1815,
+          "globalEndFrame": 1855
+        },
+        {
+          "text": "先找最孤单的单个字母",
+          "startMs": 8174,
+          "endMs": 10055,
+          "localStartFrame": 245,
+          "localEndFrame": 302,
+          "globalStartFrame": 1855,
+          "globalEndFrame": 1912
+        },
+        {
+          "text": "当第1张多米诺牌！",
+          "startMs": 10055,
+          "endMs": 11872,
+          "localStartFrame": 302,
+          "localEndFrame": 356,
+          "globalStartFrame": 1912,
+          "globalEndFrame": 1966
+        },
+        {
+          "text": "盯紧第1条，外面是且，立刻拆包",
+          "startMs": 12213,
+          "endMs": 16216,
+          "localStartFrame": 366,
+          "localEndFrame": 486,
+          "globalStartFrame": 1976,
+          "globalEndFrame": 2096
+        },
+        {
+          "text": "拿出单文字 ¬z",
+          "startMs": 16216,
+          "endMs": 18043,
+          "localStartFrame": 486,
+          "localEndFrame": 541,
+          "globalStartFrame": 2096,
+          "globalEndFrame": 2151
+        },
+        {
+          "text": "和括号里的 ¬y∨z",
+          "startMs": 18043,
+          "endMs": 20344,
+          "localStartFrame": 541,
+          "localEndFrame": 610,
+          "globalStartFrame": 2151,
+          "globalEndFrame": 2220
+        },
+        {
+          "text": "第1张牌 ¬z 出手，撞向 ¬y∨z",
+          "startMs": 20644,
+          "endMs": 24431,
+          "localStartFrame": 619,
+          "localEndFrame": 733,
+          "globalStartFrame": 2229,
+          "globalEndFrame": 2343
+        },
+        {
+          "text": "排除 z，用 DS 吐出新单文字 ¬y",
+          "startMs": 24431,
+          "endMs": 27789,
+          "localStartFrame": 733,
+          "localEndFrame": 834,
+          "globalStartFrame": 2343,
+          "globalEndFrame": 2444
+        },
+        {
+          "text": "拿着 ¬y 去撞第2条 x→y",
+          "startMs": 28145,
+          "endMs": 30994,
+          "localStartFrame": 844,
+          "localEndFrame": 930,
+          "globalStartFrame": 2454,
+          "globalEndFrame": 2540
+        },
+        {
+          "text": "否定后件，用 MT 倒推出 ¬x",
+          "startMs": 30994,
+          "endMs": 34442,
+          "localStartFrame": 930,
+          "localEndFrame": 1033,
+          "globalStartFrame": 2540,
+          "globalEndFrame": 2643
+        },
+        {
+          "text": "最后看第3条 ¬(¬x∧w)",
+          "startMs": 34742,
+          "endMs": 38209,
+          "localStartFrame": 1042,
+          "localEndFrame": 1146,
+          "globalStartFrame": 2652,
+          "globalEndFrame": 2756
+        },
+        {
+          "text": "用德摩根律送进否定号",
+          "startMs": 38209,
+          "endMs": 40421,
+          "localStartFrame": 1146,
+          "localEndFrame": 1213,
+          "globalStartFrame": 2756,
+          "globalEndFrame": 2823
+        },
+        {
+          "text": "翻成 x∨¬w",
+          "startMs": 40421,
+          "endMs": 42363,
+          "localStartFrame": 1213,
+          "localEndFrame": 1271,
+          "globalStartFrame": 2823,
+          "globalEndFrame": 2881
+        },
+        {
+          "text": "拿手里的 ¬x 去排除 x",
+          "startMs": 42643,
+          "endMs": 45306,
+          "localStartFrame": 1279,
+          "localEndFrame": 1359,
+          "globalStartFrame": 2889,
+          "globalEndFrame": 2969
+        },
+        {
+          "text": "用 DS 落地得出 ¬w，一路推完！",
+          "startMs": 45306,
+          "endMs": 49230,
+          "localStartFrame": 1359,
+          "localEndFrame": 1477,
+          "globalStartFrame": 2969,
+          "globalEndFrame": 3087
+        }
+      ]
+    },
+    {
+      "id": "s04_pitfall",
+      "start": 104.0,
+      "end": 133.6667,
+      "startFrame": 3120,
+      "endFrame": 4010,
+      "durationFrames": 890,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 28.44,
+      "tailFrames": 26,
+      "tailSec": 0.8667,
+      "audioPath": "/tmp/lisan_ep02_audio/s04_pitfall.mp3",
+      "subtitles": [
+        {
+          "text": "考场有2个错觉一犯就扣光，记住",
+          "startMs": 333,
+          "endMs": 4366,
+          "localStartFrame": 10,
+          "localEndFrame": 131,
+          "globalStartFrame": 3130,
+          "globalEndFrame": 3251
+        },
+        {
+          "text": "下雨→地湿",
+          "startMs": 4366,
+          "endMs": 5608,
+          "localStartFrame": 131,
+          "localEndFrame": 168,
+          "globalStartFrame": 3251,
+          "globalEndFrame": 3288
+        },
+        {
+          "text": "坑1，肯后谬误：有 A→B 和 B",
+          "startMs": 5868,
+          "endMs": 9288,
+          "localStartFrame": 176,
+          "localEndFrame": 279,
+          "globalStartFrame": 3296,
+          "globalEndFrame": 3399
+        },
+        {
+          "text": "绝不能推 A！",
+          "startMs": 9288,
+          "endMs": 10693,
+          "localStartFrame": 279,
+          "localEndFrame": 321,
+          "globalStartFrame": 3399,
+          "globalEndFrame": 3441
+        },
+        {
+          "text": "地湿也可能是洒水车，打叉！",
+          "startMs": 10693,
+          "endMs": 13744,
+          "localStartFrame": 321,
+          "localEndFrame": 412,
+          "globalStartFrame": 3441,
+          "globalEndFrame": 3532
+        },
+        {
+          "text": "坑2，否前谬误：有 A→B 和 ¬A",
+          "startMs": 14024,
+          "endMs": 18987,
+          "localStartFrame": 421,
+          "localEndFrame": 570,
+          "globalStartFrame": 3541,
+          "globalEndFrame": 3690
+        },
+        {
+          "text": "绝不能推 ¬B！",
+          "startMs": 18987,
+          "endMs": 20484,
+          "localStartFrame": 570,
+          "localEndFrame": 615,
+          "globalStartFrame": 3690,
+          "globalEndFrame": 3735
+        },
+        {
+          "text": "没下雨地照样湿，打叉！",
+          "startMs": 20637,
+          "endMs": 22917,
+          "localStartFrame": 619,
+          "localEndFrame": 688,
+          "globalStartFrame": 3739,
+          "globalEndFrame": 3808
+        },
+        {
+          "text": "口诀锁死：肯前推后，否后推前",
+          "startMs": 23177,
+          "endMs": 27329,
+          "localStartFrame": 695,
+          "localEndFrame": 820,
+          "globalStartFrame": 3815,
+          "globalEndFrame": 3940
+        },
+        {
+          "text": "反过来全错！",
+          "startMs": 27329,
+          "endMs": 28615,
+          "localStartFrame": 820,
+          "localEndFrame": 858,
+          "globalStartFrame": 3940,
+          "globalEndFrame": 3978
+        }
+      ]
+    },
+    {
+      "id": "s05_cp_word",
+      "start": 133.6667,
+      "end": 186.3333,
+      "startFrame": 4010,
+      "endFrame": 5590,
+      "durationFrames": 1580,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 51.408,
+      "tailFrames": 27,
+      "tailSec": 0.9,
+      "audioPath": "/tmp/lisan_ep02_audio/s05_cp_word.mp3",
+      "subtitles": [
+        {
+          "text": "动作2，结论带箭头怎么破？",
+          "startMs": 333,
+          "endMs": 3774,
+          "localStartFrame": 10,
+          "localEndFrame": 113,
+          "globalStartFrame": 4020,
+          "globalEndFrame": 4123
+        },
+        {
+          "text": "只要结论长得像 C→D",
+          "startMs": 4034,
+          "endMs": 5845,
+          "localStartFrame": 121,
+          "localEndFrame": 175,
+          "globalStartFrame": 4131,
+          "globalEndFrame": 4185
+        },
+        {
+          "text": "立刻用 CP 附加前提法",
+          "startMs": 5845,
+          "endMs": 7764,
+          "localStartFrame": 175,
+          "localEndFrame": 233,
+          "globalStartFrame": 4185,
+          "globalEndFrame": 4243
+        },
+        {
+          "text": "把前件 C 借进前提",
+          "startMs": 7764,
+          "endMs": 9754,
+          "localStartFrame": 233,
+          "localEndFrame": 293,
+          "globalStartFrame": 4243,
+          "globalEndFrame": 4303
+        },
+        {
+          "text": "目标瘦身成只证 D！",
+          "startMs": 9754,
+          "endMs": 11608,
+          "localStartFrame": 293,
+          "localEndFrame": 348,
+          "globalStartFrame": 4303,
+          "globalEndFrame": 4358
+        },
+        {
+          "text": "看经典文字题",
+          "startMs": 11945,
+          "endMs": 13272,
+          "localStartFrame": 358,
+          "localEndFrame": 398,
+          "globalStartFrame": 4368,
+          "globalEndFrame": 4408
+        },
+        {
+          "text": "如果他是计科本科生或研究生",
+          "startMs": 13272,
+          "endMs": 15806,
+          "localStartFrame": 398,
+          "localEndFrame": 474,
+          "globalStartFrame": 4408,
+          "globalEndFrame": 4484
+        },
+        {
+          "text": "则学过 Python 且学过 C++",
+          "startMs": 15806,
+          "endMs": 18461,
+          "localStartFrame": 474,
+          "localEndFrame": 554,
+          "globalStartFrame": 4484,
+          "globalEndFrame": 4564
+        },
+        {
+          "text": "只要学过 Python 或 C++",
+          "startMs": 18461,
+          "endMs": 20676,
+          "localStartFrame": 554,
+          "localEndFrame": 620,
+          "globalStartFrame": 4564,
+          "globalEndFrame": 4630
+        },
+        {
+          "text": "就会编程",
+          "startMs": 20676,
+          "endMs": 21799,
+          "localStartFrame": 620,
+          "localEndFrame": 654,
+          "globalStartFrame": 4630,
+          "globalEndFrame": 4664
+        },
+        {
+          "text": "因此，如果他是计科本科生",
+          "startMs": 21799,
+          "endMs": 24463,
+          "localStartFrame": 654,
+          "localEndFrame": 734,
+          "globalStartFrame": 4664,
+          "globalEndFrame": 4744
+        },
+        {
+          "text": "就会编程",
+          "startMs": 24463,
+          "endMs": 25324,
+          "localStartFrame": 734,
+          "localEndFrame": 760,
+          "globalStartFrame": 4744,
+          "globalEndFrame": 4770
+        },
+        {
+          "text": "第1步",
+          "startMs": 25661,
+          "endMs": 26570,
+          "localStartFrame": 770,
+          "localEndFrame": 797,
+          "globalStartFrame": 4780,
+          "globalEndFrame": 4807
+        },
+        {
+          "text": "先找“因此”切开前提与结论",
+          "startMs": 26570,
+          "endMs": 30014,
+          "localStartFrame": 797,
+          "localEndFrame": 900,
+          "globalStartFrame": 4807,
+          "globalEndFrame": 4910
+        },
+        {
+          "text": "设字母翻译：2条前提，要证 p→t",
+          "startMs": 30014,
+          "endMs": 34512,
+          "localStartFrame": 900,
+          "localEndFrame": 1035,
+          "globalStartFrame": 4910,
+          "globalEndFrame": 5045
+        },
+        {
+          "text": "第2步，CP 借壳入场，把 p 借进前提！",
+          "startMs": 34792,
+          "endMs": 38953,
+          "localStartFrame": 1044,
+          "localEndFrame": 1169,
+          "globalStartFrame": 5054,
+          "globalEndFrame": 5179
+        },
+        {
+          "text": "用附加律配出 p∨q，MP 推出 r∧s",
+          "startMs": 39213,
+          "endMs": 43374,
+          "localStartFrame": 1176,
+          "localEndFrame": 1301,
+          "globalStartFrame": 5186,
+          "globalEndFrame": 5311
+        },
+        {
+          "text": "化简拿出 r，附加律配出 r∨s",
+          "startMs": 43634,
+          "endMs": 46482,
+          "localStartFrame": 1309,
+          "localEndFrame": 1394,
+          "globalStartFrame": 5319,
+          "globalEndFrame": 5404
+        },
+        {
+          "text": "MP 拿下 t！",
+          "startMs": 46482,
+          "endMs": 48352,
+          "localStartFrame": 1394,
+          "localEndFrame": 1451,
+          "globalStartFrame": 5404,
+          "globalEndFrame": 5461
+        },
+        {
+          "text": "最后 CP 收官，写出 p→t",
+          "startMs": 48661,
+          "endMs": 51580,
+          "localStartFrame": 1460,
+          "localEndFrame": 1547,
+          "globalStartFrame": 5470,
+          "globalEndFrame": 5557
+        }
+      ]
+    },
+    {
+      "id": "s06_recap",
+      "start": 186.3333,
+      "end": 209.0,
+      "startFrame": 5590,
+      "endFrame": 6270,
+      "durationFrames": 680,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 21.5966,
+      "tailFrames": 22,
+      "tailSec": 0.7333,
+      "audioPath": "/tmp/lisan_ep02_audio/s06_recap.mp3",
+      "subtitles": [
+        {
+          "text": "考场3步清单",
+          "startMs": 333,
+          "endMs": 1673,
+          "localStartFrame": 10,
+          "localEndFrame": 50,
+          "globalStartFrame": 5600,
+          "globalEndFrame": 5640
+        },
+        {
+          "text": "① 文字题找“因此”",
+          "startMs": 1913,
+          "endMs": 4382,
+          "localStartFrame": 57,
+          "localEndFrame": 131,
+          "globalStartFrame": 5647,
+          "globalEndFrame": 5721
+        },
+        {
+          "text": "切开前提和结论再设字母",
+          "startMs": 4382,
+          "endMs": 7060,
+          "localStartFrame": 131,
+          "localEndFrame": 212,
+          "globalStartFrame": 5721,
+          "globalEndFrame": 5802
+        },
+        {
+          "text": "② 结论是 C→D",
+          "startMs": 7300,
+          "endMs": 9816,
+          "localStartFrame": 219,
+          "localEndFrame": 294,
+          "globalStartFrame": 5809,
+          "globalEndFrame": 5884
+        },
+        {
+          "text": "立刻 CP 借 C 进前提、转证 D",
+          "startMs": 9816,
+          "endMs": 13760,
+          "localStartFrame": 294,
+          "localEndFrame": 413,
+          "globalStartFrame": 5884,
+          "globalEndFrame": 6003
+        },
+        {
+          "text": "③ 死盯单文字触发 MP、MT、DS",
+          "startMs": 14000,
+          "endMs": 19240,
+          "localStartFrame": 420,
+          "localEndFrame": 577,
+          "globalStartFrame": 6010,
+          "globalEndFrame": 6167
+        },
+        {
+          "text": "避开肯后否前坑",
+          "startMs": 19240,
+          "endMs": 21830,
+          "localStartFrame": 577,
+          "localEndFrame": 655,
+          "globalStartFrame": 6167,
+          "globalEndFrame": 6245
+        }
+      ]
+    },
+    {
+      "id": "s07_quiz",
+      "start": 209.0,
+      "end": 230.0,
+      "startFrame": 6270,
+      "endFrame": 6900,
+      "durationFrames": 630,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 18.7335,
+      "tailFrames": 57,
+      "tailSec": 1.9,
+      "audioPath": "/tmp/lisan_ep02_audio/s07_quiz.mp3",
+      "subtitles": [
+        {
+          "text": "3道阶梯题趁热练手",
+          "startMs": 333,
+          "endMs": 2358,
+          "localStartFrame": 10,
+          "localEndFrame": 71,
+          "globalStartFrame": 6280,
+          "globalEndFrame": 6341
+        },
+        {
+          "text": "第1题，10秒防坑心算",
+          "startMs": 2638,
+          "endMs": 5372,
+          "localStartFrame": 79,
+          "localEndFrame": 161,
+          "globalStartFrame": 6349,
+          "globalEndFrame": 6431
+        },
+        {
+          "text": "分清拒取式和肯后谬误",
+          "startMs": 5372,
+          "endMs": 8296,
+          "localStartFrame": 161,
+          "localEndFrame": 249,
+          "globalStartFrame": 6431,
+          "globalEndFrame": 6519
+        },
+        {
+          "text": "第2题，盯紧单文字直接证明",
+          "startMs": 8556,
+          "endMs": 11649,
+          "localStartFrame": 257,
+          "localEndFrame": 349,
+          "globalStartFrame": 6527,
+          "globalEndFrame": 6619
+        },
+        {
+          "text": "第3题，用 CP 附加前提法一步步推到底",
+          "startMs": 11909,
+          "endMs": 15513,
+          "localStartFrame": 357,
+          "localEndFrame": 465,
+          "globalStartFrame": 6627,
+          "globalEndFrame": 6735
+        },
+        {
+          "text": "现在截屏试算，完整步骤见评论区",
+          "startMs": 15793,
+          "endMs": 18967,
+          "localStartFrame": 474,
+          "localEndFrame": 569,
+          "globalStartFrame": 6744,
+          "globalEndFrame": 6839
+        }
+      ]
+    }
+  ]
+}

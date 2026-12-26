@@ -1,0 +1,913 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1440,
+  "bpm": 90.0,
+  "framesPerBeat": 20,
+  "totalFrames": 7550,
+  "totalDuration": 251.6667,
+  "tts": {
+    "provider": "MiniMax Domestic",
+    "model": "speech-2.8-hd",
+    "voiceId": "Chinese (Mandarin)_Gentleman",
+    "speed": 1.0,
+    "pitch": 0
+  },
+  "scenes": [
+    {
+      "id": "s01_hook",
+      "start": 0.0,
+      "end": 16.3333,
+      "startFrame": 0,
+      "endFrame": 490,
+      "durationFrames": 490,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 15.2865,
+      "tailFrames": 21,
+      "tailSec": 0.7,
+      "audioPath": "/tmp/lisan_ep09_audio/s01_hook.mp3",
+      "subtitles": [
+        {
+          "text": "一到格与布尔代数，光看名词就劝退",
+          "startMs": 333,
+          "endMs": 4013,
+          "localStartFrame": 10,
+          "localEndFrame": 120,
+          "globalStartFrame": 10,
+          "globalEndFrame": 120
+        },
+        {
+          "text": "偏序格、最小上界、有补分配格",
+          "startMs": 4013,
+          "endMs": 7779,
+          "localStartFrame": 120,
+          "localEndFrame": 233,
+          "globalStartFrame": 120,
+          "globalEndFrame": 233
+        },
+        {
+          "text": "别被吓住，考场90%的题",
+          "startMs": 8119,
+          "endMs": 10717,
+          "localStartFrame": 244,
+          "localEndFrame": 322,
+          "globalStartFrame": 244,
+          "globalEndFrame": 322
+        },
+        {
+          "text": "只需3个极简动作",
+          "startMs": 10717,
+          "endMs": 12378,
+          "localStartFrame": 322,
+          "localEndFrame": 371,
+          "globalStartFrame": 322,
+          "globalEndFrame": 371
+        },
+        {
+          "text": "找汇合点、认两张脸、拆质因数",
+          "startMs": 12378,
+          "endMs": 15520,
+          "localStartFrame": 371,
+          "localEndFrame": 466,
+          "globalStartFrame": 371,
+          "globalEndFrame": 466
+        }
+      ]
+    },
+    {
+      "id": "s02_lattice",
+      "start": 16.3333,
+      "end": 65.0,
+      "startFrame": 490,
+      "endFrame": 1950,
+      "durationFrames": 1460,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 47.484,
+      "tailFrames": 25,
+      "tailSec": 0.8333,
+      "audioPath": "/tmp/lisan_ep09_audio/s02_lattice.mp3",
+      "subtitles": [
+        {
+          "text": "动作1：30秒看懂什么是格",
+          "startMs": 333,
+          "endMs": 3983,
+          "localStartFrame": 10,
+          "localEndFrame": 119,
+          "globalStartFrame": 500,
+          "globalEndFrame": 609
+        },
+        {
+          "text": "画最简单的4点图 S₆",
+          "startMs": 4303,
+          "endMs": 6771,
+          "localStartFrame": 129,
+          "localEndFrame": 203,
+          "globalStartFrame": 619,
+          "globalEndFrame": 693
+        },
+        {
+          "text": "就是 6 的全部正因数，1、2、3、6",
+          "startMs": 6771,
+          "endMs": 12902,
+          "localStartFrame": 203,
+          "localEndFrame": 387,
+          "globalStartFrame": 693,
+          "globalEndFrame": 877
+        },
+        {
+          "text": "能整除就往上连线",
+          "startMs": 12902,
+          "endMs": 15116,
+          "localStartFrame": 387,
+          "localEndFrame": 453,
+          "globalStartFrame": 877,
+          "globalEndFrame": 943
+        },
+        {
+          "text": "挑 2 和 3：往上走",
+          "startMs": 15513,
+          "endMs": 17373,
+          "localStartFrame": 465,
+          "localEndFrame": 521,
+          "globalStartFrame": 955,
+          "globalEndFrame": 1011
+        },
+        {
+          "text": "最近唯一汇合点是 6，最小公倍数",
+          "startMs": 17373,
+          "endMs": 20539,
+          "localStartFrame": 521,
+          "localEndFrame": 616,
+          "globalStartFrame": 1011,
+          "globalEndFrame": 1106
+        },
+        {
+          "text": "记作 2 ∨ 3",
+          "startMs": 20539,
+          "endMs": 21334,
+          "localStartFrame": 616,
+          "localEndFrame": 640,
+          "globalStartFrame": 1106,
+          "globalEndFrame": 1130
+        },
+        {
+          "text": "往下走，最近唯一分叉点是 1",
+          "startMs": 21674,
+          "endMs": 24563,
+          "localStartFrame": 650,
+          "localEndFrame": 737,
+          "globalStartFrame": 1140,
+          "globalEndFrame": 1227
+        },
+        {
+          "text": "最大公约数，记作 2 ∧ 3",
+          "startMs": 24563,
+          "endMs": 27286,
+          "localStartFrame": 737,
+          "localEndFrame": 819,
+          "globalStartFrame": 1227,
+          "globalEndFrame": 1309
+        },
+        {
+          "text": "一句话",
+          "startMs": 27681,
+          "endMs": 28873,
+          "localStartFrame": 830,
+          "localEndFrame": 866,
+          "globalStartFrame": 1320,
+          "globalEndFrame": 1356
+        },
+        {
+          "text": "任意两点往上都有唯一最近汇合点",
+          "startMs": 28873,
+          "endMs": 31863,
+          "localStartFrame": 866,
+          "localEndFrame": 956,
+          "globalStartFrame": 1356,
+          "globalEndFrame": 1446
+        },
+        {
+          "text": "往下都有唯一最近分叉点，就是格",
+          "startMs": 31863,
+          "endMs": 35383,
+          "localStartFrame": 956,
+          "localEndFrame": 1061,
+          "globalStartFrame": 1446,
+          "globalEndFrame": 1551
+        },
+        {
+          "text": "看5点反例",
+          "startMs": 35723,
+          "endMs": 37163,
+          "localStartFrame": 1072,
+          "localEndFrame": 1115,
+          "globalStartFrame": 1562,
+          "globalEndFrame": 1605
+        },
+        {
+          "text": "顶上 d 和 e 往下找分叉点",
+          "startMs": 37163,
+          "endMs": 40472,
+          "localStartFrame": 1115,
+          "localEndFrame": 1214,
+          "globalStartFrame": 1605,
+          "globalEndFrame": 1704
+        },
+        {
+          "text": "撞上平起平坐的 b 和 c",
+          "startMs": 40472,
+          "endMs": 42775,
+          "localStartFrame": 1214,
+          "localEndFrame": 1283,
+          "globalStartFrame": 1704,
+          "globalEndFrame": 1773
+        },
+        {
+          "text": "谁也管不了谁，没有唯一最近的",
+          "startMs": 42775,
+          "endMs": 46038,
+          "localStartFrame": 1283,
+          "localEndFrame": 1381,
+          "globalStartFrame": 1773,
+          "globalEndFrame": 1871
+        },
+        {
+          "text": "打叉，不是格",
+          "startMs": 46038,
+          "endMs": 47651,
+          "localStartFrame": 1381,
+          "localEndFrame": 1430,
+          "globalStartFrame": 1871,
+          "globalEndFrame": 1920
+        }
+      ]
+    },
+    {
+      "id": "s03_distributive",
+      "start": 65.0,
+      "end": 112.0,
+      "startFrame": 1950,
+      "endFrame": 3360,
+      "durationFrames": 1410,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 46.044,
+      "tailFrames": 18,
+      "tailSec": 0.6,
+      "audioPath": "/tmp/lisan_ep09_audio/s03_distributive.mp3",
+      "subtitles": [
+        {
+          "text": "动作2：怎么一眼判分配格？",
+          "startMs": 333,
+          "endMs": 3043,
+          "localStartFrame": 10,
+          "localEndFrame": 91,
+          "globalStartFrame": 1960,
+          "globalEndFrame": 2041
+        },
+        {
+          "text": "和小学乘法分配律一样",
+          "startMs": 3363,
+          "endMs": 5194,
+          "localStartFrame": 101,
+          "localEndFrame": 156,
+          "globalStartFrame": 2051,
+          "globalEndFrame": 2106
+        },
+        {
+          "text": "就是把交拆进并里",
+          "startMs": 5194,
+          "endMs": 7059,
+          "localStartFrame": 156,
+          "localEndFrame": 212,
+          "globalStartFrame": 2106,
+          "globalEndFrame": 2162
+        },
+        {
+          "text": "考场不用硬算，记住秒杀定理",
+          "startMs": 7399,
+          "endMs": 10573,
+          "localStartFrame": 222,
+          "localEndFrame": 317,
+          "globalStartFrame": 2172,
+          "globalEndFrame": 2267
+        },
+        {
+          "text": "只要图里不藏着这两张脸",
+          "startMs": 10573,
+          "endMs": 13367,
+          "localStartFrame": 317,
+          "localEndFrame": 401,
+          "globalStartFrame": 2267,
+          "globalEndFrame": 2351
+        },
+        {
+          "text": "就一定是分配格",
+          "startMs": 13367,
+          "endMs": 15229,
+          "localStartFrame": 401,
+          "localEndFrame": 457,
+          "globalStartFrame": 2351,
+          "globalEndFrame": 2407
+        },
+        {
+          "text": "左脸钻石格 M₃",
+          "startMs": 15621,
+          "endMs": 17759,
+          "localStartFrame": 469,
+          "localEndFrame": 533,
+          "globalStartFrame": 2419,
+          "globalEndFrame": 2483
+        },
+        {
+          "text": "中间 b、c、d 并排站",
+          "startMs": 17759,
+          "endMs": 20868,
+          "localStartFrame": 533,
+          "localEndFrame": 626,
+          "globalStartFrame": 2483,
+          "globalEndFrame": 2576
+        },
+        {
+          "text": "右脸五角格 N₅，左 b",
+          "startMs": 20868,
+          "endMs": 24450,
+          "localStartFrame": 626,
+          "localEndFrame": 734,
+          "globalStartFrame": 2576,
+          "globalEndFrame": 2684
+        },
+        {
+          "text": "右 c、d 一上一下",
+          "startMs": 24450,
+          "endMs": 26992,
+          "localStartFrame": 734,
+          "localEndFrame": 810,
+          "globalStartFrame": 2684,
+          "globalEndFrame": 2760
+        },
+        {
+          "text": "拿 M₃ 验一行：b ∧ (c ∨ d)",
+          "startMs": 27332,
+          "endMs": 30733,
+          "localStartFrame": 820,
+          "localEndFrame": 922,
+          "globalStartFrame": 2770,
+          "globalEndFrame": 2872
+        },
+        {
+          "text": "= b ∧ e = b",
+          "startMs": 30733,
+          "endMs": 32386,
+          "localStartFrame": 922,
+          "localEndFrame": 972,
+          "globalStartFrame": 2872,
+          "globalEndFrame": 2922
+        },
+        {
+          "text": "拆开算，(b ∧ c) ∨ (b ∧ d)",
+          "startMs": 32706,
+          "endMs": 35556,
+          "localStartFrame": 981,
+          "localEndFrame": 1067,
+          "globalStartFrame": 2931,
+          "globalEndFrame": 3017
+        },
+        {
+          "text": "= a ∨ a = a，不等，打叉",
+          "startMs": 35556,
+          "endMs": 38400,
+          "localStartFrame": 1067,
+          "localEndFrame": 1152,
+          "globalStartFrame": 3017,
+          "globalEndFrame": 3102
+        },
+        {
+          "text": "送分推论：两张脸至少5个点",
+          "startMs": 38805,
+          "endMs": 41812,
+          "localStartFrame": 1164,
+          "localEndFrame": 1254,
+          "globalStartFrame": 3114,
+          "globalEndFrame": 3204
+        },
+        {
+          "text": "所以少于5点或一条直线的格",
+          "startMs": 41812,
+          "endMs": 44400,
+          "localStartFrame": 1254,
+          "localEndFrame": 1332,
+          "globalStartFrame": 3204,
+          "globalEndFrame": 3282
+        },
+        {
+          "text": "闭着眼都是分配格",
+          "startMs": 44400,
+          "endMs": 46205,
+          "localStartFrame": 1332,
+          "localEndFrame": 1386,
+          "globalStartFrame": 3282,
+          "globalEndFrame": 3336
+        }
+      ]
+    },
+    {
+      "id": "s04_complement",
+      "start": 112.0,
+      "end": 148.3333,
+      "startFrame": 3360,
+      "endFrame": 4450,
+      "durationFrames": 1090,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 35.172,
+      "tailFrames": 24,
+      "tailSec": 0.8,
+      "audioPath": "/tmp/lisan_ep09_audio/s04_complement.mp3",
+      "subtitles": [
+        {
+          "text": "再看补元和布尔代数",
+          "startMs": 333,
+          "endMs": 2021,
+          "localStartFrame": 10,
+          "localEndFrame": 61,
+          "globalStartFrame": 3370,
+          "globalEndFrame": 3421
+        },
+        {
+          "text": "先认清最底下的地板 0",
+          "startMs": 2341,
+          "endMs": 4387,
+          "localStartFrame": 70,
+          "localEndFrame": 132,
+          "globalStartFrame": 3430,
+          "globalEndFrame": 3492
+        },
+        {
+          "text": "和最顶上的天花板 1",
+          "startMs": 4387,
+          "endMs": 6072,
+          "localStartFrame": 132,
+          "localEndFrame": 182,
+          "globalStartFrame": 3492,
+          "globalEndFrame": 3542
+        },
+        {
+          "text": "两点互为补元，只看两条",
+          "startMs": 6392,
+          "endMs": 8991,
+          "localStartFrame": 192,
+          "localEndFrame": 270,
+          "globalStartFrame": 3552,
+          "globalEndFrame": 3630
+        },
+        {
+          "text": "相交落地板，相并冲天花板",
+          "startMs": 8991,
+          "endMs": 11412,
+          "localStartFrame": 270,
+          "localEndFrame": 342,
+          "globalStartFrame": 3630,
+          "globalEndFrame": 3702
+        },
+        {
+          "text": "回到熟透的 S₆，地板是 1，天花板是 6",
+          "startMs": 11752,
+          "endMs": 15530,
+          "localStartFrame": 353,
+          "localEndFrame": 466,
+          "globalStartFrame": 3713,
+          "globalEndFrame": 3826
+        },
+        {
+          "text": "2 和 3，最大公约数是 1",
+          "startMs": 15889,
+          "endMs": 18361,
+          "localStartFrame": 477,
+          "localEndFrame": 551,
+          "globalStartFrame": 3837,
+          "globalEndFrame": 3911
+        },
+        {
+          "text": "最小公倍数是 6，互为补元",
+          "startMs": 18361,
+          "endMs": 20996,
+          "localStartFrame": 551,
+          "localEndFrame": 630,
+          "globalStartFrame": 3911,
+          "globalEndFrame": 3990
+        },
+        {
+          "text": "1 和 6 也互为补元",
+          "startMs": 20996,
+          "endMs": 23208,
+          "localStartFrame": 630,
+          "localEndFrame": 696,
+          "globalStartFrame": 3990,
+          "globalEndFrame": 4056
+        },
+        {
+          "text": "每个点都有搭档，就是有补格",
+          "startMs": 23548,
+          "endMs": 26466,
+          "localStartFrame": 706,
+          "localEndFrame": 794,
+          "globalStartFrame": 4066,
+          "globalEndFrame": 4154
+        },
+        {
+          "text": "结论：布尔代数等于分配格加有补格",
+          "startMs": 26806,
+          "endMs": 30889,
+          "localStartFrame": 804,
+          "localEndFrame": 927,
+          "globalStartFrame": 4164,
+          "globalEndFrame": 4287
+        },
+        {
+          "text": "钻石格 M₃ 有补但不分配",
+          "startMs": 30889,
+          "endMs": 33791,
+          "localStartFrame": 927,
+          "localEndFrame": 1014,
+          "globalStartFrame": 4287,
+          "globalEndFrame": 4374
+        },
+        {
+          "text": "所以不是布尔代数",
+          "startMs": 33791,
+          "endMs": 35367,
+          "localStartFrame": 1014,
+          "localEndFrame": 1061,
+          "globalStartFrame": 4374,
+          "globalEndFrame": 4421
+        }
+      ]
+    },
+    {
+      "id": "s05_exam_sn",
+      "start": 148.3333,
+      "end": 212.3333,
+      "startFrame": 4450,
+      "endFrame": 6370,
+      "durationFrames": 1920,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 62.748,
+      "tailFrames": 27,
+      "tailSec": 0.9,
+      "audioPath": "/tmp/lisan_ep09_audio/s05_exam_sn.mp3",
+      "subtitles": [
+        {
+          "text": "最后看期末最高频大题",
+          "startMs": 333,
+          "endMs": 2793,
+          "localStartFrame": 10,
+          "localEndFrame": 84,
+          "globalStartFrame": 4460,
+          "globalEndFrame": 4534
+        },
+        {
+          "text": "秒判整除格 Sₙ 是不是布尔代数",
+          "startMs": 2793,
+          "endMs": 6056,
+          "localStartFrame": 84,
+          "localEndFrame": 182,
+          "globalStartFrame": 4534,
+          "globalEndFrame": 4632
+        },
+        {
+          "text": "两道关卡",
+          "startMs": 6056,
+          "endMs": 6967,
+          "localStartFrame": 182,
+          "localEndFrame": 209,
+          "globalStartFrame": 4632,
+          "globalEndFrame": 4659
+        },
+        {
+          "text": "第1关数个数：元素数必须是 2ᵏ",
+          "startMs": 7307,
+          "endMs": 11579,
+          "localStartFrame": 219,
+          "localEndFrame": 347,
+          "globalStartFrame": 4669,
+          "globalEndFrame": 4797
+        },
+        {
+          "text": "2、4、8、16",
+          "startMs": 11579,
+          "endMs": 14579,
+          "localStartFrame": 347,
+          "localEndFrame": 437,
+          "globalStartFrame": 4797,
+          "globalEndFrame": 4887
+        },
+        {
+          "text": "S₁₂ 共 6 个因数，不是 2ᵏ",
+          "startMs": 14899,
+          "endMs": 17953,
+          "localStartFrame": 447,
+          "localEndFrame": 539,
+          "globalStartFrame": 4897,
+          "globalEndFrame": 4989
+        },
+        {
+          "text": "一秒打叉",
+          "startMs": 17953,
+          "endMs": 19060,
+          "localStartFrame": 539,
+          "localEndFrame": 572,
+          "globalStartFrame": 4989,
+          "globalEndFrame": 5022
+        },
+        {
+          "text": "第2关防头号大坑：拆质因数",
+          "startMs": 19457,
+          "endMs": 22411,
+          "localStartFrame": 584,
+          "localEndFrame": 672,
+          "globalStartFrame": 5034,
+          "globalEndFrame": 5122
+        },
+        {
+          "text": "看有没有重复质因子！",
+          "startMs": 22411,
+          "endMs": 24082,
+          "localStartFrame": 672,
+          "localEndFrame": 722,
+          "globalStartFrame": 5122,
+          "globalEndFrame": 5172
+        },
+        {
+          "text": "S₂₄ 共 8 个因子，刚好 2³",
+          "startMs": 24422,
+          "endMs": 28404,
+          "localStartFrame": 733,
+          "localEndFrame": 852,
+          "globalStartFrame": 5183,
+          "globalEndFrame": 5302
+        },
+        {
+          "text": "直接写是就全扣光",
+          "startMs": 28404,
+          "endMs": 30417,
+          "localStartFrame": 852,
+          "localEndFrame": 913,
+          "globalStartFrame": 5302,
+          "globalEndFrame": 5363
+        },
+        {
+          "text": "拆开是 2³ × 3，质因子 2 重复了",
+          "startMs": 30757,
+          "endMs": 34744,
+          "localStartFrame": 923,
+          "localEndFrame": 1042,
+          "globalStartFrame": 5373,
+          "globalEndFrame": 5492
+        },
+        {
+          "text": "验 2 有没有补元",
+          "startMs": 35113,
+          "endMs": 36812,
+          "localStartFrame": 1053,
+          "localEndFrame": 1104,
+          "globalStartFrame": 5503,
+          "globalEndFrame": 5554
+        },
+        {
+          "text": "互素只能选奇数 1 或 3",
+          "startMs": 36812,
+          "endMs": 39381,
+          "localStartFrame": 1104,
+          "localEndFrame": 1181,
+          "globalStartFrame": 5554,
+          "globalEndFrame": 5631
+        },
+        {
+          "text": "但最小公倍数是 2 和 6",
+          "startMs": 39381,
+          "endMs": 41753,
+          "localStartFrame": 1181,
+          "localEndFrame": 1253,
+          "globalStartFrame": 5631,
+          "globalEndFrame": 5703
+        },
+        {
+          "text": "冲不到天花板 24，2 没补元",
+          "startMs": 41753,
+          "endMs": 45358,
+          "localStartFrame": 1253,
+          "localEndFrame": 1361,
+          "globalStartFrame": 5703,
+          "globalEndFrame": 5811
+        },
+        {
+          "text": "不是！",
+          "startMs": 45358,
+          "endMs": 45799,
+          "localStartFrame": 1361,
+          "localEndFrame": 1374,
+          "globalStartFrame": 5811,
+          "globalEndFrame": 5824
+        },
+        {
+          "text": "看 S₃₀，拆成 2 × 3 × 5",
+          "startMs": 46159,
+          "endMs": 49782,
+          "localStartFrame": 1385,
+          "localEndFrame": 1493,
+          "globalStartFrame": 5835,
+          "globalEndFrame": 5943
+        },
+        {
+          "text": "无重复质因子",
+          "startMs": 49782,
+          "endMs": 51213,
+          "localStartFrame": 1493,
+          "localEndFrame": 1536,
+          "globalStartFrame": 5943,
+          "globalEndFrame": 5986
+        },
+        {
+          "text": "补元直接算 30/x",
+          "startMs": 51601,
+          "endMs": 54806,
+          "localStartFrame": 1548,
+          "localEndFrame": 1644,
+          "globalStartFrame": 5998,
+          "globalEndFrame": 6094
+        },
+        {
+          "text": "1↔30、2↔15、3↔10、5↔6",
+          "startMs": 54806,
+          "endMs": 59401,
+          "localStartFrame": 1644,
+          "localEndFrame": 1782,
+          "globalStartFrame": 6094,
+          "globalEndFrame": 6232
+        },
+        {
+          "text": "全员配齐，打勾，是布尔代数！",
+          "startMs": 59401,
+          "endMs": 62925,
+          "localStartFrame": 1782,
+          "localEndFrame": 1888,
+          "globalStartFrame": 6232,
+          "globalEndFrame": 6338
+        }
+      ]
+    },
+    {
+      "id": "s06_recap",
+      "start": 212.3333,
+      "end": 233.6667,
+      "startFrame": 6370,
+      "endFrame": 7010,
+      "durationFrames": 640,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 20.2209,
+      "tailFrames": 23,
+      "tailSec": 0.7667,
+      "audioPath": "/tmp/lisan_ep09_audio/s06_recap.mp3",
+      "subtitles": [
+        {
+          "text": "考场直接照抄3步",
+          "startMs": 333,
+          "endMs": 1940,
+          "localStartFrame": 10,
+          "localEndFrame": 58,
+          "globalStartFrame": 6380,
+          "globalEndFrame": 6428
+        },
+        {
+          "text": "① 判格",
+          "startMs": 2240,
+          "endMs": 3271,
+          "localStartFrame": 67,
+          "localEndFrame": 98,
+          "globalStartFrame": 6437,
+          "globalEndFrame": 6468
+        },
+        {
+          "text": "看任意两点有无唯一最近汇合点与分叉点",
+          "startMs": 3271,
+          "endMs": 7341,
+          "localStartFrame": 98,
+          "localEndFrame": 220,
+          "globalStartFrame": 6468,
+          "globalEndFrame": 6590
+        },
+        {
+          "text": "② 判分配格，少于5点直接是",
+          "startMs": 7641,
+          "endMs": 10471,
+          "localStartFrame": 229,
+          "localEndFrame": 314,
+          "globalStartFrame": 6599,
+          "globalEndFrame": 6684
+        },
+        {
+          "text": "否则看有无 M₃、N₅",
+          "startMs": 10471,
+          "endMs": 12789,
+          "localStartFrame": 314,
+          "localEndFrame": 384,
+          "globalStartFrame": 6684,
+          "globalEndFrame": 6754
+        },
+        {
+          "text": "③ 判整除格，拆质因数",
+          "startMs": 13089,
+          "endMs": 15990,
+          "localStartFrame": 393,
+          "localEndFrame": 480,
+          "globalStartFrame": 6763,
+          "globalEndFrame": 6850
+        },
+        {
+          "text": "无重复就是",
+          "startMs": 15990,
+          "endMs": 17536,
+          "localStartFrame": 480,
+          "localEndFrame": 526,
+          "globalStartFrame": 6850,
+          "globalEndFrame": 6896
+        },
+        {
+          "text": "有重复就用该质数证无补元",
+          "startMs": 17536,
+          "endMs": 20454,
+          "localStartFrame": 526,
+          "localEndFrame": 614,
+          "globalStartFrame": 6896,
+          "globalEndFrame": 6984
+        }
+      ]
+    },
+    {
+      "id": "s07_quiz",
+      "start": 233.6667,
+      "end": 251.6667,
+      "startFrame": 7010,
+      "endFrame": 7550,
+      "durationFrames": 540,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 15.6691,
+      "tailFrames": 59,
+      "tailSec": 1.9667,
+      "audioPath": "/tmp/lisan_ep09_audio/s07_quiz.mp3",
+      "subtitles": [
+        {
+          "text": "3道阶梯题趁热练手",
+          "startMs": 333,
+          "endMs": 2613,
+          "localStartFrame": 10,
+          "localEndFrame": 78,
+          "globalStartFrame": 7020,
+          "globalEndFrame": 7088
+        },
+        {
+          "text": "第1题10秒心算，第2题拆质因数秒判",
+          "startMs": 2933,
+          "endMs": 7878,
+          "localStartFrame": 88,
+          "localEndFrame": 236,
+          "globalStartFrame": 7098,
+          "globalEndFrame": 7246
+        },
+        {
+          "text": "第3题专治 2ᵏ 防坑",
+          "startMs": 7878,
+          "endMs": 10972,
+          "localStartFrame": 236,
+          "localEndFrame": 329,
+          "globalStartFrame": 7246,
+          "globalEndFrame": 7339
+        },
+        {
+          "text": "现在截屏试算，完整解析放评论区",
+          "startMs": 11312,
+          "endMs": 14684,
+          "localStartFrame": 339,
+          "localEndFrame": 441,
+          "globalStartFrame": 7349,
+          "globalEndFrame": 7451
+        },
+        {
+          "text": "写完来核对",
+          "startMs": 14684,
+          "endMs": 15902,
+          "localStartFrame": 441,
+          "localEndFrame": 477,
+          "globalStartFrame": 7451,
+          "globalEndFrame": 7487
+        }
+      ]
+    }
+  ]
+}

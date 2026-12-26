@@ -1,0 +1,572 @@
+% 使用 XeLaTeX 编译。图形均由 TikZ 绘制，无需外部素材。
+\documentclass[UTF8,10.5pt,fontset=none]{ctexart}
+\usepackage[a4paper,left=19mm,right=19mm,top=19mm,bottom=18mm,headheight=14pt,headsep=5mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\usepackage{amsmath,unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage{array,booktabs,enumitem,fancyhdr,lastpage,needspace,tabularx,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\newcommand{\examfoot}{\fontsize{9}{12}\selectfont 第 \thepage{} 页\enspace / \enspace 共 \pageref*{LastPage} 页}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{9}{12}\selectfont 南京航空航天大学\enspace·\enspace《离散数学》专项练习（二）：集合、二元关系与函数（第 6--8 章）}
+\fancyhead[R]{\fontsize{9}{12}\selectfont 参考答案与评分要点}
+\fancyfoot[C]{\examfoot}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.13}
+\raggedbottom
+
+\newcommand{\headq}[3]{\par\Needspace{5\baselineskip}\addvspace{8pt}
+  {\bfseries #1、#2}\hfill{\small（#3 分）}\par\nobreak\vspace{2.8pt}}
+\newcommand{\subq}[2]{\par\vspace{2.2pt}\hangindent=1.9em\hangafter=1
+  \makebox[1.9em][l]{（#1）}#2\par}
+\newcommand{\score}[1]{\unskip\penalty50\hspace{0.7em}\null\nobreak\hfill\mbox{\small（#1）}}
+\newcommand{\tip}[1]{\par\vspace{2.5pt}{\small\textbf{【易错点拨】}#1}\par}
+\newcommand{\diagramcaption}[1]{\par\vspace{2pt}{\small #1}\par}
+\newcommand{\comp}{\mathord{\sim}}
+\newcommand{\card}{\operatorname{card}}
+\newcommand{\lcm}{\operatorname{lcm}}
+
+\tikzset{
+  vnode/.style={circle,draw=black,fill=white,line width=.65pt,inner sep=0pt,minimum size=5.2mm,font=\small},
+  vsmall/.style={circle,draw=black,fill=white,line width=.6pt,inner sep=0pt,minimum size=4.8mm,font=\footnotesize},
+  dotnode/.style={circle,draw=black,fill=black,inner sep=0pt,minimum size=4.2pt},
+  gedge/.style={draw,line width=.68pt},
+  darc/.style={draw,line width=.65pt,-{Stealth[length=4.4pt,width=3.3pt]}},
+  dadd/.style={draw,line width=.75pt,dashed,-{Stealth[length=4.4pt,width=3.3pt]}},
+  every picture/.style={font=\small}
+}
+
+\hypersetup{pdftitle={南京航空航天大学《离散数学》专项练习（二）：集合、二元关系与函数（第 6--8 章）—— 参考答案与评分要点}}
+
+\begin{document}
+
+\begin{center}
+  {\fontsize{14}{19}\selectfont\bfseries 南京航空航天大学《离散数学》专项练习（二）}\\[3pt]
+  {\fontsize{11.5}{15}\selectfont\bfseries 集合、二元关系与函数（第 6--8 章）\enspace·\enspace 参考答案与评分要点}
+\end{center}
+\vspace{2pt}
+
+% ===================== 一 =====================
+\headq{一}{集合运算、幂集与包含排斥原理}{12}
+\subq{1}{（a）先求绝对补 $\comp A = E - A = \{3, 5, 6\}$，再由对称差定义得
+\[
+  (\comp A) \oplus B = (\{3, 5, 6\} \cup \{2, 3, 5\}) - (\{3, 5, 6\} \cap \{2, 3, 5\}) = \{2, 3, 5, 6\} - \{3, 5\} = \{2, 6\}. \tag*{\small（1 分）}
+\]
+又 $A - B = \{1, 4\}$，故笛卡尔积为
+\[
+  (A - B) \times \{0, 1\} = \{\langle 1,0\rangle,\ \langle 1,1\rangle,\ \langle 4,0\rangle,\ \langle 4,1\rangle\}. \tag*{\small（1 分）}
+\]
+（b）集合 $C = \{\varnothing, \{a\}\}$ 含 $2$ 个元素，故 $|P(C)| = 2^2 = \mathbf{4}$，其幂集为
+\[
+  P(C) = \big\{\varnothing,\ \{\varnothing\},\ \{\{a\}\},\ \{\varnothing, \{a\}\}\big\}. \tag*{\small（1.5 分）}
+\]
+四个命题的真假判别如下：\score{1.5 分}
+\begin{itemize}[leftmargin=2em,itemsep=1pt,topsep=1.5pt]
+  \item $\varnothing \in P(C)$：\textbf{真}（空集是 $C$ 的子集，因而是 $P(C)$ 的元素）；
+  \item $\varnothing \subseteq P(C)$：\textbf{真}（空集是任意集合的子集）；
+  \item $\{a\} \in P(C)$：\textbf{假}（$\{a\}$ 是 $C$ 的元素而非子集，须再加一层花括号构成单元素子集 $\{\{a\}\}$ 才属于 $P(C)$）；
+  \item $\{\{a\}\} \in P(C)$：\textbf{真}（$\{\{a\}\} \subseteq C$，故 $\{\{a\}\} \in P(C)$）。
+\end{itemize}
+综上，为真的命题是 $\varnothing \in P(C)$、$\varnothing \subseteq P(C)$ 与 $\{\{a\}\} \in P(C)$。}
+
+\subq{2}{设全集 $S = \{1, 2, \dots, 500\}$，则 $|S| = 500$。定义三个子集：
+\[
+  A = \{x \in S \mid 4 \mid x\}, \qquad
+  B = \{x \in S \mid 6 \mid x\}, \qquad
+  C = \{x \in S \mid 10 \mid x\}.
+\]
+因同时被多个数整除等价于被它们的\textbf{最小公倍数}整除（$\lcm(4,6)=12$，$\lcm(4,10)=20$，$\lcm(6,10)=30$，$\lcm(4,6,10)=60$），故各集合基数为：\score{集合定义与基数 2 分}
+\begin{align*}
+  |A| &= \lfloor 500/4 \rfloor = 125, &
+  |B| &= \lfloor 500/6 \rfloor = 83, &
+  |C| &= \lfloor 500/10 \rfloor = 50, \\
+  |A\cap B| &= \lfloor 500/12 \rfloor = 41, &
+  |A\cap C| &= \lfloor 500/20 \rfloor = 25, &
+  |B\cap C| &= \lfloor 500/30 \rfloor = 16, \\
+  |A\cap B\cap C| &= \lfloor 500/60 \rfloor = 8.
+\end{align*}
+（a）由包含排斥原理，既不能被 $4$ 整除、又不能被 $6$ 整除、也不能被 $10$ 整除的整数个数为：
+\begin{align*}
+  |\comp A \cap \comp B \cap \comp C|
+  &= |S| - (|A| + |B| + |C|) + (|A\cap B| + |A\cap C| + |B\cap C|) - |A\cap B\cap C| \\
+  &= 500 - (125 + 83 + 50) + (41 + 25 + 16) - 8 \\
+  &= 500 - 258 + 82 - 8 = \mathbf{316}. \tag*{\small（2 分）}
+\end{align*}
+（b）“恰好能被 $4, 6, 10$ 中的两个整除”对应的集合为三组两两独交的不交并，即
+$(A\cap B\cap\comp C) \cup (A\cap C\cap\comp B) \cup (B\cap C\cap\comp A)$。由容斥关系知每组独交个数等于对应两交集基数减去三交集基数，故所求个数为：
+\begin{align*}
+  &\phantom{=\;} (|A\cap B| - |A\cap B\cap C|) + (|A\cap C| - |A\cap B\cap C|) + (|B\cap C| - |A\cap B\cap C|) \\
+  &= |A\cap B| + |A\cap C| + |B\cap C| - 3|A\cap B\cap C| \\
+  &= 41 + 25 + 16 - 3 \times 8 = 82 - 24 = \mathbf{58}. \tag*{\small（3 分）}
+\end{align*}}
+\tip{（1）求 $P(C)$ 时牢记“$x \in P(C) \iff x \subseteq C$”，不要混淆元素 $\{a\}$ 与单元素子集 $\{\{a\}\}$；（2）题目明确要求使用\textbf{包含排斥原理}，绝不可仅画文氏图作答；且多个整除条件求交集必须取\textbf{最小公倍数 $\lcm$}，切忌误用直接乘积（如 $4\times 6=24 \neq 12$）。}
+
+% ===================== 二 =====================
+\headq{二}{集合包含与恒等式证明}{14}
+\subq{1}{（a）证：任取集合 $X$，按幂集与交集定义作双向等价推导如下：
+\begin{align*}
+  X \in P(A \cap B)
+  &\iff X \subseteq A \cap B && \text{（幂集定义）}\\
+  &\iff X \subseteq A \land X \subseteq B && \text{（交集与子集性质）}\\
+  &\iff X \in P(A) \land X \in P(B) && \text{（幂集定义）}\\
+  &\iff X \in P(A) \cap P(B). && \text{（交集定义）}
+\end{align*}
+由集合外延公理，故 $P(A \cap B) = P(A) \cap P(B)$。\score{3 分}\par
+（b）证：任取有序对 $\langle x, y \rangle$，按笛卡尔积与交集定义作双向等价推导如下：
+\begin{align*}
+  \langle x, y \rangle \in (A \times C) \cap (B \times D)
+  &\iff \langle x, y \rangle \in A \times C \land \langle x, y \rangle \in B \times D && \text{（交集定义）}\\
+  &\iff (x \in A \land y \in C) \land (x \in B \land y \in D) && \text{（笛卡尔积定义）}\\
+  &\iff (x \in A \land x \in B) \land (y \in C \land y \in D) && \text{（合取交换律、结合律）}\\
+  &\iff x \in A \cap B \land y \in C \cap D && \text{（交集定义）}\\
+  &\iff \langle x, y \rangle \in (A \cap B) \times (C \cap D). && \text{（笛卡尔积定义）}
+\end{align*}
+又 $(A \times C) \cap (B \times D)$ 与 $(A \cap B) \times (C \cap D)$ 中的元素均为有序对，因此 $(A \times C) \cap (B \times D) = (A \cap B) \times (C \cap D)$。\score{4 分}}
+
+\subq{2}{（a）证：从左端出发，化为交、并与绝对补演算：\score{3 分}
+\begin{align*}
+  A - (B - C)
+  &= A \cap \comp(B \cap \comp C) && \text{（差集定义：$X - Y = X \cap \comp Y$）}\\
+  &= A \cap (\comp B \cup \comp\comp C) && \text{（德摩根律）}\\
+  &= A \cap (\comp B \cup C) && \text{（双重否定律）}\\
+  &= (A \cap \comp B) \cup (A \cap C) && \text{（交对并的分配律）}\\
+  &= (A - B) \cup (A \cap C). && \text{（差集定义）}
+\end{align*}
+（b）证：先化简右端，再与左端对齐：\score{4 分}
+\begin{align*}
+  &\phantom{=\;} (A \cap C) \oplus (B \cap C) \\
+  &= \big((A \cap C) - (B \cap C)\big) \cup \big((B \cap C) - (A \cap C)\big) && \text{（对称差定义）}\\
+  &= \big((A \cap C) \cap \comp(B \cap C)\big) \cup \big((B \cap C) \cap \comp(A \cap C)\big) && \text{（差集定义）}\\
+  &= \big((A \cap C) \cap (\comp B \cup \comp C)\big) \cup \big((B \cap C) \cap (\comp A \cup \comp C)\big) && \text{（德摩根律）}\\
+  &= \big((A \cap C \cap \comp B) \cup (A \cap C \cap \comp C)\big) && \\
+  &\quad \cup \big((B \cap C \cap \comp A) \cup (B \cap C \cap \comp C)\big) && \text{（分配律）}\\
+  &= \big((A \cap \comp B \cap C) \cup \varnothing\big) \cup \big((\comp A \cap B \cap C) \cup \varnothing\big) && \text{（交换律、矛盾律、零律）}\\
+  &= (A \cap \comp B \cap C) \cup (\comp A \cap B \cap C) && \text{（同一律）}\\
+  &= \big((A \cap \comp B) \cup (\comp A \cap B)\big) \cap C && \text{（交对并的分配律逆用）}\\
+  &= (A \oplus B) \cap C. && \text{（对称差定义）}
+\end{align*}}
+\tip{（1）涉及幂集 $P(\cdot)$ 与笛卡尔积 $\times$ 的证明必须用\textbf{元素法}（分别任取集合 $X$ 或有序对 $\langle x, y\rangle$），且用双向等价 $\iff$ 可一步到位证两集合相等；（2）集合恒等式演算法严禁用文氏图代替，须将差集统一化为 $X \cap \comp Y$ 并在每步右侧注明运算律依据。}
+
+% ===================== 三 =====================
+\Needspace{13\baselineskip}
+\headq{三}{二元关系的表示、左复合与五大性质判别}{12}
+\subq{1}{按 $1, 2, 3, 4$ 排列，$R$ 的关系矩阵 $M_R$ 与有向关系图 $G_R$（答图 1）如下：\score{矩阵 1.5 分，关系图 1.5 分}
+\par\vspace{3pt}
+\noindent\begin{minipage}[c]{0.46\linewidth}
+\[
+  M_R = \begin{pmatrix}
+    1 & 1 & 0 & 0 \\
+    0 & 0 & 1 & 0 \\
+    1 & 0 & 0 & 0 \\
+    0 & 0 & 0 & 1
+  \end{pmatrix}
+\]
+\end{minipage}\hfill%
+\begin{minipage}[c]{0.50\linewidth}
+\centering
+\begin{tikzpicture}[x=1.0cm,y=0.95cm]
+  \node[vnode] (v1) at (0.0, 1.55) {$1$};
+  \node[vnode] (v2) at (2.1, 1.55) {$2$};
+  \node[vnode] (v3) at (0.0, 0.00) {$3$};
+  \node[vnode] (v4) at (2.1, 0.00) {$4$};
+
+  \draw[darc] (v1) to[out=120,in=175,looseness=5.2] (v1);
+  \draw[darc] (v4) to[out=-60,in=-5,looseness=5.2] (v4);
+  \draw[darc] (v1) -- (v2);
+  \draw[darc] (v2) -- (v3);
+  \draw[darc] (v3) -- (v1);
+\end{tikzpicture}
+\diagramcaption{答图 1\enspace $R$ 的有向关系图 $G_R$}
+\end{minipage}
+\vspace{2pt}}
+
+\subq{2}{（a）\textbf{逆关系}（将 $R$ 中各有序对前后分量互换）：
+\[
+  R^{-1} = \{\langle 1,1\rangle,\ \langle 1,3\rangle,\ \langle 2,1\rangle,\ \langle 3,2\rangle,\ \langle 4,4\rangle\}. \tag*{\small（1 分）}
+\]
+（b）\textbf{左复合 $R \circ S$}（严格按“先走 $R$、再走 $S$”，即 $\langle x,y\rangle\in R\circ S \iff \exists t\,(\langle x,t\rangle\in R \land \langle t,y\rangle\in S)$）：
+\begin{itemize}[leftmargin=2em,itemsep=0.5pt,topsep=1.5pt]
+  \item 由 $\langle 1,1\rangle\in R,\ \langle 1,4\rangle\in S$ 得 $\langle 1,4\rangle$；由 $\langle 1,2\rangle\in R,\ \langle 2,1\rangle\in S$ 得 $\langle 1,1\rangle$；
+  \item 由 $\langle 2,3\rangle\in R,\ \langle 3,4\rangle\in S$ 得 $\langle 2,4\rangle$；由 $\langle 3,1\rangle\in R,\ \langle 1,4\rangle\in S$ 得 $\langle 3,4\rangle$；
+  \item 由 $\langle 4,4\rangle\in R,\ \langle 4,2\rangle\in S$ 得 $\langle 4,2\rangle$。
+\end{itemize}
+故 $R \circ S = \{\langle 1,1\rangle,\ \langle 1,4\rangle,\ \langle 2,4\rangle,\ \langle 3,4\rangle,\ \langle 4,2\rangle\}$。\score{1.5 分}\par
+\textbf{布尔矩阵乘积验算：}
+\[
+  M_{R\circ S} = M_R \odot M_S =
+  \begin{pmatrix}
+    1 & 1 & 0 & 0 \\
+    0 & 0 & 1 & 0 \\
+    1 & 0 & 0 & 0 \\
+    0 & 0 & 0 & 1
+  \end{pmatrix}
+  \odot
+  \begin{pmatrix}
+    0 & 0 & 0 & 1 \\
+    1 & 0 & 0 & 0 \\
+    0 & 0 & 0 & 1 \\
+    0 & 1 & 0 & 0
+  \end{pmatrix}
+  =
+  \begin{pmatrix}
+    1 & 0 & 0 & 1 \\
+    0 & 0 & 0 & 1 \\
+    0 & 0 & 0 & 1 \\
+    0 & 1 & 0 & 0
+  \end{pmatrix},
+\]
+与上述集合结果完全一致。\score{1 分}\par
+（c）\textbf{二次幂 $R^2 = R \circ R$}（由 $M_R^2 = M_R \odot M_R$ 或路径长为 $2$ 的有向通路求得）：
+\[
+  R^2 = \{\langle 1,1\rangle,\ \langle 1,2\rangle,\ \langle 1,3\rangle,\ \langle 2,1\rangle,\ \langle 3,1\rangle,\ \langle 3,2\rangle,\ \langle 4,4\rangle\}. \tag*{\small（1.5 分）}
+\]}
+
+\subq{3}{$R$ 的五大性质判别如下：\score{每条 0.8 分，共 4 分}
+\begin{itemize}[leftmargin=2em,itemsep=1pt,topsep=1.5pt]
+  \item \textbf{不自反}：存在 $2 \in A$ 使 $\langle 2,2\rangle \notin R$（同理 $\langle 3,3\rangle \notin R$，主对角线不全为 $1$）；
+  \item \textbf{不反自反}：存在 $1 \in A$ 使 $\langle 1,1\rangle \in R$（同理 $\langle 4,4\rangle \in R$，主对角线不全为 $0$）；
+  \item \textbf{不对称}：$\langle 1,2\rangle \in R$，但 $\langle 2,1\rangle \notin R$；
+  \item \textbf{反对称}：对任意 $x, y \in A$，若 $\langle x,y\rangle \in R$ 且 $\langle y,x\rangle \in R$，仅可能为 $\langle 1,1\rangle$ 或 $\langle 4,4\rangle$，均有 $x = y$（关系图中任意两个不同顶点间不存在双向边，自环不破坏反对称性）；
+  \item \textbf{不传递}：$\langle 1,2\rangle \in R$ 且 $\langle 2,3\rangle \in R$，但 $\langle 1,3\rangle \notin R$。
+\end{itemize}}
+\tip{（1）关系合成 $R\circ S$ 严格\textbf{从左向右}，对应矩阵乘法 $M_R \odot M_S$（若写反成 $M_S \odot M_R$ 会误得 $\{\langle 1,4\rangle,\allowbreak\langle 2,1\rangle,\allowbreak\langle 2,2\rangle,\allowbreak\langle 3,4\rangle,\allowbreak\langle 4,3\rangle\}$）；（2）自反与反自反不是非此即彼，本题 $R$ 既不自反也不反自反；（3）\textbf{反对称性允许存在自环}，只需不同顶点间无成对反向边即可。}
+
+% ===================== 四 =====================
+\headq{四}{三大闭包 $r(R),\, s(R),\, t(R)$ 与复合闭包}{12}
+\subq{1}{$r(R)$ 为自反闭包（补全自环），$s(R)$ 为对称闭包（补全反向边）：
+\begin{align*}
+  r(R) &= R \cup I_A = \{\langle a,a\rangle,\ \langle a,b\rangle,\ \langle b,b\rangle,\ \langle b,c\rangle,\ \langle c,a\rangle,\ \langle c,c\rangle,\ \langle c,d\rangle,\ \langle d,d\rangle\}, \tag*{\small（2 分）}\\
+  s(R) &= R \cup R^{-1} = \{\langle a,b\rangle,\ \langle a,c\rangle,\ \langle b,a\rangle,\ \langle b,c\rangle,\ \langle c,a\rangle,\ \langle c,b\rangle,\ \langle c,d\rangle,\ \langle d,c\rangle\}. \tag*{\small（2 分）}
+\end{align*}}
+
+\subq{2}{按 $a, b, c, d$ 排列写出 $M_R$，用布尔矩阵乘法（逻辑与 $\land$、逻辑加 $1+1=1$）逐次求幂：\score{矩阵乘幂 3 分}
+\[
+  M_R = \begin{pmatrix}
+    0 & 1 & 0 & 0 \\
+    0 & 0 & 1 & 0 \\
+    1 & 0 & 0 & 1 \\
+    0 & 0 & 0 & 0
+  \end{pmatrix},\quad
+  M_R^2 = \begin{pmatrix}
+    0 & 0 & 1 & 0 \\
+    1 & 0 & 0 & 1 \\
+    0 & 1 & 0 & 0 \\
+    0 & 0 & 0 & 0
+  \end{pmatrix},\quad
+  M_R^3 = \begin{pmatrix}
+    1 & 0 & 0 & 1 \\
+    0 & 1 & 0 & 0 \\
+    0 & 0 & 1 & 0 \\
+    0 & 0 & 0 & 0
+  \end{pmatrix},\quad
+  M_R^4 = M_R.
+\]
+于是传递闭包的关系矩阵为（按位逻辑加）：
+\[
+  M_{t(R)} = M_R + M_R^2 + M_R^3 + M_R^4 = M_R + M_R^2 + M_R^3 =
+  \begin{pmatrix}
+    1 & 1 & 1 & 1 \\
+    1 & 1 & 1 & 1 \\
+    1 & 1 & 1 & 1 \\
+    0 & 0 & 0 & 0
+  \end{pmatrix}. \tag*{\small（1 分）}
+\]
+由此读出 $t(R)$ 的完整集合表达式（共 $12$ 个有序对）：
+\begin{align*}
+  t(R) = \big\{
+    &\langle a,a\rangle,\ \langle a,b\rangle,\ \langle a,c\rangle,\ \langle a,d\rangle,\
+     \langle b,a\rangle,\ \langle b,b\rangle,\ \langle b,c\rangle,\ \langle b,d\rangle, \\
+    &\langle c,a\rangle,\ \langle c,b\rangle,\ \langle c,c\rangle,\ \langle c,d\rangle
+  \big\}. \tag*{\small（1 分）}
+\end{align*}
+原关系及三大闭包的关系图对比如答图 2 所示（实线为原关系边，虚线为新增闭包边）：
+\par\vspace{3pt}
+\begin{center}
+\begin{tikzpicture}
+  % 子图 1: G_R
+  \begin{scope}[xshift=0cm]
+    \node[vsmall] (a1) at (0.0, 1.35) {$a$};
+    \node[vsmall] (a2) at (1.55, 1.35) {$b$};
+    \node[vsmall] (a3) at (0.0, 0.0) {$c$};
+    \node[vsmall] (a4) at (1.55, 0.0) {$d$};
+    \draw[darc] (a1) -- (a2);
+    \draw[darc] (a2) -- (a3);
+    \draw[darc] (a3) -- (a1);
+    \draw[darc] (a3) -- (a4);
+    \node[font=\footnotesize] at (0.78, -0.78) {(a) 原关系 $G_R$};
+  \end{scope}
+
+  % 子图 2: r(R)
+  \begin{scope}[xshift=4.0cm]
+    \node[vsmall] (b1) at (0.0, 1.35) {$a$};
+    \node[vsmall] (b2) at (1.55, 1.35) {$b$};
+    \node[vsmall] (b3) at (0.0, 0.0) {$c$};
+    \node[vsmall] (b4) at (1.55, 0.0) {$d$};
+    \draw[darc] (b1) -- (b2);
+    \draw[darc] (b2) -- (b3);
+    \draw[darc] (b3) -- (b1);
+    \draw[darc] (b3) -- (b4);
+    \draw[dadd] (b1) to[out=120,in=170,looseness=5.2] (b1);
+    \draw[dadd] (b2) to[out=10,in=60,looseness=5.2] (b2);
+    \draw[dadd] (b3) to[out=190,in=240,looseness=5.2] (b3);
+    \draw[dadd] (b4) to[out=-60,in=-10,looseness=5.2] (b4);
+    \node[font=\footnotesize] at (0.78, -0.78) {(b) 自反闭包 $r(R)$};
+  \end{scope}
+
+  % 子图 3: s(R)
+  \begin{scope}[xshift=8.0cm]
+    \node[vsmall] (c1) at (0.0, 1.35) {$a$};
+    \node[vsmall] (c2) at (1.55, 1.35) {$b$};
+    \node[vsmall] (c3) at (0.0, 0.0) {$c$};
+    \node[vsmall] (c4) at (1.55, 0.0) {$d$};
+    \draw[darc] (c1) to[bend left=15] (c2);
+    \draw[dadd] (c2) to[bend left=15] (c1);
+    \draw[darc] (c2) to[bend left=15] (c3);
+    \draw[dadd] (c3) to[bend left=15] (c2);
+    \draw[darc] (c3) to[bend left=15] (c1);
+    \draw[dadd] (c1) to[bend left=15] (c3);
+    \draw[darc] (c3) to[bend left=15] (c4);
+    \draw[dadd] (c4) to[bend left=15] (c3);
+    \node[font=\footnotesize] at (0.78, -0.78) {(c) 对称闭包 $s(R)$};
+  \end{scope}
+
+  % 子图 4: t(R)
+  \begin{scope}[xshift=12.0cm]
+    \node[vsmall] (d1) at (0.0, 1.35) {$a$};
+    \node[vsmall] (d2) at (1.55, 1.35) {$b$};
+    \node[vsmall] (d3) at (0.0, 0.0) {$c$};
+    \node[vsmall] (d4) at (1.55, 0.0) {$d$};
+    \draw[dadd] (d1) to[out=120,in=170,looseness=5.2] (d1);
+    \draw[dadd] (d2) to[out=10,in=60,looseness=5.2] (d2);
+    \draw[dadd] (d3) to[out=190,in=240,looseness=5.2] (d3);
+    \draw[darc] (d1) to[bend left=14] (d2);
+    \draw[dadd] (d2) to[bend left=14] (d1);
+    \draw[darc] (d2) to[bend left=14] (d3);
+    \draw[dadd] (d3) to[bend left=14] (d2);
+    \draw[darc] (d3) to[bend left=14] (d1);
+    \draw[dadd] (d1) to[bend left=14] (d3);
+    \draw[darc] (d3) -- (d4);
+    \draw[dadd] (d1) -- (d4);
+    \draw[dadd] (d2) -- (d4);
+    \node[font=\footnotesize] at (0.78, -0.78) {(d) 传递闭包 $t(R)$};
+  \end{scope}
+\end{tikzpicture}
+\diagramcaption{答图 2\enspace 原关系 $R$ 与三大闭包 $r(R), s(R), t(R)$ 的关系图对比（虚线为新增边）}
+\end{center}
+\vspace{1pt}}
+
+\subq{3}{由 $M_{t(R)}$ 求对称闭包得 $M_{s(t(R))} = M_{t(R)} + M_{t(R)}^T$，仅第 $4$ 行第 $4$ 列为 $0$，即
+\[
+  s(t(R)) = t(R) \cup \{\langle d,a\rangle,\ \langle d,b\rangle,\ \langle d,c\rangle\} = (A \times A) - \{\langle d,d\rangle\} \quad\text{（共}\, 15 \,\text{个有序对）}.\tag*{\small（1 分）}
+\]
+而在 $s(R)$ 的关系图（答图 2(c)）中，四个顶点在双向边下强连通，任意两顶点（含自身，如 $d\to c\to d$）间均存在长度 $\ge 1$ 的有向通路，故
+\[
+  t(s(R)) = A \times A = E_A \quad\text{（全关系，共}\, 16 \,\text{个有序对）}. \tag*{\small（1 分）}
+\]
+\textbf{结论：}$s(t(R)) \neq t(s(R))$（前者缺少 $\langle d,d\rangle$，既不自反也不传递，因 $\langle d,c\rangle,\langle c,d\rangle\in s(t(R))$ 但 $\langle d,d\rangle\notin s(t(R))$）；\textbf{$t(s(R)) = E_A$} 同时具有自反、对称与传递性（事实上 $t(s(R)) = t(s(r(R)))$），是包含 $R$ 的\textbf{最小等价关系}。\score{1 分}}
+\tip{（1）考卷不给中文名称，必须牢记 $r$ 自反、$s$ 对称、$t$ 传递；（2）求 $t(R)$ 时，3-圈 $a\to b\to c\to a$ 会诱导出三个自环 $\langle a,a\rangle,\langle b,b\rangle,\langle c,c\rangle$，而汇点 $d$ 出度为 $0$，\textbf{无自环} $\langle d,d\rangle$；（3）一般恒有 $s(t(R)) \subseteq t(s(R))$，对传递闭包再取对称闭包可能破坏传递性，因此构造最小等价关系必须把 $t(\cdot)$ 放在最外层：$t(s(r(R)))$。}
+
+% ===================== 五 =====================
+\headq{五}{等价关系证明、等价类、商集与划分}{14}
+\subq{1}{证：按等价关系定义，依次验证自反性、对称性与传递性：\score{5 分}
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,itemsep=1pt,topsep=1.5pt]
+  \item \textbf{自反性}：任取 $x \in A$，有 $x^2 - x^2 = 0 = 5 \times 0$，即 $5 \mid (x^2 - x^2)$，故 $xRx$。所以 $R$ 是自反的。\score{1.5 分}
+  \item \textbf{对称性}：任取 $x, y \in A$，若 $xRy$，则 $5 \mid (x^2 - y^2)$，即存在整数 $k \in \mathbb{Z}$ 使 $x^2 - y^2 = 5k$。于是 $y^2 - x^2 = 5(-k)$，且 $-k \in \mathbb{Z}$，故 $5 \mid (y^2 - x^2)$，即 $yRx$。所以 $R$ 是对称的。\score{1.5 分}
+  \item \textbf{传递性}：任取 $x, y, z \in A$，若 $xRy$ 且 $yRz$，则存在整数 $k_1, k_2 \in \mathbb{Z}$ 使 $x^2 - y^2 = 5k_1$ 且 $y^2 - z^2 = 5k_2$。两式相加得 $x^2 - z^2 = (x^2 - y^2) + (y^2 - z^2) = 5(k_1 + k_2)$，因 $k_1 + k_2 \in \mathbb{Z}$，故 $5 \mid (x^2 - z^2)$，即 $xRz$。所以 $R$ 是传递的。\score{2 分}
+\end{enumerate}
+综上，$R$ 是 $A$ 上的等价关系。}
+
+\subq{2}{逐个计算 $x \in A = \{1, 2, \dots, 10\}$ 的平方模 $5$ 余数：
+\begin{center}
+\begin{tabular}{ccccccccccc}
+  \toprule
+  $x$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ & $8$ & $9$ & $10$ \\
+  \midrule
+  $x^2 \bmod 5$ & $1$ & $4$ & $4$ & $1$ & $0$ & $1$ & $4$ & $4$ & $1$ & $0$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+\vspace{1pt}
+因 $5 \mid (x^2 - y^2) \iff x^2 \equiv y^2 \pmod 5$，按余数分组得三个互不相交的等价类：
+\[
+  [1]_R = \{1, 4, 6, 9\}, \qquad
+  [2]_R = \{2, 3, 7, 8\}, \qquad
+  [5]_R = \{5, 10\}. \tag*{\small（2 分）}
+\]
+故商集为
+\[
+  A/R = \big\{\{1, 4, 6, 9\},\ \{2, 3, 7, 8\},\ \{5, 10\}\big\}. \tag*{\small（1.5 分）}
+\]
+每个等价类 $C_i$ 内部形成全关系 $C_i \times C_i$，类间无序对，故 $R$ 包含的有序对总数为
+\[
+  |R| = 4^2 + 4^2 + 2^2 = 16 + 16 + 4 = \mathbf{36}. \tag*{\small（1.5 分）}
+\]}
+
+\subq{3}{（a）由划分 $\pi = \{\{1, 3, 5\},\, \{2, 6\},\, \{4\}\}$ 诱导的等价关系为
+\begin{align*}
+  R_\pi &= (\{1,3,5\}\times\{1,3,5\}) \cup (\{2,6\}\times\{2,6\}) \cup (\{4\}\times\{4\}) \\
+        &= \big\{\langle 1,1\rangle,\langle 1,3\rangle,\langle 1,5\rangle,\langle 3,1\rangle,\langle 3,3\rangle,\langle 3,5\rangle,\langle 5,1\rangle,\langle 5,3\rangle,\langle 5,5\rangle, \\
+        &\qquad\ \langle 2,2\rangle,\langle 2,6\rangle,\langle 6,2\rangle,\langle 6,6\rangle,\langle 4,4\rangle\big\},
+\end{align*}
+有序对个数为 $|R_\pi| = 3^2 + 2^2 + 1^2 = 9 + 4 + 1 = \mathbf{14}$。\score{2 分}\par
+（b）$\pi_1$ 与 $\pi_2$ \textbf{都不是} $B$ 的划分：\score{每项 1 分，共 2 分}
+\begin{itemize}[leftmargin=2em,itemsep=1pt,topsep=1.5pt]
+  \item $\pi_1$ 违反“各划分块\textbf{两两不相交}”条件：$\{1, 2, 3\} \cap \{3, 4, 5\} = \{3\} \neq \varnothing$；
+  \item $\pi_2$ 同时违反“\textbf{每个划分块非空}（$\varnothing \notin \pi$）”条件（含空集 $\varnothing$）及“\textbf{各块之并等于 $B$}（$\bigcup \pi = B$）”条件（缺少元素 $3$）。
+\end{itemize}}
+\tip{（1）商集 $A/R$ 是“集合的集合”，最外层的大括号不可漏写；（2）由等价类大小 $n_1,\dots,n_k$ 求等价关系有序对数直接套用 $|R|=\sum_{i=1}^k n_i^2$；（3）检验集合族 $\pi$ 是否为划分须逐核三条公理：非空、两两不交、并等于全集。}
+
+% ===================== 六 =====================
+\headq{六}{偏序集、哈斯图与八类特殊元素}{14}
+\subq{1}{证：验证整除关系“$\mid$”在 $A = \{1, 2, 3, 4, 6, 9, 12, 18\}$ 上满足偏序的三条公理：\score{2 分}
+\begin{itemize}[leftmargin=2em,itemsep=0.5pt,topsep=1.5pt]
+  \item \textbf{自反性}：对任意 $x \in A$，有 $x = 1 \cdot x$，故 $x \mid x$；
+  \item \textbf{反对称性}：对任意 $x, y \in A$，若 $x \mid y$ 且 $y \mid x$，因 $A$ 中元素均为正整数，必有 $x \le y$ 且 $y \le x$，故 $x = y$；
+  \item \textbf{传递性}：对任意 $x, y, z \in A$，若 $x \mid y$ 且 $y \mid z$，则存在正整数 $k_1, k_2$ 使 $y = k_1 x,\; z = k_2 y$，从而 $z = (k_1 k_2)x$，故 $x \mid z$。
+\end{itemize}
+因此 $\langle A, \mid \rangle$ 是偏序集。\par
+\Needspace{13\baselineskip}
+\textbf{覆盖关系：}共 $10$ 条覆盖边（每次乘以素因子 $2$ 或 $3$）：
+\[
+  \mathrm{COV}(A) = \{\langle 1,2\rangle,\ \langle 1,3\rangle,\ \langle 2,4\rangle,\ \langle 2,6\rangle,\ \langle 3,6\rangle,\ \langle 3,9\rangle,\ \langle 4,12\rangle,\ \langle 6,12\rangle,\ \langle 6,18\rangle,\ \langle 9,18\rangle\}. \tag*{\small（1.5 分）}
+\]
+$\langle A, \mid \rangle$ 的哈斯图如答图 3 所示。\score{2.5 分}
+\par\vspace{3pt}
+\begin{center}
+\begin{tikzpicture}[x=1.0cm,y=0.84cm]
+  \node[dotnode,label=below:{$1$}]   (d1)  at ( 0.0, 0.0) {};
+  \node[dotnode,label=left:{$2$}]    (d2)  at (-1.35, 1.0) {};
+  \node[dotnode,label=right:{$3$}]   (d3)  at ( 1.35, 1.0) {};
+  \node[dotnode,label=left:{$4$}]    (d4)  at (-2.70, 2.0) {};
+  \node[dotnode,label={[label distance=3pt]right:{$6$}}] (d6) at (0.0, 2.0) {};
+  \node[dotnode,label=right:{$9$}]   (d9)  at ( 2.70, 2.0) {};
+  \node[dotnode,label=above:{$12$}]  (d12) at (-1.35, 3.0) {};
+  \node[dotnode,label=above:{$18$}]  (d18) at ( 1.35, 3.0) {};
+
+  \draw[gedge] (d1) -- (d2) -- (d4) -- (d12);
+  \draw[gedge] (d1) -- (d3) -- (d9) -- (d18);
+  \draw[gedge] (d2) -- (d6) -- (d12);
+  \draw[gedge] (d3) -- (d6) -- (d18);
+\end{tikzpicture}
+\diagramcaption{答图 3\enspace $\langle A, \mid \rangle$（$A = D_{36} - \{36\}$）的哈斯图}
+\end{center}
+\vspace{1pt}}
+
+\subq{2}{对子集 $B_1 = \{3, 6, 9\}$（前四类在 $B_1$ 内找，后四类在全集 $A$ 内找）：\score{每项 0.5 分，共 4 分}
+\begin{itemize}[leftmargin=2em,itemsep=1pt,topsep=1.5pt]
+  \item \textbf{最大元：}无（$6$ 与 $9$ 互不整除）；\quad\textbf{最小元：}$\mathbf{3}$（$3 \mid 3, 3 \mid 6, 3 \mid 9$）；
+  \item \textbf{极大元：}$\mathbf{6, 9}$；\quad\textbf{极小元：}$\mathbf{3}$；
+  \item \textbf{上界：}$\mathbf{18}$（$\lcm(3,6,9)=18 \in A$）；\quad\textbf{最小上界（上确界）：}$\mathbf{18}$；
+  \item \textbf{下界：}$\mathbf{1, 3}$；\quad\textbf{最大下界（下确界）：}$\mathbf{3}$。
+\end{itemize}}
+
+\subq{3}{对子集 $B_2 = \{2, 4, 9\}$（注意 $9$ 与 $2, 4$ 均不可比，在 $B_2$ 诱导子偏序中为孤立元）：\score{每项 0.5 分，共 4 分}
+\begin{itemize}[leftmargin=2em,itemsep=1pt,topsep=1.5pt]
+  \item \textbf{最大元：}无（$4$ 与 $9$ 不可比）；\quad\textbf{最小元：}无（$2$ 与 $9$ 不可比）；
+  \item \textbf{极大元：}$\mathbf{4, 9}$；\quad\textbf{极小元：}$\mathbf{2, 9}$（孤立元 $9$ 既是极小元又是极大元）；
+  \item \textbf{上界：}无（因 $\lcm(2,4,9) = 36 \notin A$）；\quad\textbf{最小上界（上确界）：}无；
+  \item \textbf{下界：}$\mathbf{1}$；\quad\textbf{最大下界（下确界）：}$\mathbf{1}$。
+\end{itemize}}
+\tip{牢记“两套池子”铁律：（1）最大/最小/极大/极小元\textbf{只能在子集 $B$ 内找}，有穷非空子集的极大元与极小元必存在，孤立元同时是极大元与极小元（如 $B_2$ 中的 $9$）；（2）上界/下界/上确界/下确界\textbf{在整个偏序集 $A$ 内找}——如 $B_1$ 的上确界 $18 \notin B_1$ 故无最大元，$B_2$ 的下确界 $1 \notin B_2$ 故无最小元；且本题 $36 \notin A$，切勿习惯性把 $36$ 写成 $B_2$ 的上界。}
+
+% ===================== 七 =====================
+\headq{七}{函数性质证明、左复合、反函数与像/完全原像}{12}
+\subq{1}{（a）证：首先验证良定义，对任意 $x \in \mathbb{R} \setminus \{1\}$，有 $f(x) = \dfrac{2x+1}{x-1} = 2 + \dfrac{3}{x-1} \neq 2$，故 $f(x) \in \mathbb{R} \setminus \{2\}$。\par
+\textbf{单射性：}任取 $x_1, x_2 \in \mathbb{R} \setminus \{1\}$，设 $f(x_1) = f(x_2)$，即
+\[
+  2 + \frac{3}{x_1 - 1} = 2 + \frac{3}{x_2 - 1}
+  \implies \frac{3}{x_1 - 1} = \frac{3}{x_2 - 1}
+  \implies x_1 - 1 = x_2 - 1 \implies x_1 = x_2,
+\]
+故 $f$ 是单射。\score{1 分}\par
+\textbf{满射性：}任取 $y \in \mathbb{R} \setminus \{2\}$，令 $x = \dfrac{y + 1}{y - 2}$。因为 $y \neq 2$，分母非零；且若 $\dfrac{y+1}{y-2} = 1$ 则推得 $1 = -2$（矛盾），故 $x \in \mathbb{R} \setminus \{1\}$。代入验证：
+\[
+  f(x) = \frac{2\cdot\frac{y+1}{y-2} + 1}{\frac{y+1}{y-2} - 1} = \frac{2(y+1) + (y-2)}{(y+1) - (y-2)} = \frac{3y}{3} = y,
+\]
+故 $f$ 是满射。综上，$f$ 既是单射又是满射，从而是\textbf{双射}。\score{1 分}\par
+\textbf{反函数：}由上述反解得 $f^{-1}: \mathbb{R} \setminus \{2\} \to \mathbb{R} \setminus \{1\}$，表达式为
+\[
+  f^{-1}(x) = \frac{x + 1}{x - 2} \quad (x \in \mathbb{R} \setminus \{2\}). \tag*{\small（1 分）}
+\]
+（b）对 $h: \mathbb{N} \to \mathbb{N},\; h(n) = 2n + 1$：\score{2 分}
+\begin{itemize}[leftmargin=2em,itemsep=1pt,topsep=1.5pt]
+  \item \textbf{是单射}：任取 $n_1, n_2 \in \mathbb{N}$，若 $2n_1 + 1 = 2n_2 + 1$，则 $n_1 = n_2$；
+  \item \textbf{不是满射}：反例取 $y_0 = 0 \in \mathbb{N}$（或任一偶数，如 $2 \in \mathbb{N}$），因对任意 $n \in \mathbb{N}$ 均有 $h(n) = 2n + 1$ 为奇数，不存在 $n \in \mathbb{N}$ 使 $h(n) = 0$；
+  \item \textbf{不存在反函数}：因 $h$ 不是双射（非满射），故 $h$ 不存在反函数。
+\end{itemize}}
+
+\subq{2}{（a）严格按课程\textbf{左复合}约定计算：\par
+求 $p \circ q$（先算左边的 $p(x)$，再代入右边的 $q(u) = 2u - 1$）：
+\[
+  (p \circ q)(x) = q(p(x)) = 2p(x) - 1 =
+  \begin{cases}
+    2(x + 3) - 1 = 2x + 5, & x \ge 0, \\
+    2(-x) - 1 = -2x - 1, & x < 0.
+  \end{cases} \tag*{\small（2 分）}
+\]
+求 $q \circ p$（先算左边的 $q(x) = 2x - 1$，再代入右边的 $p$，注意分段条件同步变换：$q(x) \ge 0 \iff 2x - 1 \ge 0 \iff x \ge \tfrac{1}{2}$）：
+\[
+  (q \circ p)(x) = p(q(x)) =
+  \begin{cases}
+    q(x) + 3, & q(x) \ge 0, \\
+    -q(x), & q(x) < 0
+  \end{cases}
+  =
+  \begin{cases}
+    (2x - 1) + 3 = 2x + 2, & x \ge \dfrac{1}{2}, \\[4pt]
+    -(2x - 1) = 1 - 2x, & x < \dfrac{1}{2}.
+  \end{cases} \tag*{\small（2 分）}
+\]
+（b）\textbf{求像 $p(S)$：}对 $S = \{-2, 0, 1\}$，逐项计算 $p(-2) = -(-2) = 2$，$p(0) = 0 + 3 = 3$，$p(1) = 1 + 3 = 4$，故
+\[
+  p(S) = \{2, 3, 4\}. \tag*{\small（1 分）}
+\]
+\textbf{求完全原像 $p^{-1}(T)$：}对 $T = \{2, 4\}$，求所有满足 $p(x) \in \{2, 4\}$ 的 $x \in \mathbb{R}$，须分两段检验定义域：\score{2 分}
+\begin{itemize}[leftmargin=2em,itemsep=1pt,topsep=1.5pt]
+  \item 解 $p(x) = 2$：若 $x \ge 0$，则 $x + 3 = 2 \Rightarrow x = -1$（不满足 $x \ge 0$，\textbf{舍去}！）；若 $x < 0$，则 $-x = 2 \Rightarrow x = -2$（满足 $x < 0$，保留）；
+  \item 解 $p(x) = 4$：若 $x \ge 0$，则 $x + 3 = 4 \Rightarrow x = 1$（满足 $x \ge 0$，保留）；若 $x < 0$，则 $-x = 4 \Rightarrow x = -4$（满足 $x < 0$，保留）。
+\end{itemize}
+合并全部合意解，得完全原像 $p^{-1}(T) = \{-4, -2, 1\}$。}
+\tip{（1）左复合 $(p\circ q)(x)=q(p(x))$ 与微积分右复合恰好相反，分段函数复合时务必同步转换内层函数触发的分界点（如 $2x-1\ge 0 \Leftrightarrow x\ge \tfrac{1}{2}$）；（2）求分段函数的完全原像时，每段解出的根必须回代检验是否落在该段定义域内，本题解 $x+3=2$ 得 $x=-1$ 必须舍去；（3）证明满射构造 $x$ 后须验证 $x$ 确实属于原定义域（如 $x \neq 1$）。}
+
+% ===================== 八 =====================
+\headq{八}{集合等势、双射构造与可数集}{10}
+\subq{1}{证：在 $\mathbb{N} = \{0, 1, 2, \dots\}$ 下，将偶数自然数依次映为正奇数（$0\mapsto 1, 2\mapsto 3, 4\mapsto 5, \dots$），奇数自然数依次映为负奇数（$1\mapsto -1, 3\mapsto -3, 5\mapsto -5, \dots$），构造映射 $f: \mathbb{N} \to \mathbb{Z}_{\mathrm{odd}}$：
+\[
+  f(n) = \begin{cases}
+    n + 1, & n \text{ 为偶数}, \\
+    -n, & n \text{ 为奇数}.
+  \end{cases} \tag*{\small（1.5 分）}
+\]
+显然偶数 $n$ 的像 $n+1$ 均为正奇数，奇数 $n$ 的像 $-n$ 均为负奇数，故 $f$ 是良定义的。\par
+\textbf{单射性：}任取 $n_1, n_2 \in \mathbb{N}$，设 $f(n_1) = f(n_2)$。由于偶数的像为正、奇数的像为负，故 $n_1$ 与 $n_2$ 奇偶性必然相同。若同为偶数，由 $n_1 + 1 = n_2 + 1$ 得 $n_1 = n_2$；若同为奇数，由 $-n_1 = -n_2$ 得 $n_1 = n_2$。故 $f$ 是单射。\score{1 分}\par
+\textbf{满射性：}任取 $y \in \mathbb{Z}_{\mathrm{odd}}$（$y$ 为奇数）。
+若 $y > 0$，则 $y \ge 1$，取 $n = y - 1$，显然 $n$ 为非负偶数（$n \in \mathbb{N}$），且 $f(n) = (y - 1) + 1 = y$；
+若 $y < 0$，则 $-y \ge 1$，取 $n = -y$，显然 $n$ 为正奇数（$n \in \mathbb{N}$），且 $f(n) = -(-y) = y$。故 $f$ 是满射。\score{1.5 分}\par
+综上，$f$ 是从 $\mathbb{N}$ 到 $\mathbb{Z}_{\mathrm{odd}}$ 的双射，因此 $\mathbb{N} \approx \mathbb{Z}_{\mathrm{odd}}$。}
+
+\subq{2}{证：构造线性映射 $g: (0, 1) \to (2, 7)$，定义为 $g(x) = 5x + 2$。\score{1 分}\par
+对任意 $x \in (0, 1)$，有 $0 < x < 1 \implies 2 < 5x + 2 < 7$，故 $g(x) \in (2, 7)$，映射良定义。\par
+\textbf{单射性：}任取 $x_1, x_2 \in (0, 1)$，若 $g(x_1) = g(x_2)$，即 $5x_1 + 2 = 5x_2 + 2$，得 $x_1 = x_2$。\score{1 分}\par
+\textbf{满射性：}任取 $y \in (2, 7)$，取 $x = \dfrac{y - 2}{5}$，由 $2 < y < 7$ 得 $0 < \dfrac{y-2}{5} < 1$，即 $x \in (0, 1)$，且 $g(x) = 5 \cdot \dfrac{y-2}{5} + 2 = y$。\score{1 分}\par
+综上，$g$ 为双射，故 $(0, 1) \approx (2, 7)$。}
+
+\subq{3}{四个集合的可数性与基数判别如下（$\aleph_0$ 为\textbf{最小的无穷基数}，集合 $X$ 可数当且仅当 $\card X \le \aleph_0$）：\score{3 分}
+\begin{itemize}[leftmargin=2em,itemsep=1pt,topsep=1.5pt]
+  \item $X_1 = \mathbb{Z}^+ \times \mathbb{Q}$：\textbf{可数集}，基数 $\card X_1 = \aleph_0$（$\mathbb{Z}^+$ 与 $\mathbb{Q}$ 均为可数无穷集，有限个可数无穷集的笛卡尔积仍与 $\mathbb{N}$ 等势）；\score{0.75 分}
+  \item $X_2 = [2, 7]$：\textbf{不可数集}，基数 $\card X_2 = \aleph$（非退化实数区间与 $\mathbb{R}$ 等势，而由康托定理知 $\mathbb{N} \not\approx \mathbb{R}$，$\aleph > \aleph_0$）；\score{0.75 分}
+  \item $X_3 = P(\mathbb{N})$：\textbf{不可数集}，基数 $\card X_3 = \aleph$（或写 $2^{\aleph_0} > \aleph_0$；由康托定理对任意集合 $A$ 恒有 $A \not\approx P(A)$ 且 $\card P(\mathbb{N}) > \card \mathbb{N} = \aleph_0$）；\score{0.75 分}
+  \item $X_4 = \{2, 3\}$：\textbf{可数集}，基数 $\card X_4 = \mathbf{2}$（有穷集基数 $2 < \aleph_0$，按定义有穷集均属于可数集）。\score{0.75 分}
+\end{itemize}}
+\tip{（1）在 $\mathbb{N}=\{0,1,2,\dots\}$ 下构造双射务必把 $n=0$ 纳入映射规则，切忌漏掉 $0$；（2）可数集包括\textbf{有穷集}与\textbf{可数无穷集}（即 $\card A \le \aleph_0$），故有穷集 $X_4 = \{2,3\}$ 是可数集，且 $\aleph_0$ 是\textbf{最小的无穷基数}而非最小基数。}
+
+\end{document}

@@ -1,0 +1,387 @@
+% 使用 XeLaTeX 编译。图形均由 TikZ 绘制，无需外部素材。
+\documentclass[UTF8,10.5pt,fontset=none]{ctexart}
+\usepackage[a4paper,left=19mm,right=19mm,top=19mm,bottom=18mm,headheight=14pt,headsep=5mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\usepackage{amsmath,unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage{array,booktabs,enumitem,fancyhdr,lastpage,needspace,tabularx,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\newcommand{\examfoot}{\fontsize{9}{12}\selectfont 第 \thepage{} 页\enspace / \enspace 共 \pageref*{LastPage} 页}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\examfoot}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{9}{12}\selectfont 南京航空航天大学\enspace·\enspace《离散数学》专项练习（三）：图论（第 9--11 章）}
+\fancyhead[R]{\fontsize{9}{12}\selectfont 题目卷}
+\fancyfoot[C]{\examfoot}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.15}
+\raggedbottom
+
+\newcommand{\headq}[3]{\par\Needspace{5\baselineskip}\addvspace{9pt}
+  {\bfseries #1、#2}\hfill{\small（#3 分）}\par\nobreak\vspace{3.5pt}}
+\newcommand{\subq}[2]{\par\vspace{2.5pt}\hangindent=1.9em\hangafter=1
+  \makebox[1.9em][l]{（#1）}#2\par}
+\newcommand{\subsubq}[2]{\par\vspace{1.8pt}\hangindent=3.8em\hangafter=1
+  \hspace*{1.9em}\makebox[1.9em][l]{（#1）}#2\par}
+\newcommand{\diagramcaption}[1]{\par\vspace{2pt}{\small #1}\par}
+
+\tikzset{
+  vnode/.style={circle,draw,fill=white,line width=.65pt,inner sep=0pt,minimum size=5.4mm,font=\small},
+  dotnode/.style={circle,draw,fill=black,inner sep=0pt,minimum size=4.0pt},
+  opennode/.style={circle,draw,fill=white,line width=.7pt,inner sep=0pt,minimum size=4.8pt},
+  gedge/.style={draw,line width=.65pt},
+  medge/.style={draw,line width=1.65pt},
+  darc/.style={draw,line width=.65pt,-{Latex[length=2.1mm,width=1.35mm]}},
+  elabel/.style={font=\footnotesize,inner sep=1.5pt,fill=white},
+  every picture/.style={font=\small}
+}
+
+\hypersetup{pdftitle={南京航空航天大学《离散数学》专项练习（三）：图论（第 9--11 章）—— 题目卷}}
+
+\begin{document}
+\thispagestyle{plain}
+
+\begin{center}
+  {\fontsize{15}{20}\selectfont\bfseries 南京航空航天大学《离散数学》专项练习（三）：图论（第 9--11 章）}\\[4pt]
+  {\small 板块强化训练 \quad$\vert$\quad 形式：闭卷演练 \qquad 满分：100 分 \qquad 建议时长：100 分钟}\\[6pt]
+  {\small 姓名：\underline{\hspace{28mm}} \qquad 学号：\underline{\hspace{30mm}} \qquad 班级：\underline{\hspace{24mm}}}\\[7pt]
+  \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}
+    \hline
+    题号 & 一 & 二 & 三 & 四 & 五 & 六 & 七 & 八 & 总分 \\
+    \hline
+    得分 & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{0000} \\
+    \hline
+  \end{tabular}\\[5pt]
+  {\fontsize{8.2}{11}\selectfont 说明：本专项卷共八道大题（无选择、判断、填空题），涵盖第 9--11 章全部核心考点；证明题须先写“证：”并写清依据，算法题须给出完整中间步骤。}
+\end{center}
+\vspace{2pt}
+
+% ===================== 一 =====================
+\headq{一}{图的基础概念、握手定理与连通度}{10}
+\subq{1}{（5 分）无向简单图的度数、补图与握手定理应用：}
+\subsubq{a}{（2 分）设无向简单图 $G$ 有 $n = 9$ 个顶点、$m = 15$ 条边，其中有 $4$ 个 $4$ 度顶点，其余顶点的度数均为 $2$ 或 $3$。求 $G$ 中 $2$ 度顶点与 $3$ 度顶点各有多少个，并求 $G$ 的补图 $\overline{G}$ 的边数 $\overline{m}$；}
+\subsubq{b}{（3 分）证明：任何 $n$ 阶（$n \ge 2$）无向简单图中，至少存在两个顶点具有相同的度数。}
+\subq{2}{（5 分）考察图 1（a）的无向连通简单图 $G_0$ 与图 1（b）的有向图 $D_0$：}
+\par\vspace{4pt}
+\noindent\begin{minipage}[t]{.50\linewidth}
+\centering
+\begin{tikzpicture}[x=1.0cm,y=0.95cm]
+  \node[vnode] (v1) at (0.0, 2.0) {$v_1$};
+  \node[vnode] (v2) at (0.0, 0.0) {$v_2$};
+  \node[vnode] (v3) at (1.8, 1.0) {$v_3$};
+  \node[vnode] (v4) at (3.6, 2.0) {$v_4$};
+  \node[vnode] (v5) at (3.6, 0.0) {$v_5$};
+  \node[vnode] (v6) at (5.1, 1.0) {$v_6$};
+
+  \draw[gedge] (v1) -- (v2) -- (v3) -- (v1);
+  \draw[gedge] (v3) -- (v4) -- (v6) -- (v5) -- (v3);
+  \draw[gedge] (v4) -- (v5);
+  \draw[gedge] (v3) -- (v6);
+  \path (-0.5, -0.4) rectangle (5.6, 2.4);
+\end{tikzpicture}
+\diagramcaption{图 1（a）\enspace $6$ 阶无向图 $G_0$}
+\end{minipage}\hfill%
+\begin{minipage}[t]{.46\linewidth}
+\centering
+\begin{tikzpicture}[x=1.0cm,y=0.95cm]
+  \node[vnode] (u1) at (0.0, 1.0) {$u_1$};
+  \node[vnode] (u2) at (1.9, 1.0) {$u_2$};
+  \node[vnode] (u3) at (3.8, 1.0) {$u_3$};
+  \node[vnode] (u4) at (5.7, 1.0) {$u_4$};
+
+  \draw[darc] (u1) to[bend left=22] (u2);
+  \draw[darc] (u2) to[bend left=22] (u1);
+  \draw[darc] (u2) -- (u3);
+  \draw[darc] (u3) to[bend left=22] (u4);
+  \draw[darc] (u4) to[bend left=22] (u3);
+  \path (-0.5, -0.4) rectangle (6.2, 2.4);
+\end{tikzpicture}
+\diagramcaption{图 1（b）\enspace $4$ 阶有向图 $D_0$}
+\end{minipage}
+\vspace{2pt}
+\subsubq{a}{（3 分）指出无向图 $G_0$ 的全部割点与桥，求出点连通度 $\kappa(G_0)$、边连通度 $\lambda(G_0)$ 与最小度 $\delta(G_0)$，并验证 $\kappa(G_0) \le \lambda(G_0) \le \delta(G_0)$；}
+\subsubq{b}{（2 分）判断有向图 $D_0$ 的连通性类型（强连通、单向连通或弱连通，说明理由）；若要使 $D_0$ 变为强连通图，至少需要添加几条有向边？给出一种具体添加方案。}
+
+% ===================== 二 =====================
+\headq{二}{邻接矩阵 $A^l$ 通路/回路计数与可达矩阵 $P(D)$}{12}
+图 2 给出一个 $4$ 阶有向简单图 $D$（顶点顺序取 $v_1, v_2, v_3, v_4$）。
+\par\vspace{4pt}
+\begin{center}
+\begin{tikzpicture}[x=1.0cm,y=0.95cm]
+  \node[vnode] (v1) at (0.0, 2.0) {$v_1$};
+  \node[vnode] (v2) at (3.2, 2.0) {$v_2$};
+  \node[vnode] (v3) at (0.0, 0.0) {$v_3$};
+  \node[vnode] (v4) at (3.2, 0.0) {$v_4$};
+
+  \draw[darc] (v1) -- (v2);
+  \draw[darc] (v2) -- (v3);
+  \draw[darc] (v1) to[bend right=18] (v3);
+  \draw[darc] (v3) to[bend right=18] (v1);
+  \draw[darc] (v2) to[bend right=18] (v4);
+  \draw[darc] (v4) to[bend right=18] (v2);
+\end{tikzpicture}
+\diagramcaption{图 2\enspace $4$ 阶有向图 $D$}
+\end{center}
+\vspace{1pt}
+\subq{1}{（2 分）写出有向图 $D$ 的邻接矩阵 $A$；}
+\subq{2}{（4 分）利用矩阵乘法依次计算 $A^2$ 与 $A^3$；}
+\subq{3}{（4 分）根据 $A, A^2, A^3$ 回答下列问题：}
+\subsubq{a}{从 $v_4$ 到 $v_1$ 长度为 $3$ 的通路有多少条？}
+\subsubq{b}{图 $D$ 中长度为 $3$ 的回路共有多少条？}
+\subsubq{c}{图 $D$ 中长度不超过 $3$（即 $1 \le l \le 3$）的通路总数是多少？}
+\subq{4}{（2 分）写出 $D$ 的可达矩阵 $P(D)$，并据此判断 $D$ 是否为强连通图。}
+
+% ===================== 三 =====================
+\clearpage
+\headq{三}{Dijkstra 最短路径标号法}{14}
+某高校高性能算力集群由主网关 $v_1$ 与 $5$ 台边缘计算节点 $v_2, v_3, v_4, v_5, v_6$ 组成，相邻节点之间光纤链路的单向/双向传输时延（单位：$\mathrm{ms}$）如带权无向图 $G$ 所示（图 3）。
+\par\vspace{5pt}
+\begin{center}
+\begin{tikzpicture}[x=1.0cm,y=0.95cm]
+  \node[vnode] (v1) at (0.0, 1.5) {$v_1$};
+  \node[vnode] (v2) at (2.5, 2.9) {$v_2$};
+  \node[vnode] (v3) at (2.5, 0.1) {$v_3$};
+  \node[vnode] (v4) at (4.9, 1.5) {$v_4$};
+  \node[vnode] (v5) at (7.3, 2.9) {$v_5$};
+  \node[vnode] (v6) at (7.3, 0.1) {$v_6$};
+
+  \draw[gedge] (v1) -- node[above left,font=\footnotesize,inner sep=1.5pt] {$6$} (v2);
+  \draw[gedge] (v1) -- node[below left,font=\footnotesize,inner sep=1.5pt] {$2$} (v3);
+  \draw[gedge] (v1) -- node[elabel,pos=0.35] {$9$} (v4);
+  \draw[gedge] (v2) -- node[elabel,pos=0.30] {$3$} (v3);
+  \draw[gedge] (v2) -- node[above right,font=\footnotesize,inner sep=1.5pt] {$2$} (v4);
+  \draw[gedge] (v2) -- node[above,font=\footnotesize,inner sep=2pt] {$8$} (v5);
+  \draw[gedge] (v3) -- node[below right,font=\footnotesize,inner sep=1.5pt] {$6$} (v4);
+  \draw[gedge] (v3) -- node[below,font=\footnotesize,inner sep=2pt] {$15$} (v6);
+  \draw[gedge] (v4) -- node[above left,font=\footnotesize,inner sep=1.5pt] {$4$} (v5);
+  \draw[gedge] (v4) -- node[below left,font=\footnotesize,inner sep=1.5pt] {$7$} (v6);
+  \draw[gedge] (v5) -- node[right,font=\footnotesize,inner sep=2pt] {$2$} (v6);
+\end{tikzpicture}
+\diagramcaption{图 3\enspace 算力集群节点链路时延带权图 $G$（单位：$\mathrm{ms}$）}
+\end{center}
+\vspace{2pt}
+\subq{1}{（10 分）使用 \textbf{Dijkstra 标号算法}，以表格形式完整写出从主网关 $v_1$ 到其余各边缘节点的最短路径求解过程（标明每轮扩展顶点、临时标号 $l(v)=\big(l_1(v),\,l_2(v)\big)$ 即（前驱，距离）的更新与永久标号的固化）；}
+\subq{2}{（4 分）根据前驱回溯，列出从 $v_1$ 到 $v_2, v_3, v_4, v_5, v_6$ 的最短路径及对应最短时延，并明确指出从 $v_1$ 到 $v_6$ 的最优转发路径与总时延。}
+
+% ===================== 四 =====================
+\headq{四}{无向树性质与最小生成树（Kruskal 算法与 Dijkstra 辨析）}{14}
+\subq{1}{（5 分）无向树的边数公式与非同构树枚举：}
+\subsubq{a}{（2 分）已知一棵无向树 $T_0$ 中有 $1$ 个 $5$ 度顶点、$2$ 个 $3$ 度顶点、$3$ 个 $2$ 度顶点，其余顶点均为树叶（$1$ 度顶点）。求 $T_0$ 的树叶数、顶点数 $n$ 与边数 $m$；}
+\subsubq{b}{（3 分）求出所有具有 $6$ 个顶点且恰有 $3$ 片树叶的无向树可能具有的度数序列，并画出全部互不同构的此类无向树。}
+\subq{2}{（9 分）某海上风电场拟在 $7$ 座站点 $v_1 \sim v_7$ 之间铺设集电海底电缆，相邻站点间铺设电缆的造价（单位：万元）如带权无向图 $G$ 所示（图 4），要求以\textbf{总造价最低}的方案使全部 $7$ 座站点连通。}
+\par\vspace{4pt}
+\begin{center}
+\begin{tikzpicture}[x=1.0cm,y=0.95cm]
+  \node[vnode] (v1) at (0.0, 1.4) {$v_1$};
+  \node[vnode] (v2) at (2.4, 2.7) {$v_2$};
+  \node[vnode] (v3) at (2.4, 0.1) {$v_3$};
+  \node[vnode] (v4) at (4.8, 1.4) {$v_4$};
+  \node[vnode] (v5) at (7.2, 2.7) {$v_5$};
+  \node[vnode] (v6) at (7.2, 0.1) {$v_6$};
+  \node[vnode] (v7) at (9.5, 1.4) {$v_7$};
+
+  \draw[gedge] (v1) -- node[above left,font=\footnotesize,inner sep=1.5pt] {$6$} (v2);
+  \draw[gedge] (v1) -- node[below left,font=\footnotesize,inner sep=1.5pt] {$7$} (v3);
+  \draw[gedge] (v2) -- node[left,font=\footnotesize,inner sep=2pt] {$2$} (v3);
+  \draw[gedge] (v2) -- node[above right,font=\footnotesize,inner sep=1.5pt] {$11$} (v4);
+  \draw[gedge] (v3) -- node[below right,font=\footnotesize,inner sep=1.5pt] {$4$} (v4);
+  \draw[gedge] (v2) -- node[above,font=\footnotesize,inner sep=2pt] {$9$} (v5);
+  \draw[gedge] (v4) -- node[above left,font=\footnotesize,inner sep=1.5pt] {$8$} (v5);
+  \draw[gedge] (v4) -- node[below left,font=\footnotesize,inner sep=1.5pt] {$10$} (v6);
+  \draw[gedge] (v5) -- node[right,font=\footnotesize,inner sep=2pt] {$1$} (v6);
+  \draw[gedge] (v5) -- node[above right,font=\footnotesize,inner sep=1.5pt] {$5$} (v7);
+  \draw[gedge] (v6) -- node[below right,font=\footnotesize,inner sep=1.5pt] {$3$} (v7);
+\end{tikzpicture}
+\diagramcaption{图 4\enspace 风电场海底电缆布线带权图 $G$（单位：万元）}
+\end{center}
+\vspace{1pt}
+\subsubq{a}{（6 分）使用 \textbf{Kruskal 算法}写出按边权升序逐条选边与判圈舍弃的完整过程，画出最小生成树 $T$ 并求出最低总造价 $W(T)$；}
+\subsubq{b}{（3 分）若某同学误用从 $v_1$ 出发的 Dijkstra 最短路径算法得到最短路径生成树 $T_D$，请写出 $T_D$ 中与 $T$ 不同的边、计算 $T_D$ 的总造价（比最低方案多花多少万元），并简述两者不能混用的根本原因。}
+
+% ===================== 五 =====================
+\clearpage
+\headq{五}{最优二叉树（Huffman 最佳前缀码）与算术表达式波兰/逆波兰式}{14}
+\subq{1}{（9 分）统计英文短语 \texttt{TREE TRAVERSAL}（忽略空格，共 $13$ 个字母）中各不相同字母的出现频次，以这些频次作为叶权进行二进制编码：}
+\subsubq{a}{（5 分）按哈夫曼算法构造最优二叉树 $T$，画出该树（约定分支处左枝标 \texttt{0}、右枝标 \texttt{1}，较小权置左、较大权置右，标明所有分支节点权值），并计算最优二叉树的权 $W(T)$；}
+\subsubq{b}{（2 分）写出每个字母对应的最佳前缀码（注：同权节点合并次序可不唯一，给出与所画树一致的一组即可）；}
+\subsubq{c}{（2 分）若改用等长二进制编码对该短语（$13$ 个字母）编码，共需多少比特？使用最佳前缀码后的平均码长是多少（保留两位小数）？相比等长编码节约了百分之多少（保留两位小数）？}
+\subq{2}{（5 分）考虑含加、减、乘、除与括号的算术表达式：
+\[
+  \big((a - b) \times c + d\big) \div \big(e - f \times g\big).
+\]}
+\subsubq{a}{（3 分）画出该算术表达式对应的 $2$ 叉正则有序表达式树（分支节点放运算符，树叶放运算对象，被减数与被除数置于左子树）；}
+\subsubq{b}{（2 分）根据所画表达式树，分别写出该算术表达式的\textbf{波兰式（前缀式）}与\textbf{逆波兰式（后缀式）}。}
+
+% ===================== 六 =====================
+\headq{六}{欧拉图、半欧拉图与哈密顿图综合}{12}
+图 5（a）与图 5（b）分别给出两个 $6$ 阶无向简单连通图 $G_1$ 与 $G_2$。
+\par\vspace{5pt}
+\noindent\begin{minipage}[t]{.48\linewidth}
+\centering
+\begin{tikzpicture}[x=1.0cm,y=0.95cm]
+  \node[vnode] (v1) at (0.0, 1.3) {$v_1$};
+  \node[vnode] (v2) at (4.4, 1.3) {$v_2$};
+  \node[vnode] (v3) at (2.2, 2.7) {$v_3$};
+  \node[vnode] (v4) at (2.2, 1.9) {$v_4$};
+  \node[vnode] (v5) at (1.3, 0.0) {$v_5$};
+  \node[vnode] (v6) at (3.1, 0.0) {$v_6$};
+
+  \draw[gedge] (v1) -- (v2);
+  \draw[gedge] (v1) -- (v3) -- (v2);
+  \draw[gedge] (v1) -- (v4) -- (v2);
+  \draw[gedge] (v1) -- (v5) -- (v6) -- (v2);
+  \path (-0.5, -0.4) rectangle (4.9, 3.2);
+\end{tikzpicture}
+\diagramcaption{图 5（a）\enspace $6$ 阶无向简单图 $G_1$}
+\end{minipage}\hfill%
+\begin{minipage}[t]{.48\linewidth}
+\centering
+\begin{tikzpicture}[x=1.0cm,y=0.95cm]
+  \node[vnode] (u2) at (0.0, 1.2) {$u_2$};
+  \node[vnode] (u1) at (1.6, 2.2) {$u_1$};
+  \node[vnode] (u3) at (1.6, 0.2) {$u_3$};
+  \node[vnode] (u4) at (3.8, 2.2) {$u_4$};
+  \node[vnode] (u6) at (3.8, 0.2) {$u_6$};
+  \node[vnode] (u5) at (5.4, 1.2) {$u_5$};
+
+  \draw[gedge] (u2) -- (u1) -- (u4) -- (u5) -- (u6) -- (u3) -- (u2);
+  \draw[gedge] (u1) -- (u3);
+  \draw[gedge] (u4) -- (u6);
+  \draw[gedge] (u1) -- (u6);
+  \draw[gedge] (u3) -- (u4);
+  \draw[gedge] (u2) .. controls (1.3, 3.35) and (4.1, 3.35) .. (u5);
+  \path (-0.5, -0.4) rectangle (5.9, 3.2);
+\end{tikzpicture}
+\diagramcaption{图 5（b）\enspace $6$ 阶无向简单图 $G_2$}
+\end{minipage}
+\vspace{2pt}
+\subq{1}{（4 分）列出 $G_1$ 与 $G_2$ 各顶点的度数，判断它们分别属于欧拉图、半欧拉图还是非欧拉图；并用 Fleury 算法思想分别写出 $G_1$ 的一条欧拉回路与 $G_2$ 的一条欧拉通路；}
+\subq{2}{（4 分）利用哈密顿图的\textbf{必要条件}，严格证明 $G_1$ 不是哈密顿图；}
+\subq{3}{（4 分）利用哈密顿图的\textbf{充分条件}，严格证明 $G_2$ 是哈密顿图，并写出 $G_2$ 的一条哈密顿回路。}
+
+% ===================== 七 =====================
+\clearpage
+\headq{七}{二部图判别与匹配（交错路径、Hall 条件与 $t$ 条件）}{12}
+\subq{1}{（3 分）分别判断图 6（a）的 $H_1$ 与图 6（b）的 $H_2$ 是否为二部图：若是二部图，请给出其互补顶点子集划分 $\langle V_1, V_2 \rangle$；若不是，请用二部图充要条件指出具体理由。}
+\par\vspace{4pt}
+\noindent\begin{minipage}[t]{.32\linewidth}
+\centering
+\begin{tikzpicture}[x=1.0cm,y=0.95cm]
+  \node[dotnode,label=above:{$a_1$}] (a1) at (90:1.15) {};
+  \node[dotnode,label=right:{$a_2$}] (a2) at (30:1.15) {};
+  \node[dotnode,label=right:{$a_3$}] (a3) at (-30:1.15) {};
+  \node[dotnode,label=below:{$a_4$}] (a4) at (-90:1.15) {};
+  \node[dotnode,label=left:{$a_5$}]  (a5) at (-150:1.15) {};
+  \node[dotnode,label=left:{$a_6$}]  (a6) at (150:1.15) {};
+
+  \draw[gedge] (a1)--(a2)--(a3)--(a4)--(a5)--(a6)--(a1);
+  \draw[gedge] (a1)--(a4);
+  \path (-1.6, -1.65) rectangle (1.6, 1.65);
+\end{tikzpicture}
+\diagramcaption{图 6（a）\enspace $H_1$}
+\end{minipage}\hfill%
+\begin{minipage}[t]{.32\linewidth}
+\centering
+\begin{tikzpicture}[x=1.0cm,y=0.95cm]
+  \node[dotnode,label=above:{$b_1$}] (b1) at (90:1.15) {};
+  \node[dotnode,label=right:{$b_2$}] (b2) at (18:1.15) {};
+  \node[dotnode,label=below right:{$b_3$}] (b3) at (-54:1.15) {};
+  \node[dotnode,label=below left:{$b_4$}]  (b4) at (-126:1.15) {};
+  \node[dotnode,label=left:{$b_5$}]  (b5) at (162:1.15) {};
+  \node[dotnode,label=below left:{$b_6$}] (b6) at (0.05, 0.05) {};
+
+  \draw[gedge] (b1)--(b2)--(b3)--(b4)--(b5)--(b1);
+  \draw[gedge] (b6)--(b1) (b6)--(b3);
+  \path (-1.6, -1.65) rectangle (1.6, 1.65);
+\end{tikzpicture}
+\diagramcaption{图 6（b）\enspace $H_2$}
+\end{minipage}\hfill%
+\begin{minipage}[t]{.34\linewidth}
+\centering
+\begin{tikzpicture}[x=1.0cm,y=0.74cm]
+  \foreach \i/\y in {1/3.6, 2/2.7, 3/1.8, 4/0.9, 5/0.0} {
+    \node[dotnode,label=left:{$x_{\i}$}] (x\i) at (0.0, \y) {};
+    \node[dotnode,label=right:{$y_{\i}$}] (y\i) at (2.8, \y) {};
+  }
+  \node[font=\footnotesize] at (0.0, 4.25) {$V_1$};
+  \node[font=\footnotesize] at (2.8, 4.25) {$V_2$};
+
+  \draw[gedge] (x5)--(y4) (x4)--(y2) (x2)--(y1) (x1)--(y5);
+  \draw[gedge] (x1)--(y3) (x2)--(y3) (x4)--(y3) (x3)--(y4);
+  \draw[medge] (x1)--(y1) (x2)--(y2) (x3)--(y3) (x4)--(y4);
+\end{tikzpicture}
+\diagramcaption{图 6（c）\enspace 二部图 $B$（粗线为 $M$）}
+\end{minipage}
+\vspace{2pt}
+\subq{2}{（6 分）某志愿服务队有 $5$ 名志愿者 $V_1 = \{x_1, x_2, x_3, x_4, x_5\}$ 与 $5$ 个服务岗位 $V_2 = \{y_1, y_2, y_3, y_4, y_5\}$，胜任关系如二部图 $B$ 所示（图 6（c）），当前已配对匹配 $M = \{(x_1, y_1), (x_2, y_2), (x_3, y_3), (x_4, y_4)\}$（图中粗线）。}
+\subsubq{a}{指出当前匹配 $M$ 的全部非饱和顶点，并从 $V_1$ 中的非饱和点出发找出一条关于 $M$ 的\textbf{可增广交错路径} $P$；}
+\subsubq{b}{计算对称差 $M' = M \oplus E(P)$，写出最终的完备匹配（完美匹配）方案，并说明为何 $M'$ 必为最大匹配。}
+\subq{3}{（3 分）结合 Hall 相异性条件与 $t$ 条件回答：}
+\subsubq{a}{（1.5 分）说明为何对二部图 $B$ 不能直接套用 $t$ 条件（$t \ge 1$），但 $B$ 必然满足 Hall 相异性条件；}
+\subsubq{b}{（1.5 分）另设 $4$ 项计算任务 $A = \{p_1, p_2, p_3, p_4\}$ 需分配给 $5$ 台服务器 $S = \{s_1, s_2, s_3, s_4, s_5\}$（每台服务器至多承担 $1$ 项任务），其中 $p_1, p_2, p_3$ 均仅兼容 $\{s_1, s_2\}$，而 $p_4$ 兼容全部 $5$ 台服务器。用 Hall 条件判断是否存在满足全部任务的分配方案；若改为每项任务至少兼容 $2$ 台服务器且每台服务器至多兼容 $2$ 项任务，则能否保证存在完备匹配？说明依据。}
+
+% ===================== 八 =====================
+\headq{八}{平面图、欧拉公式、极大平面图、非平面证明与对偶图/着色}{12}
+\subq{1}{（4 分）欧拉公式、极大平面图与面次数计算：}
+\subsubq{a}{（2 分）设 $G$ 是 $n = 7$ 阶简单连通极大平面图，求 $G$ 的边数 $m$ 与面数 $r$，并指出每个面（含外部面）的次数；}
+\subsubq{b}{（2 分）图 7（a）给出一个连通平面嵌入 $G_a$（含 $1$ 个自环与 $1$ 条悬挂边），分别写出全部 $4$ 个面 $R_0, R_1, R_2, R_3$ 的次数 $\deg(R_i)$，并用 $\sum \deg(R_i) = 2m$ 及欧拉公式 $n - m + r = 2$ 作验算。}
+\subq{2}{（3 分）利用连通平面图欧拉公式 $n - m + r = 2$ 证明：对任意 $n \ge 3$ 阶简单连通平面图，必有 $m \le 3n - 6$；并由此用反证法证明 $5$ 阶完全图 $K_5$ 是非平面图。}
+\subq{3}{（5 分）考察图 7（b）给出的 $5$ 阶简单平面嵌入 $G_b$：}
+\subsubq{a}{（3 分）在原图基础上画出 $G_b$ 的\textbf{对偶图} $G_b^*$（用实线与空心点画 $G_b$、虚线与实心点画 $G_b^*$，标明各对偶顶点 $v_0^*, v_1^*, v_2^*, v_3^*$），并写出 $G_b^*$ 的顶点数 $n^*$、边数 $m^*$ 及各顶点度数；}
+\subsubq{b}{（2 分）求出 $G_b$ 的点着色数 $\chi(G_b)$，给出具体着色方案并严格说明为何无法用更少颜色完成正常点着色。}
+\par\vspace{4pt}
+\noindent\begin{minipage}[t]{.48\linewidth}
+\centering
+\begin{tikzpicture}[x=1.0cm,y=0.95cm]
+  \draw[gedge] (-0.27, 2.42) circle (0.382cm);
+  \node[font=\footnotesize] at (-0.27, 2.42) {$R_3$};
+  \node[dotnode,label=above right:{$v_1$}] (v1) at (0.0, 2.15) {};
+  \node[dotnode,label=above:{$v_2$}] (v2) at (2.1, 2.15) {};
+  \node[dotnode,label=below:{$v_3$}] (v3) at (2.1, 0.25) {};
+  \node[dotnode,label=below:{$v_4$}] (v4) at (0.0, 0.25) {};
+  \node[dotnode,label=right:{$v_5$}] (v5) at (3.6, 0.25) {};
+
+  \draw[gedge] (v1)--(v2)--(v3)--(v4)--(v1);
+  \draw[gedge] (v2)--(v4);
+  \draw[gedge] (v3)--(v5);
+  \node[font=\footnotesize] at (0.72, 1.55) {$R_1$};
+  \node[font=\footnotesize] at (1.42, 0.85) {$R_2$};
+  \node[font=\footnotesize] at (3.15, 1.85) {$R_0$};
+  \path (-0.95, -0.2) rectangle (4.2, 2.85);
+\end{tikzpicture}
+\diagramcaption{图 7（a）\enspace 含自环与悬挂边的平面嵌入 $G_a$}
+\end{minipage}\hfill%
+\begin{minipage}[t]{.48\linewidth}
+\centering
+\begin{tikzpicture}[x=1.0cm,y=0.95cm]
+  \node[opennode,label=above left:{$a$}]  (a) at (0.0, 2.2) {};
+  \node[opennode,label=above:{$b$}]       (b) at (2.2, 2.2) {};
+  \node[opennode,label=below:{$c$}]       (c) at (2.2, 0.2) {};
+  \node[opennode,label=below left:{$d$}]  (d) at (0.0, 0.2) {};
+  \node[opennode,label=right:{$e$}]       (e) at (3.9, 1.2) {};
+
+  \draw[gedge] (a)--(b)--(c)--(d)--(a);
+  \draw[gedge] (a)--(c);
+  \draw[gedge] (b)--(e)--(c);
+  \node[font=\footnotesize] at (1.45, 1.55) {$R_1$};
+  \node[font=\footnotesize] at (0.75, 0.85) {$R_2$};
+  \node[font=\footnotesize] at (2.82, 1.20) {$R_3$};
+  \node[font=\footnotesize] at (3.65, 2.35) {$R_0$};
+  \path (-0.6, -0.2) rectangle (4.5, 2.85);
+\end{tikzpicture}
+\diagramcaption{图 7（b）\enspace $5$ 阶简单平面嵌入 $G_b$}
+\end{minipage}
+
+\end{document}

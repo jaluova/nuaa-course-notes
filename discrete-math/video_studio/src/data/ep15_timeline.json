@@ -1,0 +1,672 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1440,
+  "bpm": 90.0,
+  "framesPerBeat": 20,
+  "totalFrames": 6540,
+  "totalDuration": 218.0,
+  "tts": {
+    "provider": "MiniMax Domestic",
+    "model": "speech-2.8-hd",
+    "voiceId": "Chinese (Mandarin)_Gentleman",
+    "speed": 1.0,
+    "pitch": 0
+  },
+  "scenes": [
+    {
+      "id": "s01_hook",
+      "start": 0.0,
+      "end": 18.3333,
+      "startFrame": 0,
+      "endFrame": 550,
+      "durationFrames": 550,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 17.3835,
+      "tailFrames": 18,
+      "tailSec": 0.6,
+      "audioPath": "/tmp/lisan_ep15_audio/s01_hook.mp3",
+      "subtitles": [
+        {
+          "text": "集合与函数这章，最容易栽在3个冤枉坑",
+          "startMs": 333,
+          "endMs": 3937,
+          "localStartFrame": 10,
+          "localEndFrame": 118,
+          "globalStartFrame": 10,
+          "globalEndFrame": 118
+        },
+        {
+          "text": "嵌套容斥少扣或多扣",
+          "startMs": 4197,
+          "endMs": 7028,
+          "localStartFrame": 126,
+          "localEndFrame": 211,
+          "globalStartFrame": 126,
+          "globalEndFrame": 211
+        },
+        {
+          "text": "函数左复合和高数反着算直接爆零",
+          "startMs": 7028,
+          "endMs": 10720,
+          "localStartFrame": 211,
+          "localEndFrame": 322,
+          "globalStartFrame": 211,
+          "globalEndFrame": 322
+        },
+        {
+          "text": "集合证明不知该用元素法还是恒等式",
+          "startMs": 10720,
+          "endMs": 14197,
+          "localStartFrame": 322,
+          "localEndFrame": 426,
+          "globalStartFrame": 322,
+          "globalEndFrame": 426
+        },
+        {
+          "text": "今天一次给齐3套考场防坑模板！",
+          "startMs": 14477,
+          "endMs": 17616,
+          "localStartFrame": 434,
+          "localEndFrame": 528,
+          "globalStartFrame": 434,
+          "globalEndFrame": 528
+        }
+      ]
+    },
+    {
+      "id": "s02_inc_exc",
+      "start": 18.3333,
+      "end": 68.0,
+      "startFrame": 550,
+      "endFrame": 2040,
+      "durationFrames": 1490,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 48.528,
+      "tailFrames": 24,
+      "tailSec": 0.8,
+      "audioPath": "/tmp/lisan_ep15_audio/s02_inc_exc.mp3",
+      "subtitles": [
+        {
+          "text": "题型1：容斥原理与嵌套变式",
+          "startMs": 333,
+          "endMs": 4029,
+          "localStartFrame": 10,
+          "localEndFrame": 121,
+          "globalStartFrame": 560,
+          "globalEndFrame": 671
+        },
+        {
+          "text": "1 到 210 里",
+          "startMs": 4289,
+          "endMs": 5724,
+          "localStartFrame": 129,
+          "localEndFrame": 172,
+          "globalStartFrame": 679,
+          "globalEndFrame": 722
+        },
+        {
+          "text": "设 A₃、A₅、A₇ 是 3、5、7 的倍数集",
+          "startMs": 5724,
+          "endMs": 10157,
+          "localStartFrame": 172,
+          "localEndFrame": 305,
+          "globalStartFrame": 722,
+          "globalEndFrame": 855
+        },
+        {
+          "text": "文氏图基数：单圆 70、42、30",
+          "startMs": 10397,
+          "endMs": 14350,
+          "localStartFrame": 312,
+          "localEndFrame": 430,
+          "globalStartFrame": 862,
+          "globalEndFrame": 980
+        },
+        {
+          "text": "两两交 14、10、6",
+          "startMs": 14350,
+          "endMs": 16455,
+          "localStartFrame": 430,
+          "localEndFrame": 494,
+          "globalStartFrame": 980,
+          "globalEndFrame": 1044
+        },
+        {
+          "text": "三交是 2",
+          "startMs": 16455,
+          "endMs": 17716,
+          "localStartFrame": 494,
+          "localEndFrame": 531,
+          "globalStartFrame": 1044,
+          "globalEndFrame": 1081
+        },
+        {
+          "text": "第1问，全不被整除，一减一加一减",
+          "startMs": 18025,
+          "endMs": 22295,
+          "localStartFrame": 541,
+          "localEndFrame": 669,
+          "globalStartFrame": 1091,
+          "globalEndFrame": 1219
+        },
+        {
+          "text": "210 - 142，+ 30 - 2，= 96",
+          "startMs": 22295,
+          "endMs": 28328,
+          "localStartFrame": 669,
+          "localEndFrame": 850,
+          "globalStartFrame": 1219,
+          "globalEndFrame": 1400
+        },
+        {
+          "text": "第2问高频嵌套坑",
+          "startMs": 28588,
+          "endMs": 30888,
+          "localStartFrame": 858,
+          "localEndFrame": 927,
+          "globalStartFrame": 1408,
+          "globalEndFrame": 1477
+        },
+        {
+          "text": "能被 3 或 5 整除、但不能被 7 整除！",
+          "startMs": 30888,
+          "endMs": 34792,
+          "localStartFrame": 927,
+          "localEndFrame": 1044,
+          "globalStartFrame": 1477,
+          "globalEndFrame": 1594
+        },
+        {
+          "text": "先把 A₃ ∪ A₅ 涂亮",
+          "startMs": 35069,
+          "endMs": 36989,
+          "localStartFrame": 1052,
+          "localEndFrame": 1110,
+          "globalStartFrame": 1602,
+          "globalEndFrame": 1660
+        },
+        {
+          "text": "再把 A₇ 挖掉：98 - 14",
+          "startMs": 36989,
+          "endMs": 40475,
+          "localStartFrame": 1110,
+          "localEndFrame": 1214,
+          "globalStartFrame": 1660,
+          "globalEndFrame": 1764
+        },
+        {
+          "text": "答案 84！",
+          "startMs": 40475,
+          "endMs": 42260,
+          "localStartFrame": 1214,
+          "localEndFrame": 1268,
+          "globalStartFrame": 1764,
+          "globalEndFrame": 1818
+        },
+        {
+          "text": "顺口记牢：恰被两个整除",
+          "startMs": 42520,
+          "endMs": 45182,
+          "localStartFrame": 1276,
+          "localEndFrame": 1355,
+          "globalStartFrame": 1826,
+          "globalEndFrame": 1905
+        },
+        {
+          "text": "两两交相加后要减 3倍三交集！",
+          "startMs": 45182,
+          "endMs": 48689,
+          "localStartFrame": 1355,
+          "localEndFrame": 1461,
+          "globalStartFrame": 1905,
+          "globalEndFrame": 2011
+        }
+      ]
+    },
+    {
+      "id": "s03_left_comp",
+      "start": 68.0,
+      "end": 121.0,
+      "startFrame": 2040,
+      "endFrame": 3630,
+      "durationFrames": 1590,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 51.948,
+      "tailFrames": 21,
+      "tailSec": 0.7,
+      "audioPath": "/tmp/lisan_ep15_audio/s03_left_comp.mp3",
+      "subtitles": [
+        {
+          "text": "题型2：函数左复合方向陷阱",
+          "startMs": 333,
+          "endMs": 3170,
+          "localStartFrame": 10,
+          "localEndFrame": 95,
+          "globalStartFrame": 2050,
+          "globalEndFrame": 2135
+        },
+        {
+          "text": "高数用右复合，离散数学用左复合",
+          "startMs": 3430,
+          "endMs": 6963,
+          "localStartFrame": 103,
+          "localEndFrame": 209,
+          "globalStartFrame": 2143,
+          "globalEndFrame": 2249
+        },
+        {
+          "text": "(f ∘ g)(x) = g(f(x))",
+          "startMs": 6963,
+          "endMs": 12027,
+          "localStartFrame": 209,
+          "localEndFrame": 361,
+          "globalStartFrame": 2249,
+          "globalEndFrame": 2401
+        },
+        {
+          "text": "先喂左边 f，再喂右边 g！",
+          "startMs": 12027,
+          "endMs": 14847,
+          "localStartFrame": 361,
+          "localEndFrame": 445,
+          "globalStartFrame": 2401,
+          "globalEndFrame": 2485
+        },
+        {
+          "text": "以 f(x) = 3x + 1、g(x) = x² - 2 为例",
+          "startMs": 15107,
+          "endMs": 20464,
+          "localStartFrame": 453,
+          "localEndFrame": 614,
+          "globalStartFrame": 2493,
+          "globalEndFrame": 2654
+        },
+        {
+          "text": "算 f ∘ g：x 先过 f 变 3x + 1",
+          "startMs": 20741,
+          "endMs": 24892,
+          "localStartFrame": 622,
+          "localEndFrame": 747,
+          "globalStartFrame": 2662,
+          "globalEndFrame": 2787
+        },
+        {
+          "text": "再进 g 得 9x² + 6x - 1",
+          "startMs": 24892,
+          "endMs": 28060,
+          "localStartFrame": 747,
+          "localEndFrame": 842,
+          "globalStartFrame": 2787,
+          "globalEndFrame": 2882
+        },
+        {
+          "text": "算 g ∘ f：x 先过 g 变 x² - 2",
+          "startMs": 28300,
+          "endMs": 33081,
+          "localStartFrame": 849,
+          "localEndFrame": 992,
+          "globalStartFrame": 2889,
+          "globalEndFrame": 3032
+        },
+        {
+          "text": "再进 f 得 3x² - 5",
+          "startMs": 33081,
+          "endMs": 36077,
+          "localStartFrame": 992,
+          "localEndFrame": 1082,
+          "globalStartFrame": 3032,
+          "globalEndFrame": 3122
+        },
+        {
+          "text": "顺序反了直接爆零！",
+          "startMs": 36077,
+          "endMs": 38138,
+          "localStartFrame": 1082,
+          "localEndFrame": 1144,
+          "globalStartFrame": 3122,
+          "globalEndFrame": 3184
+        },
+        {
+          "text": "速判双射与反函数：f 单射且满射",
+          "startMs": 38437,
+          "endMs": 42934,
+          "localStartFrame": 1153,
+          "localEndFrame": 1288,
+          "globalStartFrame": 3193,
+          "globalEndFrame": 3328
+        },
+        {
+          "text": "反函数是 (x - 1) / 3",
+          "startMs": 42934,
+          "endMs": 45883,
+          "localStartFrame": 1288,
+          "localEndFrame": 1376,
+          "globalStartFrame": 3328,
+          "globalEndFrame": 3416
+        },
+        {
+          "text": "g(1) = g(-1) 不单射",
+          "startMs": 45883,
+          "endMs": 48065,
+          "localStartFrame": 1376,
+          "localEndFrame": 1442,
+          "globalStartFrame": 3416,
+          "globalEndFrame": 3482
+        },
+        {
+          "text": "-5 无原像不满射，无反函数！",
+          "startMs": 48065,
+          "endMs": 52118,
+          "localStartFrame": 1442,
+          "localEndFrame": 1564,
+          "globalStartFrame": 3482,
+          "globalEndFrame": 3604
+        }
+      ]
+    },
+    {
+      "id": "s04_set_elem",
+      "start": 121.0,
+      "end": 160.0,
+      "startFrame": 3630,
+      "endFrame": 4800,
+      "durationFrames": 1170,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 37.872,
+      "tailFrames": 23,
+      "tailSec": 0.7667,
+      "audioPath": "/tmp/lisan_ep15_audio/s04_set_elem.mp3",
+      "subtitles": [
+        {
+          "text": "题型3 第一把钥匙：元素法",
+          "startMs": 333,
+          "endMs": 3170,
+          "localStartFrame": 10,
+          "localEndFrame": 95,
+          "globalStartFrame": 3640,
+          "globalEndFrame": 3725
+        },
+        {
+          "text": "见到笛卡尔积、幂集或包含关系",
+          "startMs": 3430,
+          "endMs": 6740,
+          "localStartFrame": 103,
+          "localEndFrame": 202,
+          "globalStartFrame": 3733,
+          "globalEndFrame": 3832
+        },
+        {
+          "text": "直接上元素法！",
+          "startMs": 6740,
+          "endMs": 8056,
+          "localStartFrame": 202,
+          "localEndFrame": 242,
+          "globalStartFrame": 3832,
+          "globalEndFrame": 3872
+        },
+        {
+          "text": "证 A × (B ∪ C) = (A × B) ∪ (A × C)",
+          "startMs": 8357,
+          "endMs": 13733,
+          "localStartFrame": 251,
+          "localEndFrame": 412,
+          "globalStartFrame": 3881,
+          "globalEndFrame": 4042
+        },
+        {
+          "text": "用任取元素加双向等价一镜到底",
+          "startMs": 13733,
+          "endMs": 18358,
+          "localStartFrame": 412,
+          "localEndFrame": 551,
+          "globalStartFrame": 4042,
+          "globalEndFrame": 4181
+        },
+        {
+          "text": "有序对 ⟨x, y⟩ 属于左式",
+          "startMs": 18598,
+          "endMs": 20527,
+          "localStartFrame": 558,
+          "localEndFrame": 616,
+          "globalStartFrame": 4188,
+          "globalEndFrame": 4246
+        },
+        {
+          "text": "等价于 x ∈ A 且 y ∈ B ∪ C",
+          "startMs": 20527,
+          "endMs": 24847,
+          "localStartFrame": 616,
+          "localEndFrame": 745,
+          "globalStartFrame": 4246,
+          "globalEndFrame": 4375
+        },
+        {
+          "text": "拆成 x ∈ A 且 (y ∈ B 或 y ∈ C)",
+          "startMs": 24847,
+          "endMs": 28904,
+          "localStartFrame": 745,
+          "localEndFrame": 867,
+          "globalStartFrame": 4375,
+          "globalEndFrame": 4497
+        },
+        {
+          "text": "分配律展开，再收拢即属于右式",
+          "startMs": 28904,
+          "endMs": 32696,
+          "localStartFrame": 867,
+          "localEndFrame": 981,
+          "globalStartFrame": 4497,
+          "globalEndFrame": 4611
+        },
+        {
+          "text": "得证！",
+          "startMs": 32696,
+          "endMs": 33335,
+          "localStartFrame": 981,
+          "localEndFrame": 1000,
+          "globalStartFrame": 4611,
+          "globalEndFrame": 4630
+        },
+        {
+          "text": "若证子集包含",
+          "startMs": 33649,
+          "endMs": 35017,
+          "localStartFrame": 1009,
+          "localEndFrame": 1051,
+          "globalStartFrame": 4639,
+          "globalEndFrame": 4681
+        },
+        {
+          "text": "把双向箭头改单向推出即可！",
+          "startMs": 35017,
+          "endMs": 38065,
+          "localStartFrame": 1051,
+          "localEndFrame": 1142,
+          "globalStartFrame": 4681,
+          "globalEndFrame": 4772
+        }
+      ]
+    },
+    {
+      "id": "s05_set_alg",
+      "start": 160.0,
+      "end": 196.0,
+      "startFrame": 4800,
+      "endFrame": 5880,
+      "durationFrames": 1080,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 34.848,
+      "tailFrames": 24,
+      "tailSec": 0.8,
+      "audioPath": "/tmp/lisan_ep15_audio/s05_set_alg.mp3",
+      "subtitles": [
+        {
+          "text": "第二把钥匙：恒等式演算法",
+          "startMs": 333,
+          "endMs": 2996,
+          "localStartFrame": 10,
+          "localEndFrame": 90,
+          "globalStartFrame": 4810,
+          "globalEndFrame": 4890
+        },
+        {
+          "text": "见到集合减号或对称差，黄金第一刀",
+          "startMs": 3256,
+          "endMs": 6576,
+          "localStartFrame": 98,
+          "localEndFrame": 197,
+          "globalStartFrame": 4898,
+          "globalEndFrame": 4997
+        },
+        {
+          "text": "立刻消减号！",
+          "startMs": 6576,
+          "endMs": 7591,
+          "localStartFrame": 197,
+          "localEndFrame": 228,
+          "globalStartFrame": 4997,
+          "globalEndFrame": 5028
+        },
+        {
+          "text": "X - Y 换成 X ∩ ~Y",
+          "startMs": 7831,
+          "endMs": 10892,
+          "localStartFrame": 235,
+          "localEndFrame": 327,
+          "globalStartFrame": 5035,
+          "globalEndFrame": 5127
+        },
+        {
+          "text": "对称差展开成 (X ∩ ~Y) ∪ (~X ∩ Y)",
+          "startMs": 10892,
+          "endMs": 15452,
+          "localStartFrame": 327,
+          "localEndFrame": 464,
+          "globalStartFrame": 5127,
+          "globalEndFrame": 5264
+        },
+        {
+          "text": "3行秒证 (A ∪ B) - C = (A - C) ∪ (B - C)",
+          "startMs": 15757,
+          "endMs": 21416,
+          "localStartFrame": 473,
+          "localEndFrame": 642,
+          "globalStartFrame": 5273,
+          "globalEndFrame": 5442
+        },
+        {
+          "text": "先按差定义消减号得 (A ∪ B) ∩ ~C",
+          "startMs": 21656,
+          "endMs": 25902,
+          "localStartFrame": 650,
+          "localEndFrame": 777,
+          "globalStartFrame": 5450,
+          "globalEndFrame": 5577
+        },
+        {
+          "text": "再用分配律拆成 (A ∩ ~C) ∪ (B ∩ ~C)",
+          "startMs": 25902,
+          "endMs": 29929,
+          "localStartFrame": 777,
+          "localEndFrame": 898,
+          "globalStartFrame": 5577,
+          "globalEndFrame": 5698
+        },
+        {
+          "text": "最后还原减号得证，每行标依据",
+          "startMs": 29929,
+          "endMs": 34024,
+          "localStartFrame": 898,
+          "localEndFrame": 1021,
+          "globalStartFrame": 5698,
+          "globalEndFrame": 5821
+        },
+        {
+          "text": "1分不扣！",
+          "startMs": 34024,
+          "endMs": 35035,
+          "localStartFrame": 1021,
+          "localEndFrame": 1051,
+          "globalStartFrame": 5821,
+          "globalEndFrame": 5851
+        }
+      ]
+    },
+    {
+      "id": "s06_quiz",
+      "start": 196.0,
+      "end": 218.0,
+      "startFrame": 5880,
+      "endFrame": 6540,
+      "durationFrames": 660,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 19.3288,
+      "tailFrames": 70,
+      "tailSec": 2.3333,
+      "audioPath": "/tmp/lisan_ep15_audio/s06_quiz.mp3",
+      "subtitles": [
+        {
+          "text": "结尾3道阶梯题趁热练手",
+          "startMs": 333,
+          "endMs": 2996,
+          "localStartFrame": 10,
+          "localEndFrame": 90,
+          "globalStartFrame": 5890,
+          "globalEndFrame": 5970
+        },
+        {
+          "text": "第1题10秒热身",
+          "startMs": 3256,
+          "endMs": 5036,
+          "localStartFrame": 98,
+          "localEndFrame": 151,
+          "globalStartFrame": 5978,
+          "globalEndFrame": 6031
+        },
+        {
+          "text": "算 1 到 60 不被 2 和 3 整除的个数",
+          "startMs": 5036,
+          "endMs": 8276,
+          "localStartFrame": 151,
+          "localEndFrame": 248,
+          "globalStartFrame": 6031,
+          "globalEndFrame": 6128
+        },
+        {
+          "text": "第2题按左复合防反求两次复合",
+          "startMs": 8536,
+          "endMs": 12233,
+          "localStartFrame": 256,
+          "localEndFrame": 367,
+          "globalStartFrame": 6136,
+          "globalEndFrame": 6247
+        },
+        {
+          "text": "第3题用消减号模板化简集合差",
+          "startMs": 12493,
+          "endMs": 16015,
+          "localStartFrame": 375,
+          "localEndFrame": 480,
+          "globalStartFrame": 6255,
+          "globalEndFrame": 6360
+        },
+        {
+          "text": "现在截屏试算，完整解析放评论区！",
+          "startMs": 16295,
+          "endMs": 19562,
+          "localStartFrame": 489,
+          "localEndFrame": 587,
+          "globalStartFrame": 6369,
+          "globalEndFrame": 6467
+        }
+      ]
+    }
+  ]
+}

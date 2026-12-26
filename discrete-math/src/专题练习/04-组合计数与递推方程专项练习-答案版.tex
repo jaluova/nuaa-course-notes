@@ -1,0 +1,391 @@
+% 使用 XeLaTeX 编译。图形均由 TikZ 绘制，无需外部素材。
+\documentclass[UTF8,10.5pt,fontset=none]{ctexart}
+\usepackage[a4paper,left=19mm,right=19mm,top=19mm,bottom=18mm,headheight=14pt,headsep=5mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\usepackage{amsmath,unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage{array,booktabs,enumitem,fancyhdr,lastpage,needspace,tabularx,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\newcommand{\examfoot}{\fontsize{9}{12}\selectfont 第 \thepage{} 页\enspace / \enspace 共 \pageref*{LastPage} 页}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{9}{12}\selectfont 南京航空航天大学\enspace·\enspace《离散数学》专项练习（四）：组合计数与递推方程（第 12--13 章）}
+\fancyhead[R]{\fontsize{9}{12}\selectfont 参考答案与评分要点}
+\fancyfoot[C]{\examfoot}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.12}
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{5pt plus 1.5pt minus 1.5pt}%
+  \setlength{\belowdisplayskip}{5pt plus 1.5pt minus 1.5pt}%
+  \setlength{\abovedisplayshortskip}{3pt plus 1pt minus 1pt}%
+  \setlength{\belowdisplayshortskip}{3pt plus 1pt minus 1pt}%
+}
+
+\newcommand{\headq}[3]{\par\Needspace{5\baselineskip}\addvspace{8pt}
+  {\bfseries #1、#2}\hfill{\small（#3 分）}\par\nobreak\vspace{2.8pt}}
+\newcommand{\subq}[2]{\par\vspace{2.2pt}\hangindent=1.9em\hangafter=1
+  \makebox[1.9em][l]{（#1）}#2\par}
+\newcommand{\subsubq}[2]{\par\vspace{1.8pt}\hangindent=3.8em\hangafter=1
+  \hspace*{1.9em}\makebox[1.9em][l]{（#1）}#2\par}
+\newcommand{\score}[1]{\unskip\penalty50\hspace{0.7em}\null\nobreak\hfill\mbox{\small（#1）}}
+\newcommand{\tip}[1]{\par\vspace{2.5pt}{\small\textbf{【易错点拨】}#1}\par}
+
+\hypersetup{pdftitle={南京航空航天大学《离散数学》专项练习（四）：组合计数与递推方程（第 12--13 章）—— 参考答案与评分要点}}
+
+\begin{document}
+
+\begin{center}
+  {\fontsize{14}{19}\selectfont\bfseries 南京航空航天大学《离散数学》专项练习（四）：组合计数与递推方程}\\[3pt]
+  {\fontsize{11.5}{15}\selectfont\bfseries 参考答案与评分要点（对应教材第 12--13 章）}
+\end{center}
+\vspace{2pt}
+
+% ===================== 一 =====================
+\headq{一}{离散特色计数：二元关系与函数个数}{14}
+\subq{1}{设 $n = |A| = 5$。$A$ 上的二元关系 $R$ 与 $5 \times 5$ 的 $0\text{--}1$ 关系矩阵 $M_R = (r_{ij})_{5\times 5}$ 一一对应。将全部 $n^2 = 25$ 个矩阵元划分为三部分：\textbf{主对角线}（$i = j$）共 $5$ 格；\textbf{严格上三角}（$i < j$）共 $\frac{5^2 - 5}{2} = 10$ 格；\textbf{严格下三角}（$i > j$）共 $10$ 格，与上三角构成 $10$ 对镜像位置 $(r_{ij}, r_{ji})$。由乘法法则得：\score{矩阵分区说明 1 分}
+\par\vspace{3pt}
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}X>{\raggedleft\arraybackslash}p{3.9cm}@{}}
+  \toprule
+  \textbf{二元关系类型} & \textbf{关系矩阵各区填法依据（乘法法则）} & \textbf{幂次式与精确数值} \\
+  \midrule
+  （a）全部二元关系 & 全部 $25$ 格均独立选 $0$ 或 $1$ & $2^{25} = \mathbf{33\,554\,432}$ \\
+  （b）自反关系 & 主对角线 $5$ 格全锁定为 $1$（$1^5$）；非对角线 $20$ 格各选 $0$ 或 $1$ & $2^{20} = \mathbf{1\,048\,576}$ \\
+  （c）反自反关系 & 主对角线 $5$ 格全锁定为 $0$（$1^5$）；非对角线 $20$ 格各选 $0$ 或 $1$ & $2^{20} = \mathbf{1\,048\,576}$ \\
+  （d）对称关系 & 主对角线 $5$ 格与严格上三角 $10$ 格独立选 $0$ 或 $1$，下三角由 $r_{ji}=r_{ij}$ 唯一确定 & $2^{5+10} = 2^{15} = \mathbf{32\,768}$ \\
+  （e）反对称关系 & 主对角线 $5$ 格各选 $0$ 或 $1$（$2^5$）；$10$ 对非对角镜像元 $(r_{ij}, r_{ji})$ 各选 $(0,0),(0,1),(1,0)$ 共 $3$ 种 & $2^5 \cdot 3^{10} = \mathbf{1\,889\,568}$ \\
+  （f）既对称又反对称 & 主对角线 $5$ 格各选 $0$ 或 $1$（$2^5$）；每对镜像元既要 $r_{ij}=r_{ji}$ 又不能同为 $1$，故必取 $(0,0)$（$1^{10}$） & $2^5 = \mathbf{32}$ \\
+  \bottomrule
+\end{tabularx}
+\end{center}
+\vspace{1pt}
+（评分：（a）--（d）各 $1$ 分，（e）$1.5$ 分，（f）$1.5$ 分，合计 $7$ 分，加分区说明 $1$ 分共 $8$ 分。）}
+
+\subq{2}{（a）\textbf{从 $A$ 到 $B$ 的全部函数个数：}为 $A$ 中 $5$ 个元素各自独立指定 $B$ 中 $3$ 个像之一，由乘法法则共有
+\[
+  |B|^{|A|} = 3^5 = \mathbf{243}\text{ 个}. \tag*{\small（1 分）}
+\]
+（b）\textbf{从 $B$ 到 $A$ 的单射个数：}将 $B$ 中 $3$ 个不同元素依次映射到 $A$ 中 $3$ 个互不相同的元素，相当于从 $5$ 元集取 $3$-排列，共有
+\[
+  P(5, 3) = \frac{5!}{(5-3)!} = 5 \times 4 \times 3 = \mathbf{60}\text{ 个}. \tag*{\small（1 分）}
+\]
+（c）\textbf{从 $A$ 到 $B$ 的满射个数（包含排斥原理）：}记全集 $U$ 为 $A \to B$ 的全体函数集合，$|U| = 3^5 = 243$。定义三个性质子集：
+\[
+  S_x = \{f \in U \mid x \notin \mathrm{ran}\,f\},\qquad
+  S_y = \{f \in U \mid y \notin \mathrm{ran}\,f\},\qquad
+  S_z = \{f \in U \mid z \notin \mathrm{ran}\,f\}.
+\]
+则满射即像集同时包含 $x, y, z$ 的函数，即集合 $U - (S_x \cup S_y \cup S_z)$。\score{集合定义 1 分}\par
+计算各阶交集基数：避开某 $1$ 个像有 $2^5$ 个函数，故 $|S_x|=|S_y|=|S_z|=2^5=32$；避开某 $2$ 个像有 $1^5=1$ 个函数，故 $|S_x\cap S_y|=|S_x\cap S_z|=|S_y\cap S_z|=1$；同时避开全部 $3$ 个像不可能，故 $|S_x\cap S_y\cap S_z|=0^5=0$。由包含排斥原理得：
+\begin{align*}
+  |U - (S_x \cup S_y \cup S_z)|
+  &= |U| - \bigl(|S_x|+|S_y|+|S_z|\bigr) + \bigl(|S_x\cap S_y|+|S_x\cap S_z|+|S_y\cap S_z|\bigr) - |S_x\cap S_y\cap S_z| \\
+  &= 3^5 - \binom{3}{1} 2^5 + \binom{3}{2} 1^5 - \binom{3}{3} 0^5 = 243 - 3 \times 32 + 3 \times 1 - 0 = \mathbf{150}. \tag*{\small（3 分）}
+\end{align*}}
+\tip{（1）反对称关系的定义只约束非对角元 $(r_{ij},r_{ji})$ 不能同为 $1$，主对角线 $r_{ii}$ 自由取 $0$ 或 $1$，切忌把 $2^5\cdot 3^{10}$ 误写成 $3^5\cdot 2^{10}$；（2）既对称又反对称的关系恰是恒等关系 $I_A$ 的全体子集，共有 $2^n$ 个；（3）单射 $B \to A$ 需满足 $|B| \le |A|$，而满射 $A \to B$ 需满足 $|A| \ge |B|$，注意看清定义域与陪域方向。}
+
+% ===================== 二 =====================
+\headq{二}{多重集排列组合、不定方程整数解与多项式系数}{12}
+\subq{1}{（a）\textbf{全部调度序列数：}由多重集全排列公式（定理 12.2），$8$ 个任务中同类任务不可区分，共有
+\[
+  \frac{8!}{3!\,2!\,2!\,1!} = \frac{40320}{6 \times 2 \times 2 \times 1} = \mathbf{1680}\text{ 种}. \tag*{\small（1.5 分）}
+\]
+（b）\textbf{A 类任务互不相邻的调度序列数（插空法）：}第一步，先将非 A 类的其余 $5$ 个任务 $\{2\cdot b,\; 2\cdot c,\; 1\cdot d\}$ 全排列，共有 $\frac{5!}{2!\,2!\,1!} = \frac{120}{4} = 30$ 种排法；第二步，这 $5$ 个任务形成首尾及中间共 $6$ 个空位，从中任选 $3$ 个空位放入 $3$ 个无区别的 A 类任务，有 $\binom{6}{3} = 20$ 种选法。由乘法法则得总方案数为
+\[
+  30 \times \binom{6}{3} = 30 \times 20 = \mathbf{600}\text{ 种}. \tag*{\small（1.5 分）}
+\]}
+
+\subq{2}{（a）\textbf{非负整数解个数：}等价于 $4$ 种元素多重集的 $12$-组合（隔板法，定理 12.3），解数为
+\[
+  C(12 + 4 - 1,\; 4 - 1) = \binom{15}{3} = \frac{15 \times 14 \times 13}{3 \times 2 \times 1} = \mathbf{455}. \tag*{\small（1.5 分）}
+\]
+（b）\textbf{正整数解个数：}令 $y_i = x_i - 1 \ge 0$（$i=1,2,3,4$），方程化为 $y_1 + y_2 + y_3 + y_4 = 8$ 的非负整数解，解数为
+\[
+  C(12 - 1,\; 4 - 1) = \binom{11}{3} = \frac{11 \times 10 \times 9}{3 \times 2 \times 1} = \mathbf{165}. \tag*{\small（1.5 分）}
+\]
+（c）\textbf{带上下界约束 $x_1 \ge 2,\; 0 \le x_2 \le 3,\; x_3 \ge 0,\; x_4 \ge 0$ 的整数解个数：}\par
+第一步（消去下界）：令 $y_1 = x_1 - 2 \ge 0$，$y_2 = x_2 \ge 0$，$y_3 = x_3 \ge 0$，$y_4 = x_4 \ge 0$，原方程等价于
+\[
+  y_1 + y_2 + y_3 + y_4 = 10 \quad (y_i \ge 0\;\text{且}\; y_2 \le 3).
+\]
+不考虑上界 $y_2 \le 3$ 时的全部非负整数解个数为 $\binom{10+4-1}{3} = \binom{13}{3} = \frac{13\times 12\times 11}{6} = 286$。\score{1 分}\par
+第二步（容斥扣除越界解）：违背 $y_2 \le 3$ 即 $y_2 \ge 4$。令 $y_2' = y_2 - 4 \ge 0$，方程化为 $y_1 + y_2' + y_3 + y_4 = 6$，其非负整数解个数为 $\binom{6+4-1}{3} = \binom{9}{3} = \frac{9\times 8\times 7}{6} = 84$。\score{1 分}\par
+相减即得满足全部约束的整数解个数为 $286 - 84 = \mathbf{202}$。\score{1 分}}
+
+\subq{3}{（a）由二项式定理，$(2x - 3y)^6$ 展开式通项为 $\binom{6}{k}(2x)^{6-k}(-3y)^k$。令 $k = 2$，得 $x^4 y^2$ 项系数为
+\[
+  \binom{6}{2}\cdot 2^4 \cdot (-3)^2 = 15 \times 16 \times 9 = \mathbf{2160}. \tag*{\small（1.5 分）}
+\]
+（b）由多项式定理，$(x + 2y - z)^7$ 展开式中 $x^2 y^3 z^2$ 项（$2+3+2=7$）的系数为
+\[
+  \frac{7!}{2!\,3!\,2!} \cdot 1^2 \cdot 2^3 \cdot (-1)^2 = 210 \times 8 \times 1 = \mathbf{1680}. \tag*{\small（1.5 分）}
+\]}
+\tip{（1）插空法中因 $3$ 个 A 类任务\textbf{无区别}，选空位用组合 $\binom{6}{3}$ 而非排列 $P(6,3)$；（2）解带上下界不定方程的标准套路是“\textbf{先换元消下界，再用总解减越界消上界}”，注意 $y_2 \le 3$ 的反面是 $y_2 \ge 4$ 而非 $y_2 \ge 3$；（3）求多项式展开系数时千万别漏乘各项自带的常数系数（如 $2^3$ 和 $(-1)^2$）。}
+
+% ===================== 三 =====================
+\headq{三}{实际问题递推建模与特征根法求解}{14}
+\subq{1}{（a）\textbf{递推建模与初值：}考察 $1 \times n$（$n \ge 3$）通道最右端（第 $n$ 格）的铺法，按所用最后一块瓷砖的规格可分为互斥两类：\score{建模分类 2 分}
+\begin{itemize}[leftmargin=2em,itemsep=1pt,topsep=2pt]
+  \item 第 $1$ 类：最右端铺 $1$ 块 $1 \times 1$ 砖（有 $2$ 种颜色可选），左侧余下 $1 \times (n-1)$ 通道有 $a_{n-1}$ 种铺法，共 $2a_{n-1}$ 种；
+  \item 第 $2$ 类：最右端铺 $1$ 块 $1 \times 2$ 砖覆盖第 $n-1, n$ 格（有 $3$ 种颜色可选），左侧余下 $1 \times (n-2)$ 通道有 $a_{n-2}$ 种铺法，共 $3a_{n-2}$ 种。
+\end{itemize}
+由加法法则得二阶常系数线性齐次递推方程：$a_n = 2a_{n-1} + 3a_{n-2}$（$n \ge 3$）。\par
+\textbf{初值计算：}$n=1$ 时只能铺 $1$ 块 $1\times 1$ 砖，故 $a_1 = 2$；$n=2$ 时可铺两块 $1\times 1$ 砖（$2^2=4$ 种）或 $1$ 块 $1\times 2$ 砖（$3$ 种），故 $a_2 = 4 + 3 = 7$。\score{初值 1 分}\par
+（b）\textbf{特征根法求解：}化标准形 $a_n - 2a_{n-1} - 3a_{n-2} = 0$，特征方程为
+\[
+  x^2 - 2x - 3 = 0 \implies (x - 3)(x + 1) = 0,
+\]
+解得相异特征根 $q_1 = 3,\; q_2 = -1$。故齐次通解为 $a_n = c_1 \cdot 3^n + c_2 (-1)^n$。\score{特征根与通解 2 分}\par
+代入初值 $a_1 = 2,\; a_2 = 7$：
+\[
+  \begin{cases}
+    3c_1 - c_2 = 2, \\
+    9c_1 + c_2 = 7,
+  \end{cases}
+  \quad\text{两式相加得}\, 12c_1 = 9 \implies c_1 = \frac{3}{4},\quad c_2 = \frac{1}{4}.
+\]
+故显式通项为
+\[
+  a_n = \frac{3}{4}\cdot 3^n + \frac{1}{4}(-1)^n = \frac{3^{n+1} + (-1)^n}{4} \quad (n \ge 1). \tag*{\small（2 分）}
+\]
+\textbf{验算前 $4$ 项：}原递推式得 $a_1 = 2,\; a_2 = 7,\; a_3 = 2(7)+3(2) = 20,\; a_4 = 2(20)+3(7) = 61$；通项公式得 $a_1 = \frac{9-1}{4}=2,\; a_2 = \frac{27+1}{4}=7,\; a_3 = \frac{81-1}{4}=20,\; a_4 = \frac{243+1}{4}=61$，完全一致。\score{验算 1 分}}
+
+\subq{2}{（a）\textbf{递推建模与初值：}长度为 $n-1$ 的三进制码总数为 $3^{n-1}$，其中含偶数个 \texttt{0} 的有 $b_{n-1}$ 个，含奇数个 \texttt{0} 的有 $3^{n-1} - b_{n-1}$ 个。构造长度为 $n$（$n \ge 2$）的合法校验码按最后一位分类：
+\begin{itemize}[leftmargin=2em,itemsep=1pt,topsep=2pt]
+  \item 最后一位为 \texttt{1} 或 \texttt{2}（$2$ 种选法）：前 $n-1$ 位须含偶数个 \texttt{0}，有 $2b_{n-1}$ 个；
+  \item 最后一位为 \texttt{0}（$1$ 种选法）：前 $n-1$ 位须含奇数个 \texttt{0}，有 $3^{n-1} - b_{n-1}$ 个。
+\end{itemize}
+故得一阶非齐次递推方程 $b_n = 2b_{n-1} + (3^{n-1} - b_{n-1}) = b_{n-1} + 3^{n-1}$（$n \ge 2$）。初值 $n=1$ 时合法码字为 \texttt{1, 2}（均含 $0$ 个 \texttt{0}），故 $b_1 = 2$。\score{建模与初值 2 分}\par
+（b）\textbf{特征根法求解：}化标准形 $b_n - b_{n-1} = 3^{n-1} = \frac{1}{3}\cdot 3^n$。对应齐次方程的特征方程为 $x - 1 = 0 \implies q = 1$，故齐次通解为 $\bar{b}_n = c \cdot 1^n = c$。\score{齐次通解 1 分}\par
+自由项底数 $\beta = 3 \neq 1$（非特征根，$e = 0$），设特解 $b_n^* = P \cdot 3^n$，代入原递推式得
+\[
+  P \cdot 3^n - P \cdot 3^{n-1} = 3^{n-1} \implies 3P - P = 1 \implies P = \frac{1}{2},
+\]
+即 $b_n^* = \frac{1}{2}\cdot 3^n$。\score{特解 1 分}\par
+\textbf{先合并通解再代初值：}合并得 $b_n = \bar{b}_n + b_n^* = c + \frac{1}{2}\cdot 3^n$。代入 $b_1 = 2$ 得 $c + \frac{3}{2} = 2 \implies c = \frac{1}{2}$，故
+\[
+  b_n = \frac{3^n + 1}{2} \quad (n \ge 1). \tag*{\small（1 分）}
+\]
+\textbf{验算前 $4$ 项：}由递推式得 $b_1 = 2,\; b_2 = 2+3=5,\; b_3 = 5+9=14,\; b_4 = 14+27=41$；由通项得 $b_1 = \frac{3+1}{2}=2,\; b_2 = \frac{9+1}{2}=5,\; b_3 = \frac{27+1}{2}=14,\; b_4 = \frac{81+1}{2}=41$，完全一致。\score{验算 1 分}}
+\tip{递推建模的核心是“\textbf{盯住最后一个决策点（最右端瓷砖或末位字符）作不重不漏的互斥分类}”；第（2）问注意 $0$ 也是偶数，因此 $b_1 = 2$（码字 \texttt{1} 和 \texttt{2}）而非 $0$。}
+
+% ===================== 四 =====================
+\headq{四}{常系数线性齐次递推方程（相异根与二重根）}{14}
+\subq{1}{方程 $a_n - 3a_{n-1} - 4a_{n-2} = 0$ 已为标准形，其特征方程为
+\[
+  x^2 - 3x - 4 = 0 \implies (x - 4)(x + 1) = 0,
+\]
+解得两个相异特征根 $q_1 = 4,\; q_2 = -1$。故齐次通解为
+\[
+  a_n = c_1 \cdot 4^n + c_2 (-1)^n. \tag*{\small（3 分）}
+\]
+代入初值 $a_0 = 3,\; a_1 = 2$：
+\[
+  \begin{cases}
+    a_0 = c_1 + c_2 = 3, \\
+    a_1 = 4c_1 - c_2 = 2,
+  \end{cases}
+  \quad\text{两式相加得}\, 5c_1 = 5 \implies c_1 = 1,\; c_2 = 2.
+\]
+故所求解为 $a_n = 4^n + 2(-1)^n$。\score{3 分}\par
+\textbf{验算前 $4$ 项：}原递推式 $a_n = 3a_{n-1} + 4a_{n-2}$ 推得 $a_0 = 3,\; a_1 = 2,\; a_2 = 3(2)+4(3) = 18,\; a_3 = 3(18)+4(2) = 62$；通项算得 $a_0 = 1+2=3,\; a_1 = 4-2=2,\; a_2 = 16+2=18,\; a_3 = 64-2=62$，完全一致。\score{1 分}}
+
+\subq{2}{方程 $b_n + 6b_{n-1} + 9b_{n-2} = 0$ 已为标准形，其特征方程为
+\[
+  x^2 + 6x + 9 = 0 \implies (x + 3)^2 = 0,
+\]
+解得\textbf{二重特征根} $q_1 = q_2 = -3$（重数 $e = 2$）。由重根通解定理（二重根配一次多项式），通解形式为
+\[
+  b_n = (c_1 + c_2 n)(-3)^n. \tag*{\small（3 分）}
+\]
+代入初值 $b_0 = 3,\; b_1 = -15$：
+\[
+  \begin{cases}
+    b_0 = c_1 \cdot (-3)^0 = c_1 = 3, \\
+    b_1 = (c_1 + c_2)(-3)^1 = -15 \implies c_1 + c_2 = 5,
+  \end{cases}
+  \quad\text{解得}\, c_1 = 3,\; c_2 = 2.
+\]
+故所求解为 $b_n = (3 + 2n)(-3)^n$。\score{3 分}\par
+\textbf{验算前 $4$ 项：}原递推式 $b_n = -6b_{n-1} - 9b_{n-2}$ 推得 $b_0 = 3,\; b_1 = -15,\; b_2 = -6(-15)-9(3) = 63,\; b_3 = -6(63)-9(-15) = -243$；通项算得 $b_0 = 3,\; b_1 = 5(-3)=-15,\; b_2 = 7\times 9=63,\; b_3 = 9(-27)=-243$，完全一致。\score{1 分}}
+\tip{（1）抄写特征方程前必须确保所有项都移到等号左侧，本题（2）左侧为加号，因此特征根为\textbf{负根} $-3$ 而非 $+3$；（2）凡遇 $e$ 重特征根，必须配 $e-1$ 次多项式（二重根配 $c_1+c_2 n$），否则待定常数不足且两项线性相关导致无解。}
+
+% ===================== 五 =====================
+\clearpage
+\headq{五}{常系数线性非齐次递推方程（多项式型与非撞根指数型）}{16}
+\subq{1}{\textbf{第一步（齐次通解 $\bar{H}(n)$）：}对应齐次方程 $H(n) + H(n-1) - 2H(n-2) = 0$ 的特征方程为
+\[
+  x^2 + x - 2 = 0 \implies (x - 1)(x + 2) = 0,
+\]\par
+解得相异特征根 $q_1 = 1,\; q_2 = -2$，故齐次通解为 $\bar{H}(n) = c_1 \cdot 1^n + c_2 (-2)^n = c_1 + c_2 (-2)^n$。\score{2 分}\par
+\textbf{第二步（设特解 $H^*(n)$ 并求系数）：}自由项 $f(n) = 6n - 1 = (6n - 1)\cdot 1^n$ 是一次多项式（底数 $\beta = 1$）。由于 $\beta = 1$ 恰好是齐次特征方程的\textbf{单重根}（$e = 1$），常规一次多项式特解必须乘以 $n^1$ 升阶，设
+\[
+  H^*(n) = n(P_1 n + P_0) = P_1 n^2 + P_0 n. \tag*{\small（1 分）}
+\]
+代入原非齐次递推方程 $H(n) + H(n-1) - 2H(n-2) = 6n - 1$：
+\begin{align*}
+  &\bigl(P_1 n^2 + P_0 n\bigr) + \bigl(P_1(n-1)^2 + P_0(n-1)\bigr) - 2\bigl(P_1(n-2)^2 + P_0(n-2)\bigr) = 6n - 1 \\
+  \implies\; &P_1\bigl[n^2 + (n^2 - 2n + 1) - 2(n^2 - 4n + 4)\bigr] + P_0\bigl[n + (n - 1) - 2(n - 2)\bigr] = 6n - 1 \\
+  \implies\; &6P_1 n + (3P_0 - 7P_1) = 6n - 1.
+\end{align*}
+比对同类项系数得
+\[
+  \begin{cases}
+    6P_1 = 6, \\
+    3P_0 - 7P_1 = -1,
+  \end{cases}
+  \quad\text{解得}\, P_1 = 1,\; P_0 = 2,
+\]
+故特解为 $H^*(n) = n^2 + 2n$。\score{2 分}\par
+\textbf{第三步（先合并通解再代初值与验算）：}合并得完整通解 $H(n) = \bar{H}(n) + H^*(n) = c_1 + c_2(-2)^n + n^2 + 2n$。代入初值 $H(0) = 3,\; H(1) = 3$：
+\[
+  \begin{cases}
+    H(0) = c_1 + c_2 + 0 = 3, \\
+    H(1) = c_1 - 2c_2 + 1 + 2 = 3 \implies c_1 - 2c_2 = 0,
+  \end{cases}
+  \quad\text{解得}\, c_1 = 2,\; c_2 = 1.
+\]
+故最终解为 $H(n) = 2 + (-2)^n + n^2 + 2n$。\score{2 分}\par
+\textbf{验算前 $4$ 项：}原递推式 $H(n) = -H(n-1) + 2H(n-2) + 6n - 1$ 推得 $H(0)=3,\; H(1)=3,\; H(2) = -3 + 6 + 11 = 14,\; H(3) = -14 + 6 + 17 = 9$；通项算得 $H(0)=2+1+0=3,\; H(1)=2-2+3=3,\; H(2)=2+4+8=14,\; H(3)=2-8+15=9$，完全一致。\score{1 分}}
+
+\subq{2}{\textbf{第一步（齐次通解 $\bar{H}(n)$）：}对应齐次方程 $H(n) - 6H(n-1) + 8H(n-2) = 0$ 的特征方程为
+\[
+  x^2 - 6x + 8 = 0 \implies (x - 2)(x - 4) = 0,
+\]\par
+解得相异特征根 $q_1 = 2,\; q_2 = 4$，故齐次通解为 $\bar{H}(n) = c_1 \cdot 2^n + c_2 \cdot 4^n$。\score{2 分}\par
+\textbf{第二步（设特解 $H^*(n)$ 并求系数）：}自由项 $f(n) = 3^n$ 的底数 $\beta = 3$ 不是齐次特征根（$e = 0$），设特解 $H^*(n) = P \cdot 3^n$，代入原方程得
+\[
+  P \cdot 3^n - 6P \cdot 3^{n-1} + 8P \cdot 3^{n-2} = 3^n.
+\]
+两边同除以 $3^{n-2}$ 得 $9P - 18P + 8P = 9 \implies -P = 9 \implies P = -9$，故特解为 $H^*(n) = -9 \cdot 3^n$（亦即 $-3^{n+2}$）。\score{3 分}\par
+\textbf{第三步（先合并通解再代初值与验算）：}合并得完整通解 $H(n) = \bar{H}(n) + H^*(n) = c_1 \cdot 2^n + c_2 \cdot 4^n - 9 \cdot 3^n$。代入初值 $H(0) = 1,\; H(1) = 5$：
+\[
+  \begin{cases}
+    H(0) = c_1 + c_2 - 9 = 1 \implies c_1 + c_2 = 10, \\
+    H(1) = 2c_1 + 4c_2 - 27 = 5 \implies c_1 + 2c_2 = 16,
+  \end{cases}
+  \quad\text{解得}\, c_1 = 4,\; c_2 = 6.
+\]
+故最终解为 $H(n) = 4 \cdot 2^n + 6 \cdot 4^n - 9 \cdot 3^n$。\score{2 分}\par
+\textbf{验算前 $4$ 项：}原递推式 $H(n) = 6H(n-1) - 8H(n-2) + 3^n$ 推得 $H(0)=1,\; H(1)=5,\; H(2) = 6(5)-8(1)+9 = 31,\; H(3) = 6(31)-8(5)+27 = 173$；通项算得 $H(0)=4+6-9=1,\; H(1)=8+24-27=5,\; H(2)=16+96-81=31,\; H(3)=32+384-243=173$，完全一致。\score{1 分}}
+\tip{（1）多项式 $Q_d(n)$ 的隐含底数是 $\beta = 1$：若 $1$ 不是特征根，一次多项式直接设 $P_1 n + P_0$；但像第（1）问中 $1$ 恰为单重特征根，则必须升阶设 $n(P_1 n + P_0) = P_1 n^2 + P_0 n$（代入后 $n^2$ 项系数自动抵消为 $0$，正是升阶正确的自检信号）；（2）切记\textbf{先合并 $\bar{H}(n)+H^*(n)$ 再代初值}，绝不可先给 $\bar{H}(n)$ 代初值！}
+
+% ===================== 六 =====================
+\headq{六}{常系数线性非齐次递推方程（撞根专题：单重与二重撞根）}{16}
+\subq{1}{\textbf{第一步：求对应齐次通解 $\bar{H}(n)$。}\par
+对应齐次方程 $H(n) - 4H(n-1) + 3H(n-2) = 0$ 的特征方程为
+\[
+  x^2 - 4x + 3 = 0 \implies (x - 1)(x - 3) = 0,
+\]
+解得相异特征根 $q_1 = 1,\; q_2 = 3$。故齐次通解为
+\[
+  \bar{H}(n) = c_1 \cdot 1^n + c_2 \cdot 3^n = c_1 + c_2 \cdot 3^n. \tag*{\small（2 分）}
+\]
+\textbf{第二步：判撞根重数并求特解 $H^*(n)$。}\par
+自由项 $f(n) = 2 \cdot 3^n$ 的底数 $\beta = 3$ 恰好撞中\textbf{单重特征根} $q_2 = 3$（重数 $e = 1$），故须乘以 $n^1$，设特解 $H^*(n) = P n \cdot 3^n$。\score{1 分}\par
+将其代入原非齐次方程 $H(n) - 4H(n-1) + 3H(n-2) = 2 \cdot 3^n$：
+\[
+  P n \cdot 3^n - 4P(n-1)\cdot 3^{n-1} + 3P(n-2)\cdot 3^{n-2} = 2 \cdot 3^n.
+\]
+两边同除以 $3^{n-2}$ 得
+\[
+  9Pn - 12P(n-1) + 3P(n-2) = 18 \implies (9 - 12 + 3)Pn + (12 - 6)P = 18 \implies 6P = 18 \implies P = 3.
+\]
+（$n$ 项系数自动消为 $0$，验证特解设法无误。）故特解为 $H^*(n) = 3n \cdot 3^n$。\score{2 分}\par
+\textbf{第三步：先合并通解再代初值，并交叉验算。}\par
+合并得完整通解 $H(n) = \bar{H}(n) + H^*(n) = c_1 + c_2 \cdot 3^n + 3n \cdot 3^n$。代入初值 $H(0) = 3,\; H(1) = 14$：
+\[
+  \begin{cases}
+    H(0) = c_1 + c_2 + 0 = 3, \\
+    H(1) = c_1 + 3c_2 + 9 = 14 \implies c_1 + 3c_2 = 5,
+  \end{cases}
+  \quad\text{两式相减得}\, 2c_2 = 2 \implies c_2 = 1,\; c_1 = 2.
+\]
+故最终解为 $H(n) = 2 + (1 + 3n)\cdot 3^n$。\score{2 分}\par
+\textbf{验算前 $4$ 项：}原递推式 $H(n) = 4H(n-1) - 3H(n-2) + 2\cdot 3^n$ 推得 $H(0)=3,\; H(1)=14,\; H(2) = 4(14)-3(3)+18 = 65,\; H(3) = 4(65)-3(14)+54 = 272$；通项算得 $H(0)=2+1=3,\; H(1)=2+4\times 3=14,\; H(2)=2+7\times 9=65,\; H(3)=2+10\times 27=272$，完全一致。\score{1 分}}
+
+\subq{2}{\textbf{第一步：求对应齐次通解 $\bar{H}(n)$。}\par
+对应齐次方程 $H(n) + 4H(n-1) + 4H(n-2) = 0$ 的特征方程为
+\[
+  x^2 + 4x + 4 = 0 \implies (x + 2)^2 = 0,
+\]
+解得\textbf{二重特征根} $q_1 = q_2 = -2$（重数 $e = 2$）。故齐次通解为
+\[
+  \bar{H}(n) = (c_1 + c_2 n)(-2)^n. \tag*{\small（2 分）}
+\]
+\textbf{第二步：判撞根重数并求特解 $H^*(n)$。}\par
+自由项 $f(n) = 2\cdot (-2)^n$ 的底数 $\beta = -2$ 恰好撞中\textbf{二重特征根}（重数 $e = 2$），故必须乘以 $n^2$，设特解 $H^*(n) = P n^2 (-2)^n$。\score{1 分}\par
+将其代入原非齐次方程 $H(n) + 4H(n-1) + 4H(n-2) = 2\cdot (-2)^n$：
+\[
+  P n^2 (-2)^n + 4P(n-1)^2 (-2)^{n-1} + 4P(n-2)^2 (-2)^{n-2} = 2\cdot (-2)^n.
+\]
+利用 $4(-2)^{n-1} = -2(-2)^n$ 与 $4(-2)^{n-2} = (-2)^n$，两边同除以 $(-2)^n$ 得
+\[
+  P\bigl[n^2 - 2(n-1)^2 + (n-2)^2\bigr] = 2.
+\]
+展开中括号：$n^2 - 2(n^2 - 2n + 1) + (n^2 - 4n + 4) = (1 - 2 + 1)n^2 + (4 - 4)n + (-2 + 4) = 2$（$n^2$ 与 $n$ 项均自动消为 $0$）。于是 $2P = 2 \implies P = 1$，故特解为 $H^*(n) = n^2 (-2)^n$。\score{2 分}\par
+\textbf{第三步：先合并通解再代初值，并交叉验算。}\par
+合并得完整通解 $H(n) = \bar{H}(n) + H^*(n) = (c_1 + c_2 n + n^2)(-2)^n$。代入初值 $H(0) = 1,\; H(1) = -8$：
+\[
+  \begin{cases}
+    H(0) = c_1 \cdot (-2)^0 = 1 \implies c_1 = 1, \\
+    H(1) = (c_1 + c_2 + 1)(-2)^1 = -8 \implies 1 + c_2 + 1 = 4 \implies c_2 = 2.
+  \end{cases}
+\]
+故最终解为 $H(n) = (1 + 2n + n^2)(-2)^n = (n + 1)^2 (-2)^n$。\score{2 分}\par
+\textbf{验算前 $4$ 项：}原递推式 $H(n) = -4H(n-1) - 4H(n-2) + 2(-2)^n$ 推得 $H(0)=1,\; H(1)=-8,\; H(2) = -4(-8)-4(1)+8 = 36,\; H(3) = -4(36)-4(-8)-16 = -128$；通项算得 $H(0)=1^2\cdot 1=1,\; H(1)=2^2(-2)=-8,\; H(2)=3^2\cdot 4=36,\; H(3)=4^2(-8)=-128$，完全一致。\score{1 分}}
+\tip{（1）撞根专题记住“\textbf{底数撞中 $e$ 重根，特解前面乘 $n^e$}”，单重撞根乘 $n$、二重撞根乘 $n^2$；若少乘一次 $n$，代入方程后左端会恒等于 $0$，立即可察觉设错；（2）处理负底数 $(-2)^{n-1}$ 约分时，务必写清 $(-2)^{n-1} = -\frac{1}{2}(-2)^n$，防止漏掉负号。}
+
+% ===================== 七 =====================
+\headq{七}{非线性与变系数递推：换元法与迭代差消法}{14}
+\subq{1}{\textbf{第一步：倒数换元，化为常系数线性非齐次递推。}\par
+由 $a_0 = \frac{1}{2} > 0$ 及递推式归纳知对一切 $n \ge 0$ 均有 $a_n > 0$（非零），可对递推式两边取倒数：
+\[
+  \frac{1}{a_n} = \frac{2 + 3a_{n-1}}{a_{n-1}} = \frac{2}{a_{n-1}} + 3.
+\]
+令 $b_n = \dfrac{1}{a_n}$，则初值 $b_0 = \dfrac{1}{a_0} = 2$，原非线性递推化为一阶常系数线性非齐次递推方程：
+\[
+  b_n - 2b_{n-1} = 3 \quad (n \ge 1), \qquad b_0 = 2. \tag*{\small（2 分）}
+\]
+\textbf{第二步：特征根法求解 $b_n$。}\par
+对应齐次方程 $b_n - 2b_{n-1} = 0$ 的特征方程为 $x - 2 = 0 \implies q = 2$，故齐次通解 $\bar{b}_n = c \cdot 2^n$。自由项 $3 = 3\cdot 1^n$ 底数 $\beta = 1 \neq 2$（非特征根），设常数特解 $b_n^* = P$，代入 $b_n - 2b_{n-1} = 3$ 得 $P - 2P = 3 \implies P = -3$。\score{2 分}\par
+先合并通解再代初值：$b_n = \bar{b}_n + b_n^* = c \cdot 2^n - 3$；代入 $b_0 = 2$ 得 $c - 3 = 2 \implies c = 5$，故 $b_n = 5\cdot 2^n - 3$。\score{1 分}\par
+\textbf{第三步：回代原变量并验算前 $4$ 项。}\par
+由 $a_n = \frac{1}{b_n}$ 回代得最终解：
+\[
+  a_n = \frac{1}{5\cdot 2^n - 3} \quad (n \ge 0). \tag*{\small（1 分）}
+\]
+\textbf{验算前 $4$ 项：}原递推式推得 $a_0 = \frac{1}{2}$，\;$a_1 = \frac{1/2}{2 + 3/2} = \frac{1}{7}$，\;$a_2 = \frac{1/7}{2 + 3/7} = \frac{1}{17}$，\;$a_3 = \frac{1/17}{2 + 3/17} = \frac{1}{37}$；通项公式算得 $a_0 = \frac{1}{5-3}=\frac{1}{2}$，\;$a_1 = \frac{1}{10-3}=\frac{1}{7}$，\;$a_2 = \frac{1}{20-3}=\frac{1}{17}$，\;$a_3 = \frac{1}{40-3}=\frac{1}{37}$，完全一致。\score{1 分}}
+
+\subq{2}{\textbf{方法一（同除 $n!$ 换元 $+$ 差消累加法）：}\par
+因为对一切 $n \ge 1$ 均有 $n! \neq 0$，将 $a_n = n\,a_{n-1} + 2\cdot n!$ 两边同除以 $n!$ 得
+\[
+  \frac{a_n}{n!} = \frac{a_{n-1}}{(n-1)!} + 2 \implies \frac{a_n}{n!} - \frac{a_{n-1}}{(n-1)!} = 2 \quad (n \ge 1). \tag*{\small（2 分）}
+\]
+记 $u_n = \dfrac{a_n}{n!}$，则 $u_0 = \dfrac{a_0}{0!} = 3$，且 $u_k - u_{k-1} = 2$（$k = 1, 2, \dots, n$）。对 $k$ 从 $1$ 到 $n$ 逐项累加（裂项差消）：
+\[
+  \sum_{k=1}^{n} (u_k - u_{k-1}) = \sum_{k=1}^{n} 2 \implies u_n - u_0 = 2n \implies u_n = 2n + 3. \tag*{\small（2 分）}
+\]
+回代 $a_n = n!\,u_n$，得所求显式通项为
+\[
+  a_n = (2n + 3)\cdot n! \quad (n \ge 0). \tag*{\small（2 分）}
+\]
+\textbf{（方法二对照：逐层迭代展开法）}直接将递推式逐层向前回代至初值 $a_0 = 3$：
+\begin{align*}
+  a_n &= n\,a_{n-1} + 2\cdot n! = n\bigl[(n-1)a_{n-2} + 2(n-1)!\bigr] + 2\cdot n! = n(n-1)a_{n-2} + 2\cdot 2\cdot n! \\
+      &= n(n-1)(n-2)a_{n-3} + 3\cdot 2\cdot n! = \cdots = n!\,a_0 + n\cdot 2\cdot n! = (2n + 3)\cdot n!.
+\end{align*}
+\textbf{验算前 $4$ 项：}原递推式推得 $a_0 = 3,\; a_1 = 1(3)+2(1!) = 5,\; a_2 = 2(5)+2(2!) = 14,\; a_3 = 3(14)+2(3!) = 54$；通项公式算得 $a_0 = 3\cdot 0! = 3,\; a_1 = 5\cdot 1! = 5,\; a_2 = 7\cdot 2! = 14,\; a_3 = 9\cdot 3! = 54$，完全一致。\score{1 分}}
+\tip{（1）看到分式递推 $a_n = \frac{p a_{n-1}}{q + r a_{n-1}}$ 时，第一反应是\textbf{取倒数换元} $b_n = 1/a_n$ 消去分母中的 $a_{n-1}$，且务必同步把初值 $a_0$ 换算成 $b_0$，解完别忘回代 $a_n = 1/b_n$；（2）看到变系数递推 $a_n = n a_{n-1} + g(n)$ 时，\textbf{同除以阶乘 $n!$} 即可立刻把变系数化为常系数差消结构，注意 $0! = 1$。}
+
+\end{document}

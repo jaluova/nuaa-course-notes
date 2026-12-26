@@ -1,0 +1,735 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1440,
+  "bpm": 90.0,
+  "framesPerBeat": 20,
+  "totalFrames": 6610,
+  "totalDuration": 220.3333,
+  "tts": {
+    "provider": "MiniMax Domestic",
+    "model": "speech-2.8-hd",
+    "voiceId": "Chinese (Mandarin)_Gentleman",
+    "speed": 1.0,
+    "pitch": 0
+  },
+  "scenes": [
+    {
+      "id": "s01_hook",
+      "start": 0.0,
+      "end": 17.3333,
+      "startFrame": 0,
+      "endFrame": 520,
+      "durationFrames": 520,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 16.1554,
+      "tailFrames": 25,
+      "tailSec": 0.8333,
+      "audioPath": "/tmp/lisan_ep20_audio/s01_hook.mp3",
+      "subtitles": [
+        {
+          "text": "组合与递推三大压轴题",
+          "startMs": 333,
+          "endMs": 2868,
+          "localStartFrame": 10,
+          "localEndFrame": 86,
+          "globalStartFrame": 10,
+          "globalEndFrame": 86
+        },
+        {
+          "text": "不定方程带上下界就晕",
+          "startMs": 3108,
+          "endMs": 5005,
+          "localStartFrame": 93,
+          "localEndFrame": 150,
+          "globalStartFrame": 93,
+          "globalEndFrame": 150
+        },
+        {
+          "text": "铺砖题列不出递推",
+          "startMs": 5225,
+          "endMs": 7122,
+          "localStartFrame": 157,
+          "localEndFrame": 214,
+          "globalStartFrame": 157,
+          "globalEndFrame": 214
+        },
+        {
+          "text": "递推冒出平方项，特征方程失效！",
+          "startMs": 7342,
+          "endMs": 10005,
+          "localStartFrame": 220,
+          "localEndFrame": 300,
+          "globalStartFrame": 220,
+          "globalEndFrame": 300
+        },
+        {
+          "text": "今天三招",
+          "startMs": 10265,
+          "endMs": 11714,
+          "localStartFrame": 308,
+          "localEndFrame": 351,
+          "globalStartFrame": 308,
+          "globalEndFrame": 351
+        },
+        {
+          "text": "预支扣反面、盯尾砖、一招换元",
+          "startMs": 11714,
+          "endMs": 15312,
+          "localStartFrame": 351,
+          "localEndFrame": 459,
+          "globalStartFrame": 351,
+          "globalEndFrame": 459
+        },
+        {
+          "text": "全打通！",
+          "startMs": 15312,
+          "endMs": 16388,
+          "localStartFrame": 459,
+          "localEndFrame": 492,
+          "globalStartFrame": 459,
+          "globalEndFrame": 492
+        }
+      ]
+    },
+    {
+      "id": "s02_stars_bars",
+      "start": 17.3333,
+      "end": 68.0,
+      "startFrame": 520,
+      "endFrame": 2040,
+      "durationFrames": 1520,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 49.644,
+      "tailFrames": 20,
+      "tailSec": 0.6667,
+      "audioPath": "/tmp/lisan_ep20_audio/s02_stars_bars.mp3",
+      "subtitles": [
+        {
+          "text": "题型1：不定方程 3级跳",
+          "startMs": 333,
+          "endMs": 2760,
+          "localStartFrame": 10,
+          "localEndFrame": 83,
+          "globalStartFrame": 530,
+          "globalEndFrame": 603
+        },
+        {
+          "text": "母题 x1 + x2 + x3 = 10",
+          "startMs": 2760,
+          "endMs": 5899,
+          "localStartFrame": 83,
+          "localEndFrame": 177,
+          "globalStartFrame": 603,
+          "globalEndFrame": 697
+        },
+        {
+          "text": "第1级非负解：10球分 3堆插 2板",
+          "startMs": 6139,
+          "endMs": 9552,
+          "localStartFrame": 184,
+          "localEndFrame": 287,
+          "globalStartFrame": 704,
+          "globalEndFrame": 807
+        },
+        {
+          "text": "C(12, 2) = 66",
+          "startMs": 9552,
+          "endMs": 11577,
+          "localStartFrame": 287,
+          "localEndFrame": 347,
+          "globalStartFrame": 807,
+          "globalEndFrame": 867
+        },
+        {
+          "text": "第2级带下界：x1 ≥ 2，x2 ≥ 1",
+          "startMs": 11837,
+          "endMs": 18639,
+          "localStartFrame": 355,
+          "localEndFrame": 559,
+          "globalStartFrame": 875,
+          "globalEndFrame": 1079
+        },
+        {
+          "text": "x3 ≥ 0",
+          "startMs": 18639,
+          "endMs": 20990,
+          "localStartFrame": 559,
+          "localEndFrame": 630,
+          "globalStartFrame": 1079,
+          "globalEndFrame": 1150
+        },
+        {
+          "text": "先预支再分！",
+          "startMs": 21230,
+          "endMs": 22407,
+          "localStartFrame": 637,
+          "localEndFrame": 672,
+          "globalStartFrame": 1157,
+          "globalEndFrame": 1192
+        },
+        {
+          "text": "给 x1 预支 2、x2 预支 1",
+          "startMs": 22545,
+          "endMs": 26179,
+          "localStartFrame": 676,
+          "localEndFrame": 785,
+          "globalStartFrame": 1196,
+          "globalEndFrame": 1305
+        },
+        {
+          "text": "换元后剩 7球非负分",
+          "startMs": 26179,
+          "endMs": 28585,
+          "localStartFrame": 785,
+          "localEndFrame": 858,
+          "globalStartFrame": 1305,
+          "globalEndFrame": 1378
+        },
+        {
+          "text": "C(9, 2) = 36",
+          "startMs": 28585,
+          "endMs": 31013,
+          "localStartFrame": 858,
+          "localEndFrame": 930,
+          "globalStartFrame": 1378,
+          "globalEndFrame": 1450
+        },
+        {
+          "text": "第3级卡上界：x2 ≤ 4，即 y2 ≤ 3",
+          "startMs": 31273,
+          "endMs": 37477,
+          "localStartFrame": 938,
+          "localEndFrame": 1124,
+          "globalStartFrame": 1458,
+          "globalEndFrame": 1644
+        },
+        {
+          "text": "总解减违约反面！",
+          "startMs": 37717,
+          "endMs": 39278,
+          "localStartFrame": 1132,
+          "localEndFrame": 1178,
+          "globalStartFrame": 1652,
+          "globalEndFrame": 1698
+        },
+        {
+          "text": "违约是 y2 ≥ 4",
+          "startMs": 39429,
+          "endMs": 41829,
+          "localStartFrame": 1183,
+          "localEndFrame": 1255,
+          "globalStartFrame": 1703,
+          "globalEndFrame": 1775
+        },
+        {
+          "text": "再预支 4球剩 3球",
+          "startMs": 41829,
+          "endMs": 44043,
+          "localStartFrame": 1255,
+          "localEndFrame": 1321,
+          "globalStartFrame": 1775,
+          "globalEndFrame": 1841
+        },
+        {
+          "text": "违约数 C(5, 2) = 10",
+          "startMs": 44043,
+          "endMs": 46365,
+          "localStartFrame": 1321,
+          "localEndFrame": 1391,
+          "globalStartFrame": 1841,
+          "globalEndFrame": 1911
+        },
+        {
+          "text": "36 - 10 = 26，搞定！",
+          "startMs": 46605,
+          "endMs": 49825,
+          "localStartFrame": 1398,
+          "localEndFrame": 1495,
+          "globalStartFrame": 1918,
+          "globalEndFrame": 2015
+        }
+      ]
+    },
+    {
+      "id": "s03_tiling_model",
+      "start": 68.0,
+      "end": 120.3333,
+      "startFrame": 2040,
+      "endFrame": 3610,
+      "durationFrames": 1570,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 51.3,
+      "tailFrames": 21,
+      "tailSec": 0.7,
+      "audioPath": "/tmp/lisan_ep20_audio/s03_tiling_model.mp3",
+      "subtitles": [
+        {
+          "text": "题型2：铺砖递推建模",
+          "startMs": 333,
+          "endMs": 3416,
+          "localStartFrame": 10,
+          "localEndFrame": 102,
+          "globalStartFrame": 2050,
+          "globalEndFrame": 2142
+        },
+        {
+          "text": "1×1 灰砖一色，1×2 红/金双色",
+          "startMs": 3416,
+          "endMs": 7632,
+          "localStartFrame": 102,
+          "localEndFrame": 229,
+          "globalStartFrame": 2142,
+          "globalEndFrame": 2269
+        },
+        {
+          "text": "铺满 1×n 走廊",
+          "startMs": 7632,
+          "endMs": 9567,
+          "localStartFrame": 229,
+          "localEndFrame": 287,
+          "globalStartFrame": 2269,
+          "globalEndFrame": 2327
+        },
+        {
+          "text": "口诀：盯紧最后一格！",
+          "startMs": 9807,
+          "endMs": 12180,
+          "localStartFrame": 294,
+          "localEndFrame": 365,
+          "globalStartFrame": 2334,
+          "globalEndFrame": 2405
+        },
+        {
+          "text": "情况 A：末尾贴 1×1 灰砖，一色",
+          "startMs": 12420,
+          "endMs": 15631,
+          "localStartFrame": 373,
+          "localEndFrame": 469,
+          "globalStartFrame": 2413,
+          "globalEndFrame": 2509
+        },
+        {
+          "text": "前面剩 n - 1格，有 a(n-1) 种",
+          "startMs": 15631,
+          "endMs": 19786,
+          "localStartFrame": 469,
+          "localEndFrame": 594,
+          "globalStartFrame": 2509,
+          "globalEndFrame": 2634
+        },
+        {
+          "text": "情况 B：末尾贴 1×2 长砖，两色",
+          "startMs": 20093,
+          "endMs": 24654,
+          "localStartFrame": 603,
+          "localEndFrame": 740,
+          "globalStartFrame": 2643,
+          "globalEndFrame": 2780
+        },
+        {
+          "text": "前面剩 n - 2格，有 2a(n-2) 种",
+          "startMs": 24654,
+          "endMs": 28782,
+          "localStartFrame": 740,
+          "localEndFrame": 863,
+          "globalStartFrame": 2780,
+          "globalEndFrame": 2903
+        },
+        {
+          "text": "相加得 a_n = a(n-1) + 2a(n-2)",
+          "startMs": 29042,
+          "endMs": 33586,
+          "localStartFrame": 871,
+          "localEndFrame": 1008,
+          "globalStartFrame": 2911,
+          "globalEndFrame": 3048
+        },
+        {
+          "text": "初值 a1 = 1，a2 = 1 + 2 = 3",
+          "startMs": 33826,
+          "endMs": 38799,
+          "localStartFrame": 1015,
+          "localEndFrame": 1164,
+          "globalStartFrame": 3055,
+          "globalEndFrame": 3204
+        },
+        {
+          "text": "特征方程 r² - r - 2 = 0",
+          "startMs": 39121,
+          "endMs": 42893,
+          "localStartFrame": 1174,
+          "localEndFrame": 1287,
+          "globalStartFrame": 3214,
+          "globalEndFrame": 3327
+        },
+        {
+          "text": "根 r1 = 2, r2 = -1",
+          "startMs": 42893,
+          "endMs": 45418,
+          "localStartFrame": 1287,
+          "localEndFrame": 1363,
+          "globalStartFrame": 3327,
+          "globalEndFrame": 3403
+        },
+        {
+          "text": "代初值得通项，验算 1, 3, 5，零误差！",
+          "startMs": 45658,
+          "endMs": 51479,
+          "localStartFrame": 1370,
+          "localEndFrame": 1544,
+          "globalStartFrame": 3410,
+          "globalEndFrame": 3584
+        }
+      ]
+    },
+    {
+      "id": "s04_nonlinear_sub",
+      "start": 120.3333,
+      "end": 167.3333,
+      "startFrame": 3610,
+      "endFrame": 5020,
+      "durationFrames": 1410,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 45.864,
+      "tailFrames": 24,
+      "tailSec": 0.8,
+      "audioPath": "/tmp/lisan_ep20_audio/s04_nonlinear_sub.mp3",
+      "subtitles": [
+        {
+          "text": "题型3：非线性递推换元",
+          "startMs": 333,
+          "endMs": 3564,
+          "localStartFrame": 10,
+          "localEndFrame": 107,
+          "globalStartFrame": 3620,
+          "globalEndFrame": 3717
+        },
+        {
+          "text": "母题",
+          "startMs": 3564,
+          "endMs": 3963,
+          "localStartFrame": 107,
+          "localEndFrame": 119,
+          "globalStartFrame": 3717,
+          "globalEndFrame": 3729
+        },
+        {
+          "text": "b_n² - 4b(n-1)² + 3b(n-2)² = 0",
+          "startMs": 3963,
+          "endMs": 10333,
+          "localStartFrame": 119,
+          "localEndFrame": 310,
+          "globalStartFrame": 3729,
+          "globalEndFrame": 3920
+        },
+        {
+          "text": "b_n > 0",
+          "startMs": 10333,
+          "endMs": 11725,
+          "localStartFrame": 310,
+          "localEndFrame": 352,
+          "globalStartFrame": 3920,
+          "globalEndFrame": 3962
+        },
+        {
+          "text": "初值 b0 = √2, b1 = 2",
+          "startMs": 11725,
+          "endMs": 13410,
+          "localStartFrame": 352,
+          "localEndFrame": 402,
+          "globalStartFrame": 3962,
+          "globalEndFrame": 4012
+        },
+        {
+          "text": "第1步换元线性化：令 c_n = b_n²",
+          "startMs": 13741,
+          "endMs": 18600,
+          "localStartFrame": 412,
+          "localEndFrame": 558,
+          "globalStartFrame": 4022,
+          "globalEndFrame": 4168
+        },
+        {
+          "text": "立刻变线性递推，初值 c0 = 2",
+          "startMs": 18600,
+          "endMs": 22182,
+          "localStartFrame": 558,
+          "localEndFrame": 665,
+          "globalStartFrame": 4168,
+          "globalEndFrame": 4275
+        },
+        {
+          "text": "c1 = 4",
+          "startMs": 22182,
+          "endMs": 23614,
+          "localStartFrame": 665,
+          "localEndFrame": 708,
+          "globalStartFrame": 4275,
+          "globalEndFrame": 4318
+        },
+        {
+          "text": "第2步特征方程：r² - 4r + 3 = 0",
+          "startMs": 23874,
+          "endMs": 28521,
+          "localStartFrame": 716,
+          "localEndFrame": 856,
+          "globalStartFrame": 4326,
+          "globalEndFrame": 4466
+        },
+        {
+          "text": "根 r1 = 1, r2 = 3",
+          "startMs": 28521,
+          "endMs": 30334,
+          "localStartFrame": 856,
+          "localEndFrame": 910,
+          "globalStartFrame": 4466,
+          "globalEndFrame": 4520
+        },
+        {
+          "text": "代初值解得 c_n = 1 + 3ⁿ",
+          "startMs": 30574,
+          "endMs": 34177,
+          "localStartFrame": 917,
+          "localEndFrame": 1025,
+          "globalStartFrame": 4527,
+          "globalEndFrame": 4635
+        },
+        {
+          "text": "第3步防忘开根还原！",
+          "startMs": 34477,
+          "endMs": 37405,
+          "localStartFrame": 1034,
+          "localEndFrame": 1122,
+          "globalStartFrame": 4644,
+          "globalEndFrame": 4732
+        },
+        {
+          "text": "因 b_n > 0",
+          "startMs": 37405,
+          "endMs": 39375,
+          "localStartFrame": 1122,
+          "localEndFrame": 1181,
+          "globalStartFrame": 4732,
+          "globalEndFrame": 4791
+        },
+        {
+          "text": "得 b_n = √(1 + 3ⁿ)",
+          "startMs": 39375,
+          "endMs": 43721,
+          "localStartFrame": 1181,
+          "localEndFrame": 1312,
+          "globalStartFrame": 4791,
+          "globalEndFrame": 4922
+        },
+        {
+          "text": "验算前三项全中！",
+          "startMs": 43721,
+          "endMs": 46057,
+          "localStartFrame": 1312,
+          "localEndFrame": 1382,
+          "globalStartFrame": 4922,
+          "globalEndFrame": 4992
+        }
+      ]
+    },
+    {
+      "id": "s05_cheat_sheet",
+      "start": 167.3333,
+      "end": 194.3333,
+      "startFrame": 5020,
+      "endFrame": 5830,
+      "durationFrames": 810,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 25.74,
+      "tailFrames": 27,
+      "tailSec": 0.9,
+      "audioPath": "/tmp/lisan_ep20_audio/s05_cheat_sheet.mp3",
+      "subtitles": [
+        {
+          "text": "考场三招速查卡",
+          "startMs": 333,
+          "endMs": 1974,
+          "localStartFrame": 10,
+          "localEndFrame": 59,
+          "globalStartFrame": 5030,
+          "globalEndFrame": 5079
+        },
+        {
+          "text": "① 换元三件套",
+          "startMs": 2214,
+          "endMs": 4778,
+          "localStartFrame": 66,
+          "localEndFrame": 143,
+          "globalStartFrame": 5086,
+          "globalEndFrame": 5163
+        },
+        {
+          "text": "遇平方令 c_n = b_n²",
+          "startMs": 4778,
+          "endMs": 7553,
+          "localStartFrame": 143,
+          "localEndFrame": 227,
+          "globalStartFrame": 5163,
+          "globalEndFrame": 5247
+        },
+        {
+          "text": "遇乘积取对数 c_n = ln b_n",
+          "startMs": 7553,
+          "endMs": 11618,
+          "localStartFrame": 227,
+          "localEndFrame": 349,
+          "globalStartFrame": 5247,
+          "globalEndFrame": 5369
+        },
+        {
+          "text": "遇倒数分式取 c_n = 1/b_n",
+          "startMs": 11618,
+          "endMs": 14444,
+          "localStartFrame": 349,
+          "localEndFrame": 433,
+          "globalStartFrame": 5369,
+          "globalEndFrame": 5453
+        },
+        {
+          "text": "② 隔板法：下界先预支",
+          "startMs": 14704,
+          "endMs": 17716,
+          "localStartFrame": 441,
+          "localEndFrame": 531,
+          "globalStartFrame": 5461,
+          "globalEndFrame": 5551
+        },
+        {
+          "text": "上界扣违约反面",
+          "startMs": 17716,
+          "endMs": 19422,
+          "localStartFrame": 531,
+          "localEndFrame": 583,
+          "globalStartFrame": 5551,
+          "globalEndFrame": 5603
+        },
+        {
+          "text": "③ 应用建模：盯紧最后一步",
+          "startMs": 19753,
+          "endMs": 23809,
+          "localStartFrame": 593,
+          "localEndFrame": 714,
+          "globalStartFrame": 5613,
+          "globalEndFrame": 5734
+        },
+        {
+          "text": "分类相加，初值数准！",
+          "startMs": 23809,
+          "endMs": 25922,
+          "localStartFrame": 714,
+          "localEndFrame": 778,
+          "globalStartFrame": 5734,
+          "globalEndFrame": 5798
+        }
+      ]
+    },
+    {
+      "id": "s06_quiz",
+      "start": 194.3333,
+      "end": 220.3333,
+      "startFrame": 5830,
+      "endFrame": 6610,
+      "durationFrames": 780,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 23.112,
+      "tailFrames": 76,
+      "tailSec": 2.5333,
+      "audioPath": "/tmp/lisan_ep20_audio/s06_quiz.mp3",
+      "subtitles": [
+        {
+          "text": "结尾 3道阶梯题",
+          "startMs": 333,
+          "endMs": 1766,
+          "localStartFrame": 10,
+          "localEndFrame": 53,
+          "globalStartFrame": 5840,
+          "globalEndFrame": 5883
+        },
+        {
+          "text": "第1题 10秒热身",
+          "startMs": 2006,
+          "endMs": 3568,
+          "localStartFrame": 60,
+          "localEndFrame": 107,
+          "globalStartFrame": 5890,
+          "globalEndFrame": 5937
+        },
+        {
+          "text": "求 x1 + x2 + x3 = 6 的正整数解",
+          "startMs": 3568,
+          "endMs": 7107,
+          "localStartFrame": 107,
+          "localEndFrame": 213,
+          "globalStartFrame": 5937,
+          "globalEndFrame": 6043
+        },
+        {
+          "text": "第2题铺砖建模",
+          "startMs": 7347,
+          "endMs": 9322,
+          "localStartFrame": 220,
+          "localEndFrame": 280,
+          "globalStartFrame": 6050,
+          "globalEndFrame": 6110
+        },
+        {
+          "text": "1×1 三色、1×2 一色",
+          "startMs": 9322,
+          "endMs": 11977,
+          "localStartFrame": 280,
+          "localEndFrame": 359,
+          "globalStartFrame": 6110,
+          "globalEndFrame": 6189
+        },
+        {
+          "text": "写递推式和初值",
+          "startMs": 11977,
+          "endMs": 13934,
+          "localStartFrame": 359,
+          "localEndFrame": 418,
+          "globalStartFrame": 6189,
+          "globalEndFrame": 6248
+        },
+        {
+          "text": "第3题换元",
+          "startMs": 14174,
+          "endMs": 15406,
+          "localStartFrame": 425,
+          "localEndFrame": 462,
+          "globalStartFrame": 6255,
+          "globalEndFrame": 6292
+        },
+        {
+          "text": "由 b_n² = 4b(n-1)² 求通项",
+          "startMs": 15406,
+          "endMs": 20216,
+          "localStartFrame": 462,
+          "localEndFrame": 606,
+          "globalStartFrame": 6292,
+          "globalEndFrame": 6436
+        },
+        {
+          "text": "现在截屏试算，答案见评论区！",
+          "startMs": 20545,
+          "endMs": 23301,
+          "localStartFrame": 616,
+          "localEndFrame": 699,
+          "globalStartFrame": 6446,
+          "globalEndFrame": 6529
+        }
+      ]
+    }
+  ]
+}

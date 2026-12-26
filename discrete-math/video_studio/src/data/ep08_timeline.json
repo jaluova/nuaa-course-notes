@@ -1,0 +1,742 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1440,
+  "bpm": 90.0,
+  "framesPerBeat": 20,
+  "totalFrames": 7020,
+  "totalDuration": 234.0,
+  "tts": {
+    "provider": "MiniMax Domestic",
+    "model": "speech-2.8-hd",
+    "voiceId": "Chinese (Mandarin)_Gentleman",
+    "speed": 1.0,
+    "pitch": 0
+  },
+  "scenes": [
+    {
+      "id": "s01_hook",
+      "start": 0.0,
+      "end": 17.0,
+      "startFrame": 0,
+      "endFrame": 510,
+      "durationFrames": 510,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 15.9193,
+      "tailFrames": 22,
+      "tailSec": 0.7333,
+      "audioPath": "/tmp/lisan_ep08_audio/s01_hook.mp3",
+      "subtitles": [
+        {
+          "text": "常系数线性递推方程，看着吓人",
+          "startMs": 333,
+          "endMs": 4008,
+          "localStartFrame": 10,
+          "localEndFrame": 120,
+          "globalStartFrame": 10,
+          "globalEndFrame": 120
+        },
+        {
+          "text": "其实固定三步",
+          "startMs": 4008,
+          "endMs": 5214,
+          "localStartFrame": 120,
+          "localEndFrame": 156,
+          "globalStartFrame": 120,
+          "globalEndFrame": 156
+        },
+        {
+          "text": "① 求齐次通解，② 设非齐次特解",
+          "startMs": 5514,
+          "endMs": 9102,
+          "localStartFrame": 165,
+          "localEndFrame": 273,
+          "globalStartFrame": 165,
+          "globalEndFrame": 273
+        },
+        {
+          "text": "③ 合体后最后代初值",
+          "startMs": 9102,
+          "endMs": 11207,
+          "localStartFrame": 273,
+          "localEndFrame": 336,
+          "globalStartFrame": 273,
+          "globalEndFrame": 336
+        },
+        {
+          "text": "今天用这一道母题",
+          "startMs": 11527,
+          "endMs": 13787,
+          "localStartFrame": 346,
+          "localEndFrame": 414,
+          "globalStartFrame": 346,
+          "globalEndFrame": 414
+        },
+        {
+          "text": "4分钟帮你彻底打通！",
+          "startMs": 13787,
+          "endMs": 16152,
+          "localStartFrame": 414,
+          "localEndFrame": 485,
+          "globalStartFrame": 414,
+          "globalEndFrame": 485
+        }
+      ]
+    },
+    {
+      "id": "s02_homog",
+      "start": 17.0,
+      "end": 64.0,
+      "startFrame": 510,
+      "endFrame": 1920,
+      "durationFrames": 1410,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 45.936,
+      "tailFrames": 21,
+      "tailSec": 0.7,
+      "audioPath": "/tmp/lisan_ep08_audio/s02_homog.mp3",
+      "subtitles": [
+        {
+          "text": "第一步：求齐次通解",
+          "startMs": 333,
+          "endMs": 2758,
+          "localStartFrame": 10,
+          "localEndFrame": 83,
+          "globalStartFrame": 520,
+          "globalEndFrame": 593
+        },
+        {
+          "text": "就是先把等号右边捂住当成 0",
+          "startMs": 2758,
+          "endMs": 5945,
+          "localStartFrame": 83,
+          "localEndFrame": 178,
+          "globalStartFrame": 593,
+          "globalEndFrame": 688
+        },
+        {
+          "text": "把 H(n) → x²、H(n-1) → x",
+          "startMs": 6245,
+          "endMs": 9998,
+          "localStartFrame": 187,
+          "localEndFrame": 300,
+          "globalStartFrame": 697,
+          "globalEndFrame": 810
+        },
+        {
+          "text": "H(n-2) → 1",
+          "startMs": 9998,
+          "endMs": 11822,
+          "localStartFrame": 300,
+          "localEndFrame": 355,
+          "globalStartFrame": 810,
+          "globalEndFrame": 865
+        },
+        {
+          "text": "得特征方程 x² - 4x + 4 = 0",
+          "startMs": 11822,
+          "endMs": 16267,
+          "localStartFrame": 355,
+          "localEndFrame": 488,
+          "globalStartFrame": 865,
+          "globalEndFrame": 998
+        },
+        {
+          "text": "解出二重根 q = 2",
+          "startMs": 16267,
+          "endMs": 18765,
+          "localStartFrame": 488,
+          "localEndFrame": 563,
+          "globalStartFrame": 998,
+          "globalEndFrame": 1073
+        },
+        {
+          "text": "两根不等，写 c₁q₁ⁿ + c₂q₂ⁿ",
+          "startMs": 19129,
+          "endMs": 25362,
+          "localStartFrame": 574,
+          "localEndFrame": 761,
+          "globalStartFrame": 1084,
+          "globalEndFrame": 1271
+        },
+        {
+          "text": "二重根括号里必须乘 n",
+          "startMs": 25362,
+          "endMs": 27945,
+          "localStartFrame": 761,
+          "localEndFrame": 838,
+          "globalStartFrame": 1271,
+          "globalEndFrame": 1348
+        },
+        {
+          "text": "不乘行不行？",
+          "startMs": 28265,
+          "endMs": 29646,
+          "localStartFrame": 848,
+          "localEndFrame": 889,
+          "globalStartFrame": 1358,
+          "globalEndFrame": 1399
+        },
+        {
+          "text": "不乘就会合并成 c·2ⁿ",
+          "startMs": 29646,
+          "endMs": 33045,
+          "localStartFrame": 889,
+          "localEndFrame": 991,
+          "globalStartFrame": 1399,
+          "globalEndFrame": 1501
+        },
+        {
+          "text": "代初值 H(0) = 0 得 c = 0",
+          "startMs": 33045,
+          "endMs": 36595,
+          "localStartFrame": 991,
+          "localEndFrame": 1098,
+          "globalStartFrame": 1501,
+          "globalEndFrame": 1608
+        },
+        {
+          "text": "代 H(1) = 1 却得 2c = 1",
+          "startMs": 36595,
+          "endMs": 40020,
+          "localStartFrame": 1098,
+          "localEndFrame": 1201,
+          "globalStartFrame": 1608,
+          "globalEndFrame": 1711
+        },
+        {
+          "text": "当场矛盾！",
+          "startMs": 40020,
+          "endMs": 41134,
+          "localStartFrame": 1201,
+          "localEndFrame": 1234,
+          "globalStartFrame": 1711,
+          "globalEndFrame": 1744
+        },
+        {
+          "text": "补上 n",
+          "startMs": 41501,
+          "endMs": 42357,
+          "localStartFrame": 1245,
+          "localEndFrame": 1271,
+          "globalStartFrame": 1755,
+          "globalEndFrame": 1781
+        },
+        {
+          "text": "立刻解出 H(n) = n·2ⁿ⁻¹！",
+          "startMs": 42357,
+          "endMs": 46126,
+          "localStartFrame": 1271,
+          "localEndFrame": 1384,
+          "globalStartFrame": 1781,
+          "globalEndFrame": 1894
+        }
+      ]
+    },
+    {
+      "id": "s03_nonhomog_hanoi",
+      "start": 64.0,
+      "end": 115.3333,
+      "startFrame": 1920,
+      "endFrame": 3460,
+      "durationFrames": 1540,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 50.22,
+      "tailFrames": 23,
+      "tailSec": 0.7667,
+      "audioPath": "/tmp/lisan_ep08_audio/s03_nonhomog_hanoi.mp3",
+      "subtitles": [
+        {
+          "text": "第二步：设非齐次特解，只盯撞没撞车",
+          "startMs": 333,
+          "endMs": 4831,
+          "localStartFrame": 10,
+          "localEndFrame": 145,
+          "globalStartFrame": 1930,
+          "globalEndFrame": 2065
+        },
+        {
+          "text": "只背两类右边：常数或多项式",
+          "startMs": 5131,
+          "endMs": 8476,
+          "localStartFrame": 154,
+          "localEndFrame": 254,
+          "globalStartFrame": 2074,
+          "globalEndFrame": 2174
+        },
+        {
+          "text": "查 1 是不是特征根",
+          "startMs": 8476,
+          "endMs": 10351,
+          "localStartFrame": 254,
+          "localEndFrame": 311,
+          "globalStartFrame": 2174,
+          "globalEndFrame": 2231
+        },
+        {
+          "text": "指数型 c·βⁿ",
+          "startMs": 10351,
+          "endMs": 13516,
+          "localStartFrame": 311,
+          "localEndFrame": 405,
+          "globalStartFrame": 2231,
+          "globalEndFrame": 2325
+        },
+        {
+          "text": "查 β 是不是特征根",
+          "startMs": 13516,
+          "endMs": 16037,
+          "localStartFrame": 405,
+          "localEndFrame": 481,
+          "globalStartFrame": 2325,
+          "globalEndFrame": 2401
+        },
+        {
+          "text": "没撞照常设",
+          "startMs": 16337,
+          "endMs": 17708,
+          "localStartFrame": 490,
+          "localEndFrame": 531,
+          "globalStartFrame": 2410,
+          "globalEndFrame": 2451
+        },
+        {
+          "text": "撞上 e 重根立刻左乘 nᵉ！",
+          "startMs": 17708,
+          "endMs": 20962,
+          "localStartFrame": 531,
+          "localEndFrame": 629,
+          "globalStartFrame": 2451,
+          "globalEndFrame": 2549
+        },
+        {
+          "text": "汉诺塔热身：T(n) - 2T(n-1) = 1",
+          "startMs": 21325,
+          "endMs": 25642,
+          "localStartFrame": 640,
+          "localEndFrame": 769,
+          "globalStartFrame": 2560,
+          "globalEndFrame": 2689
+        },
+        {
+          "text": "T(1) = 1",
+          "startMs": 25642,
+          "endMs": 26763,
+          "localStartFrame": 769,
+          "localEndFrame": 803,
+          "globalStartFrame": 2689,
+          "globalEndFrame": 2723
+        },
+        {
+          "text": "特征根 q = 2，跟 1 没撞车",
+          "startMs": 27043,
+          "endMs": 30570,
+          "localStartFrame": 811,
+          "localEndFrame": 917,
+          "globalStartFrame": 2731,
+          "globalEndFrame": 2837
+        },
+        {
+          "text": "齐次通解 c·2ⁿ",
+          "startMs": 30570,
+          "endMs": 33566,
+          "localStartFrame": 917,
+          "localEndFrame": 1007,
+          "globalStartFrame": 2837,
+          "globalEndFrame": 2927
+        },
+        {
+          "text": "设特解常数 P，代入得 P = -1",
+          "startMs": 33566,
+          "endMs": 37856,
+          "localStartFrame": 1007,
+          "localEndFrame": 1136,
+          "globalStartFrame": 2927,
+          "globalEndFrame": 3056
+        },
+        {
+          "text": "注意：绝不能第一步就代初值！",
+          "startMs": 38156,
+          "endMs": 40692,
+          "localStartFrame": 1145,
+          "localEndFrame": 1221,
+          "globalStartFrame": 3065,
+          "globalEndFrame": 3141
+        },
+        {
+          "text": "先合体成 c·2ⁿ - 1",
+          "startMs": 40833,
+          "endMs": 43730,
+          "localStartFrame": 1225,
+          "localEndFrame": 1312,
+          "globalStartFrame": 3145,
+          "globalEndFrame": 3232
+        },
+        {
+          "text": "再代 T(1) = 1 算出 c = 1",
+          "startMs": 43730,
+          "endMs": 47576,
+          "localStartFrame": 1312,
+          "localEndFrame": 1427,
+          "globalStartFrame": 3232,
+          "globalEndFrame": 3347
+        },
+        {
+          "text": "得 T(n) = 2ⁿ - 1！",
+          "startMs": 47576,
+          "endMs": 50416,
+          "localStartFrame": 1427,
+          "localEndFrame": 1512,
+          "globalStartFrame": 3347,
+          "globalEndFrame": 3432
+        }
+      ]
+    },
+    {
+      "id": "s04_collision",
+      "start": 115.3333,
+      "end": 159.0,
+      "startFrame": 3460,
+      "endFrame": 4770,
+      "durationFrames": 1310,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 42.732,
+      "tailFrames": 18,
+      "tailSec": 0.6,
+      "audioPath": "/tmp/lisan_ep08_audio/s04_collision.mp3",
+      "subtitles": [
+        {
+          "text": "回到开场母题，高能来了：右边 = 2ⁿ！",
+          "startMs": 333,
+          "endMs": 5179,
+          "localStartFrame": 10,
+          "localEndFrame": 155,
+          "globalStartFrame": 3470,
+          "globalEndFrame": 3615
+        },
+        {
+          "text": "刚才算过齐次二重根 q = 2",
+          "startMs": 5479,
+          "endMs": 9043,
+          "localStartFrame": 164,
+          "localEndFrame": 271,
+          "globalStartFrame": 3624,
+          "globalEndFrame": 3731
+        },
+        {
+          "text": "右边底数 β = 2",
+          "startMs": 9043,
+          "endMs": 10978,
+          "localStartFrame": 271,
+          "localEndFrame": 329,
+          "globalStartFrame": 3731,
+          "globalEndFrame": 3789
+        },
+        {
+          "text": "正面撞车二重根！",
+          "startMs": 10978,
+          "endMs": 12589,
+          "localStartFrame": 329,
+          "localEndFrame": 378,
+          "globalStartFrame": 3789,
+          "globalEndFrame": 3838
+        },
+        {
+          "text": "原本设 A·2ⁿ",
+          "startMs": 12973,
+          "endMs": 15110,
+          "localStartFrame": 389,
+          "localEndFrame": 453,
+          "globalStartFrame": 3849,
+          "globalEndFrame": 3913
+        },
+        {
+          "text": "撞了二重必须左乘 n²",
+          "startMs": 15110,
+          "endMs": 17954,
+          "localStartFrame": 453,
+          "localEndFrame": 539,
+          "globalStartFrame": 3913,
+          "globalEndFrame": 3999
+        },
+        {
+          "text": "设特解 H*(n) = An²·2ⁿ",
+          "startMs": 17954,
+          "endMs": 22080,
+          "localStartFrame": 539,
+          "localEndFrame": 662,
+          "globalStartFrame": 3999,
+          "globalEndFrame": 4122
+        },
+        {
+          "text": "代入原方程，两边同除以 2ⁿ⁻²",
+          "startMs": 22441,
+          "endMs": 27204,
+          "localStartFrame": 673,
+          "localEndFrame": 816,
+          "globalStartFrame": 4133,
+          "globalEndFrame": 4276
+        },
+        {
+          "text": "化简成 4An² - 8A(n-1)²",
+          "startMs": 27204,
+          "endMs": 32141,
+          "localStartFrame": 816,
+          "localEndFrame": 964,
+          "globalStartFrame": 4276,
+          "globalEndFrame": 4424
+        },
+        {
+          "text": "+ 4A(n-2)² = 4",
+          "startMs": 32141,
+          "endMs": 35948,
+          "localStartFrame": 964,
+          "localEndFrame": 1078,
+          "globalStartFrame": 4424,
+          "globalEndFrame": 4538
+        },
+        {
+          "text": "展开后 n² 项和 n 项全部抵消",
+          "startMs": 36248,
+          "endMs": 39445,
+          "localStartFrame": 1087,
+          "localEndFrame": 1183,
+          "globalStartFrame": 4547,
+          "globalEndFrame": 4643
+        },
+        {
+          "text": "只剩 8A = 4，秒出 A = 1/2！",
+          "startMs": 39445,
+          "endMs": 42928,
+          "localStartFrame": 1183,
+          "localEndFrame": 1288,
+          "globalStartFrame": 4643,
+          "globalEndFrame": 4748
+        }
+      ]
+    },
+    {
+      "id": "s05_finish_verify",
+      "start": 159.0,
+      "end": 198.6667,
+      "startFrame": 4770,
+      "endFrame": 5960,
+      "durationFrames": 1190,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 38.664,
+      "tailFrames": 20,
+      "tailSec": 0.6667,
+      "audioPath": "/tmp/lisan_ep08_audio/s05_finish_verify.mp3",
+      "subtitles": [
+        {
+          "text": "最后一步：合体，再代初值",
+          "startMs": 333,
+          "endMs": 3774,
+          "localStartFrame": 10,
+          "localEndFrame": 113,
+          "globalStartFrame": 4780,
+          "globalEndFrame": 4883
+        },
+        {
+          "text": "齐次加特解",
+          "startMs": 4054,
+          "endMs": 5453,
+          "localStartFrame": 122,
+          "localEndFrame": 164,
+          "globalStartFrame": 4892,
+          "globalEndFrame": 4934
+        },
+        {
+          "text": "全解是 (c₁ + c₂n)·2ⁿ",
+          "startMs": 5453,
+          "endMs": 9363,
+          "localStartFrame": 164,
+          "localEndFrame": 281,
+          "globalStartFrame": 4934,
+          "globalEndFrame": 5051
+        },
+        {
+          "text": "+ (1/2)n²·2ⁿ",
+          "startMs": 9363,
+          "endMs": 12696,
+          "localStartFrame": 281,
+          "localEndFrame": 381,
+          "globalStartFrame": 5051,
+          "globalEndFrame": 5151
+        },
+        {
+          "text": "最后代初值：n = 0 得 c₁ = 0",
+          "startMs": 12996,
+          "endMs": 16657,
+          "localStartFrame": 390,
+          "localEndFrame": 500,
+          "globalStartFrame": 5160,
+          "globalEndFrame": 5270
+        },
+        {
+          "text": "n = 1 得 2c₂ + 1 = 1",
+          "startMs": 16657,
+          "endMs": 20329,
+          "localStartFrame": 500,
+          "localEndFrame": 610,
+          "globalStartFrame": 5270,
+          "globalEndFrame": 5380
+        },
+        {
+          "text": "所以 c₂ = 0",
+          "startMs": 20329,
+          "endMs": 22707,
+          "localStartFrame": 610,
+          "localEndFrame": 681,
+          "globalStartFrame": 5380,
+          "globalEndFrame": 5451
+        },
+        {
+          "text": "化简得 H(n) = n²·2ⁿ⁻¹",
+          "startMs": 23069,
+          "endMs": 27567,
+          "localStartFrame": 692,
+          "localEndFrame": 827,
+          "globalStartFrame": 5462,
+          "globalEndFrame": 5597
+        },
+        {
+          "text": "考场花10秒代 n = 2 验算",
+          "startMs": 27867,
+          "endMs": 30856,
+          "localStartFrame": 836,
+          "localEndFrame": 926,
+          "globalStartFrame": 5606,
+          "globalEndFrame": 5696
+        },
+        {
+          "text": "递推算 4 - 0 + 4 = 8",
+          "startMs": 30856,
+          "endMs": 34073,
+          "localStartFrame": 926,
+          "localEndFrame": 1022,
+          "globalStartFrame": 5696,
+          "globalEndFrame": 5792
+        },
+        {
+          "text": "通项算 2² × 2 = 8，满分锁死！",
+          "startMs": 34073,
+          "endMs": 38854,
+          "localStartFrame": 1022,
+          "localEndFrame": 1166,
+          "globalStartFrame": 5792,
+          "globalEndFrame": 5936
+        }
+      ]
+    },
+    {
+      "id": "s06_recap",
+      "start": 198.6667,
+      "end": 218.0,
+      "startFrame": 5960,
+      "endFrame": 6540,
+      "durationFrames": 580,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 18.162,
+      "tailFrames": 25,
+      "tailSec": 0.8333,
+      "audioPath": "/tmp/lisan_ep08_audio/s06_recap.mp3",
+      "subtitles": [
+        {
+          "text": "考场三步照抄",
+          "startMs": 333,
+          "endMs": 1893,
+          "localStartFrame": 10,
+          "localEndFrame": 57,
+          "globalStartFrame": 5970,
+          "globalEndFrame": 6017
+        },
+        {
+          "text": "① 求齐次根，e 重根括号乘到 nᵉ⁻¹",
+          "startMs": 2153,
+          "endMs": 7812,
+          "localStartFrame": 65,
+          "localEndFrame": 234,
+          "globalStartFrame": 6025,
+          "globalEndFrame": 6194
+        },
+        {
+          "text": "② 设特解查撞车，撞 e 重立刻左乘 nᵉ",
+          "startMs": 8072,
+          "endMs": 13510,
+          "localStartFrame": 242,
+          "localEndFrame": 405,
+          "globalStartFrame": 6202,
+          "globalEndFrame": 6365
+        },
+        {
+          "text": "③ 先合体再代初值，代 n = 2 验算！",
+          "startMs": 13770,
+          "endMs": 18395,
+          "localStartFrame": 413,
+          "localEndFrame": 552,
+          "globalStartFrame": 6373,
+          "globalEndFrame": 6512
+        }
+      ]
+    },
+    {
+      "id": "s07_quiz",
+      "start": 218.0,
+      "end": 234.0,
+      "startFrame": 6540,
+      "endFrame": 7020,
+      "durationFrames": 480,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 13.4845,
+      "tailFrames": 65,
+      "tailSec": 2.1667,
+      "audioPath": "/tmp/lisan_ep08_audio/s07_quiz.mp3",
+      "subtitles": [
+        {
+          "text": "结尾3道阶梯题趁热练手",
+          "startMs": 333,
+          "endMs": 2706,
+          "localStartFrame": 10,
+          "localEndFrame": 81,
+          "globalStartFrame": 6550,
+          "globalEndFrame": 6621
+        },
+        {
+          "text": "第1题10秒心算重根",
+          "startMs": 2986,
+          "endMs": 5381,
+          "localStartFrame": 90,
+          "localEndFrame": 161,
+          "globalStartFrame": 6630,
+          "globalEndFrame": 6701
+        },
+        {
+          "text": "第2题练撞车设特解，第3题完整求解",
+          "startMs": 5381,
+          "endMs": 10305,
+          "localStartFrame": 161,
+          "localEndFrame": 309,
+          "globalStartFrame": 6701,
+          "globalEndFrame": 6849
+        },
+        {
+          "text": "现在截屏试算，完整解析放评论区！",
+          "startMs": 10625,
+          "endMs": 13717,
+          "localStartFrame": 319,
+          "localEndFrame": 412,
+          "globalStartFrame": 6859,
+          "globalEndFrame": 6952
+        }
+      ]
+    }
+  ]
+}

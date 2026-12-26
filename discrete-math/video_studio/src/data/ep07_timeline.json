@@ -1,0 +1,931 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1440,
+  "bpm": 90.0,
+  "framesPerBeat": 20,
+  "totalFrames": 7260,
+  "totalDuration": 242.0,
+  "tts": {
+    "provider": "MiniMax Domestic",
+    "model": "speech-2.8-hd",
+    "voiceId": "Chinese (Mandarin)_Gentleman",
+    "speed": 1.0,
+    "pitch": 0
+  },
+  "scenes": [
+    {
+      "id": "s01_hook",
+      "start": 0.0,
+      "end": 18.6667,
+      "startFrame": 0,
+      "endFrame": 560,
+      "durationFrames": 560,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 17.4699,
+      "tailFrames": 25,
+      "tailSec": 0.8333,
+      "audioPath": "/tmp/lisan_ep07_audio/s01_hook.mp3",
+      "subtitles": [
+        {
+          "text": "一秒切开三类特殊图！",
+          "startMs": 333,
+          "endMs": 2230,
+          "localStartFrame": 10,
+          "localEndFrame": 67,
+          "globalStartFrame": 10,
+          "globalEndFrame": 67
+        },
+        {
+          "text": "欧拉图看边，一笔画走遍每条边",
+          "startMs": 2510,
+          "endMs": 5652,
+          "localStartFrame": 75,
+          "localEndFrame": 170,
+          "globalStartFrame": 75,
+          "globalEndFrame": 170
+        },
+        {
+          "text": "哈密顿图看点，走遍每个城市不回头",
+          "startMs": 5652,
+          "endMs": 9710,
+          "localStartFrame": 170,
+          "localEndFrame": 291,
+          "globalStartFrame": 170,
+          "globalEndFrame": 291
+        },
+        {
+          "text": "平面图看交叉，画在纸上边不打架",
+          "startMs": 9710,
+          "endMs": 13114,
+          "localStartFrame": 291,
+          "localEndFrame": 393,
+          "globalStartFrame": 291,
+          "globalEndFrame": 393
+        },
+        {
+          "text": "这章最稳拿分",
+          "startMs": 13414,
+          "endMs": 14646,
+          "localStartFrame": 402,
+          "localEndFrame": 439,
+          "globalStartFrame": 402,
+          "globalEndFrame": 439
+        },
+        {
+          "text": "全是一看就判、反证就得分的固定模板",
+          "startMs": 14646,
+          "endMs": 17703,
+          "localStartFrame": 439,
+          "localEndFrame": 531,
+          "globalStartFrame": 439,
+          "globalEndFrame": 531
+        }
+      ]
+    },
+    {
+      "id": "s02_euler",
+      "start": 18.6667,
+      "end": 57.6667,
+      "startFrame": 560,
+      "endFrame": 1730,
+      "durationFrames": 1170,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 38.016,
+      "tailFrames": 19,
+      "tailSec": 0.6333,
+      "audioPath": "/tmp/lisan_ep07_audio/s02_euler.mp3",
+      "subtitles": [
+        {
+          "text": "判别 1：欧拉图与半欧拉图",
+          "startMs": 333,
+          "endMs": 2995,
+          "localStartFrame": 10,
+          "localEndFrame": 90,
+          "globalStartFrame": 570,
+          "globalEndFrame": 650
+        },
+        {
+          "text": "只数奇度点！",
+          "startMs": 2995,
+          "endMs": 3983,
+          "localStartFrame": 90,
+          "localEndFrame": 119,
+          "globalStartFrame": 650,
+          "globalEndFrame": 679
+        },
+        {
+          "text": "连通无向图里",
+          "startMs": 4263,
+          "endMs": 5512,
+          "localStartFrame": 128,
+          "localEndFrame": 165,
+          "globalStartFrame": 688,
+          "globalEndFrame": 725
+        },
+        {
+          "text": "只数度数为奇数的点有几个",
+          "startMs": 5512,
+          "endMs": 7913,
+          "localStartFrame": 165,
+          "localEndFrame": 237,
+          "globalStartFrame": 725,
+          "globalEndFrame": 797
+        },
+        {
+          "text": "0 个奇点是欧拉图，一笔画完能回起点",
+          "startMs": 8233,
+          "endMs": 12057,
+          "localStartFrame": 247,
+          "localEndFrame": 362,
+          "globalStartFrame": 807,
+          "globalEndFrame": 922
+        },
+        {
+          "text": "恰 2 个奇点是半欧拉图",
+          "startMs": 12317,
+          "endMs": 14645,
+          "localStartFrame": 370,
+          "localEndFrame": 439,
+          "globalStartFrame": 930,
+          "globalEndFrame": 999
+        },
+        {
+          "text": "能一笔画完",
+          "startMs": 14645,
+          "endMs": 15969,
+          "localStartFrame": 439,
+          "localEndFrame": 479,
+          "globalStartFrame": 999,
+          "globalEndFrame": 1039
+        },
+        {
+          "text": "必从一个奇点出发、停在另一个奇点",
+          "startMs": 15969,
+          "endMs": 18823,
+          "localStartFrame": 479,
+          "localEndFrame": 565,
+          "globalStartFrame": 1039,
+          "globalEndFrame": 1125
+        },
+        {
+          "text": "其余 4 个、6 个一律不是！",
+          "startMs": 19083,
+          "endMs": 21456,
+          "localStartFrame": 572,
+          "localEndFrame": 644,
+          "globalStartFrame": 1132,
+          "globalEndFrame": 1204
+        },
+        {
+          "text": "看左图七桥简化图",
+          "startMs": 21809,
+          "endMs": 23810,
+          "localStartFrame": 654,
+          "localEndFrame": 714,
+          "globalStartFrame": 1214,
+          "globalEndFrame": 1274
+        },
+        {
+          "text": "度数 3, 3, 3, 5",
+          "startMs": 23810,
+          "endMs": 27477,
+          "localStartFrame": 714,
+          "localEndFrame": 824,
+          "globalStartFrame": 1274,
+          "globalEndFrame": 1384
+        },
+        {
+          "text": "4 个奇点全亮红圈，打叉不是！",
+          "startMs": 27477,
+          "endMs": 30916,
+          "localStartFrame": 824,
+          "localEndFrame": 927,
+          "globalStartFrame": 1384,
+          "globalEndFrame": 1487
+        },
+        {
+          "text": "右图加 1 条边",
+          "startMs": 31216,
+          "endMs": 32866,
+          "localStartFrame": 936,
+          "localEndFrame": 986,
+          "globalStartFrame": 1496,
+          "globalEndFrame": 1546
+        },
+        {
+          "text": "把 2 个 3 度点拉成 4 度",
+          "startMs": 32866,
+          "endMs": 35091,
+          "localStartFrame": 986,
+          "localEndFrame": 1053,
+          "globalStartFrame": 1546,
+          "globalEndFrame": 1613
+        },
+        {
+          "text": "只剩 2 个奇点",
+          "startMs": 35091,
+          "endMs": 36539,
+          "localStartFrame": 1053,
+          "localEndFrame": 1096,
+          "globalStartFrame": 1613,
+          "globalEndFrame": 1656
+        },
+        {
+          "text": "立刻变成半欧拉图！",
+          "startMs": 36539,
+          "endMs": 38198,
+          "localStartFrame": 1096,
+          "localEndFrame": 1146,
+          "globalStartFrame": 1656,
+          "globalEndFrame": 1706
+        }
+      ]
+    },
+    {
+      "id": "s03_hamilton",
+      "start": 57.6667,
+      "end": 108.3333,
+      "startFrame": 1730,
+      "endFrame": 3250,
+      "durationFrames": 1520,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 49.68,
+      "tailFrames": 19,
+      "tailSec": 0.6333,
+      "audioPath": "/tmp/lisan_ep07_audio/s03_hamilton.mp3",
+      "subtitles": [
+        {
+          "text": "判别 2：哈密顿图，证不是和证是",
+          "startMs": 333,
+          "endMs": 4309,
+          "localStartFrame": 10,
+          "localEndFrame": 129,
+          "globalStartFrame": 1740,
+          "globalEndFrame": 1859
+        },
+        {
+          "text": "千万别用反！",
+          "startMs": 4309,
+          "endMs": 5736,
+          "localStartFrame": 129,
+          "localEndFrame": 172,
+          "globalStartFrame": 1859,
+          "globalEndFrame": 1902
+        },
+        {
+          "text": "证不是用删点裂块法，这是必要条件",
+          "startMs": 6016,
+          "endMs": 9629,
+          "localStartFrame": 180,
+          "localEndFrame": 289,
+          "globalStartFrame": 1910,
+          "globalEndFrame": 2019
+        },
+        {
+          "text": "删掉 k 个点",
+          "startMs": 9629,
+          "endMs": 10988,
+          "localStartFrame": 289,
+          "localEndFrame": 330,
+          "globalStartFrame": 2019,
+          "globalEndFrame": 2060
+        },
+        {
+          "text": "若剩下的连通块数 p(G - V₁) > k",
+          "startMs": 10988,
+          "endMs": 13359,
+          "localStartFrame": 330,
+          "localEndFrame": 401,
+          "globalStartFrame": 2060,
+          "globalEndFrame": 2131
+        },
+        {
+          "text": "就绝不是哈密顿图",
+          "startMs": 13359,
+          "endMs": 15169,
+          "localStartFrame": 401,
+          "localEndFrame": 455,
+          "globalStartFrame": 2131,
+          "globalEndFrame": 2185
+        },
+        {
+          "text": "想想大圆圈，剪掉 k 个点最多断成 k 段",
+          "startMs": 15429,
+          "endMs": 19462,
+          "localStartFrame": 463,
+          "localEndFrame": 584,
+          "globalStartFrame": 2193,
+          "globalEndFrame": 2314
+        },
+        {
+          "text": "看 5 点领结图：删掉中间 1 个点",
+          "startMs": 19829,
+          "endMs": 22693,
+          "localStartFrame": 595,
+          "localEndFrame": 681,
+          "globalStartFrame": 2325,
+          "globalEndFrame": 2411
+        },
+        {
+          "text": "当场裂成 2 块，2 > 1",
+          "startMs": 22693,
+          "endMs": 25476,
+          "localStartFrame": 681,
+          "localEndFrame": 764,
+          "globalStartFrame": 2411,
+          "globalEndFrame": 2494
+        },
+        {
+          "text": "直接判不是！",
+          "startMs": 25476,
+          "endMs": 26683,
+          "localStartFrame": 764,
+          "localEndFrame": 800,
+          "globalStartFrame": 2494,
+          "globalEndFrame": 2530
+        },
+        {
+          "text": "证是用度数和法，即 Ore 充分条件",
+          "startMs": 26983,
+          "endMs": 30792,
+          "localStartFrame": 809,
+          "localEndFrame": 924,
+          "globalStartFrame": 2539,
+          "globalEndFrame": 2654
+        },
+        {
+          "text": "简单图点数 n ≥ 3",
+          "startMs": 30792,
+          "endMs": 33622,
+          "localStartFrame": 924,
+          "localEndFrame": 1009,
+          "globalStartFrame": 2654,
+          "globalEndFrame": 2739
+        },
+        {
+          "text": "任意不相邻两点 d(u) + d(v) ≥ n",
+          "startMs": 33622,
+          "endMs": 36852,
+          "localStartFrame": 1009,
+          "localEndFrame": 1106,
+          "globalStartFrame": 2739,
+          "globalEndFrame": 2836
+        },
+        {
+          "text": "必是哈密顿图",
+          "startMs": 36852,
+          "endMs": 38273,
+          "localStartFrame": 1106,
+          "localEndFrame": 1148,
+          "globalStartFrame": 2836,
+          "globalEndFrame": 2878
+        },
+        {
+          "text": "防坑警告",
+          "startMs": 38621,
+          "endMs": 39834,
+          "localStartFrame": 1159,
+          "localEndFrame": 1195,
+          "globalStartFrame": 2889,
+          "globalEndFrame": 2925
+        },
+        {
+          "text": "不满足度数和不能判不是！",
+          "startMs": 39834,
+          "endMs": 42197,
+          "localStartFrame": 1195,
+          "localEndFrame": 1266,
+          "globalStartFrame": 2925,
+          "globalEndFrame": 2996
+        },
+        {
+          "text": "五边形圈 C₅ 每点度 = 2",
+          "startMs": 42197,
+          "endMs": 44817,
+          "localStartFrame": 1266,
+          "localEndFrame": 1345,
+          "globalStartFrame": 2996,
+          "globalEndFrame": 3075
+        },
+        {
+          "text": "2 + 2 = 4 < 5",
+          "startMs": 44817,
+          "endMs": 47456,
+          "localStartFrame": 1345,
+          "localEndFrame": 1424,
+          "globalStartFrame": 3075,
+          "globalEndFrame": 3154
+        },
+        {
+          "text": "但它自己就是哈密顿圈！",
+          "startMs": 47456,
+          "endMs": 49864,
+          "localStartFrame": 1424,
+          "localEndFrame": 1496,
+          "globalStartFrame": 3154,
+          "globalEndFrame": 3226
+        }
+      ]
+    },
+    {
+      "id": "s04_planar_euler",
+      "start": 108.3333,
+      "end": 155.3333,
+      "startFrame": 3250,
+      "endFrame": 4660,
+      "durationFrames": 1410,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 45.756,
+      "tailFrames": 27,
+      "tailSec": 0.9,
+      "audioPath": "/tmp/lisan_ep07_audio/s04_planar_euler.mp3",
+      "subtitles": [
+        {
+          "text": "判别 3",
+          "startMs": 333,
+          "endMs": 1481,
+          "localStartFrame": 10,
+          "localEndFrame": 44,
+          "globalStartFrame": 3260,
+          "globalEndFrame": 3294
+        },
+        {
+          "text": "平面图欧拉公式与两个必背不等式",
+          "startMs": 1481,
+          "endMs": 4622,
+          "localStartFrame": 44,
+          "localEndFrame": 139,
+          "globalStartFrame": 3294,
+          "globalEndFrame": 3389
+        },
+        {
+          "text": "看最简 4 点图",
+          "startMs": 4902,
+          "endMs": 6386,
+          "localStartFrame": 147,
+          "localEndFrame": 192,
+          "globalStartFrame": 3397,
+          "globalEndFrame": 3442
+        },
+        {
+          "text": "正方形加 1 条对角线",
+          "startMs": 6386,
+          "endMs": 8622,
+          "localStartFrame": 192,
+          "localEndFrame": 259,
+          "globalStartFrame": 3442,
+          "globalEndFrame": 3509
+        },
+        {
+          "text": "点数 n = 4，边数 m = 5",
+          "startMs": 8622,
+          "endMs": 10769,
+          "localStartFrame": 259,
+          "localEndFrame": 323,
+          "globalStartFrame": 3509,
+          "globalEndFrame": 3573
+        },
+        {
+          "text": "面数 r 是几？",
+          "startMs": 11029,
+          "endMs": 12598,
+          "localStartFrame": 331,
+          "localEndFrame": 378,
+          "globalStartFrame": 3581,
+          "globalEndFrame": 3628
+        },
+        {
+          "text": "里面 2 个三角形",
+          "startMs": 12598,
+          "endMs": 14164,
+          "localStartFrame": 378,
+          "localEndFrame": 425,
+          "globalStartFrame": 3628,
+          "globalEndFrame": 3675
+        },
+        {
+          "text": "别忘图外无穷大区域也算 1 个面",
+          "startMs": 14164,
+          "endMs": 17140,
+          "localStartFrame": 425,
+          "localEndFrame": 514,
+          "globalStartFrame": 3675,
+          "globalEndFrame": 3764
+        },
+        {
+          "text": "所以 r = 3！",
+          "startMs": 17140,
+          "endMs": 18812,
+          "localStartFrame": 514,
+          "localEndFrame": 564,
+          "globalStartFrame": 3764,
+          "globalEndFrame": 3814
+        },
+        {
+          "text": "4 - 5 + 3 = 2",
+          "startMs": 19161,
+          "endMs": 21188,
+          "localStartFrame": 575,
+          "localEndFrame": 636,
+          "globalStartFrame": 3825,
+          "globalEndFrame": 3886
+        },
+        {
+          "text": "这就是连通平面图欧拉公式",
+          "startMs": 21188,
+          "endMs": 23821,
+          "localStartFrame": 636,
+          "localEndFrame": 715,
+          "globalStartFrame": 3886,
+          "globalEndFrame": 3965
+        },
+        {
+          "text": "n - m + r = 2",
+          "startMs": 23821,
+          "endMs": 26026,
+          "localStartFrame": 715,
+          "localEndFrame": 781,
+          "globalStartFrame": 3965,
+          "globalEndFrame": 4031
+        },
+        {
+          "text": "若有 k 个连通块，右边 = k + 1",
+          "startMs": 26026,
+          "endMs": 29765,
+          "localStartFrame": 781,
+          "localEndFrame": 893,
+          "globalStartFrame": 4031,
+          "globalEndFrame": 4143
+        },
+        {
+          "text": "每个面至少 3 条边",
+          "startMs": 30125,
+          "endMs": 31749,
+          "localStartFrame": 904,
+          "localEndFrame": 952,
+          "globalStartFrame": 4154,
+          "globalEndFrame": 4202
+        },
+        {
+          "text": "代进边数与面度数之和，两行推出",
+          "startMs": 31749,
+          "endMs": 35650,
+          "localStartFrame": 952,
+          "localEndFrame": 1070,
+          "globalStartFrame": 4202,
+          "globalEndFrame": 4320
+        },
+        {
+          "text": "一般简单连通平面图，m ≤ 3n - 6",
+          "startMs": 35650,
+          "endMs": 39917,
+          "localStartFrame": 1070,
+          "localEndFrame": 1198,
+          "globalStartFrame": 4320,
+          "globalEndFrame": 4448
+        },
+        {
+          "text": "不含三角形时每面至少 4 条边",
+          "startMs": 40197,
+          "endMs": 42854,
+          "localStartFrame": 1206,
+          "localEndFrame": 1286,
+          "globalStartFrame": 4456,
+          "globalEndFrame": 4536
+        },
+        {
+          "text": "收紧为 m ≤ 2n - 4！",
+          "startMs": 42854,
+          "endMs": 45937,
+          "localStartFrame": 1286,
+          "localEndFrame": 1378,
+          "globalStartFrame": 4536,
+          "globalEndFrame": 4628
+        }
+      ]
+    },
+    {
+      "id": "s05_k5_k33",
+      "start": 155.3333,
+      "end": 196.3333,
+      "startFrame": 4660,
+      "endFrame": 5890,
+      "durationFrames": 1230,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 40.032,
+      "tailFrames": 19,
+      "tailSec": 0.6333,
+      "audioPath": "/tmp/lisan_ep07_audio/s05_k5_k33.mp3",
+      "subtitles": [
+        {
+          "text": "期末压轴",
+          "startMs": 333,
+          "endMs": 1492,
+          "localStartFrame": 10,
+          "localEndFrame": 45,
+          "globalStartFrame": 4670,
+          "globalEndFrame": 4705
+        },
+        {
+          "text": "反证法秒证 K₅ 和 K₃,₃ 非平面！",
+          "startMs": 1492,
+          "endMs": 5771,
+          "localStartFrame": 45,
+          "localEndFrame": 173,
+          "globalStartFrame": 4705,
+          "globalEndFrame": 4833
+        },
+        {
+          "text": "左栏 K₅，5 个点两两相连",
+          "startMs": 6051,
+          "endMs": 10005,
+          "localStartFrame": 182,
+          "localEndFrame": 300,
+          "globalStartFrame": 4842,
+          "globalEndFrame": 4960
+        },
+        {
+          "text": "假设是平面图",
+          "startMs": 10005,
+          "endMs": 11874,
+          "localStartFrame": 300,
+          "localEndFrame": 356,
+          "globalStartFrame": 4960,
+          "globalEndFrame": 5016
+        },
+        {
+          "text": "点数 n = 5，边数 m = 10",
+          "startMs": 11874,
+          "endMs": 14006,
+          "localStartFrame": 356,
+          "localEndFrame": 420,
+          "globalStartFrame": 5016,
+          "globalEndFrame": 5080
+        },
+        {
+          "text": "代入 3n - 6 = 9",
+          "startMs": 14006,
+          "endMs": 16709,
+          "localStartFrame": 420,
+          "localEndFrame": 501,
+          "globalStartFrame": 5080,
+          "globalEndFrame": 5161
+        },
+        {
+          "text": "10 ≤ 9 矛盾打叉，非平面！",
+          "startMs": 16709,
+          "endMs": 20371,
+          "localStartFrame": 501,
+          "localEndFrame": 611,
+          "globalStartFrame": 5161,
+          "globalEndFrame": 5271
+        },
+        {
+          "text": "右栏 K₃,₃",
+          "startMs": 20729,
+          "endMs": 22212,
+          "localStartFrame": 622,
+          "localEndFrame": 666,
+          "globalStartFrame": 5282,
+          "globalEndFrame": 5326
+        },
+        {
+          "text": "左右各 3 点互相连满的二部图",
+          "startMs": 22212,
+          "endMs": 25594,
+          "localStartFrame": 666,
+          "localEndFrame": 768,
+          "globalStartFrame": 5326,
+          "globalEndFrame": 5428
+        },
+        {
+          "text": "点数 n = 6，边数 m = 9",
+          "startMs": 25594,
+          "endMs": 27456,
+          "localStartFrame": 768,
+          "localEndFrame": 824,
+          "globalStartFrame": 5428,
+          "globalEndFrame": 5484
+        },
+        {
+          "text": "注意：傻套 3n - 6 = 12",
+          "startMs": 27736,
+          "endMs": 30722,
+          "localStartFrame": 832,
+          "localEndFrame": 922,
+          "globalStartFrame": 5492,
+          "globalEndFrame": 5582
+        },
+        {
+          "text": "推不出矛盾！",
+          "startMs": 30722,
+          "endMs": 31769,
+          "localStartFrame": 922,
+          "localEndFrame": 953,
+          "globalStartFrame": 5582,
+          "globalEndFrame": 5613
+        },
+        {
+          "text": "因为二部图绝对没有三角形",
+          "startMs": 32049,
+          "endMs": 34691,
+          "localStartFrame": 961,
+          "localEndFrame": 1041,
+          "globalStartFrame": 5621,
+          "globalEndFrame": 5701
+        },
+        {
+          "text": "改套 2n - 4 = 8",
+          "startMs": 34691,
+          "endMs": 36135,
+          "localStartFrame": 1041,
+          "localEndFrame": 1084,
+          "globalStartFrame": 5701,
+          "globalEndFrame": 5744
+        },
+        {
+          "text": "9 ≤ 8 矛盾打叉，非平面证毕！",
+          "startMs": 36135,
+          "endMs": 40215,
+          "localStartFrame": 1084,
+          "localEndFrame": 1206,
+          "globalStartFrame": 5744,
+          "globalEndFrame": 5866
+        }
+      ]
+    },
+    {
+      "id": "s06_recap",
+      "start": 196.3333,
+      "end": 222.6667,
+      "startFrame": 5890,
+      "endFrame": 6680,
+      "durationFrames": 790,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 25.308,
+      "tailFrames": 20,
+      "tailSec": 0.6667,
+      "audioPath": "/tmp/lisan_ep07_audio/s06_recap.mp3",
+      "subtitles": [
+        {
+          "text": "考场三步清单",
+          "startMs": 333,
+          "endMs": 1673,
+          "localStartFrame": 10,
+          "localEndFrame": 50,
+          "globalStartFrame": 5900,
+          "globalEndFrame": 5940
+        },
+        {
+          "text": "① 查欧拉数奇点",
+          "startMs": 1933,
+          "endMs": 3499,
+          "localStartFrame": 58,
+          "localEndFrame": 105,
+          "globalStartFrame": 5948,
+          "globalEndFrame": 5995
+        },
+        {
+          "text": "0 个欧拉、2 个半欧拉",
+          "startMs": 3499,
+          "endMs": 5710,
+          "localStartFrame": 105,
+          "localEndFrame": 171,
+          "globalStartFrame": 5995,
+          "globalEndFrame": 6061
+        },
+        {
+          "text": "② 判哈密顿别反用",
+          "startMs": 5970,
+          "endMs": 8550,
+          "localStartFrame": 179,
+          "localEndFrame": 256,
+          "globalStartFrame": 6069,
+          "globalEndFrame": 6146
+        },
+        {
+          "text": "裂块 p(G - V₁) > k 证不是",
+          "startMs": 8550,
+          "endMs": 11764,
+          "localStartFrame": 256,
+          "localEndFrame": 353,
+          "globalStartFrame": 6146,
+          "globalEndFrame": 6243
+        },
+        {
+          "text": "d(u) + d(v) ≥ n 证是",
+          "startMs": 11764,
+          "endMs": 14659,
+          "localStartFrame": 353,
+          "localEndFrame": 440,
+          "globalStartFrame": 6243,
+          "globalEndFrame": 6330
+        },
+        {
+          "text": "③ 套平面图",
+          "startMs": 14965,
+          "endMs": 16271,
+          "localStartFrame": 449,
+          "localEndFrame": 488,
+          "globalStartFrame": 6339,
+          "globalEndFrame": 6378
+        },
+        {
+          "text": "记 n - m + r = 2 含外部面",
+          "startMs": 16271,
+          "endMs": 20165,
+          "localStartFrame": 488,
+          "localEndFrame": 605,
+          "globalStartFrame": 6378,
+          "globalEndFrame": 6495
+        },
+        {
+          "text": "有三角形用 3n - 6",
+          "startMs": 20165,
+          "endMs": 22926,
+          "localStartFrame": 605,
+          "localEndFrame": 688,
+          "globalStartFrame": 6495,
+          "globalEndFrame": 6578
+        },
+        {
+          "text": "无三角形用 2n - 4",
+          "startMs": 22926,
+          "endMs": 25488,
+          "localStartFrame": 688,
+          "localEndFrame": 765,
+          "globalStartFrame": 6578,
+          "globalEndFrame": 6655
+        }
+      ]
+    },
+    {
+      "id": "s07_quiz",
+      "start": 222.6667,
+      "end": 242.0,
+      "startFrame": 6680,
+      "endFrame": 7260,
+      "durationFrames": 580,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 17.1216,
+      "tailFrames": 56,
+      "tailSec": 1.8667,
+      "audioPath": "/tmp/lisan_ep07_audio/s07_quiz.mp3",
+      "subtitles": [
+        {
+          "text": "最后 3 道阶梯题趁热练手",
+          "startMs": 333,
+          "endMs": 2485,
+          "localStartFrame": 10,
+          "localEndFrame": 75,
+          "globalStartFrame": 6690,
+          "globalEndFrame": 6755
+        },
+        {
+          "text": "第 1 题 10 秒心算 K₄ 和 K₅ 谁是欧拉图",
+          "startMs": 2765,
+          "endMs": 6999,
+          "localStartFrame": 83,
+          "localEndFrame": 210,
+          "globalStartFrame": 6763,
+          "globalEndFrame": 6890
+        },
+        {
+          "text": "第 2 题套欧拉公式算面数",
+          "startMs": 6999,
+          "endMs": 10134,
+          "localStartFrame": 210,
+          "localEndFrame": 304,
+          "globalStartFrame": 6890,
+          "globalEndFrame": 6984
+        },
+        {
+          "text": "第 3 题专防不含三角形大坑",
+          "startMs": 10134,
+          "endMs": 13451,
+          "localStartFrame": 304,
+          "localEndFrame": 404,
+          "globalStartFrame": 6984,
+          "globalEndFrame": 7084
+        },
+        {
+          "text": "现在截屏试算，完整解析放评论区",
+          "startMs": 13751,
+          "endMs": 17355,
+          "localStartFrame": 413,
+          "localEndFrame": 521,
+          "globalStartFrame": 7093,
+          "globalEndFrame": 7201
+        }
+      ]
+    }
+  ]
+}

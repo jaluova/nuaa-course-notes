@@ -1,0 +1,823 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1440,
+  "bpm": 90.0,
+  "framesPerBeat": 20,
+  "totalFrames": 7230,
+  "totalDuration": 241.0,
+  "tts": {
+    "provider": "MiniMax Domestic",
+    "model": "speech-2.8-hd",
+    "voiceId": "Chinese (Mandarin)_Gentleman",
+    "speed": 1.0,
+    "pitch": 0
+  },
+  "scenes": [
+    {
+      "id": "s01_hook",
+      "start": 0.0,
+      "end": 18.3333,
+      "startFrame": 0,
+      "endFrame": 550,
+      "durationFrames": 550,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 17.2815,
+      "tailFrames": 21,
+      "tailSec": 0.7,
+      "audioPath": "/tmp/lisan_ep05_audio/s01_hook.mp3",
+      "subtitles": [
+        {
+          "text": "图论名词再多",
+          "startMs": 333,
+          "endMs": 1598,
+          "localStartFrame": 10,
+          "localEndFrame": 48,
+          "globalStartFrame": 10,
+          "globalEndFrame": 48
+        },
+        {
+          "text": "这三个纯计算最稳拿分",
+          "startMs": 1598,
+          "endMs": 3921,
+          "localStartFrame": 48,
+          "localEndFrame": 118,
+          "globalStartFrame": 48,
+          "globalEndFrame": 118
+        },
+        {
+          "text": "握手定理、邻接矩阵和 Dijkstra",
+          "startMs": 3921,
+          "endMs": 7826,
+          "localStartFrame": 118,
+          "localEndFrame": 235,
+          "globalStartFrame": 118,
+          "globalEndFrame": 235
+        },
+        {
+          "text": "先分清最常混题型",
+          "startMs": 8106,
+          "endMs": 10547,
+          "localStartFrame": 243,
+          "localEndFrame": 316,
+          "globalStartFrame": 243,
+          "globalEndFrame": 316
+        },
+        {
+          "text": "求起点到终点最短路用 Dijkstra",
+          "startMs": 10547,
+          "endMs": 13894,
+          "localStartFrame": 316,
+          "localEndFrame": 417,
+          "globalStartFrame": 316,
+          "globalEndFrame": 417
+        },
+        {
+          "text": "连成网总造价最省用最小生成树",
+          "startMs": 13894,
+          "endMs": 17514,
+          "localStartFrame": 417,
+          "localEndFrame": 525,
+          "globalStartFrame": 417,
+          "globalEndFrame": 525
+        }
+      ]
+    },
+    {
+      "id": "s02_handshake",
+      "start": 18.3333,
+      "end": 65.6667,
+      "startFrame": 550,
+      "endFrame": 1970,
+      "durationFrames": 1420,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 46.08,
+      "tailFrames": 27,
+      "tailSec": 0.9,
+      "audioPath": "/tmp/lisan_ep05_audio/s02_handshake.mp3",
+      "subtitles": [
+        {
+          "text": "工具 1：握手定理，30 秒拿下",
+          "startMs": 333,
+          "endMs": 3553,
+          "localStartFrame": 10,
+          "localEndFrame": 107,
+          "globalStartFrame": 560,
+          "globalEndFrame": 657
+        },
+        {
+          "text": "度数 d(v) 就是点连出的边数",
+          "startMs": 3813,
+          "endMs": 6681,
+          "localStartFrame": 114,
+          "localEndFrame": 200,
+          "globalStartFrame": 664,
+          "globalEndFrame": 750
+        },
+        {
+          "text": "m 是总边数",
+          "startMs": 6681,
+          "endMs": 8383,
+          "localStartFrame": 200,
+          "localEndFrame": 251,
+          "globalStartFrame": 750,
+          "globalEndFrame": 801
+        },
+        {
+          "text": "每画一条边，两头各加一度",
+          "startMs": 8383,
+          "endMs": 11364,
+          "localStartFrame": 251,
+          "localEndFrame": 341,
+          "globalStartFrame": 801,
+          "globalEndFrame": 891
+        },
+        {
+          "text": "所以总度数 ∑ d(v) = 2m！",
+          "startMs": 11364,
+          "endMs": 15312,
+          "localStartFrame": 341,
+          "localEndFrame": 459,
+          "globalStartFrame": 891,
+          "globalEndFrame": 1009
+        },
+        {
+          "text": "立刻带走两个结论：一",
+          "startMs": 15633,
+          "endMs": 18279,
+          "localStartFrame": 469,
+          "localEndFrame": 548,
+          "globalStartFrame": 1019,
+          "globalEndFrame": 1098
+        },
+        {
+          "text": "奇度顶点必为偶数个",
+          "startMs": 18279,
+          "endMs": 20885,
+          "localStartFrame": 548,
+          "localEndFrame": 627,
+          "globalStartFrame": 1098,
+          "globalEndFrame": 1177
+        },
+        {
+          "text": "二，自环两头接在同一点",
+          "startMs": 20885,
+          "endMs": 23998,
+          "localStartFrame": 627,
+          "localEndFrame": 720,
+          "globalStartFrame": 1177,
+          "globalEndFrame": 1270
+        },
+        {
+          "text": "1 个自环算 2 度！",
+          "startMs": 23998,
+          "endMs": 25936,
+          "localStartFrame": 720,
+          "localEndFrame": 778,
+          "globalStartFrame": 1270,
+          "globalEndFrame": 1328
+        },
+        {
+          "text": "看例题：无向图 16 条边",
+          "startMs": 26236,
+          "endMs": 29620,
+          "localStartFrame": 787,
+          "localEndFrame": 889,
+          "globalStartFrame": 1337,
+          "globalEndFrame": 1439
+        },
+        {
+          "text": "3 个 4 度点、4 个 3 度点",
+          "startMs": 29620,
+          "endMs": 32541,
+          "localStartFrame": 889,
+          "localEndFrame": 976,
+          "globalStartFrame": 1439,
+          "globalEndFrame": 1526
+        },
+        {
+          "text": "其余全是 2 度点，求总点数 n",
+          "startMs": 32541,
+          "endMs": 36283,
+          "localStartFrame": 976,
+          "localEndFrame": 1088,
+          "globalStartFrame": 1526,
+          "globalEndFrame": 1638
+        },
+        {
+          "text": "2×16 = 32 = 12 + 12 + 2k",
+          "startMs": 36601,
+          "endMs": 42153,
+          "localStartFrame": 1098,
+          "localEndFrame": 1265,
+          "globalStartFrame": 1648,
+          "globalEndFrame": 1815
+        },
+        {
+          "text": "秒出 k = 4，总点数 n = 11！",
+          "startMs": 42153,
+          "endMs": 46265,
+          "localStartFrame": 1265,
+          "localEndFrame": 1388,
+          "globalStartFrame": 1815,
+          "globalEndFrame": 1938
+        }
+      ]
+    },
+    {
+      "id": "s03_matrix_al",
+      "start": 65.6667,
+      "end": 112.0,
+      "startFrame": 1970,
+      "endFrame": 3360,
+      "durationFrames": 1390,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 45.18,
+      "tailFrames": 24,
+      "tailSec": 0.8,
+      "audioPath": "/tmp/lisan_ep05_audio/s03_matrix_al.mp3",
+      "subtitles": [
+        {
+          "text": "工具 2：邻接矩阵 A^l 算通路和回路",
+          "startMs": 333,
+          "endMs": 5214,
+          "localStartFrame": 10,
+          "localEndFrame": 156,
+          "globalStartFrame": 1980,
+          "globalEndFrame": 2126
+        },
+        {
+          "text": "看 3 点有向图",
+          "startMs": 5474,
+          "endMs": 7281,
+          "localStartFrame": 164,
+          "localEndFrame": 218,
+          "globalStartFrame": 2134,
+          "globalEndFrame": 2188
+        },
+        {
+          "text": "有边填 1、没边填 0",
+          "startMs": 7281,
+          "endMs": 9596,
+          "localStartFrame": 218,
+          "localEndFrame": 288,
+          "globalStartFrame": 2188,
+          "globalEndFrame": 2258
+        },
+        {
+          "text": "写出邻接矩阵 A",
+          "startMs": 9596,
+          "endMs": 11388,
+          "localStartFrame": 288,
+          "localEndFrame": 342,
+          "globalStartFrame": 2258,
+          "globalEndFrame": 2312
+        },
+        {
+          "text": "算 A²，盯紧第 1 行 × 第 3 列",
+          "startMs": 11668,
+          "endMs": 16070,
+          "localStartFrame": 350,
+          "localEndFrame": 482,
+          "globalStartFrame": 2320,
+          "globalEndFrame": 2452
+        },
+        {
+          "text": "0×1 + 1×1 + 1×0 = 1！",
+          "startMs": 16070,
+          "endMs": 21378,
+          "localStartFrame": 482,
+          "localEndFrame": 641,
+          "globalStartFrame": 2452,
+          "globalEndFrame": 2611
+        },
+        {
+          "text": "中间那 1×1",
+          "startMs": 21697,
+          "endMs": 23008,
+          "localStartFrame": 651,
+          "localEndFrame": 690,
+          "globalStartFrame": 2621,
+          "globalEndFrame": 2660
+        },
+        {
+          "text": "正好对应图上 v₁ → v₂ → v₃",
+          "startMs": 23008,
+          "endMs": 26629,
+          "localStartFrame": 690,
+          "localEndFrame": 799,
+          "globalStartFrame": 2660,
+          "globalEndFrame": 2769
+        },
+        {
+          "text": "刚好走 2 步！",
+          "startMs": 26629,
+          "endMs": 27866,
+          "localStartFrame": 799,
+          "localEndFrame": 836,
+          "globalStartFrame": 2769,
+          "globalEndFrame": 2806
+        },
+        {
+          "text": "牢记三条读表铁律",
+          "startMs": 28197,
+          "endMs": 29950,
+          "localStartFrame": 846,
+          "localEndFrame": 898,
+          "globalStartFrame": 2816,
+          "globalEndFrame": 2868
+        },
+        {
+          "text": "A^l 第 i 行第 j 列",
+          "startMs": 29950,
+          "endMs": 32806,
+          "localStartFrame": 898,
+          "localEndFrame": 984,
+          "globalStartFrame": 2868,
+          "globalEndFrame": 2954
+        },
+        {
+          "text": "是从 vᵢ 到 vⱼ 的 l 步通路数",
+          "startMs": 32806,
+          "endMs": 35597,
+          "localStartFrame": 984,
+          "localEndFrame": 1068,
+          "globalStartFrame": 2954,
+          "globalEndFrame": 3038
+        },
+        {
+          "text": "全矩阵相加是通路总数，共 5 条",
+          "startMs": 35857,
+          "endMs": 38903,
+          "localStartFrame": 1076,
+          "localEndFrame": 1167,
+          "globalStartFrame": 3046,
+          "globalEndFrame": 3137
+        },
+        {
+          "text": "主对角线之和叫矩阵的迹",
+          "startMs": 39163,
+          "endMs": 41287,
+          "localStartFrame": 1175,
+          "localEndFrame": 1239,
+          "globalStartFrame": 3145,
+          "globalEndFrame": 3209
+        },
+        {
+          "text": "是回到起点的回路总数",
+          "startMs": 41287,
+          "endMs": 43432,
+          "localStartFrame": 1239,
+          "localEndFrame": 1303,
+          "globalStartFrame": 3209,
+          "globalEndFrame": 3273
+        },
+        {
+          "text": "1 + 0 + 1 = 2 个！",
+          "startMs": 43432,
+          "endMs": 45368,
+          "localStartFrame": 1303,
+          "localEndFrame": 1361,
+          "globalStartFrame": 3273,
+          "globalEndFrame": 3331
+        }
+      ]
+    },
+    {
+      "id": "s04_dijkstra",
+      "start": 112.0,
+      "end": 177.6667,
+      "startFrame": 3360,
+      "endFrame": 5330,
+      "durationFrames": 1970,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 64.62,
+      "tailFrames": 21,
+      "tailSec": 0.7,
+      "audioPath": "/tmp/lisan_ep05_audio/s04_dijkstra.mp3",
+      "subtitles": [
+        {
+          "text": "工具 3：Dijkstra 单源最短路",
+          "startMs": 333,
+          "endMs": 4029,
+          "localStartFrame": 10,
+          "localEndFrame": 121,
+          "globalStartFrame": 3370,
+          "globalEndFrame": 3481
+        },
+        {
+          "text": "P 标号是锁死的永久最短路",
+          "startMs": 4289,
+          "endMs": 6758,
+          "localStartFrame": 129,
+          "localEndFrame": 203,
+          "globalStartFrame": 3489,
+          "globalEndFrame": 3563
+        },
+        {
+          "text": "T 标号是待刷新的临时距离",
+          "startMs": 6758,
+          "endMs": 9638,
+          "localStartFrame": 203,
+          "localEndFrame": 289,
+          "globalStartFrame": 3563,
+          "globalEndFrame": 3649
+        },
+        {
+          "text": "每轮把最小 T 点锁成朱红永久点",
+          "startMs": 9638,
+          "endMs": 12979,
+          "localStartFrame": 289,
+          "localEndFrame": 389,
+          "globalStartFrame": 3649,
+          "globalEndFrame": 3749
+        },
+        {
+          "text": "再用它刷新邻居，绕路更短就改写！",
+          "startMs": 12979,
+          "endMs": 16682,
+          "localStartFrame": 389,
+          "localEndFrame": 500,
+          "globalStartFrame": 3749,
+          "globalEndFrame": 3860
+        },
+        {
+          "text": "看 5 点带权图，求 v₁ 到 v₅ 最短路",
+          "startMs": 16962,
+          "endMs": 20136,
+          "localStartFrame": 509,
+          "localEndFrame": 604,
+          "globalStartFrame": 3869,
+          "globalEndFrame": 3964
+        },
+        {
+          "text": "锁死 v₁ = 0，v₂ = 2，v₃ = 6",
+          "startMs": 20277,
+          "endMs": 24008,
+          "localStartFrame": 608,
+          "localEndFrame": 720,
+          "globalStartFrame": 3968,
+          "globalEndFrame": 4080
+        },
+        {
+          "text": "锁最小 v₂ = 2",
+          "startMs": 24268,
+          "endMs": 26221,
+          "localStartFrame": 728,
+          "localEndFrame": 787,
+          "globalStartFrame": 4088,
+          "globalEndFrame": 4147
+        },
+        {
+          "text": "经 v₂ 到 v₃：2 + 3 = 5",
+          "startMs": 26221,
+          "endMs": 29664,
+          "localStartFrame": 787,
+          "localEndFrame": 890,
+          "globalStartFrame": 4147,
+          "globalEndFrame": 4250
+        },
+        {
+          "text": "比 6 短，改写为 5！",
+          "startMs": 29664,
+          "endMs": 32311,
+          "localStartFrame": 890,
+          "localEndFrame": 969,
+          "globalStartFrame": 4250,
+          "globalEndFrame": 4329
+        },
+        {
+          "text": "更新 v₄ = 9",
+          "startMs": 32311,
+          "endMs": 33932,
+          "localStartFrame": 969,
+          "localEndFrame": 1018,
+          "globalStartFrame": 4329,
+          "globalEndFrame": 4378
+        },
+        {
+          "text": "再锁 v₃ = 5",
+          "startMs": 34261,
+          "endMs": 36075,
+          "localStartFrame": 1028,
+          "localEndFrame": 1082,
+          "globalStartFrame": 4388,
+          "globalEndFrame": 4442
+        },
+        {
+          "text": "经 v₃ 到 v₄：5 + 1 = 6",
+          "startMs": 36075,
+          "endMs": 39681,
+          "localStartFrame": 1082,
+          "localEndFrame": 1190,
+          "globalStartFrame": 4442,
+          "globalEndFrame": 4550
+        },
+        {
+          "text": "比 9 短，改写为 6！",
+          "startMs": 39681,
+          "endMs": 42536,
+          "localStartFrame": 1190,
+          "localEndFrame": 1276,
+          "globalStartFrame": 4550,
+          "globalEndFrame": 4636
+        },
+        {
+          "text": "更新 v₅ = 10",
+          "startMs": 42536,
+          "endMs": 44180,
+          "localStartFrame": 1276,
+          "localEndFrame": 1325,
+          "globalStartFrame": 4636,
+          "globalEndFrame": 4685
+        },
+        {
+          "text": "再锁 v₄ = 6",
+          "startMs": 44440,
+          "endMs": 46912,
+          "localStartFrame": 1333,
+          "localEndFrame": 1407,
+          "globalStartFrame": 4693,
+          "globalEndFrame": 4767
+        },
+        {
+          "text": "经 v₄ 到 v₅：6 + 2 = 8",
+          "startMs": 46912,
+          "endMs": 51007,
+          "localStartFrame": 1407,
+          "localEndFrame": 1530,
+          "globalStartFrame": 4767,
+          "globalEndFrame": 4890
+        },
+        {
+          "text": "比 10 短，改写为 8！",
+          "startMs": 51007,
+          "endMs": 53803,
+          "localStartFrame": 1530,
+          "localEndFrame": 1614,
+          "globalStartFrame": 4890,
+          "globalEndFrame": 4974
+        },
+        {
+          "text": "最后锁死 v₅ = 8，回溯朱红路径",
+          "startMs": 54133,
+          "endMs": 58567,
+          "localStartFrame": 1624,
+          "localEndFrame": 1757,
+          "globalStartFrame": 4984,
+          "globalEndFrame": 5117
+        },
+        {
+          "text": "v₁ → v₂ → v₃ → v₄ → v₅",
+          "startMs": 58567,
+          "endMs": 63720,
+          "localStartFrame": 1757,
+          "localEndFrame": 1912,
+          "globalStartFrame": 5117,
+          "globalEndFrame": 5272
+        },
+        {
+          "text": "总长 = 8！",
+          "startMs": 63720,
+          "endMs": 64784,
+          "localStartFrame": 1912,
+          "localEndFrame": 1944,
+          "globalStartFrame": 5272,
+          "globalEndFrame": 5304
+        }
+      ]
+    },
+    {
+      "id": "s05_pitfall",
+      "start": 177.6667,
+      "end": 199.6667,
+      "startFrame": 5330,
+      "endFrame": 5990,
+      "durationFrames": 660,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 20.952,
+      "tailFrames": 21,
+      "tailSec": 0.7,
+      "audioPath": "/tmp/lisan_ep05_audio/s05_pitfall.mp3",
+      "subtitles": [
+        {
+          "text": "考前排清三个高频坑！",
+          "startMs": 333,
+          "endMs": 1940,
+          "localStartFrame": 10,
+          "localEndFrame": 58,
+          "globalStartFrame": 5340,
+          "globalEndFrame": 5388
+        },
+        {
+          "text": "第一，问回路数只加 A^l 主对角线",
+          "startMs": 2200,
+          "endMs": 5833,
+          "localStartFrame": 66,
+          "localEndFrame": 175,
+          "globalStartFrame": 5396,
+          "globalEndFrame": 5505
+        },
+        {
+          "text": "别把全矩阵全加了！",
+          "startMs": 5833,
+          "endMs": 7556,
+          "localStartFrame": 175,
+          "localEndFrame": 227,
+          "globalStartFrame": 5505,
+          "globalEndFrame": 5557
+        },
+        {
+          "text": "第二，算通路数用普通乘法",
+          "startMs": 7816,
+          "endMs": 10703,
+          "localStartFrame": 234,
+          "localEndFrame": 321,
+          "globalStartFrame": 5564,
+          "globalEndFrame": 5651
+        },
+        {
+          "text": "算可达矩阵才用布尔逻辑加",
+          "startMs": 10703,
+          "endMs": 13428,
+          "localStartFrame": 321,
+          "localEndFrame": 403,
+          "globalStartFrame": 5651,
+          "globalEndFrame": 5733
+        },
+        {
+          "text": "第三，Dijkstra 只算非负边权",
+          "startMs": 13741,
+          "endMs": 17129,
+          "localStartFrame": 412,
+          "localEndFrame": 514,
+          "globalStartFrame": 5742,
+          "globalEndFrame": 5844
+        },
+        {
+          "text": "大题把标号表、路径和总长写全！",
+          "startMs": 17129,
+          "endMs": 21141,
+          "localStartFrame": 514,
+          "localEndFrame": 634,
+          "globalStartFrame": 5844,
+          "globalEndFrame": 5964
+        }
+      ]
+    },
+    {
+      "id": "s06_recap",
+      "start": 199.6667,
+      "end": 220.6667,
+      "startFrame": 5990,
+      "endFrame": 6620,
+      "durationFrames": 630,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 19.7458,
+      "tailFrames": 27,
+      "tailSec": 0.9,
+      "audioPath": "/tmp/lisan_ep05_audio/s06_recap.mp3",
+      "subtitles": [
+        {
+          "text": "考场三步照抄",
+          "startMs": 333,
+          "endMs": 1800,
+          "localStartFrame": 10,
+          "localEndFrame": 54,
+          "globalStartFrame": 6000,
+          "globalEndFrame": 6044
+        },
+        {
+          "text": "① 算度数点数，套 ∑ d(v) = 2m",
+          "startMs": 2050,
+          "endMs": 5206,
+          "localStartFrame": 62,
+          "localEndFrame": 156,
+          "globalStartFrame": 6052,
+          "globalEndFrame": 6146
+        },
+        {
+          "text": "自环算 2 度",
+          "startMs": 5206,
+          "endMs": 6676,
+          "localStartFrame": 156,
+          "localEndFrame": 200,
+          "globalStartFrame": 6146,
+          "globalEndFrame": 6190
+        },
+        {
+          "text": "② 算通路看 A^l 全和",
+          "startMs": 6926,
+          "endMs": 10243,
+          "localStartFrame": 208,
+          "localEndFrame": 307,
+          "globalStartFrame": 6198,
+          "globalEndFrame": 6297
+        },
+        {
+          "text": "算回路只看主对角线",
+          "startMs": 10243,
+          "endMs": 12538,
+          "localStartFrame": 307,
+          "localEndFrame": 376,
+          "globalStartFrame": 6297,
+          "globalEndFrame": 6366
+        },
+        {
+          "text": "③ 求单源最短路走 Dijkstra",
+          "startMs": 12788,
+          "endMs": 16196,
+          "localStartFrame": 384,
+          "localEndFrame": 486,
+          "globalStartFrame": 6374,
+          "globalEndFrame": 6476
+        },
+        {
+          "text": "锁最小、刷邻居、回溯路径",
+          "startMs": 16196,
+          "endMs": 19979,
+          "localStartFrame": 486,
+          "localEndFrame": 599,
+          "globalStartFrame": 6476,
+          "globalEndFrame": 6589
+        }
+      ]
+    },
+    {
+      "id": "s07_quiz",
+      "start": 220.6667,
+      "end": 241.0,
+      "startFrame": 6620,
+      "endFrame": 7230,
+      "durationFrames": 610,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 17.8646,
+      "tailFrames": 64,
+      "tailSec": 2.1333,
+      "audioPath": "/tmp/lisan_ep05_audio/s07_quiz.mp3",
+      "subtitles": [
+        {
+          "text": "最后三道阶梯题趁热练手",
+          "startMs": 333,
+          "endMs": 2961,
+          "localStartFrame": 10,
+          "localEndFrame": 89,
+          "globalStartFrame": 6630,
+          "globalEndFrame": 6709
+        },
+        {
+          "text": "第 1 题 10 秒心算握手定理",
+          "startMs": 3241,
+          "endMs": 6821,
+          "localStartFrame": 97,
+          "localEndFrame": 205,
+          "globalStartFrame": 6717,
+          "globalEndFrame": 6825
+        },
+        {
+          "text": "第 2 题练邻接矩阵",
+          "startMs": 6821,
+          "endMs": 9198,
+          "localStartFrame": 205,
+          "localEndFrame": 276,
+          "globalStartFrame": 6825,
+          "globalEndFrame": 6896
+        },
+        {
+          "text": "第 3 题手推四点 Dijkstra",
+          "startMs": 9198,
+          "endMs": 12650,
+          "localStartFrame": 276,
+          "localEndFrame": 380,
+          "globalStartFrame": 6896,
+          "globalEndFrame": 7000
+        },
+        {
+          "text": "现在截屏试算，完整解析放评论区",
+          "startMs": 12950,
+          "endMs": 16854,
+          "localStartFrame": 388,
+          "localEndFrame": 506,
+          "globalStartFrame": 7008,
+          "globalEndFrame": 7126
+        },
+        {
+          "text": "算完来核对",
+          "startMs": 16854,
+          "endMs": 18098,
+          "localStartFrame": 506,
+          "localEndFrame": 543,
+          "globalStartFrame": 7126,
+          "globalEndFrame": 7163
+        }
+      ]
+    }
+  ]
+}

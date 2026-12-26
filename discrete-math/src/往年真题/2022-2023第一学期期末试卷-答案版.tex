@@ -1,0 +1,231 @@
+% 使用 XeLaTeX 编译。图形均由 TikZ 绘制，无需外部素材。
+\documentclass[UTF8,10.5pt,fontset=none]{ctexart}
+\usepackage[a4paper,left=19mm,right=19mm,top=17mm,bottom=16mm,headheight=14pt,headsep=4mm,footskip=9mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\usepackage{amsmath,unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage{array,booktabs,enumitem,fancyhdr,lastpage,needspace,tabularx,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\newcommand{\examfoot}{\fontsize{9}{12}\selectfont 第 \thepage{} 页\enspace / \enspace 共 \pageref*{LastPage} 页}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{9}{12}\selectfont 《离散数学 I (2)》 2022--2023 学年第一学期期末考试试卷}
+\fancyhead[R]{\fontsize{9}{12}\selectfont 参考答案与详细解析}
+\fancyfoot[C]{\examfoot}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.09}
+\raggedbottom
+
+\newcommand{\headq}[2]{\par\Needspace{5\baselineskip}\addvspace{8pt}
+  {\bfseries #1、#2}\par\nobreak\vspace{2.8pt}}
+\newcommand{\subq}[2]{\par\vspace{2.2pt}\hangindent=2.2em\hangafter=1
+  \makebox[2.2em][l]{（#1）}#2\par}
+\newcommand{\diagramcaption}[1]{\par\vspace{2pt}{\small #1}\par}
+\newcommand{\proofstep}[3]{（#1） & $#2$ & #3 \\}
+
+\tikzset{
+  vdot/.style={circle,draw,fill=black,inner sep=0pt,minimum size=3.8pt},
+  eedge/.style={draw,line width=.68pt},
+  every picture/.style={font=\small}
+}
+
+\hypersetup{pdftitle={《离散数学 I (2)》2022--2023 学年第一学期期末考试试卷——参考答案与详细解析}}
+
+\begin{document}
+
+\begin{center}
+  {\fontsize{14.5}{19.5}\selectfont\bfseries 《离散数学 I (2)》 2022--2023 学年第一学期期末考试试卷}\\[3pt]
+  {\fontsize{11.5}{15}\selectfont\bfseries 参考答案与详细解析}
+\end{center}
+\vspace{2pt}
+
+% ===================== 1 =====================
+\headq{1}{主析取范式与成真/成假赋值}
+\subq{1}{展开并补齐缺省变元（按 $p, q, r$ 顺序）：
+\begin{align*}
+  G &= (p \lor q) \land r \iff (p \land r) \lor (q \land r) \\
+    &\iff \big(p \land (q \lor \neg q) \land r\big) \lor \big((p \lor \neg p) \land q \land r\big) \\
+    &\iff (\neg p \land q \land r) \lor (p \land \neg q \land r) \lor (p \land q \land r) \\
+    &\iff m_3 \lor m_5 \lor m_7.
+\end{align*}}
+\subq{2}{按 $(p, q, r)$ 顺序读取：\textbf{成真赋值}为 $011,\ 101,\ 111$（共 $3$ 组）；\textbf{成假赋值}为 $000,\ 001,\ 010,\ 100,\ 110$（共 $5$ 组）。}
+
+% ===================== 2 =====================
+\headq{2}{自然推理系统证明}
+\subq{1}{证：直接证明法：
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{rll}
+  \proofstep{1}{r \to s}{前提引入}
+  \proofstep{2}{\neg s}{前提引入}
+  \proofstep{3}{\neg r}{(1)(2) 拒取式}
+  \proofstep{4}{(p \lor q) \to r}{前提引入}
+  \proofstep{5}{\neg(p \lor q)}{(3)(4) 拒取式}
+  \proofstep{6}{\neg p \land \neg q}{(5) 德摩根律}
+\end{tabular}
+\end{center}}
+
+\subq{2}{证：结论为蕴含式 $m \to q$，使用附加前提证明法（CP 规则）：
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{rll}
+  \proofstep{1}{m}{附加前提引入}
+  \proofstep{2}{s \to t}{前提引入}
+  \proofstep{3}{\neg t}{前提引入}
+  \proofstep{4}{\neg s}{(2)(3) 拒取式}
+  \proofstep{5}{\neg s \to r}{前提引入}
+  \proofstep{6}{r}{(4)(5) 假言推理}
+  \proofstep{7}{p \to \neg r}{前提引入}
+  \proofstep{8}{\neg p}{(6)(7) 拒取式（因 $r \iff \neg\neg r$）}
+  \proofstep{9}{p \lor q}{前提引入}
+  \proofstep{10}{q}{(8)(9) 析取三段论}
+  \proofstep{11}{m \to q}{(1)--(10) CP 规则}
+\end{tabular}
+\end{center}}
+
+% ===================== 3 =====================
+\headq{3}{前束范式与谓词公式类型}
+\subq{1}{注意公式中 $x, y$ 既作自由变元又作约束变元，须先对三个约束变元全部换名（$u, v, w$）：
+\begin{align*}
+  &\neg\big((\forall x)F(x, y) \to (\exists y)G(x, y)\big) \lor (\exists x)H(x) \\
+  \iff\ & \neg\big(\forall u\, F(u, y) \to \exists v\, G(x, v)\big) \lor \exists w\, H(w) &&\text{（换名规则）} \\
+  \iff\ & \neg\big(\neg\forall u\, F(u, y) \lor \exists v\, G(x, v)\big) \lor \exists w\, H(w) &&\text{（蕴含等值式）} \\
+  \iff\ & \big(\forall u\, F(u, y) \land \neg\exists v\, G(x, v)\big) \lor \exists w\, H(w) &&\text{（德摩根律、双重否定律）} \\
+  \iff\ & \big(\forall u\, F(u, y) \land \forall v\,\neg G(x, v)\big) \lor \exists w\, H(w) &&\text{（量词否定等值式）} \\
+  \iff\ & \forall u\forall v\exists w\,\Big(\big(F(u, y) \land \neg G(x, v)\big) \lor H(w)\Big). &&\text{（量词辖域扩张律）}
+\end{align*}}
+
+\subq{2}{利用量词否定等值式与存在量词对析取的分配律化简：
+\begin{align*}
+  &\neg\forall x\,(P(x) \land Q(x)) \lor \neg\forall x\,\neg P(x) \lor \exists x\,Q(x) \\
+  \iff\ & \exists x\,\neg(P(x) \land Q(x)) \lor \exists x\,P(x) \lor \exists x\,Q(x) &&\text{（量词否定等值式、双重否定律）} \\
+  \iff\ & \exists x\,(\neg P(x) \lor \neg Q(x)) \lor \exists x\,P(x) \lor \exists x\,Q(x) &&\text{（德摩根律）} \\
+  \iff\ & \exists x\,\big(\neg P(x) \lor \neg Q(x) \lor P(x) \lor Q(x)\big) &&\text{（存在量词对析取的分配律）} \\
+  \iff\ & \exists x\,(1 \lor 1) \iff 1. &&\text{（排中律，个体域非空）}
+\end{align*}
+故该谓词公式为\textbf{永真式（逻辑有效式）}。}
+
+% ===================== 4 =====================
+\headq{4}{广义并、广义交运算}
+集合 $a$ 的三个元素依次为 $X_1 = \{\{1, 2, 3\}\}$、$X_2 = \{\{1, 4\}\}$、$X_3 = \{\{0, 2\}\}$。
+\subq{1}{$\bigcup a = X_1 \cup X_2 \cup X_3 = \big\{\{1, 2, 3\},\ \{1, 4\},\ \{0, 2\}\big\}$；\qquad $\bigcap a = X_1 \cap X_2 \cap X_3 = \varnothing$。}
+\subq{2}{$\bigcup\bigcup a = \bigcup\big\{\{1, 2, 3\},\ \{1, 4\},\ \{0, 2\}\big\} = \{1, 2, 3\} \cup \{1, 4\} \cup \{0, 2\} = \{0, 1, 2, 3, 4\}$；\par
+$\bigcup\bigcap a = \bigcup \varnothing = \varnothing$；\qquad
+$\bigcap\bigcup a = \{1, 2, 3\} \cap \{1, 4\} \cap \{0, 2\} = \varnothing$。}
+
+% ===================== 5 =====================
+\headq{5}{二元关系的左复合与幂}
+按课程约定的\textbf{左复合}（$\langle x, z\rangle \in R \circ S \iff \exists y\,(\langle x, y\rangle \in R \land \langle y, z\rangle \in S)$）逐项计算：
+\subq{1}{$R_1 \circ R_1 = \{\langle a, a\rangle,\ \langle a, b\rangle,\ \langle b, b\rangle,\ \langle c, a\rangle,\ \langle c, b\rangle\}$；}
+\subq{2}{$R_1 \circ R_2 = \{\langle a, a\rangle,\ \langle a, b\rangle,\ \langle b, b\rangle,\ \langle c, a\rangle\}$；}
+\subq{3}{$R_1 \circ R_2 \circ R_3 = (R_1 \circ R_2) \circ R_3 = \{\langle a, c\rangle,\ \langle a, d\rangle,\ \langle b, c\rangle,\ \langle b, d\rangle,\ \langle c, d\rangle\}$；}
+\subq{4}{$R_1^2 = R_1 \circ R_1 = \{\langle a, a\rangle,\ \langle a, b\rangle,\ \langle b, b\rangle,\ \langle c, a\rangle,\ \langle c, b\rangle\}$。}
+
+% ===================== 6 =====================
+\headq{6}{双射证明、逆函数与函数复合}
+\subq{1}{证（单射）：任取 $\langle x_1, y_1\rangle, \langle x_2, y_2\rangle \in \mathbb{R} \times \mathbb{R}$，若 $f(\langle x_1, y_1\rangle) = f(\langle x_2, y_2\rangle)$，则
+\[
+  \begin{cases} x_1 + y_1 = x_2 + y_2, \\ x_1 - y_1 = x_2 - y_2. \end{cases}
+\]
+两式相加除以 $2$ 得 $x_1 = x_2$，两式相减除以 $2$ 得 $y_1 = y_2$，故 $\langle x_1, y_1\rangle = \langle x_2, y_2\rangle$，所以 $f$ 是单射。}
+\subq{2}{证（满射）：任取 $\langle u, v\rangle \in \mathbb{R} \times \mathbb{R}$，取 $x = \dfrac{u + v}{2} \in \mathbb{R},\; y = \dfrac{u - v}{2} \in \mathbb{R}$，则
+\[
+  f(\langle x, y\rangle) = \left\langle \frac{u + v}{2} + \frac{u - v}{2},\ \frac{u + v}{2} - \frac{u - v}{2}\right\rangle = \langle u, v\rangle,
+\]
+所以 $f$ 是满射。}
+\subq{3}{由（1）（2）知 $f$ 是双射，其逆函数 $f^{-1}: \mathbb{R} \times \mathbb{R} \to \mathbb{R} \times \mathbb{R}$ 为：
+\[
+  f^{-1}(\langle x, y\rangle) = \left\langle \frac{x + y}{2},\ \frac{x - y}{2}\right\rangle.
+\]}
+\subq{4}{$(f \circ f)(\langle x, y\rangle) = f(f(\langle x, y\rangle)) = f(\langle x + y,\ x - y\rangle) = \langle (x+y)+(x-y),\ (x+y)-(x-y)\rangle = \langle 2x,\ 2y\rangle$；\par
+$(f^{-1} \circ f)(\langle x, y\rangle) = f(f^{-1}(\langle x, y\rangle)) = \langle x, y\rangle$（即 $\mathbb{R} \times \mathbb{R}$ 上的恒等函数 $I_{\mathbb{R}\times\mathbb{R}}$）。}
+
+% ===================== 7 =====================
+\headq{7}{有向图邻接矩阵与通路、回路计数}
+按原图有向边（$v_1 \to v_2$ 共 $2$ 条平行边，$v_1 \to v_3$，$v_2 \to v_3$，$v_3 \to v_4$，$v_4 \to v_3$），写出顶点顺序 $v_1, v_2, v_3, v_4$ 的邻接矩阵 $A$ 并计算 $A^2, A^3$：
+\[
+  A = \begin{pmatrix} 0 & 2 & 1 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \\ 0 & 0 & 1 & 0 \end{pmatrix}, \quad
+  A^2 = \begin{pmatrix} 0 & 0 & 2 & 1 \\ 0 & 0 & 0 & 1 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{pmatrix}, \quad
+  A^3 = \begin{pmatrix} 0 & 0 & 1 & 2 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \\ 0 & 0 & 1 & 0 \end{pmatrix}.
+\]
+三矩阵相加得 $A + A^2 + A^3 = \begin{pmatrix} 0 & 2 & 4 & 3 \\ 0 & 0 & 2 & 1 \\ 0 & 0 & 1 & 2 \\ 0 & 0 & 2 & 1 \end{pmatrix}$。
+\subq{1}{\textbf{长度不大于 $3$ 的通路总数} = 矩阵 $A + A^2 + A^3$ 全部元素之和 = $6 + 6 + 6 = \mathbf{18}$ 条；}
+\subq{2}{\textbf{长度不大于 $3$ 的回路总数} = 矩阵 $A + A^2 + A^3$ 主对角线元素之和 = $0 + 0 + 1 + 1 = \mathbf{2}$ 条（即 $v_3 \to v_4 \to v_3$ 与 $v_4 \to v_3 \to v_4$）。}
+
+% ===================== 8 =====================
+\headq{8}{连通 $k$ 正则二部图（$k \ge 2$）无割边证明}
+证（反证法）：假设 $G$ 中存在一条割边 $e = (u, v)$。删去边 $e$ 后，$G - e$ 分裂为两个连通分支 $G_1$ 与 $G_2$，不妨设 $u \in V(G_1),\; v \in V(G_2)$。\par
+由于 $G$ 是二部图，其子图 $G_1$ 亦为二部图，设 $G_1$ 的两个互补顶点子集为 $X_1, Y_1$，且不妨设 $u \in X_1$。考察 $G_1$ 中两侧顶点的度数和：
+\begin{itemize}[leftmargin=2em,itemsep=0.5pt,topsep=1.5pt]
+  \item 在 $G_1$ 中，$X_1$ 内除 $u$ 失去边 $e$ 度数变为 $k - 1$ 外，其余顶点度数均为 $k$，故 $\sum_{x \in X_1} d_{G_1}(x) = k|X_1| - 1$；
+  \item $Y_1$ 内所有顶点均不与 $e$ 关联，度数仍均为 $k$，故 $\sum_{y \in Y_1} d_{G_1}(y) = k|Y_1|$。
+\end{itemize}
+因为二部图 $G_1$ 中每条边恰连接 $X_1$ 与 $Y_1$，两侧度数和必相等（均等于 $G_1$ 的边数）：
+\[
+  k|X_1| - 1 = k|Y_1| \implies k\big(|X_1| - |Y_1|\big) = 1.
+\]
+由于 $|X_1| - |Y_1| \in \mathbb{Z}$，上式推出 $k \mid 1$，与已知 $k \ge 2$ 矛盾。因此假设不成立，$G$ 中无割边。
+
+% ===================== 9 =====================
+\headq{9}{多重集字符序列计数与四阶齐次递推方程}
+\subq{1}{设 $a, b, c$ 分别出现 $n_a, n_b, n_c$ 次。已知 $n_a + n_b + n_c = 6$，$n_c = 1$，$n_a \in \{2, 3\}$，且 $n_b$ 为奇数：
+\begin{itemize}[leftmargin=2em,itemsep=0.5pt,topsep=1.5pt]
+  \item 若 $n_a = 3$，则 $n_b = 6 - 3 - 1 = 2$（偶数，不合题意，舍去）；
+  \item 若 $n_a = 2$，则 $n_b = 6 - 2 - 1 = 3$（奇数，符合题意）。
+\end{itemize}
+故仅有唯一频次组合 $(n_a, n_b, n_c) = (2, 3, 1)$，符合要求的字符序列总数为
+\[
+  \frac{6!}{2!\, 3!\, 1!} = \frac{720}{12} = \mathbf{60}.
+\]}
+\subq{2}{写出四阶常系数线性齐次递推方程的特征方程并因式分解：
+\[
+  r^4 + r^3 - 3r^2 - 5r - 2 = (r + 1)^3(r - 2) = 0.
+\]
+得三重特征根 $r_1 = r_2 = r_3 = -1$ 与单重特征根 $r_4 = 2$，故通解形式为
+\[
+  H(n) = (c_0 + c_1 n + c_2 n^2)(-1)^n + c_3 \cdot 2^n.
+\]
+代入四个初值 $H(0) = 1,\; H(1) = 0,\; H(2) = 1,\; H(3) = 2$：
+\[
+  \begin{cases}
+    c_0 + c_3 = 1, \\
+    -(c_0 + c_1 + c_2) + 2c_3 = 0, \\
+    (c_0 + 2c_1 + 4c_2) + 4c_3 = 1, \\
+    -(c_0 + 3c_1 + 9c_2) + 8c_3 = 2.
+  \end{cases}
+\]
+解线性方程组得 $c_0 = \dfrac{7}{9},\; c_1 = -\dfrac{1}{3},\; c_2 = 0,\; c_3 = \dfrac{2}{9}$。因此递推方程的解为
+\[
+  H(n) = \left(\frac{7}{9} - \frac{1}{3}n\right)(-1)^n + \frac{2}{9}\cdot 2^n = \frac{(7 - 3n)(-1)^n + 2^{n+1}}{9} \quad (n \ge 0).
+\]}
+
+% ===================== 10 =====================
+\headq{10}{整除偏序集哈斯图与有补格判别}
+偏序集 $\langle A, \mid \rangle$（$A = \{1, 2, 3, 4, 6, 12\}$）的覆盖边为 $\langle 1,2\rangle, \langle 1,3\rangle, \langle 2,4\rangle, \langle 2,6\rangle, \langle 3,6\rangle, \langle 4,12\rangle, \langle 6,12\rangle$，哈斯图如答图 1 所示（全下界 $0 = 1$，全上界 $1 = 12$，运算为 $x \lor y = \operatorname{lcm}(x, y)$，$x \land y = \operatorname{gcd}(x, y)$）。
+\par\vspace{2pt}
+\begin{center}
+\begin{tikzpicture}[x=1.0cm,y=0.68cm]
+  \node[vdot,label=below:{$1$}]  (d1)  at ( 0.0, 0.0) {};
+  \node[vdot,label=left:{$2$}]   (d2)  at (-1.2, 0.9) {};
+  \node[vdot,label=right:{$3$}]  (d3)  at ( 1.2, 0.9) {};
+  \node[vdot,label=left:{$4$}]   (d4)  at (-1.2, 1.9) {};
+  \node[vdot,label=right:{$6$}]  (d6)  at ( 1.2, 1.9) {};
+  \node[vdot,label=above:{$12$}] (d12) at ( 0.0, 2.8) {};
+  \draw[eedge] (d1) -- (d2) -- (d4) -- (d12);
+  \draw[eedge] (d1) -- (d3) -- (d6) -- (d12);
+  \draw[eedge] (d2) -- (d6);
+\end{tikzpicture}
+\diagramcaption{答图 1\enspace 偏序集 $\langle \{1,2,3,4,6,12\}, \mid\rangle$ 的哈斯图}
+\end{center}
+\textbf{结论：该偏序集不是有补格。}\par
+\textbf{原因：}考察元素 $2 \in A$，若 $x \in A$ 为 $2$ 的补元，则须同时满足 $\operatorname{gcd}(2, x) = 1$ 且 $\operatorname{lcm}(2, x) = 12$。在 $A$ 中与 $2$ 互素的元素仅有 $1$ 和 $3$，但 $\operatorname{lcm}(2, 1) = 2 \neq 12$ 且 $\operatorname{lcm}(2, 3) = 6 \neq 12$，故元素 $2$ 不存在补元（同理元素 $6$ 亦无补元；本质因 $12 = 2^2 \times 3$ 含有平方因子）。因此 $\langle A, \mid\rangle$ 不是有补格。
+
+\end{document}

@@ -1,0 +1,208 @@
+% 使用 XeLaTeX 编译。图形均由 TikZ 绘制，无需外部素材。
+\documentclass[UTF8,10.5pt,fontset=none]{ctexart}
+\usepackage[a4paper,left=19mm,right=19mm,top=18mm,bottom=17mm,headheight=14pt,headsep=4.5mm,footskip=9.5mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\usepackage{amsmath,unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage{array,booktabs,enumitem,fancyhdr,lastpage,needspace,tabularx,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\newcommand{\examfoot}{\fontsize{9}{12}\selectfont 第 \thepage{} 页\enspace / \enspace 共 \pageref*{LastPage} 页}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{9}{12}\selectfont 《离散数学》二部图与匹配专题巩固练习}
+\fancyhead[R]{\fontsize{9}{12}\selectfont 参考答案与易错点拨}
+\fancyfoot[C]{\examfoot}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.13}
+\raggedbottom
+
+\newcommand{\headq}[3]{\par\Needspace{5\baselineskip}\addvspace{8pt}
+  {\bfseries #1、#2}\hfill{\small（#3 分）}\par\nobreak\vspace{2.8pt}}
+\newcommand{\subq}[2]{\par\vspace{2.2pt}\hangindent=2.2em\hangafter=1
+  \makebox[2.2em][l]{（#1）}#2\par}
+\newcommand{\score}[1]{\unskip\penalty50\hspace{0.7em}\null\nobreak\hfill\mbox{\small（#1）}}
+\newcommand{\tip}[1]{\par\vspace{2.5pt}{\small\textbf{【易错点拨】}#1}\par}
+\newcommand{\diagramcaption}[1]{\par\vspace{2pt}{\small #1}\par}
+
+\tikzset{
+  vnode/.style={circle,draw,fill=white,line width=.65pt,inner sep=0pt,minimum size=5.2mm,font=\footnotesize},
+  eedge/.style={draw,line width=.65pt},
+  medge/.style={draw,line width=1.65pt},
+  every picture/.style={font=\small}
+}
+
+\hypersetup{pdftitle={《离散数学》二部图与匹配专题巩固练习——参考答案与易错点拨}}
+
+\begin{document}
+
+\begin{center}
+  {\fontsize{14}{19}\selectfont\bfseries 《离散数学》二部图与匹配专题巩固练习}\\[3pt]
+  {\fontsize{11.5}{15}\selectfont\bfseries 参考答案与易错点拨}
+\end{center}
+\vspace{2pt}
+
+% ===================== 一 =====================
+\headq{一}{入门热身：二部图判别与二染色划分}{16}
+\subq{1}{逐图用“黑白二染色”及“无奇圈充要条件”判别：\score{每图 4 分，共 12 分}
+\begin{itemize}[leftmargin=2em,itemsep=0.5pt,topsep=1.5pt]
+  \item \textbf{$G_1$ 是二部图}：不含奇圈（两个内面均为 $4$-圈，外圈为 $6$-圈）。互补顶点子集划分为
+  \[
+    V_1 = \{v_1, v_3, v_5\}, \qquad V_2 = \{v_2, v_4, v_6\}
+  \]
+  （易验算每条边恰好一端在 $V_1$、一端在 $V_2$，包括弦 $(v_1, v_4)$）；
+  \item \textbf{$G_2$ 不是二部图}：虽然 $G_2$ 中没有三角形（$3$-圈），但外围包含一条长为 $5$ 的\textbf{奇圈} $v_1 - v_2 - v_3 - v_4 - v_5 - v_1$，违反“无奇圈”充要条件；
+  \item \textbf{$G_3$ 是二部图}：$G_3$ 是一棵树，不含任何圈（自然无奇圈）。按层划分得
+  \[
+    V_1 = \{v_1, v_4, v_5, v_6\}, \qquad V_2 = \{v_2, v_3\}.
+  \]
+\end{itemize}}
+\subq{2}{完全二部图 $K_{3,4}$ 有 $n = 3 + 4 = \mathbf{7}$ 个顶点、$m = 3 \times 4 = \mathbf{12}$ 条边。\score{2 分}\par
+\textbf{任何无向树一定是二部图}：因为树是连通无回路（无圈）的图，既然连圈都没有，自然不含奇圈，由二部图充要条件必为二部图（按到任一选定根节点的距离奇偶即可分为 $V_1, V_2$）。\score{2 分}}
+\tip{判非二部图千万别只找三角形！$G_2$ 就是经典陷阱——没有 $3$-圈但有 $5$-圈。实操时从任一点出发做“红/蓝交替染色”，一旦某条边两端染成同色，立刻顺着那两条路径就能找到奇圈。}
+
+% ===================== 二 =====================
+\headq{二}{概念辨析：极大匹配 vs 最大匹配、完备匹配 vs 完美匹配}{16}
+\subq{1}{\textbf{$M_1$ 是极大匹配}：未选的三条边 $(a_1,b_1), (a_2,b_2), (a_3,b_3)$ 均至少有一个端点已被 $M_1$ 饱和（$a_1, a_2, b_2, b_3$ 全已占用），因此再也无法直接添加任意一条边保持为匹配。\score{3 分}\par
+\textbf{$M_1$ 不是最大匹配}：因为图中存在边数为 $3$ 的更大匹配（且存在关于 $M_1$ 的可增广交错路径）。\score{3 分}}
+\subq{2}{$M_1$ 的非饱和顶点为 $a_3 \in V_1$ 与 $b_1 \in V_2$。从 $a_3$ 出发交替走“非匹配边—匹配边—非匹配边”到 $b_1$，得长为 $5$ 的可增广交错路径：\score{5 分}
+\[
+  \Gamma:\ a_3 \xrightarrow{\text{非}M_1} b_3 \xrightarrow{M_1} a_2 \xrightarrow{\text{非}M_1} b_2 \xrightarrow{M_1} a_1 \xrightarrow{\text{非}M_1} b_1.
+\]}
+\subq{3}{作对称差（把 $\Gamma$ 上 $2$ 条旧匹配边踢掉，换成 $3$ 条非匹配边）：\score{5 分}
+\[
+  M_2 = M_1 \oplus E(\Gamma) = \big\{(a_1, b_1),\ (a_2, b_2),\ (a_3, b_3)\big\}, \qquad |M_2| = 3.
+\]
+由于 $|V_1| = |V_2| = 3 = |M_2|$，全图所有顶点全部饱和，故 $M_2$ 同时是\textbf{最大匹配}、\textbf{完备匹配}和\textbf{完美匹配}（也是极大匹配）。}
+\tip{一句话记住区别：\textbf{极大匹配 = 局部卡死}（不能直接加边，必须先拆旧边再换）；\textbf{最大匹配 = 全局最优}（连增广路径都不存在）。}
+
+% ===================== 三 =====================
+\headq{三}{增广路径实操：连续增广构造完美匹配}{18}
+\subq{1}{二部图及 $M_0$（粗线）如答图 1(a) 所示。在 $M_0 = \{(u_1, t_2), (u_3, t_4)\}$ 下：\score{6 分}
+\begin{itemize}[leftmargin=2em,itemsep=0.5pt,topsep=1.5pt]
+  \item \textbf{饱和点}：$u_1, u_3, t_2, t_4$；\qquad \textbf{非饱和点}：$u_2, u_4, t_1, t_3$。
+\end{itemize}
+\par\vspace{2pt}
+\begin{center}
+\begin{tikzpicture}[x=1.0cm,y=0.82cm]
+  % (a) M_0
+  \begin{scope}[xshift=0cm]
+    \foreach \i/\y in {1/3.0, 2/2.0, 3/1.0, 4/0.0}{
+      \node[vnode] (u\i) at (0, \y) {$u_\i$};
+      \node[vnode] (t\i) at (2.4, \y) {$t_\i$};
+    }
+    \draw[eedge] (u1)--(t1) (u2)--(t1) (u2)--(t3) (u3)--(t2) (u3)--(t3) (u4)--(t2) (u4)--(t4);
+    \draw[medge] (u1)--(t2) (u3)--(t4);
+    \node[font=\footnotesize] at (1.2, -0.75) {(a) 初始匹配 $M_0$（$|M_0|=2$）};
+  \end{scope}
+
+  % (b) M_2
+  \begin{scope}[xshift=6.0cm]
+    \foreach \i/\y in {1/3.0, 2/2.0, 3/1.0, 4/0.0}{
+      \node[vnode] (bu\i) at (0, \y) {$u_\i$};
+      \node[vnode] (bt\i) at (2.4, \y) {$t_\i$};
+    }
+    \draw[eedge,gray!55] (bu1)--(bt2) (bu2)--(bt1) (bu3)--(bt2) (bu3)--(bt3) (bu4)--(bt4);
+    \draw[medge] (bu1)--(bt1) (bu2)--(bt3) (bu3)--(bt4) (bu4)--(bt2);
+    \node[font=\footnotesize] at (1.2, -0.75) {(b) 两次增广后完美匹配 $M_2$};
+  \end{scope}
+\end{tikzpicture}
+\diagramcaption{答图 1\enspace 面试安排二部图初始匹配 $M_0$ 与最终完美匹配 $M_2$}
+\end{center}}
+
+\subq{2}{取长为 $1$ 的增广路径 $\Gamma_1: u_2 \to t_3$（两端均为非饱和点），对称差得：\score{4 分}
+\[
+  M_1 = M_0 \oplus \{(u_2, t_3)\} = \big\{(u_1, t_2),\ (u_2, t_3),\ (u_3, t_4)\big\}, \qquad |M_1| = 3.
+\]}
+\subq{3}{在 $M_1$ 下，剩余非饱和点为 $u_4$ 与 $t_1$（注意 $u_4$ 的邻居 $t_2, t_4$ 均已被 $M_1$ 占满）。从 $u_4$ 出发找交错路径：\score{8 分}
+\[
+  \Gamma_2:\ u_4 \xrightarrow{\text{非}M_1} t_2 \xrightarrow{M_1} u_1 \xrightarrow{\text{非}M_1} t_1.
+\]
+（注：若走 $u_4 - t_4 - u_3 - t_3 - u_2 - t_1$ 也是长为 $5$ 的合法增广路径，同样正确。）\par
+沿 $\Gamma_2$ 作对称差（删去 $(u_1, t_2)$，加入 $(u_4, t_2), (u_1, t_1)$，见答图 1(b)）：
+\[
+  M_2 = M_1 \oplus E(\Gamma_2) = \big\{(u_1, t_1),\ (u_2, t_3),\ (u_3, t_4),\ (u_4, t_2)\big\},
+\]
+对应完美分配方案：$u_1 \to t_1,\; u_2 \to t_3,\; u_3 \to t_4,\; u_4 \to t_2$。}
+
+% ===================== 四 =====================
+\headq{四}{Hall 相异性条件专题：抓反例子集 $S$ 判“能否全部分配”}{18}
+\subq{1}{\textbf{不存在完备匹配。}选取子集 $S = \{s_1, s_2, s_3, s_4\} \subseteq V_1$：\score{10 分}
+\begin{itemize}[leftmargin=2em,itemsep=0.5pt,topsep=1.5pt]
+  \item $|S| = 4$；
+  \item 与 $S$ 中同学相邻的全部课程集合（邻域）为 $N(S) = \{c_1, c_2\} \cup \{c_2, c_3\} \cup \{c_1, c_3\} \cup \{c_1, c_2, c_3\} = \{c_1, c_2, c_3\}$，故 $|N(S)| = 3$。
+\end{itemize}
+因为 $|N(S)| = 3 < 4 = |S|$，违反 Hall 相异性条件（$4$ 个人只能挤进 $3$ 门课，由鸽巢原理必有 $1$ 人无课可选），故不存在 $V_1$ 到 $V_2$ 的完备匹配。}
+
+\subq{2}{最多能让 $\mathbf{4}$ 名同学选到互不相同的课程（因为 $S$ 中最多只能满足 $3$ 人，再加上 $s_5$ 选 $c_4$ 或 $c_5$）。一种最大匹配方案为：$\{(s_1, c_1),\ (s_2, c_2),\ (s_3, c_3),\ (s_5, c_4)\}$（不唯一）。\score{4 分}}
+
+\subq{3}{\textbf{存在完备匹配。}增加边 $(s_4, c_4)$ 后，原来的冲突子集 $S$ 邻域扩为 $\{c_1, c_2, c_3, c_4\}$（$4$ 人配 $4$ 课）。一种完备匹配（完美匹配）为：$\{(s_1, c_1),\ (s_2, c_2),\ (s_3, c_3),\ (s_4, c_4),\ (s_5, c_5)\}$。\score{4 分}}
+\tip{考场上抓 Hall 条件反例子集 $S$ 的窍门：\textbf{专门把那些“可选范围很窄、而且选项高度重叠”的顶点圈在一起}（本题一眼就能看出 $s_1, s_2, s_3, s_4$ 全挤在 $\{c_1, c_2, c_3\}$ 里）。}
+
+% ===================== 五 =====================
+\headq{五}{$t$ 条件专题：直接秒杀与“充分非必要”辨析}{16}
+\subq{1}{统计各顶点度数：\score{10 分}
+\begin{itemize}[leftmargin=2em,itemsep=0.5pt,topsep=1.5pt]
+  \item $V_1$ 侧：$d(a_1) = 3,\ d(a_2) = 2,\ d(a_3) = 2,\ d(a_4) = 3$，全部满足 $d(a_i) \ge 2$；
+  \item $V_2$ 侧：$d(r_1) = 2,\ d(r_2) = 2,\ d(r_3) = 2,\ d(r_4) = 2,\ d(r_5) = 2$，全部满足 $d(r_j) \le 2$。
+\end{itemize}
+取正整数 $\mathbf{t = 2}$，满足 $t$ 条件（$\forall u \in V_1, d(u) \ge t$ 且 $\forall v \in V_2, d(v) \le t$），由定理直接推得存在从 $V_1$ 到 $V_2$ 的完备匹配。一种具体派车方案为：$\{(a_1, r_3),\ (a_2, r_1),\ (a_3, r_2),\ (a_4, r_4)\}$（不唯一）。}
+
+\subq{2}{新增边 $(a_2, r_2)$ 后，$d(r_2)$ 变为 $3$，而 $d(a_3) = 2$。由于 $\min_{u\in V_1} d(u) = 2 < 3 = \max_{v\in V_2} d(v)$，找不到任何整数 $t$ 同时满足 $2 \ge t$ 与 $3 \le t$，因此\textbf{不能直接套用 $t$ 条件}。\score{3 分}\par
+但\textbf{完备匹配仍然存在}（原有完备匹配里的 $4$ 条边依然全部合法，加边只会增加选择、绝不会破坏已有匹配）。这正说明 \textbf{$t$ 条件只是完备匹配存在的充分条件，而不是必要条件}——不满足 $t$ 条件绝不能直接下结论说“没有完备匹配”！\score{3 分}}
+
+% ===================== 六 =====================
+\headq{六}{期末应用综合：科研仪器预约排班（长度 $5$ 增广路径）}{16}
+\subq{1}{二部图 $G$ 及 $M_0$（粗线）如答图 2(a) 所示。各顶点度数为：$d(g_1)=d(g_2)=d(g_3)=d(g_4)=2$；而 $d(m_1)=2,\ d(m_2)=3,\ d(m_3)=2,\ d(m_4)=1$。因 $\min_{g\in V_1} d(g) = 2 < 3 = \max_{m\in V_2} d(m)$，找不到整数 $t$ 使左侧 $\ge t$ 且右侧 $\le t$，故\textbf{不能直接套用 $t$ 条件}。\score{5 分}
+\par\vspace{2pt}
+\begin{center}
+\begin{minipage}{\textwidth}
+\centering
+\begin{tikzpicture}[x=1.0cm,y=0.78cm]
+  % (a) M_0
+  \begin{scope}[xshift=0cm]
+    \foreach \i/\y in {1/3.0, 2/2.0, 3/1.0, 4/0.0}{
+      \node[vnode] (g\i) at (0, \y) {$g_\i$};
+      \node[vnode] (m\i) at (2.4, \y) {$m_\i$};
+    }
+    \draw[eedge] (g1)--(m4) (g2)--(m1) (g3)--(m2) (g4)--(m2) (g4)--(m3);
+    \draw[medge] (g1)--(m1) (g2)--(m2) (g3)--(m3);
+    \node[font=\footnotesize] at (1.2, -0.75) {(a) 初始匹配 $M_0$（粗线）};
+  \end{scope}
+
+  % (b) M_1
+  \begin{scope}[xshift=6.0cm]
+    \foreach \i/\y in {1/3.0, 2/2.0, 3/1.0, 4/0.0}{
+      \node[vnode] (bg\i) at (0, \y) {$g_\i$};
+      \node[vnode] (bm\i) at (2.4, \y) {$m_\i$};
+    }
+    \draw[eedge,gray!55] (bg1)--(bm1) (bg2)--(bm2) (bg3)--(bm2) (bg4)--(bm3);
+    \draw[medge] (bg1)--(bm4) (bg2)--(bm1) (bg3)--(bm3) (bg4)--(bm2);
+    \node[font=\footnotesize] at (1.2, -0.75) {(b) 增广后完美匹配 $M_1$（粗线）};
+  \end{scope}
+\end{tikzpicture}
+\diagramcaption{答图 2\enspace 科研仪器排班二部图与增广前后匹配对比}
+\end{minipage}
+\end{center}}
+
+\subq{2}{在 $M_0 = \{(g_1, m_1), (g_2, m_2), (g_3, m_3)\}$ 下，非饱和点为 $g_4$ 与 $m_4$。从 $g_4$ 出发沿交错边向前调换，得长为 $5$ 的可增广交错路径：\score{8 分}
+\[
+  \Gamma:\ g_4 \xrightarrow{\text{非}M_0} m_2 \xrightarrow{M_0} g_2 \xrightarrow{\text{非}M_0} m_1 \xrightarrow{M_0} g_1 \xrightarrow{\text{非}M_0} m_4.
+\]
+（注：路径 $\Gamma': g_4 - m_3 - g_3 - m_2 - g_2 - m_1 - g_1 - m_4$ 长为 $7$，同样合法。）\par
+沿 $\Gamma$ 取对称差（踢掉 $(g_2, m_2), (g_1, m_1)$，换入 $(g_4, m_2), (g_2, m_1), (g_1, m_4)$，见答图 2(b)）：
+\[
+  M_1 = M_0 \oplus E(\Gamma) = \big\{(g_1, m_4),\ (g_2, m_1),\ (g_3, m_3),\ (g_4, m_2)\big\}.
+\]
+最终安排：$g_1 \to m_4,\; g_2 \to m_1,\; g_3 \to m_3,\; g_4 \to m_2$。}
+
+\subq{3}{因 $|M_1| = 4 = |V_1| = |V_2|$，图中已不存在任何非饱和顶点，自然不可能存在以非饱和点为端点的可增广交错路径，由定理 11.5 知 $M_1$ 必为最大匹配，无需再寻路；又因 $G$ 存在从 $V_1$ 到 $V_2$ 的完备匹配，由 Hall 定理的充要性可知 $G$ 必然满足 Hall 相异性条件。\score{3 分}}
+
+\end{document}

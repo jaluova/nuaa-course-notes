@@ -1,0 +1,1648 @@
+% 使用 XeLaTeX 编译。图形均由 TikZ 绘制，无需外部素材（兼容 Overleaf XeLaTeX）。
+\documentclass[UTF8,10.5pt,fontset=none]{ctexart}
+\usepackage[a4paper,left=18mm,right=18mm,top=20mm,bottom=18mm,headheight=14pt,headsep=5mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\usepackage{amsmath,unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage{array,booktabs,enumitem,fancyhdr,lastpage,longtable,needspace,tabularx,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[unicode,hidelinks,bookmarksnumbered=false]{hyperref}
+
+% ================= 章节格式与目录设置 =================
+\setcounter{secnumdepth}{0}
+\setcounter{tocdepth}{2}
+
+\ctexset{
+  contentsname = {目录},
+  section = {
+    format = \large\sffamily\bfseries\raggedright,
+    beforeskip = 12pt plus 3pt minus 2pt,
+    afterskip = 5pt plus 1pt,
+    aftername = {},
+    fixskip = true,
+  },
+  subsection = {
+    format = \normalsize\sffamily\bfseries\raggedright,
+    beforeskip = 9pt plus 2pt minus 1pt,
+    afterskip = 3pt plus 1pt,
+    aftername = {},
+    fixskip = true,
+  },
+  subsubsection = {
+    format = \small\sffamily\bfseries\raggedright,
+    beforeskip = 6pt plus 1pt,
+    afterskip = 2pt,
+    aftername = {},
+    fixskip = true,
+  }
+}
+
+% ================= 版面与间距 =================
+\linespread{1.10}\selectfont
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.2pt plus 0.8pt minus 0.4pt}
+\setlist[itemize]{leftmargin=1.6em,itemsep=1.2pt,topsep=2pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=1.8em,itemsep=1.2pt,topsep=2pt,parsep=0pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{4pt plus 1.5pt minus 1pt}%
+  \setlength{\belowdisplayskip}{4pt plus 1.5pt minus 1pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{2pt plus 1pt}%
+}
+\raggedbottom
+\allowdisplaybreaks[2]
+
+% ================= 页眉与页脚 =================
+\newcommand{\docfoot}{\fontsize{9}{12}\selectfont 第 \thepage{} 页\enspace / \enspace 共 \pageref*{LastPage} 页}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\docfoot}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{9}{12}\selectfont 《离散数学》第一部分：数理逻辑全知识点精讲与分类题解大全}
+\fancyhead[R]{\fontsize{9}{12}\selectfont 闭卷期末复习讲义}
+\fancyfoot[C]{\docfoot}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% ================= 自定义组件（纯黑白、防孤行、支持自然分页） =================
+\newcommand{\modsec}[1]{%
+  \par\Needspace{7\baselineskip}\vspace{6pt}%
+  \noindent\rule{\linewidth}{0.9pt}\par\vspace{-8pt}%
+  \section{#1}%
+  \vspace{-5pt}\noindent\rule{\linewidth}{0.4pt}\par\vspace{3pt}%
+}
+
+\newcommand{\submod}[1]{%
+  \par\Needspace{5\baselineskip}%
+  \subsection{#1}%
+}
+
+\newcommand{\coretitle}[1]{%
+  \par\Needspace{4\baselineskip}\vspace{3pt}%
+  {\sffamily\bfseries #1}\par\nobreak\vspace{1.5pt}%
+}
+
+\newcommand{\probgroup}[1]{%
+  \par\Needspace{5\baselineskip}\vspace{5pt}%
+  \noindent{\sffamily\bfseries $\blacktriangleright$\enspace #1}\par\nobreak\vspace{2pt}%
+}
+
+\newcommand{\probhead}[2]{%
+  \par\Needspace{5\baselineskip}\vspace{4pt}%
+  \noindent\rule{\linewidth}{0.45pt}\par\nobreak\vspace{1.5pt}%
+  \noindent{\sffamily\bfseries 【#1】}{\small\sffamily（#2）}\par\nobreak\vspace{1.5pt}%
+}
+
+\newcommand{\probend}{%
+  \par\vspace{2pt}%
+}
+
+% 紧凑黑白提示框 / 勘误框（不跨页撕裂）
+\newsavebox{\calloutbox}
+\newenvironment{notebox}[1]{%
+  \par\Needspace{5\baselineskip}\vspace{3pt}%
+  \begingroup\setlength{\fboxsep}{5pt}\setlength{\fboxrule}{0.6pt}%
+  \begin{lrbox}{\calloutbox}%
+  \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule}%
+  \small\noindent{\sffamily\bfseries #1}\par\vspace{1.5pt}%
+}{%
+  \end{minipage}%
+  \end{lrbox}%
+  \noindent\fbox{\usebox{\calloutbox}}\endgroup\par\vspace{3pt}%
+}
+
+\newcommand{\errinline}[1]{%
+  \par\vspace{2pt}\noindent\fbox{\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule}\footnotesize{\sffamily\bfseries 【课件/雨课堂勘误】}#1\end{minipage}}\par\vspace{2pt}%
+}
+
+\newcommand{\metaquote}[1]{%
+  \par\vspace{1.5pt}\noindent\hspace*{0.2em}\vrule width 1.5pt\hspace{0.6em}\begin{minipage}{\dimexpr\linewidth-1.4em}\footnotesize #1\end{minipage}\par\vspace{3pt}%
+}
+
+\newcommand{\stars}[1]{$\star$#1}
+
+\hypersetup{
+  pdftitle={离散数学 · 第一部分「数理逻辑」全知识点精讲与分类题解大全},
+  pdfauthor={离散数学期末复习资料}
+}
+
+\begin{document}
+\thispagestyle{plain}
+
+% ================= 封面式抬头 =================
+\begin{center}
+  {\fontsize{16}{22}\selectfont\sffamily\bfseries 离散数学 $\cdot$ 第一部分「数理逻辑」}\\[3pt]
+  {\fontsize{14}{19}\selectfont\sffamily\bfseries 全知识点精讲与分类题解大全}\\[6pt]
+  {\footnotesize 教材对应：屈婉玲、耿素云、张立昂《离散数学及其应用（第 2 版）》，高等教育出版社（第 1--5 章）}
+\end{center}
+\vspace{2pt}
+
+\begin{notebox}{适用说明与使用指南}
+\begin{itemize}
+  \item \textbf{适用对象}：闭卷期末复习（全面覆盖工作区内全部 $8$ 份 PDF 课件与复习测试题：\texttt{第一章ppt1.pdf}、\texttt{第一章2.pdf}、\texttt{第一章3.pdf}、\texttt{第一章4.pdf}、\texttt{第一章5.pdf}、\texttt{第一章6.pdf}、\texttt{第一章7.pdf}、\texttt{第一章复习练习题.pdf}）。
+  \item \textbf{结构说明}：文件夹里 $8$ 份 PDF 均冠名“第一章”，因为它们共同组成《离散数学》的第一大板块——\textbf{数理逻辑}（按教材细分为第 1--5 章）。本文档已将全部零散名词重新穿成一条完整的逻辑主线。
+  \item \textbf{题目编号}：所有例题、雨课堂客观题/主观题、综合题和复习测试题，均已分类嵌入对应知识点下方，统一编号为 \texttt{T1-01} 至 \texttt{T5-09}（与配套《无答案刷题版》《有答案解析版》完全一致）。
+  \item \textbf{【串联补全】}：凡标注此标记的小节，是原导出 PDF 缺失但《第一章复习练习题》明确考查的衔接知识点（主要是第 3 章自然推理规则、第 4 章一阶逻辑符号化基础），助你闭卷不断链。
+  \item \textbf{【课件/雨课堂勘误】}：凡标注此框的位置，均发现原 PPT 或雨课堂绿标答案存在笔误或标错，已严格推导并给出正确答案，\textbf{闭卷复习务必避开这些坑}！
+\end{itemize}
+\end{notebox}
+
+% ================= 目录 =================
+\vspace{2pt}
+{\small\tableofcontents}
+\newpage
+
+% ====================================================================
+\modsec{全局串联：3 分钟看懂整章知识地图}
+% ====================================================================
+
+很多同学觉得离散数学“概念又多又碎”，根本原因在于\textbf{只见树木、不见森林}。其实整个“数理逻辑”只干了两件事：\textbf{先把“命题”当成不可拆分的黑盒来研究（命题逻辑，第 1--3 章），再把黑盒打开看里面的主语、谓语和“所有/存在”（一阶逻辑，第 4--5 章）}。
+
+\begin{center}
+\vspace{2pt}
+\begin{tikzpicture}[
+  box/.style={draw,line width=0.65pt,rounded corners=2pt,align=center,inner sep=4.5pt,font=\footnotesize},
+  topbox/.style={box,line width=0.9pt,fill=black!5,text width=12.6cm,font=\small\sffamily\bfseries},
+  halfbox/.style={box,fill=black!4,text width=7.6cm,font=\footnotesize\sffamily\bfseries},
+  stepbox/.style={box,text width=7.6cm,align=left,font=\footnotesize},
+  arr/.style={-{Latex[length=2.1mm,width=1.4mm]},line width=0.65pt}
+]
+  \node[topbox] (A) at (0, 0) {数理逻辑核心目标：用数学符号精准表达并验证推理};
+
+  \node[halfbox] (B) at (-4.25, -1.35) {上半场：命题逻辑\\（把简单句当整体 $p, q, r$）};
+  \node[halfbox] (C) at (4.25, -1.35) {下半场：一阶逻辑 / 谓词逻辑\\（拆开句子看个体 $x$、谓词 $F(x)$、量词 $\forall/\exists$）};
+
+  \node[stepbox] (B1) at (-4.25, -2.95) {\textbf{第 1 章 基本概念}：判命题 $\to$ 5 个联结词符号化 $\to$ 合式公式 $\to$ 真值表与公式分类};
+  \node[stepbox] (B2) at (-4.25, -4.60) {\textbf{第 2 章 等值演算}：16 组基本等值式 $\to$ 化简/判等值/判类型 $\to$ 范式 $\to$ 唯一的主析取/主合取范式};
+  \node[stepbox] (B3) at (-4.25, -6.20) {\textbf{第 3 章 推理理论}：用推理规则（MP / MT / CP / 归谬）从前提一步步推出结论};
+
+  \node[stepbox] (C1) at (4.25, -3.15) {\textbf{第 4 章 一阶基本概念}：谓词与量词符号化 $\to$ 自由/约束变元（换名/代替） $\to$ 解释与赋值 $\to$ 公式分类与代换实例};
+  \node[stepbox] (C2) at (4.25, -5.25) {\textbf{第 5 章 一阶等值演算}：4 类量词等值式 $\to$ 把量词全部提至最前 $\to$ 前束范式};
+
+  \draw[arr] (A.south) -- ++(0,-0.28) -| (B.north);
+  \draw[arr] (A.south) -- ++(0,-0.28) -| (C.north);
+  \draw[arr] (B.south) -- (B1.north);
+  \draw[arr] (B1.south) -- (B2.north);
+  \draw[arr] (B2.south) -- (B3.north);
+  \draw[arr] (C.south) -- (C1.north);
+  \draw[arr] (C1.south) -- (C2.north);
+\end{tikzpicture}
+\par\vspace{1pt}{\footnotesize\sffamily 图 1：数理逻辑（第 1--5 章）全局知识串联图}
+\end{center}
+
+\textbf{一句话记住全篇串联主线}：
+\begin{enumerate}
+  \item \textbf{会翻译}：自然语言 $\xrightarrow{\text{联结词 / 量词}}$ 逻辑公式（第 1 章、第 4 章）。
+  \item \textbf{会算真假、分类型}：赋值/解释 $\to$ 真值表 $\to$ 永真式 / 矛盾式 / 可满足式（第 1 章、第 4 章）。
+  \item \textbf{会变形、变标准形}：基本等值式 $\to$ 化简、证等值、求\textbf{主析取/主合取范式}（命题逻辑唯一标准形）与\textbf{前束范式}（一阶逻辑标准形）（第 2 章、第 5 章）。
+  \item \textbf{会推理证明}：用自然推理系统证明“前提 $\Rightarrow$ 结论”（第 3 章，期末压轴大题）。
+\end{enumerate}
+
+% ====================================================================
+\modsec{最易混淆名词与符号速查词典}
+% ====================================================================
+
+{\footnotesize
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{} >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{8.4cm} >{\raggedright\arraybackslash}p{4.6cm} @{}}
+\toprule
+\textbf{容易混在一起的概念} & \textbf{核心区别（闭卷防混必看）} & \textbf{举例} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{容易混在一起的概念} & \textbf{核心区别（闭卷防混必看）} & \textbf{举例} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\textbf{等价联结词 $\leftrightarrow$}\newline vs \textbf{等值符号 $\Leftrightarrow$} & $\leftrightarrow$ 是公式\textbf{内部}的运算符，结果还是一个公式；$\Leftrightarrow$ 是公式\textbf{之间}的关系，表示 $A\leftrightarrow B$ 是重言式（两者在所有赋值下真值完全相同）。 & $p\to q \Leftrightarrow \neg p\vee q$（不能写成 $p\to q \leftrightarrow \neg p\vee q$ 来表达等值关系） \\
+\midrule
+\textbf{命题常项}\newline vs \textbf{命题变项} & 命题常项真值\textbf{已确定}（用 $0$ 或 $1$ 表示）；命题变项真值\textbf{未定}（用 $p,q,r$ 占位），本身还不是命题，赋值后才成为命题。 & $0, 1$ 是常项；$p, q$ 是变项 \\
+\midrule
+\textbf{重言式 / 永真式 / 逻辑有效式} & 命题逻辑中称\textbf{重言式（永真式）}；一阶逻辑中称\textbf{逻辑有效式（永真式）}。本质一致：所有赋值/解释下恒为真。 & $p\vee\neg p$；$\forall x F(x)\to\exists x F(x)$ \\
+\midrule
+\textbf{可满足式}\newline vs \textbf{非重言式的可满足式} & \textbf{可满足式} = 至少有一个成真赋值（\textbf{包含重言式}！只要不是矛盾式就是可满足式）；\textbf{非重言式的可满足式} = 有真也有假。 & $p\vee\neg p$ 既是重言式也是可满足式 \\
+\midrule
+\textbf{简单合取式}\newline vs \textbf{极小项 ($m_i$)} & 都是用 $\wedge$ 连起来的文字；但\textbf{极小项}要求公式里的\textbf{全部 $n$ 个变项}必须\textbf{每个出现且仅出现一次}。 & 在 $p,q$ 下：$p$ 是简单合取式但不是极小项；$p\wedge\neg q$ 是极小项 $m_2$ \\
+\midrule
+\textbf{极小项 ($m_i$)}\newline vs \textbf{极大项 ($M_i$)} & $m_i$ 用 $\wedge$ 连接，\textbf{成真赋值}决定下标（\textbf{$\neg$ 记 $0$}）；$M_i$ 用 $\vee$ 连接，\textbf{成假赋值}决定下标（\textbf{$\neg$ 记 $1$}）。两者互否：$\neg m_i\Leftrightarrow M_i$。 & 2 变项：$m_2=p\wedge\neg q$（\texttt{10} 成真）；$M_2=\neg p\vee q$（\texttt{10} 成假） \\
+\midrule
+\textbf{析取/合取范式}\newline vs \textbf{主析取/主合取范式} & 普通范式\textbf{存在但不唯一}；主范式由极小项/极大项组成，\textbf{存在且唯一}！ & $(p\wedge q)\vee r$ 是析取范式；$m_1\vee m_3\vee m_5\vee m_6\vee m_7$ 是主析取范式 \\
+\midrule
+\textbf{换名规则}\newline vs \textbf{代替规则} & \textbf{换名}改的是\textbf{约束变元}（连同指导变元和辖域内所有约束出现一起改）；\textbf{代替}改的是\textbf{自由变元}（公式中该自由变元的每一处一起改）。新名字都不能与原公式已有变元重名！ & 见模块 4.2 \\
+\midrule
+\textbf{解释 $I$}\newline vs \textbf{赋值 $\sigma$} & 在一阶逻辑中，\textbf{解释 $I$} 规定个体域、个体常项、函数、谓词的含义；\textbf{赋值 $\sigma$} 专门给\textbf{自由个体变项}指派具体值。\textbf{闭式}无自由变元，只需要解释 $I$ 就能定真假！ & 见模块 4.3 \\
+\end{longtable}
+}
+
+% ====================================================================
+\modsec{模块 0：课程导论与数理逻辑概览}
+% ====================================================================
+\metaquote{对应课件：\texttt{第一章ppt1.pdf} 第 1--19 页}
+
+\submod{0.1 离散数学的性质、内容与考核}
+\begin{enumerate}
+  \item \textbf{离散数学定义}：以研究\textbf{离散量的结构及其相互关系}为目标，研究对象一般为\textbf{有限个或可数个元素}，可充分描述计算机科学的离散性特点（如二进制数），被称为“\textbf{计算机数学}”。
+  \item \textbf{课程五大模块}：
+  \begin{itemize}
+    \item \textbf{数理逻辑}：用数学方法研究推理和证明的形式系统（解决“一个结论为什么成立？”）。
+    \item \textbf{集合论}：研究对象分类、运算、关系与函数，与数理逻辑共同构成数学公理化基础。
+    \item \textbf{图论}：研究顶点与边的离散连接结构（二叉树、族谱、航线图、最短路、数据结构与算法源头）。
+    \item \textbf{组合分析（组合数学）}：研究计数、选择与分配方案。
+    \item \textbf{抽象代数（代数结构）}：研究各类运算背后的共同规律。
+  \end{itemize}
+  \item \textbf{后续专业课基础}：编译原理、数据结构、操作系统、数据库系统、算法分析、计算机网络、人工智能、信息安全、密码学。
+  \item \textbf{课程特点与考核}：定义多、知识点杂碎；考核为\textbf{闭卷考试（70\%）+ 平时（30\%）}（其中平时成绩 = 课堂练习 70\% + 作业 30\%）。
+\end{enumerate}
+
+\submod{0.2 三大前沿热点背后的离散结构建模}
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{} l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.0cm} @{}}
+\toprule
+\textbf{前沿热点} & \textbf{实际问题} & \textbf{抽象为离散对象} & \textbf{对应离散数学工具} \\
+\midrule
+\textbf{大模型} & 知识如何组织？事实间如何建立关系？推理结论是否成立？ & 实体、关系、规则（如“南航位于南京，南京位于江苏 $\to$ 南航位于江苏”） & 集合、二元关系、图、\textbf{逻辑推理} \\
+\textbf{具身智能} & 环境怎样表示？机器人如何避障寻路？行动先后顺序如何规划？ & 位置 $\to$ 顶点，可通行 $\to$ 边，最快到达 $\to$ 最短路径，先后顺序 $\to$ 偏序 & 图、关系、偏序 \\
+\textbf{低空智能} & 无人机如何组网避碰？任务与频谱如何分配？网络是否可靠？ & 无人机 $\to$ 节点，链路 $\to$ 边，航路 $\to$ 路径，任务分配 $\to$ 匹配，频谱 $\to$ 图着色 & 图论、组合优化、关系 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\submod{0.3 数理逻辑的起源、方法与学科分支}
+\begin{enumerate}
+  \item \textbf{起源与定义}：逻辑学最早由古希腊学者\textbf{亚里士多德}创立。为避免自然语言的模糊性，用\textbf{数学方法}研究推理与证明的学科称为\textbf{数理逻辑}（又称\textbf{符号逻辑}）。
+  \item \textbf{核心思想——形式化与抽象}：
+  \begin{itemize}
+    \item 仅关注命题的本质属性：\textbf{真值}（抛弃语言内涵）；
+    \item 仅关注联结词的本质属性：\textbf{对真值的运算}（抛弃语言表达花样）。
+  \end{itemize}
+  \item \textbf{经典推理实例（归谬法证明“物体下落速度与质量成正比”为伪命题）}：
+  \begin{itemize}
+    \item （1）假设较重物体 $A$ 下落快于较轻物体 $B$；
+    \item （2）将 $A,B$ 绑在一起形成 $C = A + B > A$，按假设 $C$ 应比 $A$ 下落更快；
+    \item （3）但 $B$ 下落慢会拖慢 $A$，故 $C$ 应比 $A$ 下落更慢；
+    \item （4）（2）与（3）矛盾！故原假设不成立。
+  \end{itemize}
+  \item \textbf{数理逻辑的广义与狭义}：
+  \begin{itemize}
+    \item \textbf{广义数理逻辑（五大分支）}：（1）逻辑演算、（2）证明论、（3）公理集合论、（4）递归论、（5）模型论。
+    \item \textbf{狭义数理逻辑（逻辑演算）}：\textbf{命题逻辑} + \textbf{一阶逻辑}（即本学期第一部分全部内容）。
+  \end{itemize}
+\end{enumerate}
+
+% ====================================================================
+\modsec{模块 1：命题逻辑的基本概念（教材第 1 章）}
+% ====================================================================
+\metaquote{对应课件：\texttt{第一章ppt1.pdf} 第 20--45 页、\texttt{第一章2.pdf} 第 1--29 页、\texttt{第一章复习练习题.pdf} 第 2--3 页}
+
+\submod{1.1 命题与真值}
+
+\coretitle{核心知识点}
+\begin{enumerate}
+  \item \textbf{命题}：能判断真假且\textbf{判断结果唯一}的\textbf{陈述句}（非真即假）。
+  \item \textbf{命题的真值}：判断的结果，取值只有“真”（记作 \texttt{1}）或“假”（记作 \texttt{0}）。
+  \item \textbf{真命题 / 假命题}：真值为“真”的命题叫真命题；真值为“假”的命题叫假命题。
+  \item \textbf{判断一句话是不是命题的“两步法”}：
+  \begin{itemize}
+    \item \textbf{第一步：看句式}——必须是\textbf{陈述句}。疑问句、祈使句、感叹句\textbf{一律不是命题}。
+    \item \textbf{第二步：看真值是否唯一确定}：
+    \begin{itemize}
+      \item 含未赋值变量的句子（如 $x + 5 > 3$）真值不唯一 $\to$ \textbf{不是命题}；
+      \item 悖论（如“我正在说谎”）真假自相矛盾 $\to$ \textbf{不是命题}；
+      \item 主观谚语/无客观唯一真值标准（如“吃亏是福”）$\to$ \textbf{不是命题}；
+      \item \textbf{【闭卷高频考点】}客观上真值唯一确定，只是人类\textbf{目前还不知道}真假的陈述句（如“明天的篮球赛法国队会获胜”“2050 年元旦北京下雪”“存在地外文明”）\textbf{是命题}！
+    \end{itemize}
+  \end{itemize}
+\end{enumerate}
+
+\probgroup{分类例题与练习（1.1）}
+
+\probhead{T1-01}{例题 $\cdot$ 出处：\texttt{第一章ppt1.pdf} p.23 / \texttt{第一章2.pdf} p.2}
+判断下列句子是否为命题：（1）你未来想成为一个什么样的人？\quad（2）吃亏是福。
+\begin{itemize}
+  \item \textbf{答案}：（1）不是命题；（2）不是命题。
+  \item \textbf{解析}：（1）是疑问句，不满足“陈述句”条件，不是命题。（2）虽然是陈述句，但属于主观价值判断，没有客观唯一确定的真值，因此不是命题。
+\end{itemize}
+\probend
+
+\probhead{T1-02}{多选题 $\cdot$ 出处：\texttt{第一章ppt1.pdf} p.24}
+下列句子中哪些是命题？\par
+A.\ $\sqrt{2}$ 是无理数 \quad B.\ $2+5=8$ \quad C.\ $x+5>3$ \quad D.\ 明天的篮球赛法国队会获胜。\par
+E.\ 这颗树真高啊！ \quad F.\ 我正在说谎。 \quad G.\ 如果明天太阳从东边升起，我就去上课。
+\begin{itemize}
+  \item \textbf{答案}：\textbf{A、B、D、G}
+\end{itemize}
+\errinline{原 PDF 截图绿色高亮了 A、B、C、F，\textbf{明显有误}！闭卷考试务必以严格定义为准，正确答案是 \textbf{A、B、D、G}。}
+\begin{itemize}
+  \item \textbf{解析}：
+  \begin{itemize}
+    \item \textbf{A}：陈述句，真值为真（1） $\to$ 是真命题。
+    \item \textbf{B}：陈述句，真值为假（0） $\to$ 是假命题（假命题也是命题！）。
+    \item \textbf{C}：含自由变元 $x$，当 $x=0$ 时为真，$x=-5$ 时为假，真值不确定 $\to$ \textbf{不是命题}。
+    \item \textbf{D}：陈述句，虽然现在未知结果，但明天赛后非胜即负，客观真值唯一 $\to$ \textbf{是命题}。
+    \item \textbf{E}：感叹句 $\to$ \textbf{不是命题}。
+    \item \textbf{F}：说谎者悖论（若为真则自己在说谎故为假；若为假则没说谎故为真），真值矛盾 $\to$ \textbf{不是命题}。
+    \item \textbf{G}：由两个命题通过“如果…就…”构成的陈述句（复合命题），有确定真值 $\to$ \textbf{是命题}。
+  \end{itemize}
+\end{itemize}
+\probend
+
+\submod{1.2 简单命题、复合命题与五大联结词}
+
+\coretitle{核心知识点}
+\begin{enumerate}
+  \item \textbf{简单命题（原子命题）}：由简单陈述句构成、不能再拆分为更简单命题的命题。符号化用小写字母 $p, q, r, \dots, p_i, q_i, r_i$ 表示。
+  \item \textbf{复合命题}：由简单命题通过\textbf{联结词}联结而成的新命题。
+  \item \textbf{五大基本联结词定义与真值总表（闭卷必背！）}：
+\end{enumerate}
+
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{} c c c c c c c @{}}
+\toprule
+$p$ & $q$ & 否定 $\neg p$（非 $p$） & 合取 $p\wedge q$（$p$ 且 $q$） & 析取 $p\vee q$（$p$ 或 $q$） & 蕴涵 $p\to q$（若 $p$ 则 $q$） & 等价 $p\leftrightarrow q$（$p$ 当且仅当 $q$） \\
+\midrule
+0 & 0 & 1 & 0 & \textbf{0} & 1 & \textbf{1} \\
+0 & 1 & 1 & 0 & 1 & 1 & 0 \\
+1 & 0 & 0 & 0 & 1 & \textbf{0} & 0 \\
+1 & 1 & 0 & \textbf{1} & 1 & 1 & \textbf{1} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{itemize}
+  \item \textbf{一句话秒记口诀（只记特殊行！）}：
+  \begin{itemize}
+    \item \textbf{否定 $\neg p$}：真假颠倒（$\neg p$ 真 $\iff p$ 假）。
+    \item \textbf{合取 $p\wedge q$}：\textbf{全真才真}（仅 \texttt{11} $\to 1$）。
+    \item \textbf{析取 $p\vee q$}：\textbf{全假才假}（仅 \texttt{00} $\to 0$）。
+    \item \textbf{蕴涵 $p\to q$}：\textbf{前真后假才假}（仅 \texttt{10} $\to 0$，简称“真推假为假，假推啥都真”）。其中 $p$ 叫\textbf{前件}，$q$ 叫\textbf{后件}。注意：$p\to q$ 与其逆否命题 $\neg q\to\neg p$ 真值完全相同！
+    \item \textbf{等价 $p\leftrightarrow q$}：\textbf{同真同假才真}（\texttt{00} $\to 1$，\texttt{11} $\to 1$）。
+  \end{itemize}
+\end{itemize}
+
+\begin{enumerate}\setcounter{enumi}{3}
+  \item \textbf{联结词运算优先级（从高到低）}：
+  \[
+    () \;>\; \neg \;>\; \wedge \;>\; \vee \;>\; \to \;>\; \leftrightarrow
+  \]
+  同级联结词按\textbf{从左到右}顺序计算；有括号先算括号。
+  \item \textbf{两个高频难点辨析}：
+  \begin{itemize}
+    \item \textbf{难点一：相容或 vs 排斥或}
+    \begin{itemize}
+      \item \textbf{相容或}（允许两者同时成立）：直接用 $p\vee q$。
+      \item \textbf{排斥或}（二者只能成立其一，不能兼得）：写作 $(p\wedge\neg q)\vee(\neg p\wedge q)$（注：在不会引起混淆的语境下，如“小王在宿舍或图书馆”，有时也可简写为 $p\vee q$，但做题遇到“只能/二者之一”必须写排斥或！）。
+    \end{itemize}
+    \item \textbf{难点二：蕴涵 $p\to q$ 的 7 种自然语言翻译（必背！）}：记住核心法则——\textbf{充分条件放箭头左边（前件），必要条件放箭头右边（后件），即“充分 $\to$ 必要”}。
+    \begin{itemize}
+      \item \textbf{$p$ 是 $q$ 的充分条件 $\implies p\to q$}：如果 $p$，则 $q$；若 $p$，就 $q$；只要 $p$，就 $q$；因为 $p$，所以 $q$。
+      \item \textbf{$q$ 是 $p$ 的必要条件 $\implies p\to q$}（最易写反！）：$p$ 仅当 $q$（例：$x$ 能被 4 整除，仅当 $x$ 能被 2 整除）；只有 $q$，才 $p$（例：只有 $x$ 能被 2 整除，$x$ 才能被 4 整除）；除非 $q$，才 $p$（例：除非你考试通过，你才能拿到学分）；除非 $q$，否则非 $p$（例：除非你考试通过，否则你不能拿到学分；也可等价记为 $\neg q\to\neg p \Leftrightarrow p\to q$）。
+      \item \textbf{通用翻译口诀}：“\textbf{只有/除非后面是必要，放在箭头右；只要/如果后面是充分，放在箭头左；除非 $A$ 否则 $B$ = 非 $A$ 推 $B$}”。如果实在拿不准，用\textbf{真值表验证}“哪种情况会使原句为假”。
+    \end{itemize}
+  \end{itemize}
+  \item \textbf{复合命题符号化三步法}：（1）找出所有原子命题并逐个设符号 $p, q, r\dots$；（2）识别逻辑联结词并对应符号；（3）按逻辑结构组合（必要时加括号）。
+\end{enumerate}
+
+\probgroup{分类例题与练习（1.2）}
+
+\probhead{T1-03}{例题 $\cdot$ 出处：\texttt{第一章ppt1.pdf} p.28 / \texttt{第一章2.pdf} p.5}
+写出下列命题的否定式：（1）$p$：2 是奇数。\quad（2）$q$：南航天目湖校区在溧阳。
+\begin{itemize}
+  \item \textbf{答案}：（1）$\neg p$：2 不是奇数；（2）$\neg q$：南航天目湖校区不在溧阳。
+  \item \textbf{解析}：对简单陈述句的谓语加“不/并非”即得否定式；$p$ 为假故 $\neg p$ 为真，$q$ 为真故 $\neg q$ 为假。
+\end{itemize}
+\probend
+
+\probhead{T1-04}{例题 $\cdot$ 出处：\texttt{第一章ppt1.pdf} p.30}
+将下列命题符号化：（1）王晓既用功又聪明。\quad（2）王晓不仅聪明，而且用功。
+\begin{itemize}
+  \item \textbf{答案}：设 $p$：王晓用功，$q$：王晓聪明，则（1）$p\wedge q$；（2）$p\wedge q$（或 $q\wedge p$）。
+  \item \textbf{解析}：汉语中“既…又…”、“不仅…而且…”、“一面…一面…”、“虽然…但是…”等并列/递进/转折关系，在数理逻辑中只看真值，均为\textbf{合取 $\wedge$}。
+\end{itemize}
+\probend
+
+\probhead{T1-05}{例题 $\cdot$ 出处：\texttt{第一章ppt1.pdf} p.32--33 / \texttt{第一章2.pdf} p.8}
+将下列命题符号化（区分相容或与排斥或）：\par
+（0）这件事由张三或李四中的一人去做。\quad（1）2 或 4 是素数。\quad（2）2 或 3 是素数。\par
+（3）4 或 6 是素数。\quad（4）小元元只能拿一个苹果或一个梨。\quad（5）小王现在在宿舍或图书馆里。
+\begin{itemize}
+  \item \textbf{答案与解析}：
+  \begin{itemize}
+    \item （0）排斥或。设 $p$：张三做这件事，$q$：李四做这件事 $\implies (p\wedge\neg q)\vee(\neg p\wedge q)$。
+    \item 设 $p$：2 是素数（1），$q$：3 是素数（1），$r$：4 是素数（0），$s$：6 是素数（0）：（1）相容或 $p\vee r$，真值 $1\vee 0=1$；（2）相容或 $p\vee q$，真值 $1\vee 1=1$；（3）相容或 $r\vee s$，真值 $0\vee 0=0$。
+    \item （4）排斥或（“只能”排斥同时拿）。设 $t$：小元元拿一个苹果，$u$：小元元拿一个梨 $\implies (t\wedge\neg u)\vee(\neg t\wedge u)$。
+    \item （5）排斥或（人不能同时在两个地方）。设 $v$：小王现在在宿舍，$w$：小王现在在图书馆 $\implies (v\wedge\neg w)\vee(\neg v\wedge w)$。（注：因为物理上不可能同时为真，不引起混淆时也可简写为 $v\vee w$。）
+  \end{itemize}
+\end{itemize}
+\probend
+
+\probhead{T1-06}{多选题 $\cdot$ 出处：\texttt{第一章ppt1.pdf} p.34}
+下面句子中的“或”是“相容或”的有：\par
+A.\ 今天晚上我在家中看戏或去剧场看戏 \quad B.\ 他可能是 100 米或 400 米冠军\par
+C.\ 我第一节课上数学课或上英语课 \quad D.\ 李梅是三好学生或优秀团员 \quad E.\ 老王或小李有一个去上海出差
+\begin{itemize}
+  \item \textbf{答案}：\textbf{B、D}
+  \item \textbf{解析}：看两件事\textbf{能不能同时发生}。A（同一时间不能既在家又在剧场）、C（同一节课不能同时上两门）、E（明确说“有一个”）都是排斥或；B（一人可兼得 100 米和 400 米冠军）、D（一人可同时获两项荣誉）均允许同时成立，故为相容或。
+\end{itemize}
+\probend
+
+\probhead{T1-07}{多选组题 $\cdot$ 出处：\texttt{第一章ppt1.pdf} p.37--40}
+设 $p$：天冷，$q$：小王穿羽绒服，将下列 4 组共 8 个命题符号化（每组选项均为：A.\ $p\to q,\; p\to q$\quad B.\ $q\to p,\; q\to p$\quad C.\ $q\to p,\; p\to q$\quad D.\ $p\to q,\; q\to p$）：
+\begin{itemize}
+  \item 第 1 组：（1）只要天冷，小王就穿羽绒服。（2）只有天冷，小王才穿羽绒服。
+  \item 第 2 组：（1）因为天冷，所以小王穿羽绒服。（2）若小王不穿羽绒服，则天不冷。
+  \item 第 3 组：（1）除非天冷，小王才穿羽绒服。（2）除非小王穿羽绒服，否则天不冷。
+  \item 第 4 组：（1）如果天不冷，则小王不穿羽绒服。（2）小王穿羽绒服仅当天冷的时候。
+  \item \textbf{答案}：第 1 组 \textbf{D}；第 2 组 \textbf{A}；第 3 组 \textbf{C}；第 4 组 \textbf{B}。
+  \item \textbf{解析}：第 1 组：（1）“只要 $p$，就 $q$” $\implies p\to q$；（2）“只有 $p$，才 $q$”中 $p$ 是必要条件放右边 $\implies q\to p$，选 D。第 2 组：（1）“因为 $p$，所以 $q$” $\implies p\to q$；（2）“若 $\neg q$，则 $\neg p$”即 $\neg q\to\neg p \Leftrightarrow p\to q$（假言易位/逆否等价），选 A。第 3 组：（1）“除非 $p$，才 $q$”中 $p$ 是必要条件 $\implies q\to p$；（2）“除非 $q$，否则 $\neg p$”即 $\neg q\to\neg p \Leftrightarrow p\to q$，选 C。第 4 组：（1）“如果 $\neg p$，则 $\neg q$”即 $\neg p\to\neg q \Leftrightarrow q\to p$；（2）“$q$ 仅当 $p$”中 $p$ 是必要条件 $\implies q\to p$，选 B。
+\end{itemize}
+\probend
+
+\probhead{T1-08}{单选题 $\cdot$ 出处：\texttt{第一章ppt1.pdf} p.41}
+假设 $a$ 是一个给定的正整数，设 $p$：$a$ 能被 2 整除，$q$：$a$ 能被 4 整除，将下列命题符号化：（1）只有 $a$ 能被 2 整除，$a$ 才能被 4 整除。（2）除非 $a$ 能被 2 整除，否则 $a$ 不能被 4 整除。\par
+A.\ $p\to q,\; p\to q$ \quad B.\ $q\to p,\; q\to p$ \quad C.\ $q\to p,\; p\to q$ \quad D.\ $p\to q,\; q\to p$
+\begin{itemize}
+  \item \textbf{答案}：\textbf{B}
+  \item \textbf{解析}：数学常识也能帮你秒验——“能被 4 整除 $\implies$ 能被 2 整除”，即 $q\to p$ 是真命题！（1）“只有 $p$ 才 $q$” $\implies q\to p$；（2）“除非 $p$ 否则 $\neg q$” $\implies \neg p\to\neg q \Leftrightarrow q\to p$。
+\end{itemize}
+\probend
+
+\probhead{T1-09}{例题 $\cdot$ 出处：\texttt{第一章ppt1.pdf} p.43 / \texttt{第一章2.pdf} p.12}
+符号化：这件事张三能做好，且只有张三能做好。
+\begin{itemize}
+  \item \textbf{答案}：设 $p$：张三做这件事，$q$：这件事做好了，符号化为 $p\leftrightarrow q$。
+  \item \textbf{解析}：“张三能做好”即 $p\to q$；“只有张三能做好”即 $q\to p$；合取起来就是互为充要条件 $p\leftrightarrow q$。
+\end{itemize}
+\probend
+
+\probhead{T1-10}{例题 $\cdot$ 出处：\texttt{第一章ppt1.pdf} p.44 / \texttt{第一章2.pdf} p.13}
+求下列复合命题的真值：\par
+（1）$2+2=4$ 当且仅当 $3+3=6$。\quad（2）$2+2=4$ 当且仅当 $3$ 是偶数。\quad（3）$2+2=4$ 当且仅当 太阳从东方升起。\par
+（4）$2+2=4$ 当且仅当 美国位于非洲。\quad（5）函数 $f(x)$ 在 $x_0$ 可导的充要条件是它在 $x_0$ 连续。
+\begin{itemize}
+  \item \textbf{答案}：（1）\texttt{1}；（2）\texttt{0}；（3）\texttt{1}；（4）\texttt{0}；（5）\texttt{0}。
+  \item \textbf{解析}：等价式“同真同假为 1，一真一假为 0”：（1）$1\leftrightarrow 1=1$；（2）$1\leftrightarrow 0=0$；（3）$1\leftrightarrow 1=1$（数理逻辑不要求前后有因果联系！）；（4）$1\leftrightarrow 0=0$；（5）高数常识：可导 $\implies$ 连续，但连续 $\nRightarrow$ 可导（如 $|x|$ 在 $0$ 点），故不是充要条件，真值为 \texttt{0}。
+\end{itemize}
+\probend
+
+\probhead{T1-11}{例题 $\cdot$ 出处：\texttt{第一章ppt1.pdf} p.45 / \texttt{第一章2.pdf} p.14}
+将下列命题符号化：今天是 2024 年 10 月 9 日，天气晴，10 月 12 日补 10 月 5 日的课。
+\begin{itemize}
+  \item \textbf{答案}：设 $p$：今天是 2024 年 10 月 9 日，$q$：今天天气晴，$r$：10 月 12 日补 10 月 5 日的课，则符号化为 $p\wedge q\wedge r$。
+  \item \textbf{解析}：三个并列陈述句同时成立，用合取联结词连接。（注：原 PPT 设 $p$ 时把日期笔误写成了“2024 年 9 月 30 日”，做题时注意与题干一致即可。）
+\end{itemize}
+\probend
+
+\probhead{T1-12}{例题 $\cdot$ 出处：\texttt{第一章2.pdf} p.16}
+将下列命题符号化并求其真值：\par
+（1）如果 3 是合数，则 4 是素数，并且如果 4 是素数，则它不能被 2 整除。\par
+（2）如果 $2+3>5$ 当且仅当 5 是合数，则 2 和 3 都是有理数。
+\begin{itemize}
+  \item \textbf{答案}：（1）$(p\to q)\wedge(q\to\neg r)$，真值为 \textbf{1}；（2）$(p\leftrightarrow q)\to(r\wedge s)$，真值为 \textbf{1}。
+  \item \textbf{解析}：（1）设 $p$：3 是合数（0），$q$：4 是素数（0），$r$：4 能被 2 整除（1）。代入得 $(0\to 0)\wedge(0\to 0) = 1\wedge 1 = 1$。（2）设 $p$：$2+3>5$（0），$q$：5 是合数（0），$r$：2 是有理数（1），$s$：3 是有理数（1）。代入得 $(0\leftrightarrow 0)\to(1\wedge 1) = 1\to 1 = 1$。
+\end{itemize}
+\probend
+
+\submod{1.3 合式公式、层次、赋值、真值表与公式分类}
+
+\coretitle{核心知识点}
+\begin{enumerate}
+  \item \textbf{命题常项与命题变项}：
+  \begin{itemize}
+    \item \textbf{命题常项}：真值确定的简单命题，用 \texttt{0} 或 \texttt{1} 表示。
+    \item \textbf{命题变项}：代表某个未确定真假的命题占位符，用 $p,q,r$ 或 $p_i,q_i,r_i$ 表示。
+  \end{itemize}
+  \item \textbf{合式公式（命题公式，简称公式）的递归定义}：（1）单个命题常项或变项是合式公式，称作\textbf{原子合式公式}；（2）若 $A$ 是合式公式，则 $(\neg A)$ 也是合式公式；（3）若 $A,B$ 是合式公式，则 $(A\wedge B), (A\vee B), (A\to B), (A\leftrightarrow B)$ 也是合式公式；（4）只有\textbf{有限次}应用（1）--（3）形成的符号串才是合式公式。（在不影响运算顺序时，最外层或按优先级确定的括号可省略。）
+  \item \textbf{合式公式的层次}：单个命题变项为 \textbf{0 层}；$A=\neg B$（$B$ 为 $n$ 层）$\implies A$ 为 \textbf{$n+1$ 层}；$A=B\circ C$（$\circ\in\{\wedge,\vee,\to,\leftrightarrow\}$，$B,C$ 分别为 $i,j$ 层）$\implies A$ 为 \textbf{$\max(i,j)+1$ 层}。\textbf{速算技巧}：把公式画成语法树，层次就是树的高度（从底层单个变项 0 层起，每经过一层联结词就 $+1$，遇到二元联结词取左右分支较大者再 $+1$）。
+  \item \textbf{公式的赋值（解释）}：设 $A$ 含全部命题变项 $p_1,\dots,p_n$，给每个变项指定 \texttt{0} 或 \texttt{1}，称为一个\textbf{赋值}，记作 $\alpha=\alpha_1\alpha_2\dots\alpha_n$（中间\textbf{不加逗号或标点}，默认按字母表顺序 $p,q,r$ 或下标顺序 $p_1,p_2,p_3$ 对应）。使 $A$ 取值 \texttt{1} 的赋值叫\textbf{成真赋值}；使 $A$ 取值 \texttt{0} 的赋值叫\textbf{成假赋值}。含 $n$ 个变项的公式共有 \textbf{$2^n$ 个不同赋值}。
+  \item \textbf{真值表}：将公式 $A$ 在所有 $2^n$ 个赋值下的取值列成的表（\textbf{建议按二进制递增顺序}列出，如 \texttt{00,01,10,11} 或 \texttt{000}--\texttt{111}，不容易漏行，也方便后面直接读主范式下标！）。
+  \item \textbf{命题公式的分类}：
+  \begin{itemize}
+    \item \textbf{重言式（永真式）}：所有赋值下均为 \texttt{1}（真值表全 \texttt{1}）。
+    \item \textbf{矛盾式（永假式）}：所有赋值下均为 \texttt{0}（真值表全 \texttt{0}）。
+    \item \textbf{可满足式}：不是矛盾式（至少有一个赋值使公式为 \texttt{1}）。
+    \item \textbf{【必考包含关系】重言式一定是可满足式，但可满足式不一定是重言式}！（三者互斥细分通常说成：重言式、矛盾式、非重言式的可满足式）。
+  \end{itemize}
+\end{enumerate}
+
+\probgroup{分类例题与练习（1.3）}
+
+\probhead{T1-13}{例题 $\cdot$ 出处：\texttt{第一章2.pdf} p.20}
+指出下列合式公式的层次：（1）$p$\quad（2）$\neg p$\quad（3）$\neg p\to q$\quad（4）$\neg(p\to q)\leftrightarrow r$\quad（5）$((\neg p\wedge q)\to r)\leftrightarrow(\neg r\vee s)$
+\begin{itemize}
+  \item \textbf{答案}：（1）0 层；（2）1 层；（3）2 层；（4）3 层；（5）4 层。
+  \item \textbf{解析}：（1）单个变项 0 层；（2）$\neg(0\text{层})=1$ 层；（3）$(1\text{层})\to(0\text{层})=\max(1,0)+1=2$ 层；（4）$p\to q$ 是 1 层 $\implies \neg(p\to q)$ 是 2 层 $\implies \max(2,0)+1=3$ 层；（5）左侧：$\neg p$（1 层）$\to \neg p\wedge q$（2 层）$\to (\neg p\wedge q)\to r$（3 层）；右侧：$\neg r$（1 层）$\to \neg r\vee s$（2 层）；整体 $\max(3,2)+1=4$ 层。
+\end{itemize}
+\probend
+
+\probhead{T1-14}{多选题 $\cdot$ 出处：\texttt{第一章2.pdf} p.22}
+公式 $A = (\neg p_1\wedge\neg p_2\wedge\neg p_3)\vee(p_1\wedge p_2)$ 的成真赋值有：\quad A.\ \texttt{000}\quad B.\ \texttt{001}\quad C.\ \texttt{110}\quad D.\ \texttt{010}
+\begin{itemize}
+  \item \textbf{答案}：\textbf{A、C}
+  \item \textbf{解析}：析取式为真只需左右两支至少有一支为真：左支 $\neg p_1\wedge\neg p_2\wedge\neg p_3 = 1 \iff p_1=p_2=p_3=0$（即 \texttt{000}）；右支 $p_1\wedge p_2 = 1 \iff p_1=1, p_2=1, p_3$ 任意（即 \texttt{110} 和 \texttt{111}）。对照选项，选 A、C。
+\end{itemize}
+\probend
+
+\probhead{T1-15}{多选题 $\cdot$ 出处：\texttt{第一章2.pdf} p.23}
+公式 $B = (p\to q)\to r$ 的成假赋值有：\quad A.\ \texttt{001}\quad B.\ \texttt{000}\quad C.\ \texttt{010}\quad D.\ \texttt{100}
+\begin{itemize}
+  \item \textbf{答案}：\textbf{B、C}
+  \item \textbf{解析}：外层是蕴涵式，成假当且仅当\textbf{前件真、后件假}，即 $p\to q = 1$ 且 $r = 0$。$p\to q = 1$ 对应 $(p,q)\in\{\texttt{00}, \texttt{01}, \texttt{11}\}$；拼上 $r=0$ 得全部成假赋值为 \texttt{000, 010, 110}。对照选项选 B、C。
+\end{itemize}
+\probend
+
+\probhead{T1-16}{多选题 $\cdot$ 出处：\texttt{第一章复习练习题.pdf} p.2}
+公式 $(p\vee q)\to\neg r$ 的所有成假赋值为：\quad A.\ \texttt{011}\quad B.\ \texttt{110}\quad C.\ \texttt{101}\quad D.\ \texttt{111}
+\begin{itemize}
+  \item \textbf{答案}：\textbf{A、C、D}
+  \item \textbf{解析}：蕴涵成假 $\iff$ 前件 $p\vee q = 1$ 且后件 $\neg r = 0$（即 $r=1$）。$p\vee q = 1$ 对应 $(p,q)\in\{\texttt{01}, \texttt{10}, \texttt{11}\}$；拼上 $r=1$ 得所有成假赋值 \texttt{011, 101, 111}。选 A、C、D。
+\end{itemize}
+\probend
+
+\probhead{T1-17}{多选题 $\cdot$ 出处：\texttt{第一章复习练习题.pdf} p.3}
+命题公式 $\neg(\neg p\vee q)\wedge q$ 的所有成假赋值为：\quad A.\ \texttt{00}\quad B.\ \texttt{01}\quad C.\ \texttt{10}\quad D.\ \texttt{11}
+\begin{itemize}
+  \item \textbf{答案}：\textbf{A、B、C、D}
+  \item \textbf{解析}：先化简最快！由德$\cdot$摩根律与双重否定：
+  \[
+    \neg(\neg p\vee q)\wedge q \Leftrightarrow (p\wedge\neg q)\wedge q \Leftrightarrow p\wedge(\neg q\wedge q) \Leftrightarrow p\wedge 0 \Leftrightarrow 0.
+  \]
+  该公式是\textbf{矛盾式}，在所有 4 个赋值 \texttt{00, 01, 10, 11} 下均为假，故全选。
+\end{itemize}
+\probend
+
+\probhead{T1-18}{例题 $\cdot$ 出处：\texttt{第一章2.pdf} p.24、27}
+给出公式 $A = (q\to p)\wedge q \to p$ 的真值表，并判断公式类型。
+\begin{itemize}
+  \item \textbf{答案}：重言式（永真式）。
+  \item \textbf{解析}：
+\end{itemize}
+\begin{center}
+\footnotesize
+\begin{tabular}{@{} c c c c c @{}}
+\toprule
+$p$ & $q$ & $q\to p$ & $(q\to p)\wedge q$ & $(q\to p)\wedge q \to p$ \\
+\midrule
+0 & 0 & 1 & 0 & \textbf{1} \\
+0 & 1 & 0 & 0 & \textbf{1} \\
+1 & 0 & 1 & 0 & \textbf{1} \\
+1 & 1 & 1 & 1 & \textbf{1} \\
+\bottomrule
+\end{tabular}
+\end{center}
+最后一列全为 1，故为\textbf{重言式}（这也是后面的假言推理定律！）。
+\probend
+
+\probhead{T1-19}{单选题 $\cdot$ 出处：\texttt{第一章2.pdf} p.25、27}
+$p,q$ 取值 \texttt{00, 01, 10, 11} 时，$B = \neg(\neg p\vee q)\wedge q$ 的真值为（\quad），其类型是（\quad）。\par
+A.\ \texttt{0000}\quad B.\ \texttt{0001}\quad C.\ \texttt{0101}\quad D.\ \texttt{1100}
+\begin{itemize}
+  \item \textbf{答案}：\textbf{A}；\textbf{矛盾式（永假式）}。
+  \item \textbf{解析}：同 \texttt{T1-17}，化简得 $p\wedge\neg q\wedge q \Leftrightarrow 0$，故 4 行真值全为 0，即 \texttt{0000}，为矛盾式。
+\end{itemize}
+\probend
+
+\probhead{T1-20}{单选题 $\cdot$ 出处：\texttt{第一章2.pdf} p.26、27}
+$p,q,r$ 依据二进制顺序取值时，$C = (p\vee q)\to\neg r$ 的真值为（\quad），其类型是（\quad）。\par
+A.\ \texttt{11100100}\quad B.\ \texttt{11101010}\quad C.\ \texttt{10011010}\quad D.\ \texttt{00100101}
+\begin{itemize}
+  \item \textbf{答案}：\textbf{B}；\textbf{非重言式的可满足式}。
+  \item \textbf{解析}：由 \texttt{T1-16} 已知成假赋值为 \texttt{011}（第 3 行，从 0 计）、\texttt{101}（第 5 行）、\texttt{111}（第 7 行），其余全为 1。按 \texttt{000}--\texttt{111} 顺序写出真值列：\texttt{000}$\to 1$, \texttt{001}$\to 1$, \texttt{010}$\to 1$, \texttt{011}$\to\mathbf{0}$, \texttt{100}$\to 1$, \texttt{101}$\to\mathbf{0}$, \texttt{110}$\to 1$, \texttt{111}$\to\mathbf{0}$ $\implies$ \texttt{11101010}，选 B。有真有假，是非重言式的可满足式。
+\end{itemize}
+\probend
+
+% ====================================================================
+\modsec{模块 2：命题逻辑等值演算与范式（教材第 2 章）}
+% ====================================================================
+\metaquote{对应课件：\texttt{第一章3.pdf} 全文、\texttt{第一章4.pdf} 全文、\texttt{第一章5.pdf} 全文、\texttt{第一章7.pdf} p.16--17、\texttt{第一章复习练习题.pdf} p.4、8、9、13、14}
+
+\submod{2.1 等值式、16 组基本等值式与等值演算}
+
+\coretitle{核心知识点}
+\begin{enumerate}
+  \item \textbf{等值式定义}：若等价式 $A\leftrightarrow B$ 是\textbf{重言式}，则称 $A$ 与 $B$ \textbf{等值}，记作 $A\Leftrightarrow B$。等价定义：$A$ 与 $B$ 在所有赋值下的真值都相同。可用\textbf{真值表}直接验证（建议按二进制顺序列出）。
+  \item \textbf{16 组基本等值式（闭卷核心地基！所有等值演算、范式、推理、一阶逻辑都要用）}：公式中的 $A,B,C$ 代表\textbf{任意}命题公式。
+  \begin{itemize}
+    \item \textbf{第一梯队：算术直觉类（8 组，和小学/集合运算一样）}
+    \begin{enumerate}
+      \item \textbf{双重否定律}：$\neg\neg A \Leftrightarrow A$
+      \item \textbf{幂等律}：$A\vee A \Leftrightarrow A$，\quad $A\wedge A \Leftrightarrow A$
+      \item \textbf{交换律}：$A\vee B \Leftrightarrow B\vee A$，\quad $A\wedge B \Leftrightarrow B\wedge A$
+      \item \textbf{结合律}：$(A\vee B)\vee C \Leftrightarrow A\vee(B\vee C)$，\quad $(A\wedge B)\wedge C \Leftrightarrow A\wedge(B\wedge C)$
+      \item \textbf{分配律}（两种都成立！$\vee$ 对 $\wedge$ 也能分配！）：$A\vee(B\wedge C) \Leftrightarrow (A\vee B)\wedge(A\vee C)$；\quad $A\wedge(B\vee C) \Leftrightarrow (A\wedge B)\vee(A\wedge C)$
+      \item \textbf{零律}：$A\vee 1 \Leftrightarrow 1$，\quad $A\wedge 0 \Leftrightarrow 0$（口诀：或 1 得 1，与 0 得 0）
+      \item \textbf{同一律}：$A\vee 0 \Leftrightarrow A$，\quad $A\wedge 1 \Leftrightarrow A$（口诀：或 0 不变，与 1 不变）
+      \item \textbf{排中律 \& 矛盾律}：$A\vee\neg A \Leftrightarrow 1$（排中律）；\quad $A\wedge\neg A \Leftrightarrow 0$（矛盾律）
+    \end{enumerate}
+    \item \textbf{第二梯队：最常考的化简神器（课件重点高亮）}
+    \begin{enumerate}\setcounter{enumii}{8}
+      \item \textbf{德$\cdot$摩根律}：$\neg(A\vee B) \Leftrightarrow \neg A\wedge\neg B$；\quad $\neg(A\wedge B) \Leftrightarrow \neg A\vee\neg B$（口诀：去括号，里外全反——$\vee$ 变 $\wedge$，$\wedge$ 变 $\vee$，各自加 $\neg$）
+      \item \textbf{吸收律}：$A\vee(A\wedge B) \Leftrightarrow A$，\quad $A\wedge(A\vee B) \Leftrightarrow A$（口诀：外面有 $A$ 里面也有 $A$，符号一或一与，直接吞掉 $B$ 剩 $A$！）
+    \end{enumerate}
+    \item \textbf{第三梯队：消去/转化 $\to$ 和 $\leftrightarrow$ 的核心公式（课件重点高亮）}
+    \begin{enumerate}\setcounter{enumii}{10}
+      \item \textbf{蕴涵等值式}（使用频率第一！）：$A\to B \Leftrightarrow \neg A\vee B$
+      \item \textbf{等价等值式}：$A\leftrightarrow B \Leftrightarrow (A\to B)\wedge(B\to A)$（拓展常用：$\Leftrightarrow (A\wedge B)\vee(\neg A\wedge\neg B)$）
+      \item \textbf{假言易位}（逆否命题）：$A\to B \Leftrightarrow \neg B\to\neg A$
+      \item \textbf{等价否定等值式}：$A\leftrightarrow B \Leftrightarrow \neg A\leftrightarrow\neg B$
+      \item \textbf{归谬论}：$(A\to B)\wedge(A\to\neg B) \Leftrightarrow \neg A$（若 $A$ 同时推出 $B$ 和非 $B$，说明 $A$ 必假！）
+    \end{enumerate}
+  \end{itemize}
+  \item \textbf{等值演算与置换规则}：
+  \begin{itemize}
+    \item \textbf{等值演算}：由已知等值式推演出新等值式的过程。
+    \item \textbf{置换规则}：若 $A\Leftrightarrow B$，则把公式 $\Phi$ 中的子公式 $A$ 替换成 $B$，仍有 $\Phi(A)\Leftrightarrow\Phi(B)$。
+    \item \textbf{等值演算三大基础}：（1）等值关系的\textbf{自反性、对称性、传递性}；（2）基本等值式；（3）置换规则。演算步骤不唯一，应尽量使过程简短。
+  \end{itemize}
+  \item \textbf{等值演算的三大应用}：
+  \begin{itemize}
+    \item \textbf{应用 1：证明两公式等值}——从复杂的一边出发，用基本等值式推到另一边（通常先用蕴涵/等价等值式消掉 $\to,\leftrightarrow$）。
+    \item \textbf{应用 2：证明两公式不等值}——\textbf{不能直接用等值演算证明不等值}！核心思想是\textbf{找一个反例赋值}，使一边为真、另一边为假。三种方法：真值表法、观察赋值法、先化简再观察赋值法。
+    \item \textbf{应用 3：判断公式类型}：$A$ 为重言式 $\iff A \Leftrightarrow 1$；$A$ 为矛盾式 $\iff A \Leftrightarrow 0$；化简结果既不是 0 也不是 1（仍含有效变项组合，可真可假）$\implies$ 非重言式的可满足式。
+  \end{itemize}
+\end{enumerate}
+
+\probgroup{分类例题与练习（2.1）}
+
+\probhead{T2-01}{单选题 $\cdot$ 出处：\texttt{第一章3.pdf} p.3}
+用真值表验证：$p\to(q\to r)$ 与 $\neg(p\wedge q)\vee r$ 是否等值？\quad A.\ 等值\quad B.\ 不等值
+\begin{itemize}
+  \item \textbf{答案}：\textbf{A（等值）}
+  \item \textbf{解析}：列出 $p,q,r$ 的 8 行真值表（二进制 \texttt{000}--\texttt{111}）：$p\to(q\to r)$ 仅在 $p=1, q=1, r=0$（即 \texttt{110}）时为 \texttt{0}，其余 7 行为 \texttt{1}；$\neg(p\wedge q)\vee r$ 仅在 $p\wedge q=1$ 且 $r=0$（即 \texttt{110}）时为 \texttt{0}，其余 7 行为 \texttt{1}；所有 8 个赋值下真值完全相同，故等值！
+\end{itemize}
+\probend
+
+\probhead{T2-02}{例题 $\cdot$ 出处：\texttt{第一章4.pdf} p.5 例 1}
+用等值演算证明：$p\to(q\to r) \Leftrightarrow (p\wedge q)\to r$（也称“输出/输入律”）。
+\begin{itemize}
+  \item \textbf{证明}：
+  \begin{align*}
+    p\to(q\to r) &\Leftrightarrow \neg p\vee(\neg q\vee r) && \text{（蕴涵等值式，置换规则）}\\
+    &\Leftrightarrow (\neg p\vee\neg q)\vee r && \text{（结合律）}\\
+    &\Leftrightarrow \neg(p\wedge q)\vee r && \text{（德$\cdot$摩根律）}\\
+    &\Leftrightarrow (p\wedge q)\to r. && \text{（蕴涵等值式）}
+  \end{align*}
+  （从右边往左边逆推同样成立，建议闭卷练习双向推一遍。）
+\end{itemize}
+\probend
+
+\probhead{T2-03}{主观题 $\cdot$ 出处：\texttt{第一章4.pdf} p.6}
+证明：$p \Leftrightarrow (p\wedge q)\vee(p\wedge\neg q)$。
+\begin{itemize}
+  \item \textbf{证明}（从右边复杂端推向左边）：
+  \begin{align*}
+    (p\wedge q)\vee(p\wedge\neg q) &\Leftrightarrow p\wedge(q\vee\neg q) && \text{（分配律）}\\
+    &\Leftrightarrow p\wedge 1 && \text{（排中律）}\\
+    &\Leftrightarrow p. && \text{（同一律）}
+  \end{align*}
+\end{itemize}
+\probend
+
+\probhead{T2-04}{主观题 $\cdot$ 出处：\texttt{第一章4.pdf} p.7}
+证明：$(p\to q)\to(q\vee r) \Leftrightarrow p\vee q\vee r$。
+\begin{itemize}
+  \item \textbf{证明}：
+  \begin{align*}
+    (p\to q)\to(q\vee r) &\Leftrightarrow \neg(\neg p\vee q)\vee(q\vee r) && \text{（蕴涵等值式）}\\
+    &\Leftrightarrow (p\wedge\neg q)\vee q\vee r && \text{（德$\cdot$摩根律、双重否定律、结合律）}\\
+    &\Leftrightarrow ((p\vee q)\wedge(\neg q\vee q))\vee r && \text{（分配律）}\\
+    &\Leftrightarrow ((p\vee q)\wedge 1)\vee r && \text{（排中律）}\\
+    &\Leftrightarrow p\vee q\vee r. && \text{（同一律、结合律）}
+  \end{align*}
+\end{itemize}
+\probend
+
+\probhead{T2-05}{例题 $\cdot$ 出处：\texttt{第一章4.pdf} p.8 / \texttt{第一章5.pdf} p.2 例 2}
+证明：$p\to(q\to r) \nLeftrightarrow (p\to q)\to r$。
+\begin{itemize}
+  \item \textbf{证明}（观察赋值法 / 化简后赋值法）：先化简两边：左边 $p\to(q\to r) \Leftrightarrow \neg p\vee\neg q\vee r$；右边 $(p\to q)\to r \Leftrightarrow \neg(\neg p\vee q)\vee r \Leftrightarrow (p\wedge\neg q)\vee r$。取赋值 \texttt{000}（即 $p=0, q=0, r=0$）（或 \texttt{010}）：左边 $= 1\vee 1\vee 0 = 1$；右边 $= (0\wedge 1)\vee 0 = 0$。在赋值 \texttt{000} 下两边真值不同，故两公式\textbf{不等值}。（这也说明蕴涵联结词 $\to$ \textbf{不满足结合律}！）
+\end{itemize}
+\probend
+
+\probhead{T2-06}{单选题 $\cdot$ 出处：\texttt{第一章4.pdf} p.9}
+用等值演算法判断公式的类型：$q\wedge\neg(p\to q)$。\quad A.\ 矛盾式\quad B.\ 重言式\quad C.\ 非重言式的可满足式
+\begin{itemize}
+  \item \textbf{答案}：\textbf{A（矛盾式）}
+  \item \textbf{解析}：$q\wedge\neg(p\to q) \Leftrightarrow q\wedge\neg(\neg p\vee q) \Leftrightarrow q\wedge(p\wedge\neg q) \Leftrightarrow p\wedge(q\wedge\neg q) \Leftrightarrow p\wedge 0 \Leftrightarrow 0$，等值于 0，故为矛盾式。
+\end{itemize}
+\probend
+
+\probhead{T2-07}{单选题 $\cdot$ 出处：\texttt{第一章4.pdf} p.10}
+用等值演算法判断公式的类型：$(p\to q)\leftrightarrow(\neg q\to\neg p)$。\quad A.\ 矛盾式\quad B.\ 重言式\quad C.\ 非重言式的可满足式
+\begin{itemize}
+  \item \textbf{答案}：\textbf{B（重言式）}
+  \item \textbf{解析}：由假言易位知 $p\to q \Leftrightarrow \neg q\to\neg p$，故两者等价式恒为真（或展开为 $(\neg p\vee q)\leftrightarrow(q\vee\neg p) \Leftrightarrow 1$），是重言式。
+\end{itemize}
+\probend
+
+\probhead{T2-08}{单选题 $\cdot$ 出处：\texttt{第一章4.pdf} p.11}
+用等值演算法判断公式的类型：$((p\wedge q)\vee(p\wedge\neg q))\wedge r$。\quad A.\ 矛盾式\quad B.\ 重言式\quad C.\ 非重言式的可满足式
+\begin{itemize}
+  \item \textbf{答案}：\textbf{C（非重言式的可满足式）}
+  \item \textbf{解析}：$((p\wedge q)\vee(p\wedge\neg q))\wedge r \Leftrightarrow (p\wedge(q\vee\neg q))\wedge r \Leftrightarrow (p\wedge 1)\wedge r \Leftrightarrow p\wedge r$。取 $p=1, r=1$ 时为真，取 $p=0$ 时为假，故为非重言式的可满足式。
+\end{itemize}
+\probend
+
+\submod{2.2 析取范式与合取范式}
+
+\coretitle{核心知识点}
+按“搭积木”顺序记住四个概念，绝不会乱：
+\begin{enumerate}
+  \item \textbf{文字}：命题变项及其否定（如 $p, \neg q$）。
+  \item \textbf{简单析取式 / 简单合取式}：\textbf{简单析取式}是有限个文字用 $\vee$ 连起来（如 $p, \neg q, p\vee\neg q\vee r$）；\textbf{简单合取式}是有限个文字用 $\wedge$ 连起来（如 $p, \neg q, p\wedge\neg q\wedge r$）。\textbf{【易错细节】单个文字}既是简单析取式，又是简单合取式！
+  \item \textbf{析取范式 / 合取范式（统称范式）}：
+  \begin{itemize}
+    \item \textbf{析取范式}：有限个\textbf{简单合取式}的析取 $A_1\vee A_2\vee\dots\vee A_r$（大框架是 $\vee$，小括号里是 $\wedge$，叫“\textbf{积之和}”）。
+    \item \textbf{合取范式}：有限个\textbf{简单析取式}的合取 $A_1\wedge A_2\wedge\dots\wedge A_r$（大框架是 $\wedge$，小括号里是 $\vee$，叫“\textbf{和之积}”）。
+    \item \textbf{【高频概念坑】任何简单析取式或简单合取式，都既是析取范式，又是合取范式}！（例如 $p\wedge\neg q\wedge r$：看成 1 个简单合取式就是析取范式；看成 3 个单文字简单析取式的合取就是合取范式！）
+  \end{itemize}
+  \item \textbf{两大判定定理}：简单析取式是\textbf{重言式} $\iff$ 同时含某变项及其否定（如 $p\vee\neg p\vee q$）；简单合取式是\textbf{矛盾式} $\iff$ 同时含某变项及其否定（如 $p\wedge\neg p\wedge q$）；析取范式是\textbf{矛盾式} $\iff$ 它的\textbf{每个}简单合取式都是矛盾式；合取范式是\textbf{重言式} $\iff$ 它的\textbf{每个}简单析取式都是重言式。
+  \item \textbf{存在性与求法三步骤}（普通范式\textbf{存在但不唯一}）：
+  \begin{itemize}
+    \item \textbf{第 1 步}：消去 $\to$ 和 $\leftrightarrow$（用 $A\to B\Leftrightarrow\neg A\vee B$ 等）；
+    \item \textbf{第 2 步}：用德$\cdot$摩根律和双重否定律把 $\neg$ \textbf{内移到单个变项前}或消去；
+    \item \textbf{第 3 步}：用分配律展开——求\textbf{析取范式}（外 $\vee$ 内 $\wedge$）用 $A\wedge(B\vee C)\Leftrightarrow(A\wedge B)\vee(A\wedge C)$；求\textbf{合取范式}（外 $\wedge$ 内 $\vee$）用 $A\vee(B\wedge C)\Leftrightarrow(A\vee B)\wedge(A\vee C)$。
+  \end{itemize}
+\end{enumerate}
+
+\probgroup{分类例题与练习（2.2）}
+
+\probhead{T2-09}{例题 $\cdot$ 出处：\texttt{第一章4.pdf} p.17}
+判断下列各式为析取范式还是合取范式：（1）$\neg p\vee\neg q\vee\neg r$\quad（2）$p\wedge q\wedge\neg r$\quad（3）$(p\wedge q)\vee(\neg q\wedge\neg r)$\quad（4）$(p\vee\neg p)\wedge(q\vee\neg r)$
+\begin{itemize}
+  \item \textbf{答案}：（1）既是析取范式，又是合取范式；（2）既是析取范式，又是合取范式；（3）析取范式；（4）合取范式。
+  \item \textbf{解析}：（1）是简单析取式，（2）是简单合取式，两者均兼具两种范式身份；（3）外层 $\vee$ 内层 $\wedge$ $\implies$ 析取范式；（4）外层 $\wedge$ 内层 $\vee$ $\implies$ 合取范式。
+\end{itemize}
+\probend
+
+\probhead{T2-10}{例题 $\cdot$ 出处：\texttt{第一章4.pdf} p.20 / \texttt{第一章5.pdf} p.8}
+求 $A = (p\to\neg q)\vee\neg r$ 的析取范式与合取范式。
+\begin{itemize}
+  \item \textbf{答案}：$\neg p\vee\neg q\vee\neg r$（既是析取范式，又是合取范式）。
+  \item \textbf{解析}：$(p\to\neg q)\vee\neg r \Leftrightarrow (\neg p\vee\neg q)\vee\neg r \Leftrightarrow \neg p\vee\neg q\vee\neg r$。它既是 3 个单文字简单合取式的析取（析取范式），又是 1 个简单析取式（合取范式）。
+\end{itemize}
+\probend
+
+\probhead{T2-11}{多选题 $\cdot$ 出处：\texttt{第一章4.pdf} p.21}
+下面是公式 $B = (p\to\neg q)\to r$ 的析取范式或合取范式的是：\par
+A.\ $(p\wedge q)\vee r$\quad B.\ $(p\wedge q)\vee(p\wedge r)$\quad C.\ $(p\vee r)\wedge(p\vee q)$\quad D.\ $(p\vee r)\wedge(q\vee r)$
+\begin{itemize}
+  \item \textbf{答案}：\textbf{A、D}
+\end{itemize}
+\errinline{原 PDF 中本题标明为多选题，但画面仅把 D 标成绿色。经严格演算，\textbf{A 和 D 均正确}（A 为析取范式，D 为合取范式）！}
+\begin{itemize}
+  \item \textbf{解析}：
+  \begin{align*}
+    B &= (p\to\neg q)\to r \Leftrightarrow \neg(\neg p\vee\neg q)\vee r\\
+      &\Leftrightarrow (p\wedge q)\vee r && \text{（析取范式，即选项 A）}\\
+      &\Leftrightarrow (p\vee r)\wedge(q\vee r). && \text{（分配律，合取范式，即选项 D）}
+  \end{align*}
+\end{itemize}
+\probend
+
+\submod{2.3 极小项、极大项与主析取/主合取范式}
+
+\coretitle{核心知识点（期末绝对重头戏！）}
+\begin{enumerate}
+  \item \textbf{极小项 ($m_i$) 与极大项 ($M_i$) 的定义}：在含 $n$ 个命题变项的简单合取式（或简单析取式）中，若\textbf{每个命题变项均以文字形式出现且仅出现一次}，称作\textbf{极小项}（或\textbf{极大项}）。$n$ 个变项恰好产生 \textbf{$2^n$ 个极小项}和 \textbf{$2^n$ 个极大项}，彼此互不等值。
+  \begin{itemize}
+    \item \textbf{极小项 $m_i$（用 $\wedge$ 连）}：下标 $i$ 是它唯一\textbf{成真赋值}的十进制表示 $\implies$ \textbf{带 $\neg$ 记 \texttt{0}，不带 $\neg$ 记 \texttt{1}}！
+    \item \textbf{极大项 $M_i$（用 $\vee$ 连）}：下标 $i$ 是它唯一\textbf{成假赋值}的十进制表示 $\implies$ \textbf{带 $\neg$ 记 \texttt{1}，不带 $\neg$ 记 \texttt{0}}！
+    \item \textbf{互否关系}：$\neg m_i \Leftrightarrow M_i$，$\neg M_i \Leftrightarrow m_i$。
+  \end{itemize}
+  \item \textbf{2 变项与 3 变项对照速查表（理解规律，无需死背）}：
+\end{enumerate}
+
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{} c c c c c c @{}}
+\toprule
+二进制 & $i$ & 2 变项极小项 $m_i$（$\neg$ 为 0） & 2 变项极大项 $M_i$（$\neg$ 为 1） & 3 变项极小项 $m_i$（$\neg$ 为 0） & 3 变项极大项 $M_i$（$\neg$ 为 1） \\
+\midrule
+\texttt{00} / \texttt{000} & 0 & $\neg p\wedge\neg q$ & $p\vee q$ & $\neg p\wedge\neg q\wedge\neg r$ & $p\vee q\vee r$ \\
+\texttt{01} / \texttt{001} & 1 & $\neg p\wedge q$ & $p\vee\neg q$ & $\neg p\wedge\neg q\wedge r$ & $p\vee q\vee\neg r$ \\
+\texttt{10} / \texttt{010} & 2 & $p\wedge\neg q$ & $\neg p\vee q$ & $\neg p\wedge q\wedge\neg r$ & $p\vee\neg q\vee r$ \\
+\texttt{11} / \texttt{011} & 3 & $p\wedge q$ & $\neg p\vee\neg q$ & $\neg p\wedge q\wedge r$ & $p\vee\neg q\vee\neg r$ \\
+\texttt{100} & 4 & --- & --- & $p\wedge\neg q\wedge\neg r$ & $\neg p\vee q\vee r$ \\
+\texttt{101} & 5 & --- & --- & $p\wedge\neg q\wedge r$ & $\neg p\vee q\vee\neg r$ \\
+\texttt{110} & 6 & --- & --- & $p\wedge q\wedge\neg r$ & $\neg p\vee\neg q\vee r$ \\
+\texttt{111} & 7 & --- & --- & $p\wedge q\wedge r$ & $\neg p\vee\neg q\vee\neg r$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{enumerate}\setcounter{enumi}{2}
+  \item \textbf{主析取范式与主合取范式}：由极小项构成的析取式称\textbf{主析取范式}；由极大项构成的合取式称\textbf{主合取范式}。\textbf{唯一性定理}：任何命题公式都存在与之等值的主析取范式和主合取范式，\textbf{并且是唯一的}！（要求按下标从小到大排列，不重复）。
+  \item \textbf{求主范式的两种王牌方法}：
+  \begin{itemize}
+    \item \textbf{方法 A：等值演算“快速解法”（课件重点“找 $n$ 和 $k$”）}：求主析取范式先化析取范式，对每个含 $k$ 个不同文字的简单合取式，缺的 $n-k$ 个变项补全为 $2^{n-k}$ 个极小项（口诀：\textbf{缺谁补谁，0/1 全排列，用 $\neg$ 为 0 读下标}），再去重排序；求主合取范式先化合取范式，缺项补全为 $2^{n-k}$ 个极大项（口诀：\textbf{缺谁补谁，0/1 全排列，用 $\neg$ 为 1 读下标}），再去重排序。
+    \item \textbf{方法 B：真值表法（选择题秒杀神技！）}：所有\textbf{成真赋值}的二进制下标 $\implies$ 直接写出主析取范式 $m_i$ 的析取；所有\textbf{成假赋值}的二进制下标 $\implies$ 直接写出主合取范式 $M_j$ 的合取；\textbf{互补互转}：全集下标 $\{0, 1, \dots, 2^n-1\}$ 去掉主析取范式的所有下标，剩下的直接就是主合取范式下标，反之亦然！
+  \end{itemize}
+  \item \textbf{主范式的四大考试应用}：（1）与成真/成假赋值互推；（2）判断公式类型（见下表）；（3）判断两公式是否等值：$A\Leftrightarrow B \iff$ 两者在相同变项集合下的主析取/主合取范式\textbf{完全相同}；（4）解决实际问题四步法：简单命题符号化 $\to$ 写出各条件复合命题 $\to$ 将所有条件\textbf{合取} $\to$ 求主析取范式，每个极小项的成真赋值就是一个可行方案！
+\end{enumerate}
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{} c c c @{}}
+\toprule
+\textbf{公式类型} & \textbf{主析取范式特征} & \textbf{主合取范式特征} \\
+\midrule
+\textbf{重言式（永真式）} & 含全部 $2^n$ 个极小项 & \texttt{1}（不含任何极大项） \\
+\textbf{矛盾式（永假式）} & \texttt{0}（不含任何极小项） & 含全部 $2^n$ 个极大项 \\
+\textbf{非重言式的可满足式} & 至少含 1 个且不含全部极小项 & 至少含 1 个且不含全部极大项 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\probgroup{分类例题与练习（2.3）}
+
+\probhead{T2-12}{单选题 $\cdot$ 出处：\texttt{第一章复习练习题.pdf} p.4}
+由 $p,q,r$ 三个命题变项形成的极小项 $m_4$ 的表达式为：\par
+A.\ $p\vee\neg q\vee\neg r$\quad B.\ $p\wedge\neg q\wedge\neg r$\quad C.\ $\neg p\wedge q\wedge r$\quad D.\ $p\vee\neg q\vee r$
+\begin{itemize}
+  \item \textbf{答案}：\textbf{B}
+\end{itemize}
+\errinline{原复习题 PDF 绿色高亮了 A，\textbf{绝对错误}！A 是用 $\vee$ 连接的简单析取式（实际是极大项 $M_3$）。极小项必须用 $\wedge$ 连接！}
+\begin{itemize}
+  \item \textbf{解析}：$4 = (100)_2$，极小项规则“$\neg$ 为 0、无 $\neg$ 为 1、用 $\wedge$ 连”，故 $m_4 = p\wedge\neg q\wedge\neg r$，选 \textbf{B}。
+\end{itemize}
+\probend
+
+\probhead{T2-13}{例题 $\cdot$ 出处：\texttt{第一章5.pdf} p.14--15}
+设公式含命题变项 $p,q,r$，用快速求法求下列公式的主析取范式：（1）$q$\quad（2）$A = (\neg p\wedge q)\vee(\neg p\wedge\neg q\wedge r)\vee r$
+\begin{itemize}
+  \item \textbf{答案}：（1）$m_2\vee m_3\vee m_6\vee m_7$；（2）$m_1\vee m_2\vee m_3\vee m_5\vee m_7$。
+  \item \textbf{解析}（找 $n$ 和 $k$，此处 $n=3$）：
+  \begin{itemize}
+    \item （1）$q$ 长度 $k=1$，缺 $p,r$ 两个变项，展开成 $2^{3-1}=4$ 项（中间位 $q$ 固定为 \texttt{1}，首位和末位遍历 \texttt{0,1}：\texttt{010, 011, 110, 111}）：
+    \[
+      q \Leftrightarrow (\neg p\wedge q\wedge\neg r)\vee(\neg p\wedge q\wedge r)\vee(p\wedge q\wedge\neg r)\vee(p\wedge q\wedge r) \Leftrightarrow m_2\vee m_3\vee m_6\vee m_7.
+    \]
+    \item （2）逐项展开：$\neg p\wedge q$（缺 $r$，\texttt{01\_}）$\implies$ \texttt{010, 011} $\implies m_2\vee m_3$；$\neg p\wedge\neg q\wedge r$（\texttt{001}）$\implies m_1$；$r$（缺 $p,q$，\texttt{\_\_1}）$\implies$ \texttt{001, 011, 101, 111} $\implies m_1\vee m_3\vee m_5\vee m_7$；合并去重排序得 $A \Leftrightarrow m_1\vee m_2\vee m_3\vee m_5\vee m_7$。
+  \end{itemize}
+\end{itemize}
+\probend
+
+\probhead{T2-14}{单选题 $\cdot$ 出处：\texttt{第一章5.pdf} p.16 \& \texttt{第一章复习练习题.pdf} p.9}
+求公式 $A = (p\to\neg q)\to r$ 的主析取范式。（\texttt{第一章5.pdf} 选项：A.\ $m_1\vee m_3\vee m_5$\quad B.\ $m_1\vee m_3\vee m_4\vee m_6\vee m_7$\quad C.\ $m_1\vee m_3\vee m_5\vee m_6\vee m_7$\quad D.\ $m_3\vee m_5\vee m_6\vee m_7$）
+\begin{itemize}
+  \item \textbf{答案}：\textbf{$m_1\vee m_3\vee m_5\vee m_6\vee m_7$}（\texttt{第一章5.pdf} 选 C，\texttt{复习题} p.9 选 D）。
+  \item \textbf{解析}：$A = (p\to\neg q)\to r \Leftrightarrow \neg(\neg p\vee\neg q)\vee r \Leftrightarrow (p\wedge q)\vee r$。$p\wedge q$（\texttt{11\_}）$\implies m_6\vee m_7$；$r$（\texttt{\_\_1}）$\implies m_1\vee m_3\vee m_5\vee m_7$；合并得 $m_1\vee m_3\vee m_5\vee m_6\vee m_7$。
+\end{itemize}
+\probend
+
+\probhead{T2-15}{例题 $\cdot$ 出处：\texttt{第一章5.pdf} p.17--18}
+设公式含命题变项 $p,q,r$，用快速求法求下列公式的主合取范式：（1）$p\vee\neg r$\quad（2）$B = \neg p\wedge(p\vee q\vee\neg r)$
+\begin{itemize}
+  \item \textbf{答案}：（1）$M_1\wedge M_3$；（2）$M_1\wedge M_4\wedge M_5\wedge M_6\wedge M_7$。
+  \item \textbf{解析}（极大项规则：$\neg$ 为 1，无 $\neg$ 为 0）：（1）$p\vee\neg r$ 缺 $q$（\texttt{0\_1}）$\implies$ \texttt{001}($M_1$), \texttt{011}($M_3$)，故 $p\vee\neg r \Leftrightarrow (p\vee q\vee\neg r)\wedge(p\vee\neg q\vee\neg r) \Leftrightarrow M_1\wedge M_3$。（2）$\neg p$ 缺 $q,r$（\texttt{1\_\_}）$\implies$ \texttt{100, 101, 110, 111} $\implies M_4\wedge M_5\wedge M_6\wedge M_7$；$p\vee q\vee\neg r$（\texttt{001}）$\implies M_1$；合并排序得 $B \Leftrightarrow M_1\wedge M_4\wedge M_5\wedge M_6\wedge M_7$。
+\end{itemize}
+\probend
+
+\probhead{T2-16}{单选题 $\cdot$ 出处：\texttt{第一章5.pdf} p.19}
+求公式 $A = (p\to\neg q)\to r$ 的主合取范式：\par
+A.\ $M_0\wedge M_2\wedge M_4\wedge M_6\wedge M_7$\quad B.\ $M_2\wedge M_4\wedge M_6$\quad C.\ $M_1\wedge M_4\wedge M_6$\quad D.\ $M_0\wedge M_2\wedge M_4$
+\begin{itemize}
+  \item \textbf{答案}：\textbf{D}
+  \item \textbf{解析}：\textbf{法一（互补秒杀）}：由 \texttt{T2-14} 知主析取范式为 $m_1\vee m_3\vee m_5\vee m_6\vee m_7$，从 $\{0,\dots,7\}$ 去掉 $\{1,3,5,6,7\}$ 剩 $\{0,2,4\}$，故主合取范式直接为 $M_0\wedge M_2\wedge M_4$！\textbf{法二（快速展开）}：$A\Leftrightarrow(p\vee r)\wedge(q\vee r)$。$p\vee r$（\texttt{0\_0}）$= M_0\wedge M_2$；$q\vee r$（\texttt{\_00}）$= M_0\wedge M_4$；合并得 $M_0\wedge M_2\wedge M_4$。
+\end{itemize}
+\probend
+
+\probhead{T2-17}{单选题 $\cdot$ 出处：\texttt{第一章复习练习题.pdf} p.8}
+求主析取范式：$A = (\neg x\to y)\wedge(x\to z)$。\par
+A.\ $m_0\vee m_1\vee m_4\vee m_6$\quad B.\ $m_2\wedge m_3\wedge m_5\wedge m_7$\quad C.\ $m_2\vee m_3\vee m_5\vee m_7$\quad D.\ $m_0\wedge m_1\wedge m_4\wedge m_6$
+\begin{itemize}
+  \item \textbf{答案}：\textbf{C}
+  \item \textbf{解析}：按字母序 $x,y,z$，先化简 $A \Leftrightarrow (x\vee y)\wedge(\neg x\vee z)$。\textbf{法一（成真赋值法）}：当 $x=0$ 时 $A = y\wedge 1 = y$，成真为 \texttt{010}(2), \texttt{011}(3)；当 $x=1$ 时 $A = 1\wedge z = z$，成真为 \texttt{101}(5), \texttt{111}(7)。故主析取范式为 $m_2\vee m_3\vee m_5\vee m_7$（注意主析取范式之间必须用 $\vee$ 连接，排除 B、D）。\textbf{法二（主合取转主析取）}：$x\vee y$（\texttt{00\_}）$= M_0\wedge M_1$；$\neg x\vee z$（\texttt{1\_0}）$= M_4\wedge M_6$；故主合取范式为 $M_0\wedge M_1\wedge M_4\wedge M_6$，取补集下标得主析取范式 $m_2\vee m_3\vee m_5\vee m_7$！
+\end{itemize}
+\probend
+
+\probhead{T2-18}{单选题 $\cdot$ 出处：\texttt{第一章5.pdf} p.21}
+设 $A$ 中有 3 个命题变项，主析取范式为 $m_1\vee m_3\vee m_5$，则 $A$ 所有的成真赋值为：\par
+A.\ \texttt{001, 010, 100}\quad B.\ \texttt{000, 010, 100, 110, 111}\quad C.\ \texttt{010, 101, 110}\quad D.\ \texttt{001, 011, 101}
+\begin{itemize}
+  \item \textbf{答案}：\textbf{D}
+  \item \textbf{解析}：极小项下标的 3 位二进制即成真赋值：$1=\texttt{001},\; 3=\texttt{011},\; 5=\texttt{101}$。
+\end{itemize}
+\probend
+
+\probhead{T2-19}{单选题 $\cdot$ 出处：\texttt{第一章5.pdf} p.22}
+设 $A$ 的所有成假赋值为 \texttt{001, 011, 101}，则 $A$ 的主合取范式为：\par
+A.\ $M_0\wedge M_2\wedge M_4\wedge M_6\wedge M_7$\quad B.\ $M_0\wedge M_2\wedge M_7$\quad C.\ $M_1\wedge M_3\wedge M_6$\quad D.\ $M_1\wedge M_3\wedge M_5$
+\begin{itemize}
+  \item \textbf{答案}：\textbf{D}
+\end{itemize}
+\errinline{原课件雨课堂将 A 标为了绿色，\textbf{标反了}！极大项下标直接对应\textbf{成假赋值}，\texttt{001}=1, \texttt{011}=3, \texttt{101}=5，故主合取范式直接是 \textbf{$M_1\wedge M_3\wedge M_5$}（选项 D）。选项 A 是“成真赋值为 \texttt{001,011,101}”时的主合取范式。}
+\probend
+
+\probhead{T2-20}{单选题 $\cdot$ 出处：\texttt{第一章5.pdf} p.24}
+设 $A$ 中有 3 个命题变项，主析取范式为 $m_1\vee m_3\vee m_5$，则 $A$ 的主合取范式为：\par
+A.\ $M_0\wedge M_2\wedge M_4\wedge M_6$\quad B.\ $M_1\wedge M_3\wedge M_5$\quad C.\ $M_0\wedge M_2\wedge M_4\wedge M_6\wedge M_7$\quad D.\ $M_4\wedge M_6\wedge M_7$
+\begin{itemize}
+  \item \textbf{答案}：\textbf{C}
+  \item \textbf{解析}：3 变项总下标为 $0$--$7$，去掉成真下标 $\{1,3,5\}$，剩余成假下标 $\{0,2,4,6,7\}$，故为 $M_0\wedge M_2\wedge M_4\wedge M_6\wedge M_7$。
+\end{itemize}
+\probend
+
+\probhead{T2-21}{单选题 $\cdot$ 出处：\texttt{第一章5.pdf} p.26}
+求 $\neg(p\to q)\wedge q$ 的主析取范式并判断公式类型：\par
+A.\ $m_0\vee m_1\vee m_2\vee m_3$，重言式\quad B.\ 0，矛盾式\quad C.\ $m_0\vee m_1\vee m_2\vee m_3$，矛盾式\quad D.\ 1，重言式
+\begin{itemize}
+  \item \textbf{答案}：\textbf{B}
+  \item \textbf{解析}：$\neg(p\to q)\wedge q \Leftrightarrow (p\wedge\neg q)\wedge q \Leftrightarrow 0$，矛盾式的主析取范式为 \texttt{0}。
+\end{itemize}
+\probend
+
+\probhead{T2-22}{单选题 $\cdot$ 出处：\texttt{第一章5.pdf} p.27}
+求 $p\to(p\vee q)$ 的主析取范式并判断公式类型：\par
+A.\ $m_0\vee m_1\vee m_2\vee m_3$，重言式\quad B.\ 0，矛盾式\quad C.\ $m_0\vee m_1\vee m_2\vee m_3$，矛盾式\quad D.\ 1，重言式
+\begin{itemize}
+  \item \textbf{答案}：\textbf{A}
+  \item \textbf{解析}：$p\to(p\vee q) \Leftrightarrow \neg p\vee p\vee q \Leftrightarrow 1\vee q \Leftrightarrow 1$，为重言式。2 变项重言式的主析取范式含全部 $2^2=4$ 个极小项 $m_0\vee m_1\vee m_2\vee m_3$（注意：\texttt{1} 是重言式的\textbf{主合取范式}，别和 D 混了！）。
+\end{itemize}
+\probend
+
+\probhead{T2-23}{单选题 $\cdot$ 出处：\texttt{第一章5.pdf} p.28}
+求 $(p\vee q)\to r$ 的主合取范式并判断公式类型：\par
+A.\ $M_0\wedge M_1\wedge M_3\wedge M_5\wedge M_7$，可满足式\quad B.\ 0，矛盾式\quad C.\ $M_2\wedge M_4\wedge M_6$，可满足式\quad D.\ 1，重言式
+\begin{itemize}
+  \item \textbf{答案}：\textbf{C}
+  \item \textbf{解析}：$(p\vee q)\to r$ 成假 $\iff p\vee q=1$ 且 $r=0 \implies$ 成假赋值 \texttt{010}(2), \texttt{100}(4), \texttt{110}(6)，故主合取范式为 $M_2\wedge M_4\wedge M_6$，为非重言式的可满足式。
+\end{itemize}
+\probend
+
+\probhead{T2-24}{单选题 $\cdot$ 出处：\texttt{第一章5.pdf} p.30}
+用主析取范式判断 $p\to(q\to r)$ 与下述两个公式是否等值：（1）$(p\wedge q)\to r$\quad（2）$(p\to q)\to r$\par
+A.\ 等值，等值\quad B.\ 等值，不等值\quad C.\ 不等值，等值\quad D.\ 不等值，不等值
+\begin{itemize}
+  \item \textbf{答案}：\textbf{B}
+  \item \textbf{解析}：$p\to(q\to r) \Leftrightarrow \neg p\vee\neg q\vee r$，仅 \texttt{110} 成假 $\implies m_0\vee m_1\vee m_2\vee m_3\vee m_4\vee m_5\vee m_7$。（1）$(p\wedge q)\to r \Leftrightarrow \neg p\vee\neg q\vee r$，主析取范式相同 $\implies$ 等值；（2）$(p\to q)\to r \Leftrightarrow (p\wedge\neg q)\vee r$，主析取范式为 $m_1\vee m_3\vee m_4\vee m_5\vee m_7$（缺 $m_0,m_2,m_6$），不同 $\implies$ 不等值。
+\end{itemize}
+\probend
+
+\probhead{T2-25}{主观题 $\cdot$ 出处：\texttt{第一章复习练习题.pdf} p.13}
+请写出命题公式 $((p\wedge q)\vee(\neg p\wedge\neg q))\to r$ 的所有成真赋值，并给出主析取范式，判断该公式的类型（永真、永假、可满足）。
+\begin{itemize}
+  \item \textbf{答案}：成真赋值：\texttt{001, 010, 011, 100, 101, 111}；主析取范式：$m_1\vee m_2\vee m_3\vee m_4\vee m_5\vee m_7$；公式类型：可满足式（非永真的可满足式）。
+  \item \textbf{解析}：先找成假赋值最快！外层是蕴涵式，成假 $\iff$ 前件 $(p\wedge q)\vee(\neg p\wedge\neg q)=1$（即 $p$ 与 $q$ 同真同假：\texttt{00} 或 \texttt{11}）且后件 $r=0$。故成假赋值仅 \texttt{000}(0) 与 \texttt{110}(6)；剩下 6 个赋值 \texttt{001, 010, 011, 100, 101, 111}（下标 1,2,3,4,5,7）全为成真赋值；主析取范式即 $m_1\vee m_2\vee m_3\vee m_4\vee m_5\vee m_7$；既有成真也有成假，故为可满足式。
+\end{itemize}
+\probend
+
+\probhead{T2-26}{主观题 $\cdot$ 出处：\texttt{第一章复习练习题.pdf} p.14}
+请写出命题公式 $(p\to q)\wedge(q\to\neg r)$ 的真值表，并给出主析取范式和主合取范式，给出所有的成假赋值。
+\begin{itemize}
+  \item \textbf{答案}：
+  \begin{itemize}
+    \item 成假赋值：\texttt{011, 100, 101, 111}；
+    \item 主析取范式：$m_0\vee m_1\vee m_2\vee m_6 = (\neg p\wedge\neg q\wedge\neg r)\vee(\neg p\wedge\neg q\wedge r)\vee(\neg p\wedge q\wedge\neg r)\vee(p\wedge q\wedge\neg r)$；
+    \item 主合取范式：$M_3\wedge M_4\wedge M_5\wedge M_7 = (p\vee\neg q\vee\neg r)\wedge(\neg p\vee q\vee r)\wedge(\neg p\vee q\vee\neg r)\wedge(\neg p\vee\neg q\vee\neg r)$。
+  \end{itemize}
+  \item \textbf{解析（完整真值表）}：
+\end{itemize}
+\begin{center}
+\footnotesize
+\begin{tabular}{@{} c c c c c c c @{}}
+\toprule
+$p$ & $q$ & $r$ & 下标 & $p\to q$ & $q\to\neg r$ & $(p\to q)\wedge(q\to\neg r)$ \\
+\midrule
+0 & 0 & 0 & 0 & 1 & 1 & \textbf{1} ($m_0$) \\
+0 & 0 & 1 & 1 & 1 & 1 & \textbf{1} ($m_1$) \\
+0 & 1 & 0 & 2 & 1 & 1 & \textbf{1} ($m_2$) \\
+0 & 1 & 1 & 3 & 1 & 0 & \textbf{0} ($M_3$) \\
+1 & 0 & 0 & 4 & 0 & 1 & \textbf{0} ($M_4$) \\
+1 & 0 & 1 & 5 & 0 & 1 & \textbf{0} ($M_5$) \\
+1 & 1 & 0 & 6 & 1 & 1 & \textbf{1} ($m_6$) \\
+1 & 1 & 1 & 7 & 1 & 0 & \textbf{0} ($M_7$) \\
+\bottomrule
+\end{tabular}
+\end{center}
+由表直接读出成真下标 $\{0,1,2,6\}$ 得主析取范式，成假下标 $\{3,4,5,7\}$ 得主合取范式与成假赋值。
+\probend
+
+\probhead{T2-27}{实际应用例题 $\cdot$ 出处：\texttt{第一章5.pdf} p.31--33}
+袁绍手下有 3 员大将颜良、文丑、郭援。要选派他们中的 1 到 2 人出去应战关羽，选派时必须满足以下条件：（1）若颜良去，则文丑也去；（2）若郭援去，则文丑不能去；（3）若文丑不去，则颜良或郭援去。问袁绍应如何选派他们？
+\begin{itemize}
+  \item \textbf{答案}：共有 3 种选派方案：（1）只派文丑去；（2）只派郭援去；（3）派颜良和文丑去（郭援不去）。
+  \item \textbf{解析（四步建模模板）}：
+  \begin{enumerate}
+    \item \textbf{符号化}：设 $p$：派颜良去，$q$：派郭援去，$r$：派文丑去。
+    \item \textbf{写条件}：（1）$p\to r$；（2）$q\to\neg r$；（3）$\neg r\to(p\vee q)$。
+    \item \textbf{合取}：$A = (p\to r)\wedge(q\to\neg r)\wedge(\neg r\to(p\vee q))$。
+    \item \textbf{求主析取范式}：
+    \begin{align*}
+      A &\Leftrightarrow (\neg p\vee r)\wedge(\neg q\vee\neg r)\wedge(r\vee p\vee q)\\
+        &\Leftrightarrow ((\neg p\wedge\neg q)\vee(\neg p\wedge\neg r)\vee(r\wedge\neg q))\wedge(p\vee q\vee r)\\
+        &\Leftrightarrow (\neg p\wedge\neg q\wedge r)\vee(\neg p\wedge q\wedge\neg r)\vee(p\wedge\neg q\wedge r) \Leftrightarrow m_1\vee m_2\vee m_5.
+    \end{align*}
+    对应 \texttt{001}($m_1$)：只派文丑去；\texttt{010}($m_2$)：只派郭援去；\texttt{101}($m_5$)：派颜良、文丑去，郭援不去。（恰好均满足“1 到 2 人”的要求！）
+  \end{enumerate}
+\end{itemize}
+\probend
+
+\probhead{T2-28}{综合应用题第（1）问 $\cdot$ 出处：\texttt{第一章7.pdf} p.16--17}
+某网络安全监控系统，设 $p$：系统检测到网络攻击；$q$：系统的防火墙没有被绕过；$r$：系统发出警报。写出以下命题逻辑规则的主合取范式：“如果系统检测到网络攻击，则发出警报；并且如果防火墙没有被绕过，则发出警报。”
+\begin{itemize}
+  \item \textbf{答案}：$M_2\wedge M_4\wedge M_6$（展开式：$(p\vee\neg q\vee r)\wedge(\neg p\vee q\vee r)\wedge(\neg p\vee\neg q\vee r)$）。
+  \item \textbf{解析}：（1）符号化：$(p\to r)\wedge(q\to r)$；（2）化为合取范式：$(\neg p\vee r)\wedge(\neg q\vee r)$；（3）快速补全极大项（$\neg$ 为 1）：$\neg p\vee r$（\texttt{1\_0}）$\Leftrightarrow (\neg p\vee q\vee r)\wedge(\neg p\vee\neg q\vee r) \Leftrightarrow M_4\wedge M_6$；$\neg q\vee r$（\texttt{\_10}）$\Leftrightarrow (p\vee\neg q\vee r)\wedge(\neg p\vee\neg q\vee r) \Leftrightarrow M_2\wedge M_6$；（4）合并去重排序：$M_2\wedge M_4\wedge M_6$。
+\end{itemize}
+\probend
+
+\submod{2.4 联结词全功能集（完备集）简介}
+\metaquote{对应课件：\texttt{第一章5.pdf} p.34（仅列出目录提要，此处补充核心概念以便闭卷选择题兜底）}
+\begin{enumerate}
+  \item \textbf{真值函数}：$n$ 元真值函数是从 $\{0,1\}^n$ 到 $\{0,1\}$ 的映射，共有 $2^{2^n}$ 个不同的 $n$ 元真值函数。
+  \item \textbf{联结词完备集（全功能集）}：若任何命题公式都能仅用集合 $S$ 中的联结词等价表示，则称 $S$ 为\textbf{联结词完备集}。
+  \begin{itemize}
+    \item \textbf{常见极小完备集（闭卷常考选择/填空）}：$\{\neg, \wedge\}$、$\{\neg, \vee\}$、$\{\neg, \to\}$（用德$\cdot$摩根律和蕴涵等值式可互推其它全部联结词）；单个联结词完备集：$\{\uparrow\}$（\textbf{与非}，$p\uparrow q \Leftrightarrow \neg(p\wedge q)$）和 $\{\downarrow\}$（\textbf{或非}，$p\downarrow q \Leftrightarrow \neg(p\vee q)$）。
+    \item 注意：$\{\wedge, \vee\}$、$\{\to, \leftrightarrow\}$ \textbf{不是}完备集（无法表达否定，全 1 输入永远只能输出 1）。
+  \end{itemize}
+\end{enumerate}
+
+% ====================================================================
+\modsec{模块 3：命题逻辑的推理理论（教材第 3 章 \texorpdfstring{$\cdot$}{·} 串联补全与复习题精讲）}
+% ====================================================================
+\metaquote{说明：导出课件 PDF 中没有单独的第 3 章理论 PPT，但 \texttt{第一章复习练习题.pdf} 第 12、15、16 页\textbf{连续考查了 3 道 10 分制自然推理证明大题}！因此本模块为你系统补齐闭卷必背的推理规则表和三种证明套路，并与 3 道原题无缝衔接。}
+
+\submod{3.1 推理的形式结构与自然推理系统}
+\begin{enumerate}
+  \item \textbf{推理的有效性}：设前提为 $A_1, A_2, \dots, A_k$，结论为 $B$。推理形式结构记作 $A_1\wedge A_2\wedge\dots\wedge A_k \to B$（或写作前提：$A_1,\dots,A_k$，结论：$B$）。
+  \begin{itemize}
+    \item 若 $(A_1\wedge A_2\wedge\dots\wedge A_k)\to B$ 是\textbf{重言式}，则称推理\textbf{正确（有效）}，记作 $A_1\wedge A_2\wedge\dots\wedge A_k \Rightarrow B$。
+    \item \textbf{本质理解}：当所有前提同时为真时，结论\textbf{必然}为真（不可能出现“前提全真、结论为假”的情况）。
+  \end{itemize}
+  \item \textbf{自然推理系统 $P$}：从已知前提集合出发，按照一组明确的\textbf{推理规则}（前提引入、结论引入、置换规则及各种基本推理规则），写出一个有穷公式序列，使最后一行恰好是结论 $B$，这个序列就叫\textbf{推理的证明}。
+\end{enumerate}
+
+\submod{3.2 闭卷必背推理定律与推理规则}
+
+\coretitle{一、自然推理系统的三条基本操作规则}
+\begin{enumerate}
+  \item \textbf{前提引入规则}：证明的任何一步，都可以把题目给定的前提写入序列（注明：\texttt{前提引入}）。
+  \item \textbf{结论引入规则}：证明的任何一步，都可以把前面已经得到的公式按推理规则推出的结论写入序列。
+  \item \textbf{置换规则（等值演算）}：证明的任何一步，都可以把已有公式替换成与它\textbf{等值}的公式（注明：\texttt{等值演算}）。
+\end{enumerate}
+
+\coretitle{二、最常用的 8 条核心推理规则（闭卷写证明全靠它们！）}
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\linewidth}{@{} >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}X c @{}}
+\toprule
+\textbf{规则名称} & \textbf{公式形式（已知 $\Rightarrow$ 推出）} & \textbf{直观理解（一句话记住）} & \textbf{高频度} \\
+\midrule
+\textbf{1.\ 假言推理（肯定前件/MP）} & $A,\; A\to B \Rightarrow B$ & 前提真 + 若前则后 $\implies$ 后件必真 & $\star\star\star$ \\
+\textbf{2.\ 拒取式（否定后件/MT）} & $\neg B,\; A\to B \Rightarrow \neg A$ & 后件假 + 若前则后 $\implies$ 前件必假 & $\star\star\star$ \\
+\textbf{3.\ 析取三段论（DS）} & $A\vee B,\; \neg A \Rightarrow B$ & 二选一，排掉一个就剩另一个 & $\star\star\star$ \\
+\textbf{4.\ 化简律（消去 $\wedge$）} & $A\wedge B \Rightarrow A$（或 $B$） & 两个都成立，拆出其中一个一定成立 & $\star\star\star$ \\
+\textbf{5.\ 合取引入（引入 $\wedge$）} & $A,\; B \Rightarrow A\wedge B$ & 两个分别成立，合起来也成立 & $\star\star\star$ \\
+\textbf{6.\ 附加律（引入 $\vee$）} & $A \Rightarrow A\vee B$ & $A$ 已经真了，“$A$ 或随便什么 $B$”都真 & $\star\star\star$ \\
+\textbf{7.\ 假言三段论（传递律/HS）} & $A\to B,\; B\to C \Rightarrow A\to C$ & 连锁推导：$A$ 推 $B$，$B$ 推 $C$ $\implies A$ 推 $C$ & $\star\star$ \\
+\textbf{8.\ 构造性二难（破坏性二难）} & $A\vee B,\; A\to C,\; B\to D \Rightarrow C\vee D$ & 两条路各推一个，合并析取（若 $C=D$ 则直接推 $C$） & $\star\star$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\submod{3.3 构造推理证明的三大方法与分类题解}
+\begin{enumerate}
+  \item \textbf{直接证明法}：把所有前提陆续引入，利用上述推理规则和等值演算，一步步推到结论 $B$。\textbf{做题心法}：\textbf{先拆单原子/合取前提}（用化简律拆出单独的 $p, \neg z$ 等），像多米诺骨牌一样去撞击 $A\to B$（用假言推理/拒取式）或 $A\vee B$（用析取三段论）！
+  \item \textbf{附加前提证明法（CP 规则）}：\textbf{只要结论是蕴涵式 $C\to D$（如 $p\to t$），无脑优先用附加前提证明法！}把结论的前件 $C$ 当成一条新的\textbf{附加前提}引入，只需推出后件 $D$ 即可（理论依据：$(A\wedge C)\to D \Leftrightarrow A\to(C\to D)$）。
+  \item \textbf{归谬法（反证法）}：直接推不出头绪，或结论是单个否定式/原子式时，把\textbf{结论的否定 $\neg B$} 作为附加前提引入，推导出一个矛盾（如 $R\wedge\neg R$ 或 $0$），即可宣布原推理成立！
+\end{enumerate}
+
+\probgroup{分类例题与练习（3.3）}
+
+\probhead{T3-01}{主观题 10 分 $\cdot$ 出处：\texttt{第一章复习练习题.pdf} p.12}
+构造下面推理的证明：前提：$x\to y,\; (\neg y\vee z)\wedge\neg z,\; \neg(\neg x\wedge w)$；结论：$\neg w$。
+\begin{itemize}
+  \item \textbf{答案与标准证明（直接证明法）}：
+\end{itemize}
+\begin{center}
+\footnotesize
+\begin{tabular}{@{} r l l @{}}
+\toprule
+行号 & 推导公式 & 依据 \\
+\midrule
+(1) & $(\neg y\vee z)\wedge\neg z$ & 前提引入 \\
+(2) & $\neg y\vee z$ & (1) 化简律 \\
+(3) & $\neg z$ & (1) 化简律 \\
+(4) & $\neg y$ & (2)(3) 析取三段论 \\
+(5) & $x\to y$ & 前提引入 \\
+(6) & $\neg x$ & (4)(5) 拒取式 \\
+(7) & $\neg(\neg x\wedge w)$ & 前提引入 \\
+(8) & $x\vee\neg w$ & (7) 等值演算（德$\cdot$摩根律、双重否定律） \\
+(9) & $\neg w$ & (6)(8) 析取三段论 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+  \item \textbf{思路点拨}：盯着“切入点”——合取式 $(\neg y\vee z)\wedge\neg z$ 拆出 $\neg z$，一路连锁推倒：$\neg z \xrightarrow{\text{DS}} \neg y \xrightarrow{\text{MT}} \neg x \xrightarrow{\text{配合德摩根律}} \neg w$！
+\end{itemize}
+\probend
+
+\probhead{T3-02}{主观题 $\cdot$ 出处：\texttt{第一章复习练习题.pdf} p.15}
+在人工智能的知识库中，会根据规则得出结论。请将下列语句符号化，并在自然推理系统中证明推理正确：\par
+\textbf{前提}：如果机器人感知到障碍物，则停止移动或改变路径；如果停止移动，则任务会延迟；如果改变路径，则任务也会延迟；如果任务延迟，则路径变长；路径并没有变长。\par
+\textbf{结论}：机器人没有感知到障碍物。
+\begin{itemize}
+  \item \textbf{第一步：设命题符号化}：设 $P$：机器人感知到障碍物；$Q$：停止移动；$R$：改变路径；$S$：路径变长；$T$：任务延迟。\par
+  前提：$P\to(Q\vee R),\; Q\to T,\; R\to T,\; T\to S,\; \neg S$；\quad 结论：$\neg P$。
+  \item \textbf{第二步：自然推理证明（直接证明法，从单独原子前提 $\neg S$ 倒推！）}：
+\end{itemize}
+\begin{center}
+\footnotesize
+\begin{tabular}{@{} r l l @{}}
+\toprule
+行号 & 推导公式 & 依据 \\
+\midrule
+(1) & $T\to S$ & 前提引入 \\
+(2) & $\neg S$ & 前提引入 \\
+(3) & $\neg T$ & (1)(2) 拒取式 \\
+(4) & $R\to T$ & 前提引入 \\
+(5) & $\neg R$ & (3)(4) 拒取式 \\
+(6) & $Q\to T$ & 前提引入 \\
+(7) & $\neg Q$ & (3)(6) 拒取式 \\
+(8) & $\neg R\wedge\neg Q$ & (5)(7) 合取引入 \\
+(9) & $\neg(Q\vee R)$ & (8) 等值演算（交换律、德$\cdot$摩根律） \\
+(10) & $P\to(Q\vee R)$ & 前提引入 \\
+(11) & $\neg P$ & (9)(10) 拒取式 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+  \item \textbf{思路点拨}：看到唯一的孤立前提 $\neg S$，一路连续用 4 次\textbf{拒取式}，中间用\textbf{合取引入 + 德$\cdot$摩根律}把 $\neg Q$ 和 $\neg R$ 拼成 $\neg(Q\vee R)$，干净利落！
+\end{itemize}
+\probend
+
+\probhead{T3-03}{主观题 $\cdot$ 出处：\texttt{第一章复习练习题.pdf} p.16}
+请将下列语句符号化，并在自然推理系统中证明推理正确：如果他是计算机科学与技术专业本科生或者是计算机科学与技术专业研究生，那么他一定学过 Python 语言而且学过 C++ 语言。只要他学过 Python 语言或者 C++ 语言，那么他就会编程序。因此，如果他是计算机科学与技术专业本科生，那么他就会编程序。
+\begin{itemize}
+  \item \textbf{第一步：设命题符号化}：设 $p$：他是计算机科学与技术专业本科生；$q$：他是计算机科学与技术专业研究生；$r$：他学过 Python 语言；$s$：他学过 C++ 语言；$t$：他会编程序。\par
+  前提：$(p\vee q)\to(r\wedge s),\; (r\vee s)\to t$；\quad 结论：$p\to t$。
+  \item \textbf{第二步：自然推理证明（结论是蕴涵式 $p\to t$ $\implies$ 立刻用附加前提引入 $p$！）}：
+\end{itemize}
+\begin{center}
+\footnotesize
+\begin{tabular}{@{} r l l @{}}
+\toprule
+行号 & 推导公式 & 依据 \\
+\midrule
+(1) & $p$ & 附加前提引入 \\
+(2) & $p\vee q$ & (1) 附加规则 \\
+(3) & $(p\vee q)\to(r\wedge s)$ & 前提引入 \\
+(4) & $r\wedge s$ & (2)(3) 假言推理 \\
+(5) & $r$ & (4) 化简规则 \\
+(6) & $r\vee s$ & (5) 附加规则 \\
+(7) & $(r\vee s)\to t$ & 前提引入 \\
+(8) & $t$ & (6)(7) 假言推理 \\
+(9) & $p\to t$ & (1)(8) CP 规则（附加前提证明法） \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+  \item \textbf{思路点拨}：记住这个经典套路——\textbf{拆出单个原子 $\to$ 用附加规则变析取 $\to$ 凑出蕴涵前件 $\to$ 假言推理}！
+\end{itemize}
+\probend
+
+% ====================================================================
+\modsec{模块 4：一阶逻辑的基本概念（教材第 4 章）}
+% ====================================================================
+\metaquote{对应课件：\texttt{第一章6.pdf} 全文（原第 4 章后半部分）、\texttt{第一章复习练习题.pdf} p.5、6、7}
+
+\submod{4.1 个体词、谓词、量词与一阶逻辑符号化（串联补全）}
+\metaquote{为什么需要一阶逻辑？命题逻辑无法表达“所有人都要死，苏格拉底是人，所以苏格拉底要死”——因为它看不见命题内部的主语和谓语。一阶逻辑把简单命题拆成：\textbf{个体词 + 谓词 + 量词}！}
+
+\coretitle{核心知识点}
+\begin{enumerate}
+  \item \textbf{三要素}：
+  \begin{itemize}
+    \item \textbf{个体词}：所研究的对象（相当于主语/宾语）。\textbf{个体常项}是具体确定的对象（用 $a,b,c$ 表示，如“苏格拉底”“2”）；\textbf{个体变项}泛指某对象（用 $x,y,z$ 表示）；\textbf{个体域（论域）$D$} 是个体变项的取值范围（\textbf{非空集合}；若未特别指出，默认\textbf{全总个体域}，包含宇宙万物）。
+    \item \textbf{谓词}：刻画个体性质或个体间关系的词（相当于谓语），用大写字母 $F(x), G(x,y), P(x,y)$ 表示。
+    \item \textbf{量词}：表示数量的词。\textbf{全称量词 $\forall x$} 表示对个体域中\textbf{所有的 / 任意的 / 每一个} $x$；\textbf{存在量词 $\exists x$} 表示个体域中\textbf{存在 / 至少有一个 / 有的 / 某些} $x$。
+  \end{itemize}
+  \item \textbf{【闭卷必背】全总个体域符号化的“特性谓词铁律”}（复习题第 6、7 页直接考！）：使用全总个体域时需引入\textbf{特性谓词}（如 $M(x)$：$x$ 是人，$N(y)$：$y$ 是药品）来限定对象范围，牢记死规矩：
+  \begin{itemize}
+    \item \textbf{全称量词 $\forall$ 必须配蕴涵 $\to$}：“所有的人都喜欢吃甜食” $\implies \forall x(M(x)\to N(x))$。（千万不能写成 $\forall x(M(x)\wedge N(x))$，那会变成“宇宙万物都是人且都爱吃甜食”！）
+    \item \textbf{存在量词 $\exists$ 必须配合取 $\wedge$}：“有的人对某些药品过敏” $\implies \exists x(M(x)\wedge\exists y(N(y)\wedge P(x,y)))$。（千万不能写成 $\exists x(M(x)\to\dots)$，因为随便找一块石头 $x$，$M(x)$ 为假，蕴涵式就自动变真了！）
+    \item \textbf{口诀}：“\textbf{全称配箭头（$\forall \to$），存在配且号（$\exists \wedge$）}”！
+  \end{itemize}
+  \item \textbf{带否定的常见句式对照}：
+  \begin{itemize}
+    \item “\textbf{并非所有}的 $A$ 都是 $B$” $= \neg\forall x(A(x)\to B(x)) \Leftrightarrow \exists x(A(x)\wedge\neg B(x))$（即“有的 $A$ 不是 $B$”）。
+    \item “\textbf{没有} $A$ 是 $B$” $= \neg\exists x(A(x)\wedge B(x)) \Leftrightarrow \forall x(A(x)\to\neg B(x))$（即“所有 $A$ 都不是 $B$”）。
+    \item “\textbf{没有不} $B$ 的 $A$” $= \neg\exists x(A(x)\wedge\neg B(x)) \Leftrightarrow \forall x(A(x)\to B(x))$（即“所有 $A$ 都是 $B$”）。
+  \end{itemize}
+\end{enumerate}
+
+\probgroup{分类例题与练习（4.1）}
+
+\probhead{T4-01}{单选题 $\cdot$ 出处：\texttt{第一章复习练习题.pdf} p.6}
+命题：并非每个人都喜欢吃甜食。令 $M(x)$：$x$ 是人，$N(x)$：$x$ 喜欢吃甜食，则符号化正确的是：\par
+A.\ $\neg\forall x(M(x)\to N(x))$\quad B.\ $\neg\forall x(M(x)\wedge N(x))$\quad C.\ $\neg\exists x(M(x)\wedge N(x))$\quad D.\ $\forall x\neg(M(x)\to N(x))$
+\begin{itemize}
+  \item \textbf{答案}：\textbf{A}
+  \item \textbf{解析}：先翻译“每个人都喜欢吃甜食”——全称量词配箭头 $\forall x(M(x)\to N(x))$；再加“并非”，在最前面加 $\neg$ 得 $\neg\forall x(M(x)\to N(x))$。B 违反“全称配箭头”；C 意思是“没有人喜欢吃甜食”；D 意思是“所有东西都是人且不爱吃甜食”。
+\end{itemize}
+\probend
+
+\probhead{T4-02}{单选题 $\cdot$ 出处：\texttt{第一章复习练习题.pdf} p.7}
+命题：有的人对某些药品过敏。令 $M(x)$：$x$ 是人，$N(x)$：$x$ 是药品，$P(x,y)$：$x$ 对 $y$ 过敏，则符号化正确的是：\par
+A.\ $\forall x(M(x)\wedge\forall y(N(y)\wedge P(x,y)))$\qquad B.\ $\exists x(M(x)\to\exists y(N(y)\to P(x,y)))$\par
+C.\ $\exists x(M(x)\wedge\forall y(N(y)\to P(x,y)))$\qquad D.\ $\exists x(M(x)\wedge\exists y(N(y)\wedge P(x,y)))$
+\begin{itemize}
+  \item \textbf{答案}：\textbf{D}
+  \item \textbf{解析}：“有的人”用 $\exists x$ 且配 $\wedge$；“某些药品”用 $\exists y$ 且配 $\wedge$；故为 $\exists x(M(x)\wedge\exists y(N(y)\wedge P(x,y)))$。直接套口诀“存在配且号”秒选 D！
+\end{itemize}
+\probend
+
+\submod{4.2 约束变元、自由变元、换名规则与代替规则}
+\metaquote{对应课件：\texttt{第一章6.pdf} p.1（原 PPT p.22）并串联换名规则}
+
+\coretitle{核心知识点}
+\begin{enumerate}
+  \item \textbf{辖域、指导变元、约束出现与自由出现}：在 $\forall x A$ 或 $\exists x A$ 中，$x$ 称为\textbf{指导变元}，$A$ 称为该量词的\textbf{辖域}。在辖域 $A$ 内，$x$ 的所有出现称为\textbf{约束出现}（受量词管辖）；不被任何量词管辖的出现称为\textbf{自由出现}。\textbf{【注意】}同一个字母可以在同一公式中既约束出现又自由出现！例如 $\forall x F(x)\to G(x,y)$ 中，$F(x)$ 里的 $x$ 是约束的，$G(x,y)$ 里的 $x$ 是自由的（像编程里的局部变量和全局变量重名一样，\textbf{求前束范式前必须先改名避免冲突}！）。
+  \item \textbf{闭式（封闭的公式）}：\textbf{不含任何自由个体变元}的公式（如 $\forall x(F(x)\to G(x))$）。反之含有自由变元的叫\textbf{非闭式}（如 $\forall x F(x,y)$ 中的 $y$ 自由）。
+  \item \textbf{两大改名规则对比（闭卷防混！）}：
+\end{enumerate}
+
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{} >{\raggedright\arraybackslash}p{2.6cm} l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{4.6cm} >{\raggedright\arraybackslash}p{2.3cm} @{}}
+\toprule
+\textbf{规则} & \textbf{改谁？} & \textbf{怎么改？} & \textbf{限制条件} & \textbf{等值吗？} \\
+\midrule
+\textbf{1.\ 换名规则} & \textbf{约束变元} & 把某量词的\textbf{指导变元}及其\textbf{辖域内}该变元的所有约束出现，全部换成新变元 & 新变元不能与原公式中\textbf{该辖域内已有变元}重名（考试中直接换成整个公式都没出现过的新字母如 $u,v,z$ 最保险！） & \textbf{等值}（求前束范式必用！） \\
+\textbf{2.\ 代替规则}\newline（\texttt{第一章6.pdf} p.1） & \textbf{自由变元} & 对公式中出现该\textbf{自由变元的每一处}全部进行代替 & 用以代替的变元与\textbf{原公式中所有变元}的名称\textbf{不能相同} & 保持逻辑结构不变 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\submod{4.3 闭式、解释与赋值}
+\metaquote{对应课件：\texttt{第一章6.pdf} p.2--5（原 PPT p.24--27）}
+
+\coretitle{核心知识点}
+\begin{enumerate}
+  \item \textbf{解释 $I$ 的 4 个组成部分（闭卷默写考点！）}：一阶语言 $\mathscr{L}$ 的一个\textbf{解释 $I$} 由以下 4 部分组成：
+  \begin{itemize}
+    \item （a）指定一个\textbf{非空个体域} $D_I$；
+    \item （b）对每一个\textbf{个体常项} $a$ 指定一个元素 $\bar{a}\in D_I$；（勘误：\texttt{第一章6.pdf} p.3 原文笔误写作“命题常项 $a$”，正确术语为\textbf{个体常项 $a$}）；
+    \item （c）对每一个\textbf{函数符号} $f$ 指定一个 $D_I$ 上的函数 $\bar{f}$；
+    \item （d）对每一个\textbf{谓词符号} $F$ 指定一个 $D_I$ 上的谓词 $\overline{F}$。
+  \end{itemize}
+  \item \textbf{赋值 $\sigma$}：对每一个\textbf{自由出现}的个体变项 $x$，指定一个具体的值 $\sigma(x)\in D_I$。
+  \item \textbf{核心结论}：在给定的\textbf{解释 $I$ 和赋值 $\sigma$} 下，\textbf{任何一阶逻辑公式都成为一个命题}（有唯一确定的真值）；\textbf{闭式}没有自由变元，因此\textbf{只需要解释 $I$}（不需要赋值 $\sigma$）就成为命题！
+\end{enumerate}
+
+\probgroup{分类例题与练习（4.3）}
+
+\probhead{T4-03}{例题 $\cdot$ 出处：\texttt{第一章6.pdf} p.2}
+分别考察闭式 $A=\forall x(F(x)\to G(x))$ 与非闭式 $B=\forall x F(x,y)$ 在指定解释和赋值下的结果：\par
+（1）对 $A$ 取个体域 $\mathbf{N}$（自然数集，含 $0$），$F(x): x>2$，$G(x): x>1$；\par
+（2）对 $B$ 取个体域 $\mathbf{N}$，$F(x,y): x\ge y$；再令 $y=1$。
+\begin{itemize}
+  \item \textbf{答案与解析}：（1）代入得 $A = \forall x(x>2 \to x>1)$。对任意自然数 $x$，只要 $x>2$ 必有 $x>1$，故为\textbf{真命题}（闭式只需解释即可定真值）。（2）仅代入解释得 $B = \forall x(x\ge y)$，因含自由变元 $y$，\textbf{还不是命题}；再给自由变元赋值 $y=1$，得 $B = \forall x(x\ge 1)$。因为在自然数集 $\mathbf{N}=\{0,1,2,\dots\}$ 中取 $x=0$ 时 $0\ge 1$ 不成立，故为\textbf{假命题}！（提醒：离散数学中自然数集 $\mathbf{N}$ \textbf{包含 $0$}！）
+\end{itemize}
+\probend
+
+\probhead{T4-04}{综合例题 $\cdot$ 出处：\texttt{第一章6.pdf} p.4--5}
+给定解释 $I$：（a）个体域 $D=\mathbf{N}$；（b）$\bar{a}=2$；（c）$\bar{f}(x,y)=x+y,\; \bar{g}(x,y)=xy$；（d）$\overline{F}(x,y): x=y$。以及赋值 $\sigma$：$\sigma(x)=0,\; \sigma(y)=1,\; \sigma(z)=2$。说明下列公式在 $I$ 与 $\sigma$ 下的涵义，并讨论真值：\par
+（1）$\forall x F(g(x,a), y)$\qquad（2）$\forall x F(f(x,a), y) \to \forall y F(x, f(y,a))$\qquad（3）$\exists x F(f(x,y), g(x,z))$\par
+（4）$\forall x\forall y\exists z F(f(x,y), z)$\qquad（5）$\exists x\forall y\forall z F(f(y,z), x)$
+\begin{itemize}
+  \item \textbf{答案与解析}（核心做题技巧：\textbf{只给自由变元代入 $\sigma$ 的值，约束变元千万别代 $\sigma$！}）：
+  \begin{itemize}
+    \item （1）$x$ 是约束变元，$y$ 是自由变元（代入 $\sigma(y)=1$），$a$ 代入 $2$：涵义为 $\forall x(2x=1)$（“对任意自然数 $x$，都有 $2x=1$”），为\textbf{假命题}（如 $x=0$ 时 $0\neq 1$）。
+    \item （2）左支 $x$ 约束、$y$ 自由（代 $1$）；右支 $y$ 约束、$x$ 自由（代 $0$）：涵义为 $\forall x(x+2=1) \to \forall y(0=y+2)$。前件为假（0），后件也为假（0），$0\to 0 = 1$ $\implies$ \textbf{真命题}！
+    \item （3）$x$ 约束，$y$ 自由（代 $1$），$z$ 自由（代 $2$）：涵义为 $\exists x(x+1=2x)$。取 $x=1\in\mathbf{N}$ 有 $1+1=2\times 1$ 成立 $\implies$ \textbf{真命题}。
+    \item （4）\textbf{闭式}（无自由变元，只需解释 $I$）：涵义为 $\forall x\forall y\exists z(x+y=z)$（“任意两自然数之和仍是自然数”），为\textbf{真命题}。
+    \item （5）\textbf{闭式}：涵义为 $\exists x\forall y\forall z(y+z=x)$（“存在一个固定自然数 $x$，等于任意两自然数之和”），为\textbf{假命题}（因为 $y+z$ 随 $y,z$ 变化，不可能恒等于同一个数 $x$）。
+  \end{itemize}
+\end{itemize}
+\probend
+
+\submod{4.4 一阶逻辑公式的分类与代换实例}
+\metaquote{对应课件：\texttt{第一章6.pdf} p.6--10（原 PPT p.28--30, 33--34）、\texttt{第一章复习练习题.pdf} p.5}
+
+\coretitle{核心知识点}
+\begin{enumerate}
+  \item \textbf{一阶逻辑公式的三类定义}：\textbf{永真式（逻辑有效式）}在\textbf{任何}解释和赋值下都为真命题；\textbf{矛盾式（永假式）}在\textbf{任何}解释和赋值下都为假命题；\textbf{可满足式}\textbf{存在}成真的解释和赋值（同样：\textbf{永真式一定是可满足式，反之不真}）。
+  \item \textbf{重要理论性质（选择题考点）}：与命题逻辑（用真值表总能机械判定）不同，\textbf{一阶逻辑公式的可满足性（永真性、永假性）是不可判定的}（因为公式复杂且个体域与解释有无穷多种），只有某些特殊情况可判定。
+  \item \textbf{代换实例（判断一阶永真/永假的秒杀捷径！）}：
+  \begin{itemize}
+    \item \textbf{定义}：设 $A_0$ 是含命题变项 $p_1,\dots,p_n$ 的命题公式，$A_1,\dots,A_n$ 是 $n$ 个谓词公式，用 $A_i$ \textbf{处处代替} $A_0$ 中的 $p_i$，所得一阶公式 $A$ 称为 $A_0$ 的\textbf{代换实例}。（例：$F(x)\to G(x)$ 和 $\forall x F(x)\to\exists y G(y)$ 都是 $p\to q$ 的代换实例）。
+    \item \textbf{核心定理（必背！）}：\textbf{命题重言式}的代换实例一定是\textbf{永真式（逻辑有效式）}；\textbf{命题矛盾式}的代换实例一定是\textbf{矛盾式（永假式）}。
+    \item \textbf{判断一阶公式类型三板斧}：（1）先看能不能套命题重言式/矛盾式的代换实例（最省力！）；（2）不能套，则用语义分析试证是否恒真/恒假（例如利用非空个体域的性质证 $\forall x F(x)\to\exists x F(x)$ 恒真）；（3）若怀疑既非永真也非永假，直接构造两个具体解释/赋值，一个使它为真、一个使它为假 $\implies$ 立刻得出“\textbf{非逻辑有效式的可满足式}”！
+  \end{itemize}
+\end{enumerate}
+
+\probgroup{分类例题与练习（4.4）}
+
+\probhead{T4-05}{例题 $\cdot$ 出处：\texttt{第一章6.pdf} p.8--10}
+判断下列一阶逻辑公式的类型：\par
+（1）$\forall x F(x)\to\exists x F(x)$\qquad（2）$\forall x F(x)\to(\forall x\exists y G(x,y)\to\forall x F(x))$\par
+（3）$\forall x\exists y F(x,y)\to\exists x\forall y F(x,y)$\qquad（4）$\exists x F(x,y)$
+\begin{itemize}
+  \item \textbf{答案与解析}：
+  \begin{itemize}
+    \item （1）\textbf{逻辑有效式（永真式）}。证：设 $I$ 为任意解释（个体域 $D_I$ 非空）。若 $\forall x F(x)$ 为假，则蕴涵式恒为真；若 $\forall x F(x)$ 为真，因为 $D_I$ 非空，至少存在某个个体使 $F(x)$ 为真，故 $\exists x F(x)$ 也为真，蕴涵式仍为真。综上在任意解释下为真。
+    \item （2）\textbf{逻辑有效式（永真式）}。证：它是命题重言式 $p\to(q\to p)$ 的代换实例（令 $p=\forall x F(x),\; q=\forall x\exists y G(x,y)$），由定理直接得逻辑有效式！
+    \item （3）\textbf{非逻辑有效式的可满足式}。证：构造一假一真两个解释：取解释 $I$：$D=\mathbf{N},\; F(x,y): x=y$，公式为 $\forall x\exists y(x=y)\to\exists x\forall y(x=y)$，前件真（取 $y=x$），后件假（不存在一个自然数等于所有自然数），故 $1\to 0 = 0$（\textbf{假}）；取解释 $I'$：$D=\mathbf{N},\; F(x,y): x\le y$，前件真，后件取 $x=0$ 对一切 $y\in\mathbf{N}$ 有 $0\le y$ 也为真，故 $1\to 1 = 1$（\textbf{真}）。有真有假，故为非逻辑有效式的可满足式。
+    \item （4）\textbf{非逻辑有效式的可满足式}。证：取解释 $I$：$D=\mathbf{N},\; F(x,y): x<y$。取赋值 $\sigma_1(y)=1 \implies \exists x(x<1)$（取 $x=0$ 成立），\textbf{真}；取赋值 $\sigma_2(y)=0 \implies \exists x(x<0)$（自然数无小于 0 者），\textbf{假}。故为非逻辑有效式的可满足式。
+  \end{itemize}
+\end{itemize}
+\probend
+
+\probhead{T4-06}{单选题 $\cdot$ 出处：\texttt{第一章复习练习题.pdf} p.5}
+求公式类型：(i) $\forall x F(x)\to(\forall x F(x)\vee\exists y G(y))$，(ii) $q\wedge\neg(p\to q)$。\par
+A.\ 永真式，永真式\quad B.\ 永假式，永假式\quad C.\ 非永真式的逻辑有效式，永假式\quad D.\ 永真式，永假式
+\begin{itemize}
+  \item \textbf{答案}：\textbf{D}
+  \item \textbf{解析}：(i) 令 $A=\forall x F(x),\; B=\exists y G(y)$，原式即 $A\to(A\vee B)$，是命题重言式 $p\to(p\vee q)$ 的代换实例 $\implies$ \textbf{永真式}；(ii) 同 \texttt{T2-06}：$q\wedge\neg(\neg p\vee q) \Leftrightarrow q\wedge p\wedge\neg q \Leftrightarrow 0 \implies$ \textbf{永假式}。选 D。
+\end{itemize}
+\probend
+
+% ====================================================================
+\modsec{模块 5：一阶逻辑等值演算与前束范式（教材第 5 章）}
+% ====================================================================
+\metaquote{对应课件：\texttt{第一章7.pdf} 全文、\texttt{第一章复习练习题.pdf} p.10、11、17}
+
+\submod{5.1 一阶逻辑等值式与四大类基本量词等值式}
+
+\coretitle{核心知识点}
+\begin{enumerate}
+  \item \textbf{定义}：若一阶公式 $A\leftrightarrow B$ 是\textbf{逻辑有效式（永真式）}，则称 $A$ 与 $B$ 等值，记作 $A\Leftrightarrow B$。置换规则在一阶逻辑中同样成立。
+  \item \textbf{一阶逻辑基本等值式全览（闭卷必背 5 大组！）}：
+  \begin{itemize}
+    \item \textbf{第 1 组：命题逻辑全部 16 组基本等值式的代换实例}：如 $\forall x F(x)\to\exists y G(y) \Leftrightarrow \neg\forall x F(x)\vee\exists y G(y)$；$\neg(\forall x F(x)\vee\exists y G(y))\Leftrightarrow \neg\forall x F(x)\wedge\neg\exists y G(y)$。
+    \item \textbf{第 2 组：消去量词等值式（仅适用于有限个体域 $D=\{a_1, a_2, \dots, a_n\}$）}：
+    \begin{align*}
+      \forall x A(x) &\Leftrightarrow A(a_1)\wedge A(a_2)\wedge\dots\wedge A(a_n) && \text{（全称变连且 $\wedge$），}\\
+      \exists x A(x) &\Leftrightarrow A(a_1)\vee A(a_2)\vee\dots\vee A(a_n) && \text{（存在变连或 $\vee$）。}
+    \end{align*}
+    \textbf{【记忆技巧】}把 $\forall$ 看成无限多个 $\wedge$，把 $\exists$ 看成无限多个 $\vee$！下面所有量词公式（否定、分配、交换）瞬间全部贯通，再也不怕记混！
+    \item \textbf{第 3 组：量词否定等值式（口诀：否定跨量词，量词要翻身！）}：
+    \[
+      \neg\forall x A(x) \Leftrightarrow \exists x\neg A(x),\qquad \neg\exists x A(x) \Leftrightarrow \forall x\neg A(x).
+    \]
+    （直观类比德$\cdot$摩根律：$\neg(\wedge) \to \vee(\neg)$，$\neg(\vee) \to \wedge(\neg)$！）
+    \item \textbf{第 4 组：量词辖域收缩与扩张等值式（期末最容易丢分的超级陷阱！）}：设 $A(x)$ 含自由出现的 $x$，\textbf{$B$ 中不含 $x$ 的任何出现}：
+    \begin{itemize}
+      \item \textbf{与 $\vee, \wedge$ 结合（直接提，不变号）}：$\forall x(A(x)\vee B) \Leftrightarrow \forall x A(x)\vee B$，$\forall x(A(x)\wedge B) \Leftrightarrow \forall x A(x)\wedge B$；$\exists x(A(x)\vee B) \Leftrightarrow \exists x A(x)\vee B$，$\exists x(A(x)\wedge B) \Leftrightarrow \exists x A(x)\wedge B$。
+      \item \textbf{量词在蕴涵后件（直接提，不变号）}：$\forall x(B\to A(x)) \Leftrightarrow B\to\forall x A(x)$；$\exists x(B\to A(x)) \Leftrightarrow B\to\exists x A(x)$。
+      \item \textbf{【易错警示】量词在蕴涵前件（移出或移入必须变号！$\forall \leftrightarrow \exists$）}：
+      \begin{align*}
+        \forall x(A(x)\to B) &\Leftrightarrow \exists x A(x)\to B &&\text{（反向：$\forall x A(x)\to B \Leftrightarrow \exists x(A(x)\to B)$），}\\
+        \exists x(A(x)\to B) &\Leftrightarrow \forall x A(x)\to B &&\text{（反向：$\exists x A(x)\to B \Leftrightarrow \forall x(A(x)\to B)$）。}
+      \end{align*}
+      \textbf{【永不背错的推导】}因为 $A\to B \Leftrightarrow \neg A\vee B$，量词在前件里前面藏着一个隐形的 $\neg$！移出来要穿过这层 $\neg$，由量词否定等值式，$\forall$ 变 $\exists$，$\exists$ 变 $\forall$！考试拿不准时，先把 $\to$ 拆成 $\neg\text{前}\vee\text{后}$，100\% 不可能算错！
+    \end{itemize}
+    \item \textbf{第 5 组：量词分配等值式 \& 同类量词交换律}：
+    \begin{itemize}
+      \item \textbf{量词分配律（只有两条成立！）}：
+      \[
+        \forall x(A(x)\wedge B(x)) \Leftrightarrow \forall x A(x)\wedge\forall x B(x),\qquad
+        \exists x(A(x)\vee B(x)) \Leftrightarrow \exists x A(x)\vee\exists x B(x).
+      \]
+      （勘误：\texttt{第一章7.pdf} p.4 把第一条右边中间的 $\wedge$ 笔误印成了 $\vee$，\textbf{闭卷千万记住是 $\wedge$}！）
+      \item \textbf{【易错警示】严禁乱用（以下两条均不成立！）}：$\forall$ 对 $\vee$ \textbf{无分配律}：$\forall x(A(x)\vee B(x)) \nLeftrightarrow \forall x A(x)\vee\forall x B(x)$（反例：所有数都是奇数或偶数，但不是所有数都是奇数或所有数都是偶数！）；$\exists$ 对 $\wedge$ \textbf{无分配律}：$\exists x(A(x)\wedge B(x)) \nLeftrightarrow \exists x A(x)\wedge\exists x B(x)$（反例：有奇数也有偶数，但不存在既是奇数又是偶数的数！）。
+      \item \textbf{同类量词可交换}（异类不可随便交换！）：$\forall x\forall y A(x,y) \Leftrightarrow \forall y\forall x A(x,y)$；\quad $\exists x\exists y A(x,y) \Leftrightarrow \exists y\exists x A(x,y)$。
+    \end{itemize}
+  \end{itemize}
+\end{enumerate}
+
+\probgroup{分类例题与练习（5.1）}
+
+\probhead{T5-01}{例题 $\cdot$ 出处：\texttt{第一章7.pdf} p.5}
+将下面命题用两种等值形式符号化：没有不犯错误的人。
+\begin{itemize}
+  \item \textbf{答案}：设 $F(x)$：$x$ 是人，$G(x)$：$x$ 犯错误。形式一：$\neg\exists x(F(x)\wedge\neg G(x))$；形式二：$\forall x(F(x)\to G(x))$。
+  \item \textbf{等值验证}：$\neg\exists x(F(x)\wedge\neg G(x)) \Leftrightarrow \forall x\neg(F(x)\wedge\neg G(x)) \Leftrightarrow \forall x(\neg F(x)\vee G(x)) \Leftrightarrow \forall x(F(x)\to G(x))$。
+\end{itemize}
+\probend
+
+\probhead{T5-02}{多选题 $\cdot$ 出处：\texttt{第一章7.pdf} p.6}
+“不是所有的人都爱看电影”，令 $F(x)$：$x$ 是人，$G(x)$：$x$ 爱看电影，符号化正确的是：\par
+A.\ $\neg\forall x(F(x)\to G(x))$\quad B.\ $\neg\exists x(F(x)\wedge G(x))$\quad C.\ $\forall x(F(x)\to G(x))$\quad D.\ $\exists x(F(x)\wedge\neg G(x))$
+\begin{itemize}
+  \item \textbf{答案}：\textbf{A、D}
+\end{itemize}
+\errinline{原 PDF 仅绿标了 D；但本题为多选题，A 与 D 严格等值，故 \textbf{A、D 均正确}！}
+\begin{itemize}
+  \item \textbf{解析}：$\neg\forall x(F(x)\to G(x)) \Leftrightarrow \exists x\neg(\neg F(x)\vee G(x)) \Leftrightarrow \exists x(F(x)\wedge\neg G(x))$。B 表示“没有人爱看电影”，C 表示“所有人都爱看电影”。
+\end{itemize}
+\probend
+
+\probhead{T5-03}{主观题 10 分 $\cdot$ 出处：\texttt{第一章7.pdf} p.7}
+证明下列等值式：$\neg\exists x(M(x)\wedge F(x)) \Leftrightarrow \forall x(M(x)\to\neg F(x))$。
+\begin{itemize}
+  \item \textbf{证明}：
+  \begin{align*}
+    \neg\exists x(M(x)\wedge F(x)) &\Leftrightarrow \forall x\neg(M(x)\wedge F(x)) && \text{（量词否定等值式）}\\
+    &\Leftrightarrow \forall x(\neg M(x)\vee\neg F(x)) && \text{（德$\cdot$摩根律）}\\
+    &\Leftrightarrow \forall x(M(x)\to\neg F(x)). && \text{（蕴涵等值式）}
+  \end{align*}
+\end{itemize}
+\probend
+
+\probhead{T5-04}{主观题 10 分 $\cdot$ 出处：\texttt{第一章7.pdf} p.8}
+证明下列等值式：$\neg\forall x\forall y(F(x)\wedge G(y)\to H(x,y)) \Leftrightarrow \exists x\exists y(F(x)\wedge G(y)\wedge\neg H(x,y))$。
+\begin{itemize}
+  \item \textbf{证明}：
+  \begin{align*}
+    \neg\forall x\forall y(F(x)\wedge G(y)\to H(x,y)) &\Leftrightarrow \exists x\neg\forall y(F(x)\wedge G(y)\to H(x,y)) && \text{（量词否定等值式）}\\
+    &\Leftrightarrow \exists x\exists y\neg((F(x)\wedge G(y))\to H(x,y)) && \text{（量词否定等值式）}\\
+    &\Leftrightarrow \exists x\exists y\neg(\neg(F(x)\wedge G(y))\vee H(x,y)) && \text{（蕴涵等值式）}\\
+    &\Leftrightarrow \exists x\exists y(\neg\neg(F(x)\wedge G(y))\wedge\neg H(x,y)) && \text{（德$\cdot$摩根律）}\\
+    &\Leftrightarrow \exists x\exists y(F(x)\wedge G(y)\wedge\neg H(x,y)). && \text{（双重否定律）}
+  \end{align*}
+\end{itemize}
+\probend
+
+\submod{5.2 一阶逻辑前束范式及标准转化步骤}
+\metaquote{对应课件：\texttt{第一章7.pdf} p.9--17、\texttt{第一章复习练习题.pdf} p.10、11、17}
+
+\coretitle{核心知识点}
+\begin{enumerate}
+  \item \textbf{前束范式定义}：若一阶公式 $A$ 具有如下形式：
+  \[
+    Q_1 x_1 Q_2 x_2 \dots Q_k x_k B
+  \]
+  其中每个 $Q_i\in\{\forall, \exists\}$，\textbf{$B$ 为不含量词的公式}（所有量词全部排在最前面，且它们的辖域一直延伸到公式末尾，最前面不能有 $\neg$），则称 $A$ 为\textbf{前束范式}。正例：$\forall x\exists y(F(x)\to(G(y)\wedge H(x,y)))$、$\forall x\neg(F(x)\wedge G(x))$；反例：$\forall x(F(x)\to\exists y(G(y)\wedge H(x,y)))$（$\exists y$ 在里面）、$\neg\exists x(F(x)\wedge G(x))$（最前面有 $\neg$）。
+  \item \textbf{存在定理与唯一性}：任何一阶公式都存在与之等值的前束范式，但\textbf{前束范式不唯一}！
+  \item \textbf{闭卷零失误转化四步法（专治各种坑！）}：
+  \begin{itemize}
+    \item \textbf{第 1 步（先查重名 $\to$ 换名！）}：检查是否有\textbf{约束变元与自由变元重名}，或\textbf{不同量词的约束变元重名}。若有，先用\textbf{换名规则}把约束变元改成全新字母（如 $u, z$），避免后续扩张辖域把自由变元误吞！
+    \item \textbf{第 2 步（消去或处理否定 $\neg$）}：利用量词否定等值式把所有位于量词前的 $\neg$ 移到量词后面（若外面有 $\neg(\dots\to\dots)$，先用蕴涵等值式拆掉 $\to$ 再用德$\cdot$摩根律把 $\neg$ 送进去！）。
+    \item \textbf{第 3 步（提量词到最前）}：\textbf{稳妥法}——先用 $A\to B\Leftrightarrow\neg A\vee B$ 消去含在量词外层的 $\to$，处理掉 $\neg$，再直接用 $\vee/\wedge$ 扩张规则提量词（绝对不会忘变号！）；\textbf{直接法}——保留 $\to$ 时，牢记\textbf{前件量词提出来要变号（$\forall\leftrightarrow\exists$），后件量词提出来不变号}！
+    \item \textbf{第 4 步（收尾检查）}：确认（1）最前面没有任何 $\neg$；（2）$B$ 里面没有任何量词；（3）没有误把自由变元变成约束变元。
+  \end{itemize}
+\end{enumerate}
+
+\probgroup{分类例题与练习（5.2）}
+
+\probhead{T5-05}{例题 $\cdot$ 出处：\texttt{第一章7.pdf} p.11--12}
+求下列公式的前束范式：（1）$\neg\exists x(M(x)\wedge F(x))$\quad（2）$\forall x F(x)\wedge\neg\exists x G(x)$\quad（3）$\exists x F(x)\vee\neg\forall x G(x)$
+\begin{itemize}
+  \item \textbf{答案与解析}：
+  \begin{itemize}
+    \item （1）$\neg\exists x(M(x)\wedge F(x)) \Leftrightarrow \forall x\neg(M(x)\wedge F(x)) \Leftrightarrow \forall x(\neg M(x)\vee\neg F(x)) \Leftrightarrow \forall x(M(x)\to\neg F(x))$（以上每一步结果都是合法的前束范式，体现前束范式不唯一）。
+    \item （2）法一（量词分配律，较简）：$\forall x F(x)\wedge\neg\exists x G(x) \Leftrightarrow \forall x F(x)\wedge\forall x\neg G(x) \Leftrightarrow \forall x(F(x)\wedge\neg G(x))$；法二（换名 + 辖域扩张）：$\Leftrightarrow \forall x F(x)\wedge\forall y\neg G(y) \Leftrightarrow \forall x\forall y(F(x)\wedge\neg G(y))$。
+    \item （3）法一（量词分配律）：$\exists x F(x)\vee\neg\forall x G(x) \Leftrightarrow \exists x F(x)\vee\exists x\neg G(x) \Leftrightarrow \exists x(F(x)\vee\neg G(x))$；法二（换名 + 辖域扩张）：$\exists x F(x)\vee\neg\forall x G(x) \Leftrightarrow \exists x F(x)\vee\neg\forall y G(y) \Leftrightarrow \exists x F(x)\vee\exists y\neg G(y) \Leftrightarrow \exists x\exists y(F(x)\vee\neg G(y))$。（勘误：\texttt{第一章7.pdf} p.12 法二第一步换名时把 $\neg\forall y G(y)$ 笔误印作了 $\neg\exists y G(y)$，此处已修正。）
+  \end{itemize}
+\end{itemize}
+\probend
+
+\probhead{T5-06}{主观题/单选题 $\cdot$ 出处：\texttt{第一章7.pdf} p.13 \& \texttt{第一章复习练习题.pdf} p.10}
+求前束范式：$\forall x F(x)\to\exists y(G(x,y)\wedge\neg H(y))$。（\texttt{复习题} p.10 选项：\par
+A.\ $\forall x\exists y(F(x)\to(G(x,y)\wedge\neg H(y)))$\qquad B.\ $\exists z\exists y(F(z)\to(G(x,y)\wedge\neg H(y)))$\par
+C.\ $\exists x\exists y(F(x)\to(G(x,y)\wedge\neg H(y)))$\qquad D.\ $\forall z\exists y(F(z)\to(G(x,y)\wedge\neg H(y)))$）
+\begin{itemize}
+  \item \textbf{答案}：\textbf{B}（$\exists z\exists y(F(z)\to(G(x,y)\wedge\neg H(y)))$）
+\end{itemize}
+\errinline{\texttt{第一章复习练习题.pdf} p.10 把 \textbf{D} 标成了绿色答案，\textbf{绝对错误}！出题人忘了蕴涵前件中的全称量词 $\forall z$ 移到外面时必须变成存在量词 $\exists z$！}
+\begin{itemize}
+  \item \textbf{严格证明}：
+  \begin{align*}
+    &\forall x F(x)\to\exists y(G(x,y)\wedge\neg H(y)) \\
+    \Leftrightarrow\;& \forall z F(z)\to\exists y(G(x,y)\wedge\neg H(y)) && \text{（换名：$x$ 在后件自由，前件约束 $x$ 换 $z$）}\\
+    \Leftrightarrow\;& \neg\forall z F(z)\vee\exists y(G(x,y)\wedge\neg H(y)) && \text{（蕴涵等值式）}\\
+    \Leftrightarrow\;& \exists z\neg F(z)\vee\exists y(G(x,y)\wedge\neg H(y)) && \text{（量词否定：$\forall z$ 变 $\exists z$！）}\\
+    \Leftrightarrow\;& \exists z\exists y(\neg F(z)\vee(G(x,y)\wedge\neg H(y))) && \text{（量词辖域扩张）}\\
+    \Leftrightarrow\;& \exists z\exists y(F(z)\to(G(x,y)\wedge\neg H(y))). && \text{（蕴涵等值式，即选项 B！）}
+  \end{align*}
+  （注：也可以直接对 $\forall z F(z)\to B$ 使用前件辖域扩张公式 $\forall z A(z)\to B \Leftrightarrow \exists z(A(z)\to B)$ 一步得到！）
+\end{itemize}
+\probend
+
+\probhead{T5-07}{主观题/单选题 $\cdot$ 出处：\texttt{第一章7.pdf} p.14 \& \texttt{第一章复习练习题.pdf} p.11}
+求前束范式：$\forall x(F(x,y)\to\exists y(G(x,y)\wedge H(x,z)))$。（\texttt{复习题} p.11 选项：\par
+A.\ $\forall x\exists y(F(x,y)\to G(x,y)\wedge H(x,z))$\qquad B.\ $\exists x\exists u(F(x,y)\to G(x,u)\wedge H(x,z))$\par
+C.\ $\forall x\exists u(F(x,y)\to(G(x,u)\wedge H(x,z)))$\qquad D.\ $\forall x\forall u(F(x,y)\to G(x,u)\wedge H(x,z))$）
+\begin{itemize}
+  \item \textbf{答案}：\textbf{C}（$\forall x\exists u(F(x,y)\to(G(x,u)\wedge H(x,z)))$）
+  \item \textbf{解析}：（1）查重名：$y$ 在前件 $F(x,y)$ 中\textbf{自由出现}，在后件 $\exists y(\dots)$ 中\textbf{约束出现} $\implies$ 用换名规则将约束变元 $y$ 换名为 $u$，得 $\forall x(F(x,y)\to\exists u(G(x,u)\wedge H(x,z)))$；（2）提量词：$\exists u$ 在蕴涵\textbf{后件}中，且前件 $F(x,y)$ 不含 $u$，移出\textbf{不变号}，得 $\forall x\exists u(F(x,y)\to(G(x,u)\wedge H(x,z)))$，即选项 \textbf{C}。
+\end{itemize}
+\probend
+
+\probhead{T5-08}{主观证明组题 $\cdot$ 出处：\texttt{第一章复习练习题.pdf} p.17}
+证明：将下列一阶逻辑公式转换为前束范式：\par
+（1）$\neg(\neg\forall x P(x)\to\neg\exists x Q(x))$\qquad（2）$\exists x P(x)\vee(\neg\forall y Q(y)\to\forall z T(z))$\par
+（3）$\neg(\forall x P(x)\to\exists y Q(y))$\qquad（4）$\forall x F(x)\vee\neg\exists x G(x,y)$
+\errinline{第（1）题原 \texttt{第一章复习练习题.pdf} p.17 左下角解答把题干最外层的 $\neg$ 和后件里的 $\neg$ 全漏抄了，算成了 $\forall x\exists y(P(x)\vee Q(y))$，\textbf{与题干完全不符}！第（4）题原片中间两步把 $\vee$ 笔误写成了 $\wedge$，下方均为严格修正推导。}
+\begin{itemize}
+  \item \textbf{（1）严格证明}：
+  \begin{align*}
+    \neg(\neg\forall x P(x)\to\neg\exists x Q(x))
+    &\Leftrightarrow \neg(\neg\neg\forall x P(x)\vee\neg\exists x Q(x)) && \text{（蕴涵等值式）}\\
+    &\Leftrightarrow \neg(\forall x P(x)\vee\neg\exists x Q(x)) && \text{（双重否定律）}\\
+    &\Leftrightarrow \neg\forall x P(x)\wedge\neg\neg\exists x Q(x) && \text{（德$\cdot$摩根律）}\\
+    &\Leftrightarrow \exists x\neg P(x)\wedge\exists x Q(x) && \text{（量词否定、双重否定）}\\
+    &\Leftrightarrow \exists x\neg P(x)\wedge\exists y Q(y) && \text{（换名：$\exists$ 对 $\wedge$ 无分配律！）}\\
+    &\Leftrightarrow \exists x\exists y(\neg P(x)\wedge Q(y)). && \text{（量词辖域扩张）}
+  \end{align*}
+  \item \textbf{（2）严格证明}：
+  \begin{align*}
+    &\exists x P(x)\vee(\neg\forall y Q(y)\to\forall z T(z)) \\
+    \Leftrightarrow\;& \exists x P(x)\vee(\neg\neg\forall y Q(y)\vee\forall z T(z)) && \text{（蕴涵等值式）}\\
+    \Leftrightarrow\;& \exists x P(x)\vee\forall y Q(y)\vee\forall z T(z) && \text{（双重否定律、结合律）}\\
+    \Leftrightarrow\;& \exists x\forall y\forall z(P(x)\vee Q(y)\vee T(z)). && \text{（量词辖域扩张，$x,y,z$ 互不重名）}
+  \end{align*}
+  \item \textbf{（3）严格证明}：
+  \begin{align*}
+    \neg(\forall x P(x)\to\exists y Q(y))
+    &\Leftrightarrow \neg(\neg\forall x P(x)\vee\exists y Q(y)) && \text{（蕴涵等值式）}\\
+    &\Leftrightarrow \neg\neg\forall x P(x)\wedge\neg\exists y Q(y) && \text{（德$\cdot$摩根律）}\\
+    &\Leftrightarrow \forall x P(x)\wedge\forall y\neg Q(y) && \text{（双重否定、量词否定）}\\
+    &\Leftrightarrow \forall x\forall y(P(x)\wedge\neg Q(y)). && \text{（量词辖域扩张）}
+  \end{align*}
+  \item \textbf{（4）严格证明}（注意 $\forall$ 对 $\vee$ 无分配律，必须换名；又 $y$ 自由出现，不能换为 $y$，改名为 $z$！）：
+  \begin{align*}
+    \forall x F(x)\vee\neg\exists x G(x,y)
+    &\Leftrightarrow \forall x F(x)\vee\forall x\neg G(x,y) && \text{（量词否定等值式）}\\
+    &\Leftrightarrow \forall x F(x)\vee\forall z\neg G(z,y) && \text{（换名规则：避开自由变元 $y$）}\\
+    &\Leftrightarrow \forall x\forall z(F(x)\vee\neg G(z,y)). && \text{（量词辖域扩张）}
+  \end{align*}
+\end{itemize}
+\probend
+
+\probhead{T5-09}{综合应用题第（2）问 $\cdot$ 出处：\texttt{第一章7.pdf} p.16--17}
+某网络安全监控系统，符号化规则：$f(x)$：$x$ 是攻击流量；$h(x)$：$x$ 是有效的；$g(x)$：系统对 $x$ 做出反应。写出以下一阶逻辑规则的前束范式并化简：“如果所有攻击流量有效，那么至少存在一个有效攻击流量，系统会对其做出反应。”
+\begin{itemize}
+  \item \textbf{答案}：$\exists x\exists y((f(x)\to h(x))\to(f(y)\wedge h(y)\wedge g(y)))$（或拆开蕴涵为 $\exists x\exists y((f(x)\wedge\neg h(x))\vee(f(y)\wedge h(y)\wedge g(y)))$）。
+\end{itemize}
+\errinline{原 PPT 第 17 页前 3 行括号位置笔误，把外层 $\to$ 误括进了 $\forall x$ 辖域里，下方为完全严谨推导。}
+\begin{itemize}
+  \item \textbf{解析}：
+  \begin{enumerate}
+    \item \textbf{符号化}：前件“所有攻击流量有效”为 $\forall x(f(x)\to h(x))$（全称配箭头！）；后件“至少存在一个有效攻击流量，系统会对其做出反应”为 $\exists x(f(x)\wedge h(x)\wedge g(x))$（存在配且号！）；整句为 $\forall x(f(x)\to h(x)) \to \exists x(f(x)\wedge h(x)\wedge g(x))$。
+    \item \textbf{化前束范式}：
+    \begin{align*}
+      &\forall x(f(x)\to h(x)) \to \exists x(f(x)\wedge h(x)\wedge g(x)) \\
+      \Leftrightarrow\;& \forall x(f(x)\to h(x)) \to \exists y(f(y)\wedge h(y)\wedge g(y)) && \text{（换名，避免约束 $x$ 冲突）}\\
+      \Leftrightarrow\;& \exists x((f(x)\to h(x)) \to \exists y(f(y)\wedge h(y)\wedge g(y))) && \text{（前件 $\forall x$ 移出变 $\exists x$！）}\\
+      \Leftrightarrow\;& \exists x\exists y((f(x)\to h(x)) \to (f(y)\wedge h(y)\wedge g(y))). && \text{（后件 $\exists y$ 移出不变号）}
+    \end{align*}
+  \end{enumerate}
+\end{itemize}
+\probend
+
+% ====================================================================
+\modsec{附录 A：8 份课件/雨课堂全部勘误避坑总表}
+% ====================================================================
+
+闭卷考前\textbf{务必扫一遍这张表}，避免直接死背原 PPT 截图里的错误答案或印刷笔误！
+
+{\footnotesize
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{} c >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{5.5cm} >{\raggedright\arraybackslash}p{6.6cm} @{}}
+\toprule
+\textbf{序号} & \textbf{来源文件与页码} & \textbf{原 PPT / 雨课堂错误内容} & \textbf{严格正确答案与原因} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{序号} & \textbf{来源文件与页码} & \textbf{原 PPT / 雨课堂错误内容} & \textbf{严格正确答案与原因} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1 & \texttt{第一章ppt1.pdf} p.24 & “哪些是命题”多选题绿标 \textbf{A、B、C、F} & 应为 \textbf{A、B、D、G}（C 含变元 $x$、F 是说谎者悖论，均非命题；D、G 是命题） \\
+2 & \texttt{第一章ppt1.pdf} p.45 / \texttt{第一章2.pdf} p.14 & 题干为“2024 年 10 月 9 日”，设 $p$ 时写成“9 月 30 日” & 设 $p$ 时应与题干一致写作“2024 年 10 月 9 日” \\
+3 & \texttt{第一章4.pdf} p.21 & 多选题 $B=(p\to\neg q)\to r$ 的范式仅绿标 \textbf{D} & \textbf{A、D 均正确}（A 为析取范式，D 为合取范式） \\
+4 & \texttt{第一章5.pdf} p.22 & 成假赋值 \texttt{001,011,101} 求主合取范式绿标 \textbf{A} & 应为 \textbf{D ($M_1\wedge M_3\wedge M_5$)}（成假赋值直接对应极大项下标） \\
+5 & \texttt{第一章6.pdf} p.3 & 解释 $I$ 的 (b) 写成“命题常项 $a$” & 应为\textbf{个体常项 $a$} \\
+6 & \texttt{第一章7.pdf} p.4 & $\forall x(A(x)\wedge B(x))\Leftrightarrow \forall x A(x)\;\mathbf{\vee}\;\forall x B(x)$ & 右侧中间应为 \textbf{$\wedge$}，即 $\forall x A(x)\wedge\forall x B(x)$ \\
+7 & \texttt{第一章7.pdf} p.6 & 多选题“不是所有的人都爱看电影”仅绿标 \textbf{D} & \textbf{A、D 均正确}且互为等值式 \\
+8 & \texttt{第一章7.pdf} p.12 & 例 (3) 换名步写成 $\exists x F(x)\vee\neg\mathbf{\exists} y G(y)$ & 换名不改量词类型，应为 $\exists x F(x)\vee\neg\mathbf{\forall} y G(y)$ \\
+9 & \texttt{第一章7.pdf} p.17 & 网络安全综合题 (2) 前 3 行外层括号位置写错 & 应为 $\forall x(f(x)\to h(x))\to\exists x(f(x)\wedge h(x)\wedge g(x))$，再换名、前件变号移出 \\
+10 & \texttt{第一章复习练习题.pdf} p.4 & $p,q,r$ 的极小项 $m_4$ 绿标 \textbf{A ($p\vee\neg q\vee\neg r$)} & 应为 \textbf{B ($p\wedge\neg q\wedge\neg r$)}（极小项用 $\wedge$ 连接！） \\
+11 & \texttt{第一章复习练习题.pdf} p.10 & $\forall x F(x)\to\exists y(G(x,y)\wedge\neg H(y))$ 前束范式绿标 \textbf{D} & 应为 \textbf{B ($\exists z\exists y(\dots)$)}（前件 $\forall z$ 移出必须变 $\exists z$！） \\
+12 & \texttt{第一章复习练习题.pdf} p.17 左(1) & 解答漏抄题干最外层 $\neg$ 与后件 $\neg$，算成 $\forall x\exists y(P(x)\vee Q(y))$ & 严格答案应为 \textbf{$\exists x\exists y(\neg P(x)\wedge Q(y))$} \\
+13 & \texttt{第一章复习练习题.pdf} p.17 右(2) & $\forall x F(x)\vee\neg\exists x G(x,y)$ 中间两步把 $\vee$ 笔误写成 $\wedge$ & 中间两步应保持 $\vee$，最终答案 $\forall x\forall z(F(x)\vee\neg G(z,y))$ 正确 \\
+\end{longtable}
+}
+
+% ====================================================================
+\modsec{附录 B：课件布置课后作业题号汇总}
+% ====================================================================
+
+（对应教材：屈婉玲等《离散数学及其应用（第 2 版）》）
+\begin{itemize}
+  \item \textbf{习题一}（\texttt{第一章2.pdf} p.29）：15, 18, 22, 26
+  \item \textbf{例题参考}（\texttt{第一章4.pdf} p.12）：例 2.6（P23）
+  \item \textbf{习题四}（\texttt{第一章6.pdf} p.11）：4(1)(2)、5(1)(2)、9(1)(2)、11(1)(2)
+  \item \textbf{习题五}（\texttt{第一章7.pdf} p.15）：12(1)(3)(5)、13(2)(4)
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,19 @@
+{
+  "name": "lisan-vibe-video",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "4.0.440",
+    "@remotion/cli": "4.0.440",
+    "@remotion/media-utils": "4.0.440"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "typescript": "^5.7.0"
+  }
+}

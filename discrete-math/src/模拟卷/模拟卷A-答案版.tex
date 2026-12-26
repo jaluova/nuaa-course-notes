@@ -1,0 +1,432 @@
+% 使用 XeLaTeX 编译。图形均由 TikZ 绘制，无需外部素材。
+\documentclass[UTF8,10.5pt,fontset=none]{ctexart}
+\usepackage[a4paper,left=19mm,right=19mm,top=19mm,bottom=18mm,headheight=14pt,headsep=5mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\usepackage{amsmath,unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage{array,booktabs,enumitem,fancyhdr,lastpage,needspace,tabularx,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\newcommand{\examfoot}{\fontsize{9}{12}\selectfont 第 \thepage{} 页\enspace / \enspace 共 \pageref*{LastPage} 页}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{9}{12}\selectfont 南京航空航天大学\enspace·\enspace《离散数学》期末全真模拟试卷（A 卷）}
+\fancyhead[R]{\fontsize{9}{12}\selectfont 参考答案与评分要点}
+\fancyfoot[C]{\examfoot}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.13}
+\raggedbottom
+
+\newcommand{\headq}[3]{\par\Needspace{5\baselineskip}\addvspace{8pt}
+  {\bfseries #1、#2}\hfill{\small（#3 分）}\par\nobreak\vspace{2.8pt}}
+\newcommand{\subq}[2]{\par\vspace{2.2pt}\hangindent=1.9em\hangafter=1
+  \makebox[1.9em][l]{（#1）}#2\par}
+\newcommand{\score}[1]{\unskip\penalty50\hspace{0.7em}\null\nobreak\hfill\mbox{\small（#1）}}
+\newcommand{\tip}[1]{\par\vspace{2.5pt}{\small\textbf{【易错点拨】}#1}\par}
+\newcommand{\diagramcaption}[1]{\par\vspace{2pt}{\small #1}\par}
+\newcommand{\comp}{\mathord{\sim}}
+
+\tikzset{
+  dotnode/.style={circle,draw,fill=black,inner sep=0pt,minimum size=4.2pt},
+  gedge/.style={draw,line width=.65pt},
+  hbranch/.style={circle,draw,fill=white,line width=.65pt,inner sep=0pt,minimum size=6.6mm,font=\small},
+  hleaf/.style={rectangle,draw,fill=white,line width=.65pt,minimum width=11.5mm,minimum height=6.2mm,inner sep=1.5pt,font=\small},
+  every picture/.style={font=\small}
+}
+
+\hypersetup{pdftitle={南京航空航天大学《离散数学》期末全真模拟试卷（A 卷）—— 参考答案与评分要点}}
+
+\begin{document}
+
+\begin{center}
+  {\fontsize{14}{19}\selectfont\bfseries 南京航空航天大学《离散数学》期末全真模拟试卷（A 卷）}\\[3pt]
+  {\fontsize{11.5}{15}\selectfont\bfseries 参考答案与评分要点（回忆精选版）}
+\end{center}
+\vspace{2pt}
+
+% ===================== 一 =====================
+\headq{一}{命题符号化、真值表与主范式}{10}
+\subq{1}{约束 1“如果值班管理员在岗，则系统开启远程维护权限”符号化为 $p \to q$；约束 2“除非审计模块触发异常日志告警，否则系统不得开启远程维护权限”按“除非 $r$ 否则 $\neg q$”符号化为 $\neg r \to \neg q$（等值于 $q \to r$ 或 $\neg q \lor r$）。将两条约束合取，得命题公式：
+\[
+  A = (p \to q) \land (\neg r \to \neg q). \tag*{\small（2 分）}
+\]}
+
+\subq{2}{公式 $A$ 的真值表如下（按二进制字典序 $000 \sim 111$ 列出）：\score{真值表 2 分}
+\par\vspace{3pt}
+\begin{center}
+\begin{tabular}{ccccccccc}
+  \toprule
+  赋值编号 & $p$ & $q$ & $r$ & $p \to q$ & $\neg r \to \neg q$ & $A$ & 极小项 & 极大项 \\
+  \midrule
+  $0$ & $0$ & $0$ & $0$ & $1$ & $1$ & $\mathbf{1}$ & $m_0$ & — \\
+  $1$ & $0$ & $0$ & $1$ & $1$ & $1$ & $\mathbf{1}$ & $m_1$ & — \\
+  $2$ & $0$ & $1$ & $0$ & $1$ & $0$ & $0$ & — & $M_2$ \\
+  $3$ & $0$ & $1$ & $1$ & $1$ & $1$ & $\mathbf{1}$ & $m_3$ & — \\
+  $4$ & $1$ & $0$ & $0$ & $0$ & $1$ & $0$ & — & $M_4$ \\
+  $5$ & $1$ & $0$ & $1$ & $0$ & $1$ & $0$ & — & $M_5$ \\
+  $6$ & $1$ & $1$ & $0$ & $1$ & $0$ & $0$ & — & $M_6$ \\
+  $7$ & $1$ & $1$ & $1$ & $1$ & $1$ & $\mathbf{1}$ & $m_7$ & — \\
+  \bottomrule
+\end{tabular}
+\end{center}
+\vspace{2pt}
+全部成真赋值为 $000, 001, 011, 111$；全部成假赋值为 $010, 100, 101, 110$。因 $A$ 既有成真赋值又有成假赋值，故 $A$ 为\textbf{可满足式（非重言式）}。\score{赋值与类型 2 分}}
+
+\subq{3}{由真值表的成真赋值行与成假赋值行直接写出主范式：
+\begin{align*}
+  \text{主析取范式：}\quad A
+  &\iff m_0 \lor m_1 \lor m_3 \lor m_7 \tag*{\small（主析取 2 分）}\\
+  &\iff (\neg p \land \neg q \land \neg r) \lor (\neg p \land \neg q \land r) \lor (\neg p \land q \land r) \lor (p \land q \land r),\\[3pt]
+  \text{主合取范式：}\quad A
+  &\iff M_2 \land M_4 \land M_5 \land M_6 \tag*{\small（主合取 2 分）}\\
+  &\iff (p \lor \neg q \lor r) \land (\neg p \lor q \lor r) \land (\neg p \lor q \lor \neg r) \land (\neg p \lor \neg q \lor r).
+\end{align*}}
+\tip{（1）中文联结词“除非 $A$，否则 $B$”在屈婉玲教材体系中严格对应 $\neg A \to B$（本题即 $\neg r \to \neg q$），切忌误写成 $r \to \neg q$；（2）写极小项时遵循“$0$ 配否定、$1$ 配肯定”（如 $m_3\leftrightarrow 011 \leftrightarrow \neg p\land q\land r$），写极大项时恰好相反，遵循“$1$ 配否定、$0$ 配肯定”（如 $M_5\leftrightarrow 101 \leftrightarrow \neg p\lor q\lor \neg r$）。}
+
+% ===================== 二 =====================
+\headq{二}{一阶逻辑符号化与前束范式}{10}
+\subq{1}{（a）$\neg \forall x\big(S(x) \to \forall y\,(C(y) \to L(x,y))\big)$（等值写法 $\exists x\big(S(x) \land \exists y\,(C(y) \land \neg L(x,y))\big)$ 同样给满分）。\score{2 分}\par
+（b）$\exists x\big(S(x) \land \exists y\,(C(y) \land P(x,y) \land \neg L(x,y))\big)$。\score{2 分}}
+
+\subq{2}{先识别变量出现情况：在 $\forall x\, P(x)$ 中 $x$ 仅约束 $P(x)$，因此 $Q(x,y)$ 中的 $x$ 是\textbf{自由变元}，而 $\forall x\, P(x)$ 与 $\forall x\, R(x)$ 中的 $x$ 为约束变元，必须先通过换名规则消除重名冲突。逐步等值演算如下：
+\begin{align*}
+  &\phantom{\iff\,} \neg\big(\forall x\, P(x) \to \exists y\, Q(x,y)\big) \lor \forall x\, R(x) \\
+  &\iff \neg\big(\forall u\, P(u) \to \exists y\, Q(x,y)\big) \lor \forall v\, R(v) && \text{（换名规则，消去同名冲突，2 分）}\\
+  &\iff \neg\big(\neg\forall u\, P(u) \lor \exists y\, Q(x,y)\big) \lor \forall v\, R(v) && \text{（消去蕴含等值式）}\\
+  &\iff \big(\forall u\, P(u) \land \neg\exists y\, Q(x,y)\big) \lor \forall v\, R(v) && \text{（德摩根律、双重否定律）}\\
+  &\iff \big(\forall u\, P(u) \land \forall y\,\neg Q(x,y)\big) \lor \forall v\, R(v) && \text{（量词否定等值式，2 分）}\\
+  &\iff \forall u\,\forall y\,\big(P(u) \land \neg Q(x,y)\big) \lor \forall v\, R(v) && \text{（量词辖域扩张等值式）}\\
+  &\iff \forall u\,\forall y\,\forall v\,\big((P(u) \land \neg Q(x,y)) \lor R(v)\big) && \text{（量词辖域扩张等值式，2 分）}
+\end{align*}
+故所求的一个前束范式为 $\forall u\,\forall y\,\forall v\,\big((P(u) \land \neg Q(x,y)) \lor R(v)\big)$（说明：前束范式不唯一，三个全称量词 $\forall u,\forall y,\forall v$ 的排列顺序可互换）。}
+\tip{（1）全总个体域下务必牢记“$\forall$ 配蕴含 $\to$、$\exists$ 配合取 $\land$”；（2）$\forall x\, A(x) \lor \forall x\, B(x)$ 与 $\forall x\,(A(x) \lor B(x))$ \textbf{不等值}，因此 $\forall x\, P(x)$ 与 $\forall x\, R(x)$ 必须换成两个不同的新变元 $u,v$，且绝不可与 $Q(x,y)$ 中的自由变元 $x$ 重名。}
+
+% ===================== 三 =====================
+\headq{三}{集合包含与恒等式证明}{10}
+\subq{1}{证：任取 $x \in B$，按 $x$ 是否属于 $A$ 分两种情形讨论：\par
+情形 1：若 $x \in A$，则由 $x \in A$ 且 $x \in B$ 得 $x \in A \cap B$。由已知 $A \cap B \subseteq A \cap C$，推得 $x \in A \cap C$，故 $x \in C$。\score{2 分}\par
+情形 2：若 $x \notin A$，则由 $x \in B$ 得 $x \in A \cup B$。由已知 $A \cup B \subseteq A \cup C$，推得 $x \in A \cup C$，即 $x \in A$ 或 $x \in C$。又因 $x \notin A$，必有 $x \in C$。\score{2 分}\par
+综上，对任意 $x \in B$ 均有 $x \in C$，由子集定义得 $B \subseteq C$。\score{1 分}}
+
+\subq{2}{证：记 $\comp X$ 为集合 $X$ 在全集 $E$ 中的绝对补。先证左式等于中式：\score{2 分}
+\begin{align*}
+  (A - B) - C
+  &= (A \cap \comp B) \cap \comp C && \text{（差集定义）}\\
+  &= A \cap (\comp B \cap \comp C) && \text{（交的结合律）}\\
+  &= A \cap \comp(B \cup C) = A - (B \cup C) && \text{（德摩根律、差集定义）}
+\end{align*}
+再证右式等于中式：\score{3 分}
+\begin{align*}
+  (A - C) - (B - C)
+  &= (A \cap \comp C) \cap \comp(B \cap \comp C) && \text{（差集定义）}\\
+  &= (A \cap \comp C) \cap (\comp B \cup \comp\comp C) && \text{（德摩根律）}\\
+  &= (A \cap \comp C) \cap (\comp B \cup C) && \text{（双重否定律）}\\
+  &= (A \cap \comp C \cap \comp B) \cup (A \cap \comp C \cap C) && \text{（交对并的分配律）}\\
+  &= (A \cap \comp B \cap \comp C) \cup (A \cap \varnothing) && \text{（交换律、矛盾律）}\\
+  &= (A \cap \comp B \cap \comp C) \cup \varnothing && \text{（零律）}\\
+  &= A \cap (\comp B \cap \comp C) && \text{（同一律、结合律）}\\
+  &= A \cap \comp(B \cup C) = A - (B \cup C) && \text{（德摩根律、差集定义）}
+\end{align*}
+综上，$(A - B) - C = A - (B \cup C) = (A - C) - (B - C)$。}
+\tip{题目明确规定第（1）问用\textbf{元素法}、第（2）问用\textbf{集合恒等式演算法}，不可混用，也不能仅画文氏图代替证明；每步恒等变形后注明所依据的运算律（如分配律、德摩根律、矛盾律）是阅卷得分关键。}
+
+% ===================== 四 =====================
+\headq{四}{二元关系三大闭包与偏序集哈斯图}{10}
+\subq{1}{先算复合幂：$R^2 = \{\langle 1,3\rangle,\langle 2,2\rangle,\langle 2,4\rangle,\langle 3,3\rangle\}$，$R^3 = \{\langle 1,2\rangle,\langle 1,4\rangle,\langle 2,3\rangle,\langle 3,2\rangle,\langle 3,4\rangle\}$，$R^4 = R^2$。由三大闭包定义直接得：
+\begin{align*}
+  r(R) &= R \cup I_A = \{\langle 1,1\rangle,\langle 1,2\rangle,\langle 2,2\rangle,\langle 2,3\rangle,\langle 3,2\rangle,\langle 3,3\rangle,\langle 3,4\rangle,\langle 4,4\rangle\}, \tag*{\small（1 分）}\\
+  s(R) &= R \cup R^{-1} = \{\langle 1,2\rangle,\langle 2,1\rangle,\langle 2,3\rangle,\langle 3,2\rangle,\langle 3,4\rangle,\langle 4,3\rangle\}, \tag*{\small（1 分）}\\
+  t(R) &= \bigcup_{k=1}^{4} R^k = \{\langle 1,2\rangle,\langle 1,3\rangle,\langle 1,4\rangle,\langle 2,2\rangle,\langle 2,3\rangle, \\
+       &\qquad\qquad\quad\ \ \langle 2,4\rangle,\langle 3,2\rangle,\langle 3,3\rangle,\langle 3,4\rangle\}. \tag*{\small（2 分）}
+\end{align*}}
+
+\subq{2}{（a）\textbf{偏序性说明：}对任意 $x,y,z \in D_{18}$，恒有 $x \mid x$（自反性）；若 $x \mid y$ 且 $y \mid x$，因元素均为正整数必有 $x = y$（反对称性）；若 $x \mid y$ 且 $y \mid z$，则 $x \mid z$（传递性）。故 $\langle D_{18}, \mid \rangle$ 为偏序集。\score{1 分}\par
+\Needspace{12\baselineskip}
+\textbf{哈斯图：}覆盖关系为 $\langle 1,2\rangle,\langle 1,3\rangle,\langle 2,6\rangle,\langle 3,6\rangle,\langle 3,9\rangle,\langle 6,18\rangle,\langle 9,18\rangle$，哈斯图如答图 1 所示。\score{1 分}
+\par\vspace{3pt}
+\begin{center}
+\begin{tikzpicture}[x=1.0cm,y=0.82cm]
+  \node[dotnode,label=below:{$1$}]   (d1)  at (0.0, 0.0) {};
+  \node[dotnode,label=left:{$2$}]    (d2)  at (-1.3, 1.0) {};
+  \node[dotnode,label=right:{$3$}]   (d3)  at (1.3, 1.0) {};
+  \node[dotnode,label=left:{$6$}]    (d6)  at (0.0, 2.0) {};
+  \node[dotnode,label=right:{$9$}]   (d9)  at (2.6, 2.0) {};
+  \node[dotnode,label=above:{$18$}]  (d18) at (1.3, 3.0) {};
+
+  \draw[gedge] (d1) -- (d2) -- (d6) -- (d18);
+  \draw[gedge] (d1) -- (d3) -- (d6);
+  \draw[gedge] (d3) -- (d9) -- (d18);
+\end{tikzpicture}
+\diagramcaption{答图 1\enspace $\langle D_{18}, \mid \rangle$ 的哈斯图}
+\end{center}
+\vspace{1pt}
+（b）子集 $B = \{2, 3, 6\}$ 在 $\langle D_{18}, \mid \rangle$ 中的八类特殊元素如下：\score{每项 0.5 分，共 4 分}\par
+\textbf{最大元：}$6$；\quad\textbf{最小元：}无（$2 \nmid 3$ 且 $3 \nmid 2$）；\quad\textbf{极大元：}$6$；\quad\textbf{极小元：}$2, 3$；\par
+\textbf{上界：}$6, 18$；\quad\textbf{最小上界（上确界）：}$6$；\quad\textbf{下界：}$1$；\quad\textbf{最大下界（下确界）：}$1$。}
+\tip{（1）求 $t(R)$ 时极易漏掉由双向边 $2 \to 3 \to 2$ 诱导出的自环 $\langle 2,2\rangle$ 与 $\langle 3,3\rangle$，务必画出有向图找所有长度为 $\ge 1$ 的有向通路或按 $R^k$ 逐次复合；（2）最大/最小/极大/极小元必须在子集 $B$ 内选取，而上界/下界/上确界/下确界在全集 $D_{18}$ 内选取。}
+
+% ===================== 五 =====================
+\headq{五}{图论应用：Dijkstra 最短路径}{10}
+\subq{1}{设 $S$ 为已确定永久标号的顶点集合，$l(v)$ 为当前从 $v_1$ 到 $v$ 的最短路径估计值，括号内记录前驱顶点，加粗项表示该步选出并转为永久标号的顶点。求解过程如下表所示：\score{8 分}
+\par\vspace{3pt}
+\begin{center}
+\small
+\begin{tabular}{ccccccccc}
+  \toprule
+  步骤 & 确定顶点 & $v_1$ & $v_2$ & $v_3$ & $v_4$ & $v_5$ & $v_6$ & 已确定集合 $S$ \\
+  \midrule
+  第 $1$ 步 & $v_1$ & $\mathbf{0}$ & $3\,(v_1)$ & $2\,(v_1)$ & $9\,(v_1)$ & $\infty$ & $\infty$ & $\{v_1\}$ \\
+  第 $2$ 步 & $v_3$ & — & $3\,(v_1)$ & $\mathbf{2\,(v_1)}$ & $8\,(v_3)$ & $11\,(v_3)$ & $\infty$ & $\{v_1,v_3\}$ \\
+  第 $3$ 步 & $v_2$ & — & $\mathbf{3\,(v_1)}$ & — & $7\,(v_2)$ & $11\,(v_3)$ & $\infty$ & $\{v_1,v_3,v_2\}$ \\
+  第 $4$ 步 & $v_4$ & — & — & — & $\mathbf{7\,(v_2)}$ & $9\,(v_4)$ & $14\,(v_4)$ & $\{v_1,v_3,v_2,v_4\}$ \\
+  第 $5$ 步 & $v_5$ & — & — & — & — & $\mathbf{9\,(v_4)}$ & $12\,(v_5)$ & $\{v_1,v_3,v_2,v_4,v_5\}$ \\
+  第 $6$ 步 & $v_6$ & — & — & — & — & — & $\mathbf{12\,(v_5)}$ & $\{v_1,v_3,v_2,v_4,v_5,v_6\}$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+\vspace{2pt}
+（关键松弛说明：第 $2$ 步经 $v_3$ 将 $l(v_4)$ 从 $9$ 更新为 $2+6=8$、$l(v_5)$ 更新为 $2+9=11$，而 $2+2=4>3$ 故 $l(v_2)$ 不变；第 $3$ 步经 $v_2$ 将 $l(v_4)$ 从 $8$ 进一步更新为 $3+4=7$；第 $4$ 步经 $v_4$ 将 $l(v_5)$ 从 $11$ 更新为 $7+2=9$、$l(v_6)$ 更新为 $7+7=14$；第 $5$ 步经 $v_5$ 将 $l(v_6)$ 从 $14$ 更新为 $9+3=12$。）}
+
+\subq{2}{沿前驱逆推得 $v_1$ 到 $v_6$ 的\textbf{最短路径}为 $v_1 \to v_2 \to v_4 \to v_5 \to v_6$，\textbf{最短耗时}为 $3 + 4 + 2 + 3 = \mathbf{12}$ 分钟。\score{1 分}\par
+\textbf{不能用最小生成树代替的原因：}最小生成树（MST）优化的是整棵树\textbf{所有边的总权和最小}，并不保证指定源点到各点的路径最短；而 Dijkstra 算法优化的是\textbf{单源最短路径}。以本题为例，唯一最小生成树含边 $(v_1,v_3),(v_3,v_2),(v_2,v_4),(v_4,v_5),(v_5,v_6)$（总权 $13$），沿该树从 $v_1$ 到 $v_6$ 耗时 $2+2+4+2+3=13 > 12$ 分钟，且从 $v_1$ 到 $v_2$ 耗时 $4 > 3$ 分钟，均非最短路径。\score{1 分}}
+\tip{Dijkstra 表中常见失误是第 $3$ 步漏掉把 $v_4$ 从 $8$ 二次更新为 $7$，以及忘记记录前驱导致最后回溯错路径；建议每更新一个临时标号时都在括号中写明前驱顶点。}
+
+% ===================== 六 =====================
+\Needspace{24\baselineskip}
+\headq{六}{最优二叉树与哈夫曼最佳前缀码}{10}
+\subq{1}{按哈夫曼算法每次取权值最小的两个节点合并（较小权置左标 \texttt{0}、较大权置右标 \texttt{1}），合并次序依次为：
+$3+5=8$，$7+8=15$，$10+15=25$，$16+22=38$，$25+37=62$，$38+62=100$。所构造的最优二叉树 $T$ 如答图 2 所示。\score{3 分}
+\par\vspace{3pt}
+\begin{center}
+\begin{tikzpicture}[x=1.0cm,y=0.83cm]
+  \node[hbranch] (n100) at (0.0, 0.0) {$100$};
+  \node[hbranch] (n38)  at (-2.7, -1.1) {$38$};
+  \node[hbranch] (n62)  at (2.3, -1.1) {$62$};
+  \node[hleaf]   (nE)   at (-3.9, -2.3) {$E:16$};
+  \node[hleaf]   (nF)   at (-1.5, -2.3) {$F:22$};
+  \node[hbranch] (n25)  at (0.7, -2.3) {$25$};
+  \node[hleaf]   (nG)   at (3.9, -2.3) {$G:37$};
+  \node[hleaf]   (nD)   at (-0.7, -3.5) {$D:10$};
+  \node[hbranch] (n15)  at (2.1, -3.5) {$15$};
+  \node[hleaf]   (nC)   at (0.8, -4.7) {$C:7$};
+  \node[hbranch] (n8)   at (3.4, -4.7) {$8$};
+  \node[hleaf]   (nA)   at (2.2, -5.9) {$A:3$};
+  \node[hleaf]   (nB)   at (4.6, -5.9) {$B:5$};
+
+  \draw[gedge] (n100) -- node[above left,font=\footnotesize,inner sep=1.5pt] {\texttt{0}} (n38);
+  \draw[gedge] (n100) -- node[above right,font=\footnotesize,inner sep=1.5pt] {\texttt{1}} (n62);
+  \draw[gedge] (n38)  -- node[above left,font=\footnotesize,inner sep=1.5pt] {\texttt{0}} (nE);
+  \draw[gedge] (n38)  -- node[above right,font=\footnotesize,inner sep=1.5pt] {\texttt{1}} (nF);
+  \draw[gedge] (n62)  -- node[above left,font=\footnotesize,inner sep=1.5pt] {\texttt{0}} (n25);
+  \draw[gedge] (n62)  -- node[above right,font=\footnotesize,inner sep=1.5pt] {\texttt{1}} (nG);
+  \draw[gedge] (n25)  -- node[above left,font=\footnotesize,inner sep=1.5pt] {\texttt{0}} (nD);
+  \draw[gedge] (n25)  -- node[above right,font=\footnotesize,inner sep=1.5pt] {\texttt{1}} (n15);
+  \draw[gedge] (n15)  -- node[above left,font=\footnotesize,inner sep=1.5pt] {\texttt{0}} (nC);
+  \draw[gedge] (n15)  -- node[above right,font=\footnotesize,inner sep=1.5pt] {\texttt{1}} (n8);
+  \draw[gedge] (n8)   -- node[above left,font=\footnotesize,inner sep=1.5pt] {\texttt{0}} (nA);
+  \draw[gedge] (n8)   -- node[above right,font=\footnotesize,inner sep=1.5pt] {\texttt{1}} (nB);
+\end{tikzpicture}
+\diagramcaption{答图 2\enspace 哈夫曼最优二叉树 $T$（圆形为分支节点权值，矩形为叶节点）}
+\end{center}
+\vspace{1pt}
+由根层数为 $0$ 计算最优二叉树的权 $W(T)$（并用分支节点权之和交叉验算）：
+\begin{align*}
+  W(T) &= \sum w_i l_i = 3\times 5 + 5\times 5 + 7\times 4 + 10\times 3 + 16\times 2 + 22\times 2 + 37\times 2 \\
+       &= 15 + 25 + 28 + 30 + 32 + 44 + 74 = \mathbf{248}
+       \quad\text{（验算：}8+15+25+38+62+100 = 248\text{）}. \tag*{\small（2 分）}
+\end{align*}}
+
+\subq{2}{由答图 2 从根到各叶节点的路径直接读出最佳前缀码：\score{2 分}
+\par\vspace{3pt}
+\begin{center}
+\begin{tabular}{cccccccc}
+  \toprule
+  符号 & $A$ & $B$ & $C$ & $D$ & $E$ & $F$ & $G$ \\
+  \midrule
+  权值 $w_i$ & $3$ & $5$ & $7$ & $10$ & $16$ & $22$ & $37$ \\
+  码长 $l_i$ & $5$ & $5$ & $4$ & $3$ & $2$ & $2$ & $2$ \\
+  最佳前缀码 & \texttt{10110} & \texttt{10111} & \texttt{1010} & \texttt{100} & \texttt{00} & \texttt{01} & \texttt{11} \\
+  \bottomrule
+\end{tabular}
+\end{center}
+\vspace{2pt}
+\textbf{无歧义译码原因：}所有指令符号均仅对应于二叉树 $T$ 的\textbf{树叶}，任何码字都不是另一码字的前缀（满足前缀码性质），因此译码时从码流首端逐位沿树下行，一旦到达树叶即可唯一确定一个符号并立即回到根节点继续译码，不存在歧义。\score{1 分}}
+
+\subq{3}{对 $7$ 种符号采用等长二进制编码，每个符号需 $\lceil \log_2 7 \rceil = 3$ 比特，故 $100$ 次采样共需传输 $100 \times 3 = \mathbf{300}$ 比特；采用最佳前缀码后总比特数为 $W(T) = 248$，平均码长为 $\frac{248}{100} = \mathbf{2.48}$ 比特/符号；相比等长编码节约比例为
+\[
+  \frac{300 - 248}{300} \times 100\% = \frac{52}{300} \times 100\% \approx \mathbf{17.33\%}. \tag*{\small（2 分）}
+\]}
+\tip{屈婉玲教材约定树根层数为 $0$，计算 $W(T)$ 后务必用“所有分支节点权值之和”做二次验算，可百分之百防止数错层数或算错乘积。}
+
+% ===================== 七 =====================
+\headq{七}{特殊图综合：握手定理、哈密顿图与平面图}{10}
+\subq{1}{（a）由握手定理 $2m = \sum_{v\in V} d(v) = 8 \times 3 = 24$，得边数 $m = \mathbf{12}$。\score{1 分}\par
+（b）因 $G$ 是连通平面图，由欧拉公式 $n - m + r = 2$ 得面数 $r = 2 - n + m = 2 - 8 + 12 = \mathbf{6}$。\score{1 分}\par
+（c）$G$ \textbf{不是欧拉图}。理由：无向连通图是欧拉图当且仅当图中不含奇数度顶点，而 $G$ 的 $8$ 个顶点度数均为奇数 $3$。\score{1 分}}
+
+\subq{2}{证：设无向图 $H$ 是哈密顿图，则对任意非空真子集 $V_1 \subset V(H)$，必满足哈密顿图必要条件 $p(H - V_1) \le |V_1|$（其中 $p(H - V_1)$ 为删去 $V_1$ 后所得图的连通分支数）。\score{1 分}\par
+取顶点子集 $V_1 = \{v_1, v_2\}$，则 $|V_1| = 2$。从图 $H$ 中删去 $v_1, v_2$ 及其全部关联边后，余下子图 $H - V_1$ 恰有 $3$ 个连通分支：$\{v_3, v_6\}$、$\{v_4\}$ 与 $\{v_5\}$，即 $p(H - V_1) = 3 > 2 = |V_1|$，与哈密顿图的必要条件矛盾。因此，图 $H$ 不是哈密顿图。\score{2 分}}
+
+\subq{3}{证：设 $G$ 为不含长度为 $3$ 的圈的连通简单平面图，且 $n \ge 3$，取其任一平面嵌入，设面数为 $r$。\par
+若 $G$ 为树（无圈），则 $m = n - 1$，因 $n \ge 3$ 有 $n - 1 \le 2n - 4$，结论成立。一般地，对任意连通简单平面图（$n \ge 3$），因为 $G$ 不含环、平行边及长度为 $3$ 的圈，故每个面 $R_i$ 的次数均满足 $\deg(R_i) \ge 4$（无圈时唯一外部面的次数为 $2m = 2(n-1) \ge 4$）。由平面图面次数之和公式得
+\[
+  2m = \sum_{i=1}^{r} \deg(R_i) \ge 4r \implies r \le \frac{m}{2}.
+\]
+将其代入欧拉公式 $n - m + r = 2$，得
+\[
+  2 = n - m + r \le n - m + \frac{m}{2} = n - \frac{m}{2} \implies m \le 2n - 4. \tag*{\small（2.5 分）}
+\]
+\textbf{证明 $K_{3,3}$ 是非平面图：}用反证法。假设 $K_{3,3}$ 是平面图。易知 $K_{3,3}$ 是连通简单二部图，顶点数 $n = 6 \ge 3$，边数 $m = 3 \times 3 = 9$。因为二部图不含任何奇数长度的圈，特别地 $K_{3,3}$ 不含长度为 $3$ 的圈。由上述已证不等式应有
+\[
+  m \le 2n - 4 = 2 \times 6 - 4 = 8,
+\]
+这与 $m = 9$ 矛盾。故假设不成立，$K_{3,3}$ 是非平面图。\score{1.5 分}}
+\tip{证明 $K_{3,3}$ 非平面时，一定要明确写出“$K_{3,3}$ 是二部图，不含奇数圈，故不含 $3$-圈”，否则直接套用 $m \le 2n - 4$ 会被扣掉条件验证分。}
+
+% ===================== 八 =====================
+\headq{八}{组合数学：特征方程求解递推方程}{10}
+\subq{1}{齐次递推方程 $a_n - 6a_{n-1} + 9a_{n-2} = 0$ 的特征方程为
+\[
+  q^2 - 6q + 9 = 0 \implies (q - 3)^2 = 0,
+\]
+解得二重特征根 $q_1 = q_2 = 3$。故通解形式为
+\[
+  a_n = (c_1 + c_2 n)\, 3^n. \tag*{\small（2 分）}
+\]
+代入初值 $a_0 = 2,\; a_1 = 9$：
+\[
+  \begin{cases}
+    a_0 = c_1 = 2, \\
+    a_1 = 3(c_1 + c_2) = 9 \implies c_1 + c_2 = 3,
+  \end{cases}
+  \quad\text{解得 }\, c_1 = 2,\; c_2 = 1.
+\]
+于是所求解为 $a_n = (2 + n)\,3^n$。验算：$a_0=2,\; a_1=9,\; a_2=(2+2)\times 9 = 36$，与递推式 $6a_1 - 9a_0 = 54 - 18 = 36$ 一致。\score{3 分}}
+
+\subq{2}{对应齐次方程 $b_n - 5b_{n-1} + 6b_{n-2} = 0$ 的特征方程为
+\[
+  q^2 - 5q + 6 = 0 \implies (q - 2)(q - 3) = 0,
+\]
+特征根 $q_1 = 2,\; q_2 = 3$，故齐次通解为 $\bar{b}_n = c_1 2^n + c_2 3^n$。\score{1.5 分}\par
+因为非齐次项 $4^n$ 的底数 $4$ 不是特征根，故设特解 $b_n^* = A \cdot 4^n$，代入原方程得
+\[
+  A\cdot 4^n - 5A\cdot 4^{n-1} + 6A\cdot 4^{n-2} = 4^n.
+\]
+两边同除以 $4^{n-2}$ 得 $16A - 20A + 6A = 16 \implies 2A = 16 \implies A = 8$，故特解为 $b_n^* = 8 \cdot 4^n$，原方程通解为
+\[
+  b_n = c_1 2^n + c_2 3^n + 8 \cdot 4^n. \tag*{\small（1.5 分）}
+\]
+代入初值 $b_0 = 7,\; b_1 = 28$：
+\[
+  \begin{cases}
+    c_1 + c_2 + 8 = 7 \implies c_1 + c_2 = -1, \\
+    2c_1 + 3c_2 + 32 = 28 \implies 2c_1 + 3c_2 = -4,
+  \end{cases}
+  \quad\text{解得 }\, c_1 = 1,\; c_2 = -2.
+\]
+故所求解为 $b_n = 2^n - 2\cdot 3^n + 8\cdot 4^n$。验算：$b_0 = 1 - 2 + 8 = 7$，$b_1 = 2 - 6 + 32 = 28$，$b_2 = 4 - 18 + 128 = 114$，与递推式 $5b_1 - 6b_0 + 4^2 = 140 - 42 + 16 = 114$ 一致。\score{2 分}}
+\tip{解非齐次递推方程的三大铁律：（1）先判底数是否为特征根，若为 $k$ 重根则特解需乘 $n^k$；（2）一定把\textbf{齐次通解 $+$ 特解}合并后再代初值，切忌仅对齐次通解代初值；（3）多算一项 $n=2$ 验算只需 $10$ 秒即可保证全对。}
+
+% ===================== 九 =====================
+\headq{九}{代数系统：自定义双运算性质证明与结构判定}{10}
+\subq{1}{证：逐项验证 $\langle \mathbb{Z}, \oplus, \odot \rangle$ 满足含幺交换环的全部公理：\par
+\textbf{第一步：验证 $\langle \mathbb{Z}, \oplus \rangle$ 是阿贝尔群（交换群）。}\score{3 分}
+\begin{itemize}[leftmargin=2em,itemsep=1pt,topsep=2pt]
+  \item 封闭性：对任意 $a,b \in \mathbb{Z}$，有 $a \oplus b = a + b - 1 \in \mathbb{Z}$；
+  \item 结合律：$(a \oplus b) \oplus c = (a + b - 1) + c - 1 = a + b + c - 2 = a + (b + c - 1) - 1 = a \oplus (b \oplus c)$；
+  \item 交换律：$a \oplus b = a + b - 1 = b + a - 1 = b \oplus a$；
+  \item 单位元：存在 $e_\oplus = \mathbf{1} \in \mathbb{Z}$，使对任意 $a \in \mathbb{Z}$ 有 $a \oplus 1 = 1 \oplus a = a + 1 - 1 = a$；
+  \item 逆元：对任意 $a \in \mathbb{Z}$，取 $a' = 2 - a \in \mathbb{Z}$，则 $a \oplus (2 - a) = (2 - a) \oplus a = a + (2 - a) - 1 = 1 = e_\oplus$。
+\end{itemize}
+\textbf{第二步：验证 $\langle \mathbb{Z}, \odot \rangle$ 是含幺交换半群（交换独异点）。}\score{3 分}
+\begin{itemize}[leftmargin=2em,itemsep=1pt,topsep=2pt]
+  \item 封闭性：对任意 $a,b \in \mathbb{Z}$，有 $a \odot b = a + b - ab \in \mathbb{Z}$；
+  \item 结合律：
+    $(a \odot b) \odot c = (a + b - ab) + c - (a + b - ab)c = a + b + c - ab - ac - bc + abc$，
+    $a \odot (b \odot c) = a + (b + c - bc) - a(b + c - bc) = a + b + c - ab - ac - bc + abc$，二者相等；
+  \item 交换律：$a \odot b = a + b - ab = b + a - ba = b \odot a$；
+  \item 单位元：存在 $e_\odot = \mathbf{0} \in \mathbb{Z}$，使对任意 $a \in \mathbb{Z}$ 有 $a \odot 0 = 0 \odot a = a + 0 - 0 = a$。
+\end{itemize}
+\textbf{第三步：验证 $\odot$ 对 $\oplus$ 满足分配律。}\score{2 分}\par
+对任意 $a,b,c \in \mathbb{Z}$，
+\begin{align*}
+  a \odot (b \oplus c) &= a + (b + c - 1) - a(b + c - 1) = 2a + b + c - ab - ac - 1,\\
+  (a \odot b) \oplus (a \odot c) &= (a + b - ab) + (a + c - ac) - 1 = 2a + b + c - ab - ac - 1,
+\end{align*}
+故左分配律 $a \odot (b \oplus c) = (a \odot b) \oplus (a \odot c)$ 成立。又因 $\odot$ 满足交换律，故右分配律 $(b \oplus c) \odot a = (b \odot a) \oplus (c \odot a)$ 自动成立。\par
+综上（且 $e_\oplus = 1 \neq 0 = e_\odot$），$\langle \mathbb{Z}, \oplus, \odot \rangle$ 构成\textbf{含幺交换环}，加法单位元为 $e_\oplus = 1$，乘法单位元为 $e_\odot = 0$。}
+
+\subq{2}{$\langle \mathbb{Z}, \oplus, \odot \rangle$ \textbf{不构成域}。\par
+\textbf{理由：}域要求除加法零元（本题即 $e_\oplus = 1$）外的每个元素均存在乘法逆元（使 $a \odot x = e_\odot = 0$）。取非零元 $a = 3 \in \mathbb{Z}$（$3 \neq 1$），解方程
+\[
+  3 \odot x = 0 \implies 3 + x - 3x = 0 \implies 2x = 3 \implies x = \frac{3}{2} \notin \mathbb{Z},
+\]
+故 $3$ 在 $\mathbb{Z}$ 中不存在关于 $\odot$ 的逆元（事实上，由 $a \odot x = 0 \iff (a-1)(x-1) = 1$ 知 $\mathbb{Z}$ 中仅有 $0$ 和 $2$ 可逆）。因此该系统不是域。\score{2 分}}
+\tip{本题最大陷阱在于“加法零元是 $1$、乘法幺元是 $0$”——恰好与普通加乘法相反！判域时必须用自定义零元 $e_\oplus = 1$ 与自定义幺元 $e_\odot = 0$ 列逆元方程，切不可惯性误写 $a \odot x = 1$。}
+
+% ===================== 十 =====================
+\headq{十}{格与有限布尔代数同构}{10}
+\subq{1}{\textbf{对格 $L_1$：}\textbf{不是分配格}，\textbf{不是有补格}。\score{2 分}\par
+理由：子集 $\{a, b, c, d, 1\}$ 构成与五角格 $N_5$ 同构的子格（直接验证亦有 $d \land (b \lor c) = d \land 1 = d \neq b = b \lor a = (d \land b) \lor (d \land c)$），故 $L_1$ 不是分配格；元素 $a$ 无补元（取 $x = 0$ 时 $a \lor 0 = a \neq 1$，取任一 $x \in \{a,b,c,d,1\}$ 时因 $a \le x$ 有 $a \land x = a \neq 0$），故 $L_1$ 不是有补格。\par
+\textbf{对格 $L_2$：}\textbf{不是分配格}，\textbf{是有补格}。\score{2 分}\par
+理由：子集 $\{0, a, b, c, 1\}$ 构成与钻石格 $M_3$ 同构的子格（直接验证亦有 $a \land (b \lor c) = a \land 1 = a \neq 0 = (a \land b) \lor (a \land c)$），故 $L_2$ 不是分配格；但 $L_2$ 中 $0' = 1,\; 1' = 0$，且对任意 $x \in \{a,b,c,d\}$，其余三个元素 $y \in \{a,b,c,d\} \setminus \{x\}$ 均满足 $x \land y = 0$ 且 $x \lor y = 1$，即每个元素都存在补元，故 $L_2$ 是有补格。}
+
+\Needspace{15\baselineskip}
+\subq{2}{（a）$\langle S_{42}, \mid \rangle$ 的哈斯图如答图 3 所示。\score{1 分}
+\par\vspace{3pt}
+\begin{center}
+\begin{tikzpicture}[x=1.0cm,y=0.84cm]
+  \node[dotnode,label=below:{$1$}]   (s1)  at (0.0, 0.0) {};
+  \node[dotnode,label=left:{$2$}]    (s2)  at (-2.0, 1.15) {};
+  \node[dotnode,label={[label distance=0.5pt]below left:{$3$}}] (s3) at (0.0, 1.15) {};
+  \node[dotnode,label=right:{$7$}]   (s7)  at (2.0, 1.15) {};
+  \node[dotnode,label=left:{$6$}]    (s6)  at (-2.0, 2.55) {};
+  \node[dotnode,label={[label distance=0.5pt]above left:{$14$}}] (s14) at (0.0, 2.55) {};
+  \node[dotnode,label=right:{$21$}]  (s21) at (2.0, 2.55) {};
+  \node[dotnode,label=above:{$42$}]  (s42) at (0.0, 3.7) {};
+
+  \draw[gedge] (s1) -- (s2) -- (s6) -- (s42);
+  \draw[gedge] (s1) -- (s3) -- (s6);
+  \draw[gedge] (s1) -- (s7) -- (s21) -- (s42);
+  \draw[gedge] (s2) -- (s14) -- (s42);
+  \draw[gedge] (s3) -- (s21);
+  \draw[gedge] (s7) -- (s14);
+\end{tikzpicture}
+\diagramcaption{答图 3\enspace $\langle S_{42}, \mid \rangle$ 的哈斯图}
+\end{center}
+\vspace{1pt}
+全下界（$0$ 元）为 $\mathbf{1}$，全上界（$1$ 元）为 $\mathbf{42}$；各元素的补元（由 $x' = 42/x$ 唯一确定）为：
+\[
+  1' = 42,\quad 42' = 1,\quad 2' = 21,\quad 21' = 2,\quad 3' = 14,\quad 14' = 3,\quad 6' = 7,\quad 7' = 6. \tag*{\small（1.5 分）}
+\]
+（b）证：首先由（a）知 $\langle S_{42}, \mid \rangle$ 是有界格，且因 $42 = 2 \times 3 \times 7$ 无平方素因子，对任意 $x \in S_{42}$ 有 $\gcd(x, 42/x) = 1$ 且 $\mathrm{lcm}(x, 42/x) = 42$，故为有补格。又任意 $x = 2^{i_1}3^{j_1}7^{k_1},\; y = 2^{i_2}3^{j_2}7^{k_2},\; z = 2^{i_3}3^{j_3}7^{k_3} \in S_{42}$（$i_t,j_t,k_t \in \{0,1\}$），其 $\gcd$ 与 $\mathrm{lcm}$ 分别对应各素因子指数取 $\min$ 与 $\max$，由实数 $\min$ 与 $\max$ 互满足分配律即知 $\land$ 与 $\lor$ 互满足分配律，因此 $\langle S_{42}, \mid \rangle$ 是\textbf{有补分配格，即布尔代数}。\score{1.5 分}\par
+\textbf{构造同构映射：}利用原子对应 $2 \mapsto \{a\},\; 3 \mapsto \{b\},\; 7 \mapsto \{c\}$，定义 $f: S_{42} \to P(\{a,b,c\})$ 如下表所示（等价地，对 $x = 2^i 3^j 7^k$，令 $a \in f(x) \Leftrightarrow i=1$、$b \in f(x) \Leftrightarrow j=1$、$c \in f(x) \Leftrightarrow k=1$）：
+\par\vspace{3pt}
+\begin{center}
+\small
+\begin{tabular}{ccccccccc}
+  \toprule
+  $x \in S_{42}$ & $1$ & $2$ & $3$ & $7$ & $6$ & $14$ & $21$ & $42$ \\
+  \midrule
+  $f(x) \in P(\{a,b,c\})$ & $\varnothing$ & $\{a\}$ & $\{b\}$ & $\{c\}$ & $\{a,b\}$ & $\{a,c\}$ & $\{b,c\}$ & $\{a,b,c\}$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+\vspace{2pt}
+\textbf{双射性与保运算验证：}由上表显然 $f$ 是一一对应的双射。对任意 $x = 2^{i_1}3^{j_1}7^{k_1},\; y = 2^{i_2}3^{j_2}7^{k_2} \in S_{42}$，因为素因子 $2$（对应 $a$）、$3$（对应 $b$）、$7$（对应 $c$）的指数满足 $\min(i_1,i_2)=1 \Leftrightarrow i_1=1\;\text{且}\;i_2=1$、$\max(i_1,i_2)=1 \Leftrightarrow i_1=1\;\text{或}\;i_2=1$、$1-i_1=1 \Leftrightarrow i_1=0$，故有
+\[
+  f(\gcd(x,y)) = f(x) \cap f(y), \qquad
+  f(\mathrm{lcm}(x,y)) = f(x) \cup f(y), \qquad
+  f(42/x) = \{a,b,c\} - f(x) = \comp f(x),
+\]
+即 $f$ 保持交、并、补全部布尔运算（亦保持偏序 $x \mid y \Leftrightarrow f(x) \subseteq f(y)$）。因此 $\langle S_{42}, \mid \rangle \cong \langle P(\{a,b,c\}), \subseteq \rangle$。\score{2 分}}
+\tip{（1）判分配格首选子格判别定理：含 $N_5$ 或 $M_3$ 子格即非分配格；（2）如 $L_2$ 所示，非分配格也可以是有补格，只是此时补元不必唯一；（3）构造有限布尔代数同构时，只需将原子（覆盖 $0$ 元的极小非零元 $2,3,7$）一一映射到单元素子集 $\{a\},\{b\},\{c\}$，其余元素由并运算唯一决定。}
+
+\end{document}

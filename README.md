@@ -14,6 +14,7 @@
 | [现代密码学](modern-cryptography/README.md) | 流密码、DES/AES、RSA/ECC、门限秘密共享、Hash/HMAC、数字签名、零知识证明与 MPC | [期末复习](modern-cryptography/01-复习重点与笔记/) · [专题练习](modern-cryptography/02-分章节专题练习/) · [模拟卷](modern-cryptography/03-综合模拟试卷/) · [LaTeX 源码](modern-cryptography/src/) |
 | [马克思主义基本原理](marxism/README.md) | 马哲、政治经济学、科学社会主义考前速记、14 题几段式手册与 131 题单选练习库 | [期末复习](marxism/期末复习/) · [练习题库](marxism/练习题库/) · [LaTeX 源码](marxism/src/) |
 | [高性能计算应用实践](hpc/README.md) | OpenMP/MPI/HIP-DCU 并行加速、LAMMPS/Abaqus/Fluent 仿真、AlexNet/DCU Roofline 与算子优化、大模型微调、HPCGame 2026 双赛道实践 | [实验报告](hpc/01-课程实验报告/) · [实测数据](hpc/02-实验数据与复现资料/) · [HPCGame 2026](hpc/03-HPCGame2026竞赛/) · [答辩 PPT](hpc/04-结课答辩PPT与讲稿/) |
+| [离散数学](discrete-math/README.md) | 数理逻辑、集合关系与函数、图论、组合计数与递推、代数系统与格布尔代数全套讲义、模拟卷、往年真题与 23 集动效讲解视频 | [讲义与笔记](discrete-math/01-复习讲义与笔记/) · [专题练习](discrete-math/02-分章节专题练习/) · [模拟与真题](discrete-math/03-模拟卷与往年真题/) · [视频工程](discrete-math/video_studio/) |
 
 ## 实用工具 / Agent Skill
 
@@ -39,6 +40,7 @@ nuaa-course-notes/
 ├── modern-cryptography/     # 现代密码学
 ├── marxism/                 # 马克思主义基本原理
 ├── hpc/                     # 高性能计算应用实践
+├── discrete-math/           # 离散数学（讲义、题库、真题与 23 集动效视频工程）
 └── skills/
     └── nuaa-course-subtitles/  # 飞天云课堂轻量字幕提取 Skill
 ```

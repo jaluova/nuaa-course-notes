@@ -1,0 +1,301 @@
+% 使用 XeLaTeX 编译。图形均由 TikZ 绘制，无需外部素材。
+\documentclass[UTF8,10.5pt,fontset=none]{ctexart}
+\usepackage[a4paper,left=19mm,right=19mm,top=19mm,bottom=18mm,headheight=14pt,headsep=5mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\usepackage{amsmath,unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage{array,booktabs,enumitem,fancyhdr,lastpage,needspace,tabularx,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\newcommand{\examfoot}{\fontsize{9}{12}\selectfont 第 \thepage{} 页\enspace / \enspace 共 \pageref*{LastPage} 页}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{9}{12}\selectfont 《离散数学 I (2)》 2023--2024 学年第一学期期末考试试卷}
+\fancyhead[R]{\fontsize{9}{12}\selectfont 参考答案与详细解析}
+\fancyfoot[C]{\examfoot}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.14}
+\raggedbottom
+
+\newcommand{\headq}[2]{\par\Needspace{5\baselineskip}\addvspace{8pt}
+  {\bfseries #1、#2}\par\nobreak\vspace{2.8pt}}
+\newcommand{\subq}[2]{\par\vspace{2.2pt}\hangindent=2.2em\hangafter=1
+  \makebox[2.2em][l]{（#1）}#2\par}
+\newcommand{\diagramcaption}[1]{\par\vspace{2pt}{\small #1}\par}
+\newcommand{\proofstep}[3]{（#1） & $#2$ & #3 \\}
+
+\tikzset{
+  vdot/.style={circle,draw,fill=black,inner sep=0pt,minimum size=3.8pt},
+  tnode/.style={circle,draw,fill=white,line width=.65pt,inner sep=0pt,minimum size=6.2mm,font=\footnotesize},
+  lnode/.style={rectangle,draw,fill=white,line width=.65pt,inner sep=0pt,minimum size=5.4mm,font=\footnotesize},
+  eedge/.style={draw,line width=.68pt},
+  every picture/.style={font=\small}
+}
+
+\hypersetup{pdftitle={《离散数学 I (2)》2023--2024 学年第一学期期末考试试卷——参考答案与详细解析}}
+
+\begin{document}
+
+\begin{center}
+  {\fontsize{14.5}{19.5}\selectfont\bfseries 《离散数学 I (2)》 2023--2024 学年第一学期期末考试试卷}\\[3pt]
+  {\fontsize{11.5}{15}\selectfont\bfseries 参考答案与详细解析}
+\end{center}
+\vspace{2pt}
+
+% ===================== 一 =====================
+\headq{一}{命题符号化与构造主析取范式决策}
+设命题变元 $A, B, C, D$ 分别表示“派 $A, B, C, D$ 出差”。将题干条件符号化如下：
+\begin{enumerate}[label=（\arabic*）,leftmargin=2.4em,itemsep=0.5pt,topsep=1.5pt]
+  \item \textbf{恰派 $2$ 人出差}（六种两两组合之析取）：
+  \begin{align*}
+    F_0 &= (A\land B\land\neg C\land\neg D) \lor (A\land\neg B\land C\land\neg D) \lor (A\land\neg B\land\neg C\land D) \\
+        &\quad \lor (\neg A\land B\land C\land\neg D) \lor (\neg A\land B\land\neg C\land D) \lor (\neg A\land\neg B\land C\land D);
+  \end{align*}
+  \item \textbf{如果 $A$ 去，则 $C$ 或 $D$ 中必选 $1$ 人同去}（在恰派 $2$ 人前提下，$C, D$ 不可能同时与 $A$ 同去，等价于 $A \to (C \lor D)$）：
+  \[
+    F_1 = A \to (C \lor D) \iff \neg A \lor C \lor D;
+  \]
+  \item \textbf{$B$ 或 $C$ 去}：$F_2 = B \lor C$。
+\end{enumerate}
+总条件公式为 $F = F_0 \land F_1 \land F_2$。将 $F_0$ 的六个极小项逐一与 $F_1 \land F_2 = (\neg A \lor C \lor D) \land (B \lor C)$ 做合取化简（淘汰使 $F_1$ 或 $F_2$ 为假的项）：
+\begin{itemize}[leftmargin=2em,itemsep=0.5pt,topsep=1.5pt]
+  \item $A\land B\land\neg C\land\neg D$（$AB$）：不满足 $F_1$（$A=1$ 但 $C=D=0$），舍去；
+  \item $A\land\neg B\land\neg C\land D$（$AD$）：不满足 $F_2$（$B=C=0$），舍去；
+  \item 其余四项均同时满足 $F_1$ 与 $F_2$。
+\end{itemize}
+故 $F$ 的\textbf{主析取范式}为（按 $A, B, C, D$ 顺序编码）：
+\begin{align*}
+  F &\iff (A\land\neg B\land C\land\neg D) \lor (\neg A\land B\land C\land\neg D) \lor (\neg A\land B\land\neg C\land D) \lor (\neg A\land\neg B\land C\land D) \\
+    &\iff m_{10} \lor m_6 \lor m_5 \lor m_3.
+\end{align*}
+\textbf{结论：}共有 \textbf{$4$ 种合法选派方案}，分别为：\textbf{派 $A, C$}、\textbf{派 $B, C$}、\textbf{派 $B, D$} 或 \textbf{派 $C, D$}。
+
+% ===================== 二 =====================
+\headq{二}{自然推理系统证明}
+证：利用直接证明法构造推导序列如下：
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{rll}
+  \proofstep{1}{r \land \neg s}{前提引入}
+  \proofstep{2}{r}{(1) 化简律}
+  \proofstep{3}{\neg r \lor q}{前提引入}
+  \proofstep{4}{q}{(2)(3) 析取三段论}
+  \proofstep{5}{p \to \neg q}{前提引入}
+  \proofstep{6}{\neg p}{(4)(5) 拒取式（因 $q \iff \neg\neg q$）}
+\end{tabular}
+\end{center}
+故推理有效，结论 $\neg p$ 得证。
+
+% ===================== 三 =====================
+\headq{三}{谓词公式类型判定与前束范式}
+\subq{1}{利用量词分配律、换名规则与命题等值式化简：
+\begin{align*}
+  &\forall x\,(P(x) \land Q(x)) \to \big(\forall x\, P(x) \lor \forall y\, Q(y)\big) \\
+  \iff\ & \big(\forall x\, P(x) \land \forall x\, Q(x)\big) \to \big(\forall x\, P(x) \lor \forall y\, Q(y)\big) &&\text{（全称量词对合取的分配律）} \\
+  \iff\ & \big(\forall x\, P(x) \land \forall y\, Q(y)\big) \to \big(\forall x\, P(x) \lor \forall y\, Q(y)\big) &&\text{（换名规则）} \\
+  \iff\ & \neg\big(\forall x\, P(x) \land \forall y\, Q(y)\big) \lor \forall x\, P(x) \lor \forall y\, Q(y) &&\text{（蕴含等值式）} \\
+  \iff\ & \big(\neg\forall x\, P(x) \lor \forall x\, P(x)\big) \lor \big(\neg\forall y\, Q(y) \lor \forall y\, Q(y)\big) &&\text{（德摩根律、结合律与交换律）} \\
+  \iff\ & 1 \lor 1 \iff 1. &&\text{（排中律）}
+\end{align*}
+故该谓词公式为\textbf{永真式（逻辑有效式）}。}
+
+\subq{2}{注意左侧 $z$ 为自由变元、右侧 $x, y$ 为自由变元，须先将所有约束变元换名（避开自由变元 $x, y, z$）：
+\begin{align*}
+  &\exists x\,\big(F(x) \land \forall y\, G(x, y, z)\big) \to \exists z\, H(x, y, z) \\
+  \iff\ & \exists u\,\big(F(u) \land \forall v\, G(u, v, z)\big) \to \exists w\, H(x, y, w) &&\text{（换名规则：$x\!\to\!u,\; y\!\to\!v,\; z\!\to\!w$）} \\
+  \iff\ & \neg\exists u\,\big(F(u) \land \forall v\, G(u, v, z)\big) \lor \exists w\, H(x, y, w) &&\text{（蕴含等值式）} \\
+  \iff\ & \forall u\,\neg\big(F(u) \land \forall v\, G(u, v, z)\big) \lor \exists w\, H(x, y, w) &&\text{（量词否定等值式）} \\
+  \iff\ & \forall u\,\big(\neg F(u) \lor \neg\forall v\, G(u, v, z)\big) \lor \exists w\, H(x, y, w) &&\text{（德摩根律）} \\
+  \iff\ & \forall u\,\big(\neg F(u) \lor \exists v\,\neg G(u, v, z)\big) \lor \exists w\, H(x, y, w) &&\text{（量词否定等值式）} \\
+  \iff\ & \forall u\exists v\,\big(\neg F(u) \lor \neg G(u, v, z)\big) \lor \exists w\, H(x, y, w) &&\text{（量词辖域扩张律，$v$ 非 $\neg F(u)$ 自由变元）} \\
+  \iff\ & \forall u\exists v\exists w\,\big(\neg F(u) \lor \neg G(u, v, z) \lor H(x, y, w)\big). &&\text{（量词辖域扩张律）}
+\end{align*}}
+
+% ===================== 四 =====================
+\headq{四}{等价关系与“自反循环关系”充要性证明}
+证：分必要性与充分性两步证明：
+\begin{itemize}[leftmargin=2em,itemsep=1pt,topsep=1.5pt]
+  \item \textbf{必要性（$\Rightarrow$）}：设 $R$ 是 $A$ 上的等价关系，则 $R$ 满足自反性、对称性与传递性。自反性已成立；下证循环性：任取 $a, b, c \in A$，若 $\langle a, b\rangle \in R$ 且 $\langle a, c\rangle \in R$，由对称性得 $\langle b, a\rangle \in R$，再结合 $\langle a, c\rangle \in R$ 及传递性即得 $\langle b, c\rangle \in R$。故 $R$ 是 $A$ 上的循环关系且满足自反性。
+  \item \textbf{充分性（$\Leftarrow$）}：设 $R$ 是 $A$ 上的循环关系且满足自反性。自反性已知，下证对称性与传递性：
+  \begin{enumerate}[label=（\arabic*）,leftmargin=2.2em,itemsep=0.5pt,topsep=1pt]
+    \item \textbf{对称性}：任取 $a, b \in A$，若 $\langle a, b\rangle \in R$，由自反性有 $\langle a, a\rangle \in R$；对 $\langle a, b\rangle \in R$ 与 $\langle a, a\rangle \in R$ 应用循环性（取 $c = a$），得 $\langle b, a\rangle \in R$。
+    \item \textbf{传递性}：任取 $a, b, c \in A$，若 $\langle a, b\rangle \in R$ 且 $\langle b, c\rangle \in R$，由已证对称性得 $\langle b, a\rangle \in R$；对 $\langle b, a\rangle \in R$ 与 $\langle b, c\rangle \in R$ 应用循环性，即得 $\langle a, c\rangle \in R$。
+  \end{enumerate}
+  故 $R$ 同时满足自反性、对称性与传递性，是 $A$ 上的等价关系。
+\end{itemize}
+
+% ===================== 五 =====================
+\headq{五}{用关系矩阵证明 $(R \circ S)^{-1} = S^{-1} \circ R^{-1}$}
+证：按元素顺序 $a, b, c$ 写出 $R, S$ 的关系矩阵（采用课程\textbf{左复合}约定 $M_{R\circ S} = M_R \odot M_S$，逆关系对应矩阵转置 $M_{R^{-1}} = M_R^T$）：
+\[
+  M_R = \begin{pmatrix} 0 & 1 & 1 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{pmatrix}, \qquad
+  M_S = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 0 & 0 & 1 \end{pmatrix}.
+\]
+\textbf{计算左端 $(R \circ S)^{-1}$ 的关系矩阵：}
+\[
+  M_{R\circ S} = M_R \odot M_S =
+  \begin{pmatrix} 0 & 1 & 1 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{pmatrix}
+  \odot
+  \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 0 & 0 & 1 \end{pmatrix}
+  = \begin{pmatrix} 0 & 0 & 1 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{pmatrix}
+  \implies
+  M_{(R\circ S)^{-1}} = (M_{R\circ S})^T =
+  \begin{pmatrix} 0 & 0 & 0 \\ 0 & 0 & 0 \\ 1 & 1 & 0 \end{pmatrix}.
+\]
+\textbf{计算右端 $S^{-1} \circ R^{-1}$ 的关系矩阵：}
+\[
+  M_{S^{-1}} = M_S^T = \begin{pmatrix} 0 & 0 & 0 \\ 1 & 0 & 0 \\ 0 & 1 & 1 \end{pmatrix}, \qquad
+  M_{R^{-1}} = M_R^T = \begin{pmatrix} 0 & 0 & 0 \\ 1 & 0 & 0 \\ 1 & 1 & 0 \end{pmatrix},
+\]
+\[
+  M_{S^{-1}\circ R^{-1}} = M_{S^{-1}} \odot M_{R^{-1}} =
+  \begin{pmatrix} 0 & 0 & 0 \\ 1 & 0 & 0 \\ 0 & 1 & 1 \end{pmatrix}
+  \odot
+  \begin{pmatrix} 0 & 0 & 0 \\ 1 & 0 & 0 \\ 1 & 1 & 0 \end{pmatrix}
+  = \begin{pmatrix} 0 & 0 & 0 \\ 0 & 0 & 0 \\ 1 & 1 & 0 \end{pmatrix}.
+\]
+因为 $M_{(R\circ S)^{-1}} = M_{S^{-1}\circ R^{-1}}$，所以 $(R \circ S)^{-1} = S^{-1} \circ R^{-1}$（两者均为 $\{\langle c, a\rangle, \langle c, b\rangle\}$）。
+
+% ===================== 六 =====================
+\headq{六}{哈斯图与欧拉图、二部图、哈密顿图判别}
+\subq{1}{偏序集 $\langle \{1,2,3,4,6,8,12\}, R_{\text{整除}}\rangle$ 的全部覆盖边为 $\langle 1,2\rangle, \langle 1,3\rangle, \langle 2,4\rangle, \langle 2,6\rangle, \langle 3,6\rangle, \langle 4,8\rangle, \langle 4,12\rangle, \langle 6,12\rangle$，哈斯图如答图 1 所示。
+\par\vspace{2pt}
+\begin{center}
+\begin{tikzpicture}[x=1.0cm,y=0.82cm]
+  \node[vdot,label=below:{$1$}]  (d1)  at ( 0.0, 0.0) {};
+  \node[vdot,label=left:{$2$}]   (d2)  at (-1.2, 0.9) {};
+  \node[vdot,label=right:{$3$}]  (d3)  at ( 1.2, 0.9) {};
+  \node[vdot,label=left:{$4$}]   (d4)  at (-1.2, 1.9) {};
+  \node[vdot,label=right:{$6$}]  (d6)  at ( 1.2, 1.9) {};
+  \node[vdot,label=above:{$8$}]  (d8)  at (-1.2, 2.9) {};
+  \node[vdot,label=above:{$12$}] (d12) at ( 1.2, 2.9) {};
+  \draw[eedge] (d1) -- (d2) -- (d4) -- (d8);
+  \draw[eedge] (d1) -- (d3) -- (d6) -- (d12);
+  \draw[eedge] (d2) -- (d6);
+  \draw[eedge] (d4) -- (d12);
+\end{tikzpicture}
+\diagramcaption{答图 1\enspace $\langle \{1,2,3,4,6,8,12\}, R_{\text{整除}}\rangle$ 的哈斯图}
+\end{center}}
+
+\subq{2}{将答图 1 视为无向图 $G$，各顶点度数依次为 $d(1)=2,\ d(2)=3,\ d(3)=2,\ d(4)=3,\ d(6)=3,\ d(8)=1,\ d(12)=2$：
+\begin{itemize}[leftmargin=2em,itemsep=0.5pt,topsep=1.5pt]
+  \item \textbf{不是欧拉图}：存在 $4$ 个奇度顶点（$2, 4, 6, 8$），不满足欧拉图“连通且无奇度顶点”的充要条件；
+  \item \textbf{是二部图}：可将顶点集划分为 $V_1 = \{1, 4, 6\}$ 与 $V_2 = \{2, 3, 8, 12\}$，每条边的两端点分属 $V_1$ 与 $V_2$（按素因子个数奇偶分层，无奇圈）；
+  \item \textbf{不是哈密顿图}：顶点 $8$ 为度数为 $1$ 的悬挂点，不可能位于任何回路中（或取 $V' = \{4\}$，删去顶点 $4$ 后连通分支数 $p(G - \{4\}) = 2 > |V'| = 1$，违反哈密顿图必要条件）。
+\end{itemize}}
+
+% ===================== 七 =====================
+\headq{七}{多重集全排列与非齐次递推方程}
+\subq{1}{数字 $2, 2, 3, 4, 4, 5$ 中不含 $0$，可视为多重集 $\{2\cdot 2,\ 1\cdot 3,\ 2\cdot 4,\ 1\cdot 5\}$ 的全排列，能构成的不同 $6$ 位数个数为：
+\[
+  \frac{6!}{2!\, 1!\, 2!\, 1!} = \frac{720}{4} = \mathbf{180}.
+\]}
+\subq{2}{解递推方程 $a_n - 2a_{n-1} = 2n,\; a_1 = 0$：\par
+对应齐次方程 $a_n - 2a_{n-1} = 0$ 的特征方程为 $r - 2 = 0$，得特征根 $r = 2$，故齐次通解为 $\bar{a}_n = c \cdot 2^n$。\par
+右端非齐次项 $2n$ 为一次多项式（底数 $1 \neq 2$），设特解 $a_n^* = An + B$，代入原方程：
+\[
+  (An + B) - 2\big(A(n - 1) + B\big) = 2n \implies (-A)n + (2A - B) = 2n.
+\]
+比较系数得 $-A = 2,\; 2A - B = 0 \implies A = -2,\; B = -4$，故特解 $a_n^* = -2n - 4$。\par
+合并通解 $a_n = c \cdot 2^n - 2n - 4$，代入初值 $a_1 = 0$ 得 $2c - 2 - 4 = 0 \implies c = 3$。因此
+\[
+  a_n = 3 \cdot 2^n - 2n - 4 \quad (n \ge 1).
+\]
+（验算：$a_1 = 0$；$a_2 = 12 - 4 - 4 = 4 = 2a_1 + 4$；$a_3 = 24 - 6 - 4 = 14 = 2a_2 + 6$，完全正确。）}
+
+% ===================== 八 =====================
+\headq{八}{哈夫曼最优二叉树}
+按哈夫曼算法，每次选取当前权值最小的两棵树合并：
+\begin{enumerate}[label=（\arabic*）,leftmargin=2.4em,itemsep=0.5pt,topsep=1.5pt]
+  \item $3 + 4 = 7$（剩余权值：$5, 5, 6, 7, 7, 8$）；
+  \item $5 + 5 = 10$（剩余权值：$6, 7, 7, 8, 10$）；
+  \item $6 + 7 = 13$（剩余权值：$7, 8, 10, 13$）；
+  \item $7 + 8 = 15$（剩余权值：$10, 13, 15$）；
+  \item $10 + 13 = 23$（剩余权值：$15, 23$）；
+  \item $15 + 23 = 38$（合并完成）。
+\end{enumerate}
+所得最优二叉树如答图 2 所示（方形为树叶，圆形为分支点）。最优二叉树的权等于所有分支点权之和（亦等于 $\sum w_i l_i$）：
+\[
+  W(T) = 7 + 10 + 13 + 15 + 23 + 38 = \mathbf{106}.
+\]
+（验算：$(7+8)\times 2 + (5+5+6)\times 3 + (3+4)\times 4 = 30 + 48 + 28 = 106$。）
+\par\vspace{2pt}
+\begin{center}
+\begin{tikzpicture}[x=1.0cm,y=0.95cm]
+  \node[tnode] (n38) at (0.0, 3.2) {$38$};
+  \node[tnode] (n15) at (-2.4, 2.2) {$15$};
+  \node[tnode] (n23) at ( 2.2, 2.2) {$23$};
+  \node[lnode] (l7)  at (-3.4, 1.1) {$7$};
+  \node[lnode] (l8)  at (-1.4, 1.1) {$8$};
+  \node[tnode] (n10) at ( 0.7, 1.1) {$10$};
+  \node[tnode] (n13) at ( 3.7, 1.1) {$13$};
+  \node[lnode] (l5a) at (-0.1, 0.0) {$5$};
+  \node[lnode] (l5b) at ( 1.5, 0.0) {$5$};
+  \node[lnode] (l6)  at ( 2.8, 0.0) {$6$};
+  \node[tnode] (n7)  at ( 4.6, 0.0) {$7$};
+  \node[lnode] (l3)  at ( 3.8, -1.0) {$3$};
+  \node[lnode] (l4)  at ( 5.4, -1.0) {$4$};
+
+  \draw[eedge] (n38) -- (n15) (n38) -- (n23);
+  \draw[eedge] (n15) -- (l7)  (n15) -- (l8);
+  \draw[eedge] (n23) -- (n10) (n23) -- (n13);
+  \draw[eedge] (n10) -- (l5a) (n10) -- (l5b);
+  \draw[eedge] (n13) -- (l6)  (n13) -- (n7);
+  \draw[eedge] (n7)  -- (l3)  (n7)  -- (l4);
+\end{tikzpicture}
+\diagramcaption{答图 2\enspace 权为 $3,4,5,5,6,7,8$ 的最优二叉树（$W(T) = 106$）}
+\end{center}
+
+% ===================== 九 =====================
+\headq{九}{极大平面图证明}
+证：已知 $G$ 是连通的简单平面图，顶点数 $n = 6 \ge 3$，边数 $m = 12$。\par
+对于任意 $n \ge 3$ 阶简单平面图，由欧拉公式 $n - m + r = 2$ 及每个面的次数均 $\ge 3$（即 $2m = \sum \deg(R_i) \ge 3r$），必有边数上界：
+\[
+  m \le 3n - 6.
+\]
+本题中 $m = 12 = 3 \times 6 - 6 = 3n - 6$，已达到 $6$ 阶简单平面图边数的最大值。若在 $G$ 中任意两个不相邻顶点之间再添加一条新边得到简单图 $G'$，则 $G'$ 的顶点数仍为 $n = 6$，而边数变为 $m' = 13 > 3n - 6 = 12$，违反简单平面图的必要条件，故 $G'$ 必为非平面图。\par
+由极大平面图的定义可知，$G$ 是极大平面图。（另证：由欧拉公式得面数 $r = m - n + 2 = 8$，因 $2m = 24 = 3r$ 且每个面次数 $\ge 3$，故每个面的次数必恰好为 $3$，从而 $G$ 是极大平面图。）
+
+% ===================== 十 =====================
+\headq{十}{代数系统判环、判格与哈斯图}
+\begin{enumerate}[label=（\arabic*）,leftmargin=2.4em,itemsep=1pt,topsep=1.5pt]
+  \item \textbf{不是环}：由“$+$”运算表可见，$a$ 是加法单位元（$a + x = x + a = x$）。但考察元素 $b$，其所在行中不含单位元 $a$（$b+a=b, b+b=b, b+c=d, b+d=d, b+e=e$），故 $b$ 无加法逆元（同理 $c, d, e$ 均无加法逆元）。因此 $\langle A, +\rangle$ 不是群，从而 $\langle A, +, \cdot \rangle$ 不是环。
+  \item \textbf{是格}：逐一检验代数格的三条定义公理（令 $A = \{a, b, c, d, e\}$）：
+  \begin{itemize}[leftmargin=1.8em,itemsep=0.5pt,topsep=1pt]
+    \item \textbf{交换律}：两张运算表均关于主对角线对称，故 $+$ 与 $\cdot$ 均满足交换律；
+    \item \textbf{结合律}：可验证对任意 $x, y, z \in A$，$(x+y)+z = x+(y+z)$ 且 $(x\cdot y)\cdot z = x\cdot(y\cdot z)$（实际上 $+$ 与 $\cdot$ 恰好对应下述偏序的最小上界与最大下界，天然满足结合律）；
+    \item \textbf{吸收律}：由两表逐项检验均满足 $x + (x \cdot y) = x$ 与 $x \cdot (x + y) = x$（例如 $b + (b\cdot c) = b + a = b$，$b \cdot (b + c) = b \cdot d = b$，$c + (c\cdot d) = c + c = c$ 等）。
+  \end{itemize}
+  因此 $\langle A, +, \cdot \rangle$ 构成一个\textbf{格}（以 $+$ 为上确界 $\lor$，以 $\cdot$ 为下确界 $\land$）。
+  \item \textbf{对应的偏序集与哈斯图}：由格诱导的偏序关系定义为 $x \preceq y \iff x + y = y$（等价于 $x \cdot y = x$）。由运算表读出全部偏序关系（共 $14$ 个有序对）：
+  \begin{align*}
+    \preceq\ =\ \big\{
+      &\langle a,a\rangle, \langle b,b\rangle, \langle c,c\rangle, \langle d,d\rangle, \langle e,e\rangle,\
+       \langle a,b\rangle, \langle a,c\rangle, \langle a,d\rangle, \langle a,e\rangle, \\
+      &\langle b,d\rangle, \langle b,e\rangle, \langle c,d\rangle, \langle c,e\rangle, \langle d,e\rangle
+    \big\}.
+  \end{align*}
+  其覆盖关系为 $\{\langle a,b\rangle, \langle a,c\rangle, \langle b,d\rangle, \langle c,d\rangle, \langle d,e\rangle\}$，对应的偏序集 $\langle \{a,b,c,d,e\}, \preceq\rangle$ 的哈斯图如答图 3 所示（注：若取对偶约定 $x \preceq' y \iff x \cdot y = y$，则得上下翻转的对偶哈斯图，同样正确）。
+\end{enumerate}
+\par\vspace{2pt}
+\begin{center}
+\begin{tikzpicture}[x=1.0cm,y=0.85cm]
+  \node[vdot,label=below:{$a$}] (a) at ( 0.0, 0.0) {};
+  \node[vdot,label=left:{$b$}]  (b) at (-1.2, 0.9) {};
+  \node[vdot,label=right:{$c$}] (c) at ( 1.2, 0.9) {};
+  \node[vdot,label=right:{$d$}] (d) at ( 0.0, 1.8) {};
+  \node[vdot,label=above:{$e$}] (e) at ( 0.0, 2.8) {};
+  \draw[eedge] (a) -- (b) -- (d) -- (e);
+  \draw[eedge] (a) -- (c) -- (d);
+\end{tikzpicture}
+\diagramcaption{答图 3\enspace 由格 $\langle \{a,b,c,d,e\}, +, \cdot\rangle$ 诱导的偏序集哈斯图}
+\end{center}
+
+\end{document}

@@ -1,0 +1,304 @@
+% 使用 XeLaTeX 编译。图形均由 TikZ 绘制，无需外部素材。
+\documentclass[UTF8,10.5pt,fontset=none]{ctexart}
+\usepackage[a4paper,left=19mm,right=19mm,top=19mm,bottom=18mm,headheight=14pt,headsep=5mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\usepackage{amsmath,unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage{array,booktabs,enumitem,fancyhdr,lastpage,needspace,tabularx,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\newcommand{\examfoot}{\fontsize{9}{12}\selectfont 第 \thepage{} 页\enspace / \enspace 共 \pageref*{LastPage} 页}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{9}{12}\selectfont 《离散数学》查漏补缺补充练习：等价关系、划分与偏序集}
+\fancyhead[R]{\fontsize{9}{12}\selectfont 参考答案与易错点拨}
+\fancyfoot[C]{\examfoot}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.14}
+\raggedbottom
+
+\newcommand{\headq}[3]{\par\Needspace{5\baselineskip}\addvspace{8pt}
+  {\bfseries #1、#2}\hfill{\small（#3 分）}\par\nobreak\vspace{2.8pt}}
+\newcommand{\subq}[2]{\par\vspace{2.2pt}\hangindent=1.9em\hangafter=1
+  \makebox[1.9em][l]{（#1）}#2\par}
+\newcommand{\score}[1]{\unskip\penalty50\hspace{0.7em}\null\nobreak\hfill\mbox{\small（#1）}}
+\newcommand{\tip}[1]{\par\vspace{2.5pt}{\small\textbf{【易错点拨】}#1}\par}
+\newcommand{\diagramcaption}[1]{\par\vspace{2pt}{\small #1}\par}
+
+\tikzset{
+  dotnode/.style={circle,draw=black,fill=black,inner sep=0pt,minimum size=4.2pt},
+  gedge/.style={draw,line width=.68pt},
+  every picture/.style={font=\small}
+}
+
+\hypersetup{pdftitle={《离散数学》查漏补缺补充练习：等价关系、划分与偏序集——参考答案与易错点拨}}
+
+\begin{document}
+
+\begin{center}
+  {\fontsize{14}{19}\selectfont\bfseries 《离散数学》查漏补缺补充练习}\\[3pt]
+  {\fontsize{11.5}{15}\selectfont\bfseries 等价关系、划分与偏序集 \enspace·\enspace 参考答案与易错点拨}
+\end{center}
+\vspace{2pt}
+
+{\small\textbf{【典型偏序集速查】}除最常见的\textbf{整除关系} $\langle A, \mid\rangle$ 外，考试最常考的典型偏序集还有四类：（1）\textbf{幂集包含} $\langle P(S), \subseteq\rangle$（覆盖=每次多 1 个元素，上确界=并集，下确界=交集）；（2）\textbf{实数/整数通常序} $\langle \mathbb{R}, \le\rangle$（一条链，全序）；（3）\textbf{乘积/分量偏序} $\langle A\times B, \preceq\rangle$（网格状哈斯图，两分量同时 $\le$）；（4）\textbf{字典序} $\langle A\times B, \preceq_{\mathrm{lex}}\rangle$ 或字符串前缀序（先比首位再比次位，字典序是全序）。本卷第三至六题逐一覆盖。}
+
+% ===================== 一 =====================
+\headq{一}{等价关系证明、等价类与商集（两类基础模板）}{18}
+\subq{1}{（a）证：依次验证自反性、对称性与传递性：\score{4 分}
+\begin{itemize}[leftmargin=2em,itemsep=0.5pt,topsep=1.5pt]
+  \item \textbf{自反性}：任取 $x \in A$，有 $x - x = 0 = 3 \times 0$，即 $3 \mid (x - x)$，故 $x R_1 x$；
+  \item \textbf{对称性}：任取 $x, y \in A$，若 $x R_1 y$，则存在 $k \in \mathbb{Z}$ 使 $x - y = 3k$，于是 $y - x = 3(-k)$ 且 $-k \in \mathbb{Z}$，故 $3 \mid (y - x)$，即 $y R_1 x$；
+  \item \textbf{传递性}：任取 $x, y, z \in A$，若 $x R_1 y$ 且 $y R_1 z$，则存在 $k_1, k_2 \in \mathbb{Z}$ 使 $x - y = 3k_1,\; y - z = 3k_2$，相加得 $x - z = 3(k_1 + k_2)$ 且 $k_1 + k_2 \in \mathbb{Z}$，故 $3 \mid (x - z)$，即 $x R_1 z$。
+\end{itemize}
+综上，$R_1$ 是 $A$ 上的等价关系。\par
+（b）$3 \mid (x - y) \iff x$ 与 $y$ 模 $3$ 同余。按余数 $1, 2, 0$ 分组得全部等价类：\score{5 分}
+\[
+  [1]_{R_1} = \{1, 4, 7\}, \qquad [2]_{R_1} = \{2, 5, 8\}, \qquad [3]_{R_1} = \{3, 6\}.
+\]
+商集为 $A / R_1 = \big\{\{1, 4, 7\},\ \{2, 5, 8\},\ \{3, 6\}\big\}$，有序对总数为
+\[
+  |R_1| = 3^2 + 3^2 + 2^2 = 9 + 9 + 4 = \mathbf{22}.
+\]}
+
+\subq{2}{（a）证：任取 $\langle a, b\rangle, \langle c, d\rangle, \langle e, f\rangle \in S$：\score{4 分}
+\begin{itemize}[leftmargin=2em,itemsep=0.5pt,topsep=1.5pt]
+  \item \textbf{自反性}：显然 $a + b = a + b$，故 $\langle a, b\rangle R_2 \langle a, b\rangle$；
+  \item \textbf{对称性}：若 $\langle a, b\rangle R_2 \langle c, d\rangle$，则 $a + b = c + d$，由等号对称性得 $c + d = a + b$，即 $\langle c, d\rangle R_2 \langle a, b\rangle$；
+  \item \textbf{传递性}：若 $\langle a, b\rangle R_2 \langle c, d\rangle$ 且 $\langle c, d\rangle R_2 \langle e, f\rangle$，则 $a + b = c + d$ 且 $c + d = e + f$，从而 $a + b = e + f$，即 $\langle a, b\rangle R_2 \langle e, f\rangle$。
+\end{itemize}
+综上，$R_2$ 是 $S$ 上的等价关系。\par
+（b）按两分量之和 $a + b \in \{2, 3, 4, 5, 6\}$ 分组，共得 $5$ 个等价类，故商集为：\score{5 分}
+\begin{align*}
+  S / R_2 = \Big\{
+    &\{\langle 1,1\rangle\},\ \{\langle 1,2\rangle, \langle 2,1\rangle\},\ \{\langle 1,3\rangle, \langle 2,2\rangle, \langle 3,1\rangle\}, \\
+    &\{\langle 2,3\rangle, \langle 3,2\rangle\},\ \{\langle 3,3\rangle\}
+  \Big\}.
+\end{align*}
+五个等价类的大小依次为 $1, 2, 3, 2, 1$（之和 $1+2+3+2+1=9=|S|$），故
+\[
+  |R_2| = 1^2 + 2^2 + 3^2 + 2^2 + 1^2 = 1 + 4 + 9 + 4 + 1 = \mathbf{19}.
+\]}
+\tip{凡是形如“$xRy \iff f(x) = f(y)$”的关系（如本题的 $f(x) = x \bmod 3$ 或 $f(a,b) = a+b$），天然都是等价关系；求商集时只要把“$f$ 值相同的元素归进同一个大括号”，最后用 $\sum |C_i| = |A|$ 验算不重不漏，再套 $|R| = \sum |C_i|^2$ 算有序对数。}
+
+% ===================== 二 =====================
+\headq{二}{划分的判别、诱导等价关系与穷举}{16}
+\subq{1}{逐一检验划分的三条定义（(1) 每块非空；(2) 两两不相交；(3) 并集等于 $A$）：\score{6 分}
+\begin{itemize}[leftmargin=2em,itemsep=0.5pt,topsep=1.5pt]
+  \item $\pi_1$ \textbf{不是}划分：违反“各块之并等于 $A$”，因为 $\{a, b\} \cup \{c, d\} = \{a, b, c, d\} \neq A$（漏了元素 $e$）；
+  \item $\pi_2$ \textbf{不是}划分：违反“各块两两不相交”，因为 $\{a, b, c\} \cap \{c, d\} = \{c\} \neq \varnothing$；
+  \item $\pi_3$ \textbf{是} $A$ 的划分（每块非空、两两不交、并集恰为 $A$）。
+\end{itemize}}
+
+\subq{2}{由划分 $\pi_3 = \{\{a, e\},\, \{b, c, d\}\}$ 诱导的等价关系为各块自身的笛卡尔积之并：\score{5 分}
+\begin{align*}
+  R_{\pi_3} &= (\{a, e\} \times \{a, e\}) \cup (\{b, c, d\} \times \{b, c, d\}) \\
+            &= \big\{\langle a,a\rangle, \langle a,e\rangle, \langle e,a\rangle, \langle e,e\rangle, \\
+            &\qquad\ \langle b,b\rangle, \langle b,c\rangle, \langle b,d\rangle, \langle c,b\rangle, \langle c,c\rangle, \langle c,d\rangle, \langle d,b\rangle, \langle d,c\rangle, \langle d,d\rangle\big\}.
+\end{align*}
+有序对总数为 $|R_{\pi_3}| = 2^2 + 3^2 = 4 + 9 = \mathbf{13}$。}
+
+\subq{3}{$X = \{1, 2, 3\}$ 的全部划分按块数分类如下，共有 $\mathbf{5}$ 种：\score{5 分}
+\begin{itemize}[leftmargin=2em,itemsep=0.5pt,topsep=1.5pt]
+  \item \textbf{1 块（1 种）}：$\pi^{(1)} = \{\{1, 2, 3\}\}$，对应全关系 $E_X$，$|R| = 3^2 = \mathbf{9}$（最多）；
+  \item \textbf{2 块（3 种）}：$\{\{1, 2\}, \{3\}\}$、$\{\{1, 3\}, \{2\}\}$、$\{\{2, 3\}, \{1\}\}$，各对应 $|R| = 2^2 + 1^2 = 5$；
+  \item \textbf{3 块（1 种）}：$\pi^{(5)} = \{\{1\}, \{2\}, \{3\}\}$，对应恒等关系 $I_X$，$|R| = 1^2 + 1^2 + 1^2 = \mathbf{3}$（最少）。
+\end{itemize}
+由于集合上的\textbf{等价关系与划分一一对应}，故 $X$ 上共有 $\mathbf{5}$ 个不同的等价关系，有序对数最少为 $3$ 个（恒等关系 $I_X$），最多为 $9$ 个（全关系 $E_X$）。}
+
+% ===================== 三 =====================
+\headq{三}{典型偏序集（一）：幂集与包含关系 $\langle P(S), \subseteq \rangle$}{18}
+\subq{1}{证：任取 $X, Y, Z \in P(S)$：\score{4 分}
+\begin{itemize}[leftmargin=2em,itemsep=0.5pt,topsep=1.5pt]
+  \item \textbf{自反性}：对任意集合 $X$ 恒有 $X \subseteq X$；
+  \item \textbf{反对称性}：若 $X \subseteq Y$ 且 $Y \subseteq X$，由集合相等定义必有 $X = Y$；
+  \item \textbf{传递性}：若 $X \subseteq Y$ 且 $Y \subseteq Z$，则 $X$ 的元素均属于 $Y$ 从而均属于 $Z$，故 $X \subseteq Z$。
+\end{itemize}
+因此 $\langle P(S), \subseteq \rangle$ 是偏序集。}
+
+\subq{2}{\textbf{覆盖规律}：$Y$ 覆盖 $X$ 当且仅当 $X \subset Y$ 且 $|Y| - |X| = 1$（即 $Y$ 恰好比 $X$ \textbf{多一个元素}，中间插不进其他子集）。\par
+全部覆盖关系共 $12$ 条：\score{6 分}
+\begin{align*}
+  \mathrm{COV}(P(S)) = \Big\{
+    &\langle \varnothing, \{a\}\rangle,\ \langle \varnothing, \{b\}\rangle,\ \langle \varnothing, \{c\}\rangle, \\
+    &\langle \{a\}, \{a,b\}\rangle,\ \langle \{a\}, \{a,c\}\rangle,\ \langle \{b\}, \{a,b\}\rangle,\ \langle \{b\}, \{b,c\}\rangle,\ \langle \{c\}, \{a,c\}\rangle,\ \langle \{c\}, \{b,c\}\rangle, \\
+    &\langle \{a,b\}, \{a,b,c\}\rangle,\ \langle \{a,c\}, \{a,b,c\}\rangle,\ \langle \{b,c\}, \{a,b,c\}\rangle
+  \Big\}.
+\end{align*}
+哈斯图如答图 1 所示（标准三维立方体结构）：
+\par\vspace{2pt}
+\begin{center}
+\begin{tikzpicture}[x=1.0cm,y=0.9cm]
+  \node[dotnode,label=below:{$\varnothing$}]       (e)   at ( 0.0, 0.0) {};
+  \node[dotnode,label=left:{$\{a\}$}]              (a)   at (-2.1, 1.0) {};
+  \node[dotnode,label={[fill=white,inner sep=1pt,label distance=3pt]right:{$\{b\}$}}] (b) at (0.0, 1.0) {};
+  \node[dotnode,label=right:{$\{c\}$}]             (c)   at ( 2.1, 1.0) {};
+  \node[dotnode,label=left:{$\{a,b\}$}]            (ab)  at (-2.1, 2.2) {};
+  \node[dotnode,label={[fill=white,inner sep=1pt,label distance=3pt]right:{$\{a,c\}$}}] (ac) at (0.0, 2.2) {};
+  \node[dotnode,label=right:{$\{b,c\}$}]           (bc)  at ( 2.1, 2.2) {};
+  \node[dotnode,label=above:{$\{a,b,c\}$}]         (abc) at ( 0.0, 3.2) {};
+
+  \draw[gedge] (e) -- (a) (e) -- (b) (e) -- (c);
+  \draw[gedge] (a) -- (ab) (a) -- (ac);
+  \draw[gedge] (b) -- (ab) (b) -- (bc);
+  \draw[gedge] (c) -- (ac) (c) -- (bc);
+  \draw[gedge] (ab) -- (abc) (ac) -- (abc) (bc) -- (abc);
+\end{tikzpicture}
+\diagramcaption{答图 1\enspace 幂集偏序集 $\langle P(\{a,b,c\}), \subseteq\rangle$ 的哈斯图}
+\end{center}
+\vspace{1pt}}
+
+\subq{3}{两个子集的八类特殊元素汇总如下表（前四类在子集内找，后四类在全集 $P(S)$ 内找）：\score{每项 0.5 分，共 8 分}
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{lllll}
+  \toprule
+  子集 & 最大元 / 最小元 & 极大元 / 极小元 & 上界 / 上确界 & 下界 / 下确界 \\
+  \midrule
+  $B_1 = \{\{a\},\{b\},\{a,b\}\}$ & $\{a,b\}$ \;/\; 无 & $\{a,b\}$ \;/\; $\{a\},\{b\}$ & $\{a,b\},\{a,b,c\}$ \;/\; $\{a,b\}$ & $\varnothing$ \;/\; $\varnothing$ \\
+  $B_2 = \{\{a\},\{b,c\}\}$ & 无 \;/\; 无 & $\{a\},\{b,c\}$ \;/\; $\{a\},\{b,c\}$ & $\{a,b,c\}$ \;/\; $\{a,b,c\}$ & $\varnothing$ \;/\; $\varnothing$ \\
+  \bottomrule
+\end{tabular}
+\end{center}}
+\tip{在幂集偏序集 $\langle P(S), \subseteq\rangle$ 中有一个极好用的速算结论：任意子集族 $B$ 的\textbf{上确界就是各元素之并 $\bigcup B$}，\textbf{下确界就是各元素之交 $\bigcap B$}；例如 $B_2$ 的上确界是 $\{a\}\cup\{b,c\}=\{a,b,c\}$，下确界是 $\{a\}\cap\{b,c\}=\varnothing$。}
+
+% ===================== 四 =====================
+\headq{四}{典型偏序集（二）：不完整整除集（缺底缺顶与覆盖筛边）}{16}
+\subq{1}{按“$x \mid y$ 且 $x < y$ 且中间无元素 $z \in A$ 满足 $x \mid z \mid y$”筛选，共得 $6$ 条覆盖边：\score{6 分}
+\[
+  \mathrm{COV}(A) = \big\{\langle 2, 4\rangle,\ \langle 2, 6\rangle,\ \langle 3, 6\rangle,\ \langle 4, 8\rangle,\ \langle 4, 12\rangle,\ \langle 6, 12\rangle\big\}.
+\]
+\textbf{为何以下三对不是覆盖关系：}存在中间元素把它们“隔开”——$2 \mid 4 \mid 8$（故 $\langle 2, 8\rangle$ 非覆盖）；$2 \mid 4 \mid 12$（或 $2 \mid 6 \mid 12$，故 $\langle 2, 12\rangle$ 非覆盖）；$3 \mid 6 \mid 12$（故 $\langle 3, 12\rangle$ 非覆盖）。哈斯图如答图 2 所示。
+\par\vspace{2pt}
+\begin{center}
+\begin{tikzpicture}[x=1.0cm,y=0.9cm]
+  \node[dotnode,label=below:{$2$}]  (n2)  at (-1.1, 0.0) {};
+  \node[dotnode,label=below:{$3$}]  (n3)  at ( 1.1, 0.0) {};
+  \node[dotnode,label=left:{$4$}]   (n4)  at (-1.1, 1.15) {};
+  \node[dotnode,label=right:{$6$}]  (n6)  at ( 1.1, 1.15) {};
+  \node[dotnode,label=above:{$8$}]  (n8)  at (-1.1, 2.3) {};
+  \node[dotnode,label=above:{$12$}] (n12) at ( 1.1, 2.3) {};
+
+  \draw[gedge] (n2) -- (n4) -- (n8);
+  \draw[gedge] (n2) -- (n6) -- (n12);
+  \draw[gedge] (n3) -- (n6);
+  \draw[gedge] (n4) -- (n12);
+\end{tikzpicture}
+\diagramcaption{答图 2\enspace $\langle \{2,3,4,6,8,12\}, \mid\rangle$ 的哈斯图}
+\end{center}
+\vspace{1pt}}
+
+\subq{2}{整个偏序集 $A$：\textbf{最大元}无（$8$ 与 $12$ 不可比）；\textbf{最小元}无（$2$ 与 $3$ 不可比）；\textbf{极大元}$8, 12$；\textbf{极小元}$2, 3$。\score{2 分}}
+
+\subq{3}{子集 $B_1 = \{2, 4, 6\}$ 与 $B_2 = \{2, 3\}$ 的八类特殊元素如下：\score{每项 0.5 分，共 8 分}
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{lllll}
+  \toprule
+  子集 & 最大元 / 最小元 & 极大元 / 极小元 & 上界 / 上确界 & 下界 / 下确界 \\
+  \midrule
+  $B_1 = \{2, 4, 6\}$ & 无 \;/\; $2$ & $4, 6$ \;/\; $2$ & $12$ \;/\; $12$ & $2$ \;/\; $2$ \\
+  $B_2 = \{2, 3\}$ & 无 \;/\; 无 & $2, 3$ \;/\; $2, 3$ & $6, 12$ \;/\; $6$ & 无 \;/\; 无 \\
+  \bottomrule
+\end{tabular}
+\end{center}}
+\tip{本题最经典的坑在 $B_2 = \{2, 3\}$ 的下界：虽然 $\gcd(2, 3) = 1$，但题目集合 $A$ 中\textbf{没有 $1$}，上下界必须在全集 $A$ 内寻找，因此 $B_2$ 的下界和下确界均为“无”，切忌惯性填 $1$！同理，做题前先瞄一眼集合里有没有 $1$ 或最大公倍数。}
+
+% ===================== 五 =====================
+\headq{五}{典型偏序集（三）：乘积偏序（分量序）与字典序对比}{16}
+\subq{1}{分量偏序 $\langle a, b\rangle \preceq \langle c, d\rangle \iff a \le c \land b \le d$ 的覆盖规律是：\textbf{恰好只有一个分量加 $1$，另一个分量不变}。全部覆盖关系共 $7$ 条：\score{6 分}
+\begin{align*}
+  \mathrm{COV}(A) = \Big\{
+    &\langle\langle 0,0\rangle, \langle 0,1\rangle\rangle,\ \langle\langle 0,1\rangle, \langle 0,2\rangle\rangle,\
+     \langle\langle 1,0\rangle, \langle 1,1\rangle\rangle,\ \langle\langle 1,1\rangle, \langle 1,2\rangle\rangle, \\
+    &\langle\langle 0,0\rangle, \langle 1,0\rangle\rangle,\ \langle\langle 0,1\rangle, \langle 1,1\rangle\rangle,\
+     \langle\langle 0,2\rangle, \langle 1,2\rangle\rangle
+  \Big\}.
+\end{align*}
+分量偏序与字典序的哈斯图对比如答图 3 所示。
+\par\vspace{2pt}
+\begin{center}
+\begin{tikzpicture}[x=1.0cm,y=0.9cm]
+  % (a) 分量偏序
+  \begin{scope}[xshift=0cm]
+    \node[dotnode,label=below:{$\langle 0,0\rangle$}] (p00) at ( 0.0, 0.0) {};
+    \node[dotnode,label=left:{$\langle 0,1\rangle$}]  (p01) at (-1.3, 1.0) {};
+    \node[dotnode,label=right:{$\langle 1,0\rangle$}] (p10) at ( 1.3, 1.0) {};
+    \node[dotnode,label=left:{$\langle 0,2\rangle$}]  (p02) at (-1.3, 2.1) {};
+    \node[dotnode,label=right:{$\langle 1,1\rangle$}] (p11) at ( 1.3, 2.1) {};
+    \node[dotnode,label=above:{$\langle 1,2\rangle$}] (p12) at ( 0.0, 3.1) {};
+    \draw[gedge] (p00) -- (p01) -- (p02) -- (p12);
+    \draw[gedge] (p00) -- (p10) -- (p11) -- (p12);
+    \draw[gedge] (p01) -- (p11);
+    \node[font=\footnotesize] at (0.0, -0.75) {(a) 分量偏序 $\langle A, \preceq\rangle$（网格）};
+  \end{scope}
+
+  % (b) 字典序
+  \begin{scope}[xshift=6.8cm]
+    \node[dotnode,label=right:{$\langle 0,0\rangle$}] (q00) at (0, 0.0) {};
+    \node[dotnode,label=right:{$\langle 0,1\rangle$}] (q01) at (0, 0.62) {};
+    \node[dotnode,label=right:{$\langle 0,2\rangle$}] (q02) at (0, 1.24) {};
+    \node[dotnode,label=right:{$\langle 1,0\rangle$}] (q10) at (0, 1.86) {};
+    \node[dotnode,label=right:{$\langle 1,1\rangle$}] (q11) at (0, 2.48) {};
+    \node[dotnode,label=right:{$\langle 1,2\rangle$}] (q12) at (0, 3.10) {};
+    \draw[gedge] (q00) -- (q01) -- (q02) -- (q10) -- (q11) -- (q12);
+    \node[font=\footnotesize] at (0.45, -0.75) {(b) 字典序 $\langle A, \preceq_{\mathrm{lex}}\rangle$（全序链）};
+  \end{scope}
+\end{tikzpicture}
+\diagramcaption{答图 3\enspace 同一集合 $A=\{0,1\}\times\{0,1,2\}$ 在分量偏序与字典序下的哈斯图对比}
+\end{center}
+\vspace{1pt}}
+
+\subq{2}{对子集 $B = \{\langle 0, 1\rangle,\, \langle 1, 0\rangle\}$（两元素互不可比）：\score{5 分}
+\begin{itemize}[leftmargin=2em,itemsep=0.5pt,topsep=1.5pt]
+  \item \textbf{最大元：}无；\quad\textbf{最小元：}无；\quad\textbf{极大元：}$\langle 0,1\rangle, \langle 1,0\rangle$；\quad\textbf{极小元：}$\langle 0,1\rangle, \langle 1,0\rangle$；
+  \item \textbf{上界：}$\langle 1,1\rangle, \langle 1,2\rangle$；\quad\textbf{上确界：}$\langle 1,1\rangle$（两分量分别取 $\max$）；
+  \item \textbf{下界：}$\langle 0,0\rangle$；\quad\textbf{下确界：}$\langle 0,0\rangle$（两分量分别取 $\min$）。
+\end{itemize}}
+
+\subq{3}{字典序从小到大的全序链为（见答图 3(b)）：\score{5 分}
+\[
+  \langle 0, 0\rangle \prec_{\mathrm{lex}} \langle 0, 1\rangle \prec_{\mathrm{lex}} \langle 0, 2\rangle \prec_{\mathrm{lex}} \langle 1, 0\rangle \prec_{\mathrm{lex}} \langle 1, 1\rangle \prec_{\mathrm{lex}} \langle 1, 2\rangle.
+\]
+\textbf{可比性对比：}在\textbf{分量偏序} $\preceq$ 下，$\langle 0, 2\rangle$ 与 $\langle 1, 0\rangle$ \textbf{不可比}（第一位 $0 < 1$ 但第二位 $2 > 0$）；在\textbf{字典序} $\preceq_{\mathrm{lex}}$ 下，两者\textbf{可比}且 $\langle 0, 2\rangle \preceq_{\mathrm{lex}} \langle 1, 0\rangle$（第一位已经分出大小 $0 < 1$，无需再比第二位）。}
+
+% ===================== 六 =====================
+\headq{六}{典型偏序集（四）：由哈斯图反推关系与“有界无确界”辨析}{16}
+\subq{1}{由图 1 自下而上读出全部覆盖关系（共 $6$ 条）：\score{5 分}
+\[
+  \mathrm{COV}(A) = \big\{\langle a, b\rangle,\ \langle a, c\rangle,\ \langle b, d\rangle,\ \langle b, e\rangle,\ \langle c, d\rangle,\ \langle c, e\rangle\big\}.
+\]
+还原完整偏序关系 $\preceq$（即对覆盖关系取自反传递闭包），分三类列出共 $|\preceq| = 5 + 6 + 2 = \mathbf{13}$ 个有序对：
+\begin{itemize}[leftmargin=2em,itemsep=0.5pt,topsep=1.5pt]
+  \item \textbf{自反偶（5 个）}：$\langle a,a\rangle,\ \langle b,b\rangle,\ \langle c,c\rangle,\ \langle d,d\rangle,\ \langle e,e\rangle$；
+  \item \textbf{覆盖边（6 个）}：$\langle a,b\rangle,\ \langle a,c\rangle,\ \langle b,d\rangle,\ \langle b,e\rangle,\ \langle c,d\rangle,\ \langle c,e\rangle$；
+  \item \textbf{传递性补出的间接关系（2 个）}：$\langle a,d\rangle$（经 $a\to b\to d$）、$\langle a,e\rangle$（经 $a\to b\to e$）。
+\end{itemize}}
+
+\subq{2}{子集 $B_1 = \{b, c\}$ 与 $B_2 = \{d, e\}$ 的八类特殊元素汇总如下：\score{每项 0.5 分，共 8 分}
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{lllll}
+  \toprule
+  子集 & 最大元 / 最小元 & 极大元 / 极小元 & 上界 / 上确界 & 下界 / 下确界 \\
+  \midrule
+  $B_1 = \{b, c\}$ & 无 \;/\; 无 & $b, c$ \;/\; $b, c$ & $d, e$ \;/\; \textbf{无} & $a$ \;/\; $a$ \\
+  $B_2 = \{d, e\}$ & 无 \;/\; 无 & $d, e$ \;/\; $d, e$ & 无 \;/\; 无 & $a, b, c$ \;/\; \textbf{无} \\
+  \bottomrule
+\end{tabular}
+\end{center}}
+
+\subq{3}{新增顶元素 $f$ 后，子集 $B_1 = \{b, c\}$ 的\textbf{上界集合}由 $\{d, e\}$ 变为 $\mathbf{\{d, e, f\}}$，但\textbf{最小上界（上确界）依然不存在}。\score{3 分}\par
+\textbf{理由：}上确界必须是“所有上界中\textbf{最小}的那一个”（即必须小于等于所有其他上界）。在 $\{d, e, f\}$ 中，$f$ 比 $d, e$ 都大（是最大上界而非最小上界），而 $d$ 与 $e$ 互不可比，谁也不小于谁，因此 $\{d, e, f\}$ 中不存在最小元，从而无上确界。}
+\tip{本题揭示了偏序集与“格”的核心衔接点：（1）\textbf{有上界 $\neq$ 有上确界}（上界集必须有唯一最小元才叫上确界）；（2）\textbf{有下界 $\neq$ 有下确界}（如 $B_2$ 的下界集 $\{a, b, c\}$ 中 $b, c$ 不可比，无最大元，故无下确界）。这也是后面判断“是否为格”的直接判定抓手。}
+
+\end{document}

@@ -1,0 +1,690 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1440,
+  "bpm": 90.0,
+  "framesPerBeat": 20,
+  "totalFrames": 6910,
+  "totalDuration": 230.3333,
+  "tts": {
+    "provider": "MiniMax Domestic",
+    "model": "speech-2.8-hd",
+    "voiceId": "Chinese (Mandarin)_Gentleman",
+    "speed": 1.0,
+    "pitch": 0
+  },
+  "scenes": [
+    {
+      "id": "s01_hook",
+      "start": 0.0,
+      "end": 15.3333,
+      "startFrame": 0,
+      "endFrame": 460,
+      "durationFrames": 460,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 14.3655,
+      "tailFrames": 19,
+      "tailSec": 0.6333,
+      "audioPath": "/tmp/lisan_ep18_audio/s01_hook.mp3",
+      "subtitles": [
+        {
+          "text": "为什么自然数和全体整数一样多？",
+          "startMs": 333,
+          "endMs": 2834,
+          "localStartFrame": 10,
+          "localEndFrame": 85,
+          "globalStartFrame": 10,
+          "globalEndFrame": 85
+        },
+        {
+          "text": "短短一段 (0, 1) 里的点",
+          "startMs": 3094,
+          "endMs": 4759,
+          "localStartFrame": 93,
+          "localEndFrame": 143,
+          "globalStartFrame": 93,
+          "globalEndFrame": 143
+        },
+        {
+          "text": "又为何根本数不完？",
+          "startMs": 4759,
+          "endMs": 6233,
+          "localStartFrame": 143,
+          "localEndFrame": 187,
+          "globalStartFrame": 143,
+          "globalEndFrame": 187
+        },
+        {
+          "text": "今天用折返拉链、线性拉伸、加基数三档表",
+          "startMs": 6513,
+          "endMs": 10987,
+          "localStartFrame": 195,
+          "localEndFrame": 330,
+          "globalStartFrame": 195,
+          "globalEndFrame": 330
+        },
+        {
+          "text": "一次打通集合等势与可数集大题！",
+          "startMs": 10987,
+          "endMs": 14598,
+          "localStartFrame": 330,
+          "localEndFrame": 438,
+          "globalStartFrame": 330,
+          "globalEndFrame": 438
+        }
+      ]
+    },
+    {
+      "id": "s02_zipper_bijection",
+      "start": 15.3333,
+      "end": 72.6667,
+      "startFrame": 460,
+      "endFrame": 2180,
+      "durationFrames": 1720,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 56.232,
+      "tailFrames": 23,
+      "tailSec": 0.7667,
+      "audioPath": "/tmp/lisan_ep18_audio/s02_zipper_bijection.mp3",
+      "subtitles": [
+        {
+          "text": "题型1：可数集双射",
+          "startMs": 333,
+          "endMs": 3080,
+          "localStartFrame": 10,
+          "localEndFrame": 92,
+          "globalStartFrame": 470,
+          "globalEndFrame": 552
+        },
+        {
+          "text": "证自然数集 ℕ ≈ 整数集 ℤ",
+          "startMs": 3080,
+          "endMs": 6247,
+          "localStartFrame": 92,
+          "localEndFrame": 187,
+          "globalStartFrame": 552,
+          "globalEndFrame": 647
+        },
+        {
+          "text": "自然数含 0 排队",
+          "startMs": 6497,
+          "endMs": 8607,
+          "localStartFrame": 195,
+          "localEndFrame": 258,
+          "globalStartFrame": 655,
+          "globalEndFrame": 718
+        },
+        {
+          "text": "0, 1, 2, 3, 4, 5, 6",
+          "startMs": 8607,
+          "endMs": 13611,
+          "localStartFrame": 258,
+          "localEndFrame": 408,
+          "globalStartFrame": 718,
+          "globalEndFrame": 868
+        },
+        {
+          "text": "怎么铺满正负双向数轴？",
+          "startMs": 13611,
+          "endMs": 16370,
+          "localStartFrame": 408,
+          "localEndFrame": 491,
+          "globalStartFrame": 868,
+          "globalEndFrame": 951
+        },
+        {
+          "text": "用折返拉链：0→0, 1→1, 2→-1",
+          "startMs": 16683,
+          "endMs": 21707,
+          "localStartFrame": 500,
+          "localEndFrame": 651,
+          "globalStartFrame": 960,
+          "globalEndFrame": 1111
+        },
+        {
+          "text": "3→2, 4→-2，5→3, 6→-3！",
+          "startMs": 21707,
+          "endMs": 26730,
+          "localStartFrame": 651,
+          "localEndFrame": 802,
+          "globalStartFrame": 1111,
+          "globalEndFrame": 1262
+        },
+        {
+          "text": "翻译成分段公式：n 为偶数",
+          "startMs": 27010,
+          "endMs": 29984,
+          "localStartFrame": 810,
+          "localEndFrame": 900,
+          "globalStartFrame": 1270,
+          "globalEndFrame": 1360
+        },
+        {
+          "text": "f(n) = -n / 2",
+          "startMs": 29984,
+          "endMs": 32301,
+          "localStartFrame": 900,
+          "localEndFrame": 969,
+          "globalStartFrame": 1360,
+          "globalEndFrame": 1429
+        },
+        {
+          "text": "n 为奇数，f(n) = (n + 1) / 2",
+          "startMs": 32301,
+          "endMs": 36291,
+          "localStartFrame": 969,
+          "localEndFrame": 1089,
+          "globalStartFrame": 1429,
+          "globalEndFrame": 1549
+        },
+        {
+          "text": "考场两步拿全分：① 证单射",
+          "startMs": 36601,
+          "endMs": 39446,
+          "localStartFrame": 1098,
+          "localEndFrame": 1183,
+          "globalStartFrame": 1558,
+          "globalEndFrame": 1643
+        },
+        {
+          "text": "偶支 ≤ 0 严格递减",
+          "startMs": 39446,
+          "endMs": 42392,
+          "localStartFrame": 1183,
+          "localEndFrame": 1272,
+          "globalStartFrame": 1643,
+          "globalEndFrame": 1732
+        },
+        {
+          "text": "奇支 > 0 严格递增，互不相交",
+          "startMs": 42392,
+          "endMs": 46091,
+          "localStartFrame": 1272,
+          "localEndFrame": 1383,
+          "globalStartFrame": 1732,
+          "globalEndFrame": 1843
+        },
+        {
+          "text": "② 证满射，k ≤ 0 取 n = -2k",
+          "startMs": 46351,
+          "endMs": 50420,
+          "localStartFrame": 1391,
+          "localEndFrame": 1513,
+          "globalStartFrame": 1851,
+          "globalEndFrame": 1973
+        },
+        {
+          "text": "k > 0 取 n = 2k - 1，精准打回 k",
+          "startMs": 50420,
+          "endMs": 55131,
+          "localStartFrame": 1513,
+          "localEndFrame": 1654,
+          "globalStartFrame": 1973,
+          "globalEndFrame": 2114
+        },
+        {
+          "text": "双射打勾！",
+          "startMs": 55131,
+          "endMs": 56398,
+          "localStartFrame": 1654,
+          "localEndFrame": 1692,
+          "globalStartFrame": 2114,
+          "globalEndFrame": 2152
+        }
+      ]
+    },
+    {
+      "id": "s03_interval_stretch",
+      "start": 72.6667,
+      "end": 124.3333,
+      "startFrame": 2180,
+      "endFrame": 3730,
+      "durationFrames": 1550,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 50.652,
+      "tailFrames": 20,
+      "tailSec": 0.6667,
+      "audioPath": "/tmp/lisan_ep18_audio/s03_interval_stretch.mp3",
+      "subtitles": [
+        {
+          "text": "题型2：开区间线性双射",
+          "startMs": 333,
+          "endMs": 3649,
+          "localStartFrame": 10,
+          "localEndFrame": 109,
+          "globalStartFrame": 2190,
+          "globalEndFrame": 2289
+        },
+        {
+          "text": "证 (0, 1) ≈ (3, 11)",
+          "startMs": 3649,
+          "endMs": 8209,
+          "localStartFrame": 109,
+          "localEndFrame": 246,
+          "globalStartFrame": 2289,
+          "globalEndFrame": 2426
+        },
+        {
+          "text": "把 (0, 1) 当橡皮筋：先拉长 8倍",
+          "startMs": 8459,
+          "endMs": 11648,
+          "localStartFrame": 254,
+          "localEndFrame": 349,
+          "globalStartFrame": 2434,
+          "globalEndFrame": 2529
+        },
+        {
+          "text": "再右移 3格，左端 0→3，右端 1→11！",
+          "startMs": 11648,
+          "endMs": 15859,
+          "localStartFrame": 349,
+          "localEndFrame": 476,
+          "globalStartFrame": 2529,
+          "globalEndFrame": 2656
+        },
+        {
+          "text": "记死通用公式：g(x) = a + (b - a)x",
+          "startMs": 16209,
+          "endMs": 22698,
+          "localStartFrame": 486,
+          "localEndFrame": 681,
+          "globalStartFrame": 2666,
+          "globalEndFrame": 2861
+        },
+        {
+          "text": "代入 a=3, b=11，得 g(x) = 3 + 8x",
+          "startMs": 22698,
+          "endMs": 28520,
+          "localStartFrame": 681,
+          "localEndFrame": 856,
+          "globalStartFrame": 2861,
+          "globalEndFrame": 3036
+        },
+        {
+          "text": "考场两行收尾：单射",
+          "startMs": 28825,
+          "endMs": 31295,
+          "localStartFrame": 865,
+          "localEndFrame": 939,
+          "globalStartFrame": 3045,
+          "globalEndFrame": 3119
+        },
+        {
+          "text": "3 + 8x₁ = 3 + 8x₂",
+          "startMs": 31295,
+          "endMs": 34796,
+          "localStartFrame": 939,
+          "localEndFrame": 1044,
+          "globalStartFrame": 3119,
+          "globalEndFrame": 3224
+        },
+        {
+          "text": "推出 x₁ = x₂",
+          "startMs": 34796,
+          "endMs": 37897,
+          "localStartFrame": 1044,
+          "localEndFrame": 1137,
+          "globalStartFrame": 3224,
+          "globalEndFrame": 3317
+        },
+        {
+          "text": "满射，任取 y ∈ (3, 11)",
+          "startMs": 38147,
+          "endMs": 41900,
+          "localStartFrame": 1144,
+          "localEndFrame": 1257,
+          "globalStartFrame": 3324,
+          "globalEndFrame": 3437
+        },
+        {
+          "text": "取 x = (y - 3) / 8",
+          "startMs": 41900,
+          "endMs": 45006,
+          "localStartFrame": 1257,
+          "localEndFrame": 1350,
+          "globalStartFrame": 3437,
+          "globalEndFrame": 3530
+        },
+        {
+          "text": "落在 (0, 1) 内且 g(x) = y",
+          "startMs": 45006,
+          "endMs": 49466,
+          "localStartFrame": 1350,
+          "localEndFrame": 1484,
+          "globalStartFrame": 3530,
+          "globalEndFrame": 3664
+        },
+        {
+          "text": "双射拿下！",
+          "startMs": 49466,
+          "endMs": 50841,
+          "localStartFrame": 1484,
+          "localEndFrame": 1525,
+          "globalStartFrame": 3664,
+          "globalEndFrame": 3705
+        }
+      ]
+    },
+    {
+      "id": "s04_three_tiers",
+      "start": 124.3333,
+      "end": 177.3333,
+      "startFrame": 3730,
+      "endFrame": 5320,
+      "durationFrames": 1590,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 51.912,
+      "tailFrames": 22,
+      "tailSec": 0.7333,
+      "audioPath": "/tmp/lisan_ep18_audio/s04_three_tiers.mp3",
+      "subtitles": [
+        {
+          "text": "题型3：集合基数三档秒判表！",
+          "startMs": 333,
+          "endMs": 3809,
+          "localStartFrame": 10,
+          "localEndFrame": 114,
+          "globalStartFrame": 3740,
+          "globalEndFrame": 3844
+        },
+        {
+          "text": "第1档有穷集，属于可数集",
+          "startMs": 4059,
+          "endMs": 6787,
+          "localStartFrame": 122,
+          "localEndFrame": 204,
+          "globalStartFrame": 3852,
+          "globalEndFrame": 3934
+        },
+        {
+          "text": "比如 x² - 9 = 0 的实数解",
+          "startMs": 6787,
+          "endMs": 10676,
+          "localStartFrame": 204,
+          "localEndFrame": 320,
+          "globalStartFrame": 3934,
+          "globalEndFrame": 4050
+        },
+        {
+          "text": "只有 -3 和 3，基数 = 2",
+          "startMs": 10676,
+          "endMs": 13804,
+          "localStartFrame": 320,
+          "localEndFrame": 414,
+          "globalStartFrame": 4050,
+          "globalEndFrame": 4144
+        },
+        {
+          "text": "第2档可数无穷，也是可数集，基数 ℵ₀",
+          "startMs": 14084,
+          "endMs": 19487,
+          "localStartFrame": 423,
+          "localEndFrame": 585,
+          "globalStartFrame": 4153,
+          "globalEndFrame": 4315
+        },
+        {
+          "text": "记住 ℕ、ℤ、ℚ 及有限笛卡尔积",
+          "startMs": 19629,
+          "endMs": 23544,
+          "localStartFrame": 589,
+          "localEndFrame": 706,
+          "globalStartFrame": 4319,
+          "globalEndFrame": 4436
+        },
+        {
+          "text": "比如 ℤ × ℕ",
+          "startMs": 23544,
+          "endMs": 25415,
+          "localStartFrame": 706,
+          "localEndFrame": 762,
+          "globalStartFrame": 4436,
+          "globalEndFrame": 4492
+        },
+        {
+          "text": "用蛇形对角线斜着串起网格",
+          "startMs": 25665,
+          "endMs": 28435,
+          "localStartFrame": 770,
+          "localEndFrame": 853,
+          "globalStartFrame": 4500,
+          "globalEndFrame": 4583
+        },
+        {
+          "text": "照样排成一队！",
+          "startMs": 28435,
+          "endMs": 29617,
+          "localStartFrame": 853,
+          "localEndFrame": 889,
+          "globalStartFrame": 4583,
+          "globalEndFrame": 4619
+        },
+        {
+          "text": "第3档不可数，基数 ℵ = 2^(ℵ₀)",
+          "startMs": 29897,
+          "endMs": 35683,
+          "localStartFrame": 897,
+          "localEndFrame": 1070,
+          "globalStartFrame": 4627,
+          "globalEndFrame": 4800
+        },
+        {
+          "text": "认准两类：任意非退化实数区间",
+          "startMs": 35829,
+          "endMs": 39268,
+          "localStartFrame": 1075,
+          "localEndFrame": 1178,
+          "globalStartFrame": 4805,
+          "globalEndFrame": 4908
+        },
+        {
+          "text": "如 [0, 1]、(3, 11) 与实数 ℝ",
+          "startMs": 39268,
+          "endMs": 43322,
+          "localStartFrame": 1178,
+          "localEndFrame": 1300,
+          "globalStartFrame": 4908,
+          "globalEndFrame": 5030
+        },
+        {
+          "text": "以及幂集 P(ℕ)",
+          "startMs": 43572,
+          "endMs": 46095,
+          "localStartFrame": 1307,
+          "localEndFrame": 1383,
+          "globalStartFrame": 5037,
+          "globalEndFrame": 5113
+        },
+        {
+          "text": "记住康托尔定理：取幂集基数必严格变大",
+          "startMs": 46095,
+          "endMs": 50603,
+          "localStartFrame": 1383,
+          "localEndFrame": 1518,
+          "globalStartFrame": 5113,
+          "globalEndFrame": 5248
+        },
+        {
+          "text": "立刻跳级不可数！",
+          "startMs": 50603,
+          "endMs": 52087,
+          "localStartFrame": 1518,
+          "localEndFrame": 1563,
+          "globalStartFrame": 5248,
+          "globalEndFrame": 5293
+        }
+      ]
+    },
+    {
+      "id": "s05_pitfalls",
+      "start": 177.3333,
+      "end": 205.6667,
+      "startFrame": 5320,
+      "endFrame": 6170,
+      "durationFrames": 850,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 27.18,
+      "tailFrames": 24,
+      "tailSec": 0.8,
+      "audioPath": "/tmp/lisan_ep18_audio/s05_pitfalls.mp3",
+      "subtitles": [
+        {
+          "text": "考场3大高频坑！",
+          "startMs": 333,
+          "endMs": 2021,
+          "localStartFrame": 10,
+          "localEndFrame": 61,
+          "globalStartFrame": 5330,
+          "globalEndFrame": 5381
+        },
+        {
+          "text": "坑1：看清自然数 ℕ 含不含 0",
+          "startMs": 2271,
+          "endMs": 5584,
+          "localStartFrame": 68,
+          "localEndFrame": 168,
+          "globalStartFrame": 5388,
+          "globalEndFrame": 5488
+        },
+        {
+          "text": "含 0 写分段双射别漏 f(0)",
+          "startMs": 5584,
+          "endMs": 9160,
+          "localStartFrame": 168,
+          "localEndFrame": 275,
+          "globalStartFrame": 5488,
+          "globalEndFrame": 5595
+        },
+        {
+          "text": "坑2：可数集包含有穷集加可数无穷",
+          "startMs": 9420,
+          "endMs": 13823,
+          "localStartFrame": 283,
+          "localEndFrame": 415,
+          "globalStartFrame": 5603,
+          "globalEndFrame": 5735
+        },
+        {
+          "text": "别把有穷集误判成不可数",
+          "startMs": 13823,
+          "endMs": 17076,
+          "localStartFrame": 415,
+          "localEndFrame": 512,
+          "globalStartFrame": 5735,
+          "globalEndFrame": 5832
+        },
+        {
+          "text": "坑3：区间开闭不改基数",
+          "startMs": 17377,
+          "endMs": 20586,
+          "localStartFrame": 521,
+          "localEndFrame": 618,
+          "globalStartFrame": 5841,
+          "globalEndFrame": 5938
+        },
+        {
+          "text": "(0, 1)、[0, 1] 与实数 ℝ",
+          "startMs": 20586,
+          "endMs": 25249,
+          "localStartFrame": 618,
+          "localEndFrame": 757,
+          "globalStartFrame": 5938,
+          "globalEndFrame": 6077
+        },
+        {
+          "text": "全都是不可数 ℵ！",
+          "startMs": 25249,
+          "endMs": 27343,
+          "localStartFrame": 757,
+          "localEndFrame": 820,
+          "globalStartFrame": 6077,
+          "globalEndFrame": 6140
+        }
+      ]
+    },
+    {
+      "id": "s06_quiz",
+      "start": 205.6667,
+      "end": 230.3333,
+      "startFrame": 6170,
+      "endFrame": 6910,
+      "durationFrames": 740,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 21.888,
+      "tailFrames": 73,
+      "tailSec": 2.4333,
+      "audioPath": "/tmp/lisan_ep18_audio/s06_quiz.mp3",
+      "subtitles": [
+        {
+          "text": "结尾3道阶梯题趁热练手",
+          "startMs": 333,
+          "endMs": 3217,
+          "localStartFrame": 10,
+          "localEndFrame": 97,
+          "globalStartFrame": 6180,
+          "globalEndFrame": 6267
+        },
+        {
+          "text": "第1题10秒热身，把 (0, 1) 拉到 (-2, 6)",
+          "startMs": 3497,
+          "endMs": 8598,
+          "localStartFrame": 105,
+          "localEndFrame": 258,
+          "globalStartFrame": 6275,
+          "globalEndFrame": 6428
+        },
+        {
+          "text": "第2题在含 0 自然数下",
+          "startMs": 8858,
+          "endMs": 11113,
+          "localStartFrame": 266,
+          "localEndFrame": 333,
+          "globalStartFrame": 6436,
+          "globalEndFrame": 6503
+        },
+        {
+          "text": "造一个到非负偶数的双射",
+          "startMs": 11113,
+          "endMs": 13274,
+          "localStartFrame": 333,
+          "localEndFrame": 398,
+          "globalStartFrame": 6503,
+          "globalEndFrame": 6568
+        },
+        {
+          "text": "第3题用三档表",
+          "startMs": 13534,
+          "endMs": 15601,
+          "localStartFrame": 406,
+          "localEndFrame": 468,
+          "globalStartFrame": 6576,
+          "globalEndFrame": 6638
+        },
+        {
+          "text": "秒判三个集合谁可数、谁不可数",
+          "startMs": 15601,
+          "endMs": 19019,
+          "localStartFrame": 468,
+          "localEndFrame": 571,
+          "globalStartFrame": 6638,
+          "globalEndFrame": 6741
+        },
+        {
+          "text": "现在截屏试算，完整解析放评论区！",
+          "startMs": 19361,
+          "endMs": 22071,
+          "localStartFrame": 581,
+          "localEndFrame": 662,
+          "globalStartFrame": 6751,
+          "globalEndFrame": 6832
+        }
+      ]
+    }
+  ]
+}

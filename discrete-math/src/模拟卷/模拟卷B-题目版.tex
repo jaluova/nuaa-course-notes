@@ -1,0 +1,219 @@
+% 使用 XeLaTeX 编译。图形均由 TikZ 绘制，无需外部素材（兼容 Overleaf XeLaTeX）。
+\documentclass[UTF8,10.5pt,fontset=none]{ctexart}
+\usepackage[a4paper,left=19mm,right=19mm,top=19mm,bottom=18mm,headheight=14pt,headsep=5mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\usepackage{amsmath,unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage{array,booktabs,enumitem,fancyhdr,lastpage,needspace,tabularx,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\newcommand{\examfoot}{\fontsize{9}{12}\selectfont 第 \thepage{} 页\enspace / \enspace 共 \pageref*{LastPage} 页}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\examfoot}\renewcommand{\headrulewidth}{0pt}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{9}{12}\selectfont 南京航空航天大学\enspace·\enspace《离散数学》期末全真模拟试卷（B 卷）}
+\fancyhead[R]{\fontsize{9}{12}\selectfont 题目卷}
+\fancyfoot[C]{\examfoot}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.15}
+\raggedbottom
+
+\newcommand{\headq}[3]{\par\Needspace{5\baselineskip}\addvspace{9pt}
+  {\bfseries #1、#2}\hfill{\small（#3 分）}\par\nobreak\vspace{3.5pt}}
+\newcommand{\subq}[2]{\par\vspace{2.5pt}\hangindent=2.2em\hangafter=1
+  \makebox[2.2em][l]{（#1）}#2\par}
+\newcommand{\diagramcaption}[1]{\par\vspace{2pt}{\small #1}\par}
+
+\tikzset{
+  vnode/.style={circle,draw,fill=white,line width=.65pt,inner sep=0pt,minimum size=5.4mm,font=\small},
+  vdot/.style={circle,draw,fill=black,inner sep=0pt,minimum size=3.4pt},
+  eedge/.style={draw,line width=.6pt},
+  medge/.style={draw,line width=1.6pt},
+  darc/.style={draw,line width=.65pt,-{Latex[length=2.0mm,width=1.3mm]}},
+  wlab/.style={font=\footnotesize,fill=white,inner sep=1.2pt},
+  every picture/.style={font=\small}
+}
+
+\hypersetup{pdftitle={南京航空航天大学《离散数学》期末全真模拟试卷（B 卷）—— 题目卷}}
+
+\begin{document}
+\thispagestyle{plain}
+
+\begin{center}
+  {\fontsize{15}{20}\selectfont\bfseries 南京航空航天大学《离散数学》期末全真模拟试卷（B 卷）}\\[4pt]
+  {\small 互补全覆盖版 \quad$\vert$\quad 考试形式：闭卷 \qquad 满分：100 分 \qquad 建议时长：120 分钟}\\[6pt]
+  {\small 姓名：\underline{\hspace{28mm}} \qquad 学号：\underline{\hspace{30mm}} \qquad 班级：\underline{\hspace{24mm}}}\\[7pt]
+  \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|}
+    \hline
+    题号 & 一 & 二 & 三 & 四 & 五 & 六 & 七 & 八 & 九 & 十 & 总分 \\
+    \hline
+    得分 & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{0000} \\
+    \hline
+  \end{tabular}\\[5pt]
+  {\footnotesize 说明：本卷共十道大题（无选择、判断、填空题），证明题请先写“证：”并写清主要推导依据；函数与关系复合均采用课程约定的左复合。}
+\end{center}
+\vspace{2pt}
+
+\headq{一}{命题逻辑自然语言推理证明}{10}
+某卫星测控站在强电磁环境下制定了如下链路保护策略：“如果主链路发生强干扰，则系统启动备用频率或降低传输码率；如果降低传输码率，则无法保持高速直传；除非开启双天线分集接收，否则不启动备用频率；当前任务要求必须保持高速直传。所以，如果主链路发生强干扰，则必须开启双天线分集接收。”
+
+设原子命题如下：$p$：主链路发生强干扰；$q$：系统启动备用频率；$r$：降低传输码率；$s$：保持高速直传；$t$：开启双天线分集接收。
+\subq{1}{按上述原子命题，正确写出全部前提与结论的符号化形式；（3 分）}
+\subq{2}{使用\textbf{附加前提证明法（CP 规则）}构造规范的推理证明，每行注明引用行号及所用推理规则或等值式名称。（7 分）}
+
+\headq{二}{一阶逻辑解释判别与前束范式}{10}
+\subq{1}{取有限个体域 $D = \{1, 2\}$，在 $D$ 上消去量词并构造一个具体解释（明确指定 $P(1), P(2), Q(1), Q(2)$ 的真值），验证公式 $\forall x\,(P(x) \lor Q(x))$ 与 $\forall x\,P(x) \lor \forall x\,Q(x)$ 不逻辑等值；（4 分）}
+\subq{2}{用一阶逻辑等值演算法，求下列公式的一个\textbf{前束范式}（完整写出换名消重名、消蕴含与否定右移、量词前置各步骤）：（6 分）
+\[
+  \big(\forall x\, P(x) \to \exists y\, Q(y)\big) \land \neg \exists x\, R(x, y).
+\]}
+
+\headq{三}{包含排斥原理与函数左复合、反函数}{10}
+\subq{1}{请使用\textbf{包含排斥原理}（写出集合定义与容斥展开式）求解：在 $1$ 到 $120$ 的正整数中，\par
+（a）既不能被 $2$ 整除、又不能被 $3$ 整除、也不能被 $5$ 整除的整数有多少个？\par
+（b）能被 $2$ 或 $3$ 整除、但不能被 $5$ 整除的整数有多少个？（5 分）}
+\subq{2}{设实函数 $f, g: \mathbb{R} \to \mathbb{R}$ 定义为 $f(x) = 2x - 3$，$g(x) = x^2 + 1$。\par
+（a）按课程约定的\textbf{左复合} $(f \circ g)(x) = g(f(x))$，分别求出 $(f \circ g)(x)$ 与 $(g \circ f)(x)$；\par
+（b）判断 $f$ 与 $g$ 是否为双射（说明理由），并对是双射的函数写出其反函数。（5 分）}
+
+\headq{四}{等价关系证明、商集划分与关系计数}{10}
+\subq{1}{设 $A = \{1, 2, 3\} \times \{1, 2, 3\}$，在 $A$ 上定义二元关系 $R$：对任意 $\langle a, b\rangle, \langle c, d\rangle \in A$，
+\[
+  \langle a, b\rangle \,R\, \langle c, d\rangle \iff a + b = c + d.
+\]\par
+（a）按定义证明 $R$ 是 $A$ 上的等价关系；\par
+（b）写出商集 $A / R$（列出全部等价类），并据此计算关系 $R$ 共包含多少个有序对。（6 分）}
+\subq{2}{设 $4$ 元集合 $S = \{a, b, c, d\}$。求 $S$ 上共有多少个不同的二元关系？其中\textbf{自反关系}、\textbf{对称关系}、\textbf{反对称关系}各有多少个？（写清基于关系矩阵的计数依据，结果可同时给出幂次与数值。）（4 分）}
+
+\newpage
+\headq{五}{图论应用：最小生成树与无向树计数}{10}
+\subq{1}{某科技园区拟在 $6$ 栋实验楼 $v_1 \sim v_6$ 之间铺设光纤骨干网，各相邻楼宇间铺设光纤的造价（单位：万元）如带权无向图 $G$（图 1）所示。现要求以\textbf{总造价最低}的方案将全部 $6$ 栋楼连通：\par
+（a）用 \textbf{Kruskal 算法}写出逐条选边（及判圈舍弃）的完整过程，画出最小生成树 $T$ 并求出最低总造价；\par
+（b）若误用 Dijkstra 算法求以 $v_1$ 为起点的最短路径树，所得到的生成树会选中哪条与 $T$ 不同的边？总造价将比最低方案增加多少万元？（7 分）}
+\begin{center}
+\vspace{-2pt}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[vnode] (v1) at (0.0, 1.2) {$v_1$};
+  \node[vnode] (v2) at (2.5, 2.3) {$v_2$};
+  \node[vnode] (v3) at (2.5, 0.1) {$v_3$};
+  \node[vnode] (v5) at (5.5, 2.3) {$v_5$};
+  \node[vnode] (v4) at (5.5, 0.1) {$v_4$};
+  \node[vnode] (v6) at (8.0, 1.2) {$v_6$};
+  \draw[eedge] (v1) -- node[wlab,above left=-1pt]{$4$} (v2);
+  \draw[eedge] (v1) -- node[wlab,above right=-2pt]{$5$} (v3);
+  \draw[eedge] (v1) .. controls (1.1,-1.05) and (4.0,-1.05) .. node[wlab]{$9$} (v4);
+  \draw[eedge] (v2) -- node[wlab]{$2$} (v3);
+  \draw[eedge] (v2) -- node[wlab]{$7$} (v5);
+  \draw[eedge] (v3) -- node[wlab]{$3$} (v4);
+  \draw[eedge] (v3) -- node[wlab]{$6$} (v5);
+  \draw[eedge] (v4) -- node[wlab]{$2$} (v5);
+  \draw[eedge] (v4) -- node[wlab,below right=-1pt]{$8$} (v6);
+  \draw[eedge] (v5) -- node[wlab,above right=-1pt]{$3$} (v6);
+\end{tikzpicture}
+\diagramcaption{图 1：科技园区光纤布线带权无向图 $G$（边权单位：万元）}
+\vspace{-2pt}
+\end{center}
+\subq{2}{已知一棵无向树 $T$ 中有 $2$ 个 $4$ 度顶点、$3$ 个 $3$ 度顶点、$1$ 个 $2$ 度顶点，其余顶点均为树叶（$1$ 度顶点）。求该树的树叶数、顶点数 $n$ 与边数 $m$。（3 分）}
+
+\headq{六}{邻接矩阵通路计数与字母频率哈夫曼编码}{10}
+\subq{1}{图 2 给出一个 $4$ 阶有向图 $D$。写出 $D$ 的邻接矩阵 $A$，计算 $A^2$ 与 $A^3$，并回答：\par
+（a）从 $v_1$ 到 $v_4$ 长度为 $3$ 的通路有多少条？\par
+（b）图 $D$ 中长度为 $3$ 的回路共有多少条？\par
+（c）图 $D$ 中长度不超过 $2$ 的通路总数是多少？（4 分）}
+\begin{center}
+\vspace{-2pt}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[vnode] (v1) at (0.0, 1.9) {$v_1$};
+  \node[vnode] (v2) at (3.0, 1.9) {$v_2$};
+  \node[vnode] (v3) at (0.0, 0.0) {$v_3$};
+  \node[vnode] (v4) at (3.0, 0.0) {$v_4$};
+  \draw[darc] (v1) -- (v2);
+  \draw[darc] (v3) -- (v4);
+  \draw[darc] (v2) -- (v3);
+  \draw[darc] (v1) to[bend right=18] (v3);
+  \draw[darc] (v3) to[bend right=18] (v1);
+  \draw[darc] (v2) to[bend right=18] (v4);
+  \draw[darc] (v4) to[bend right=18] (v2);
+\end{tikzpicture}
+\diagramcaption{图 2：$4$ 阶有向图 $D$}
+\vspace{-2pt}
+\end{center}
+\subq{2}{统计英文短语 \texttt{DISCRETE TREE}（忽略空格，共 $12$ 个字母）中各不相同字母的出现频次，以这些频次为叶权构造最优二叉树（哈夫曼树，约定分支处左枝标 \texttt{0}、右枝标 \texttt{1}），画出该树并标出所有分支节点权值，求出最优权 $W(T)$、各字母对应的最佳前缀码，以及与等长二进制编码相比编码长度节约的百分比（保留两位小数）。（6 分）}
+
+\headq{七}{二部图匹配与欧拉、哈密顿图综合}{10}
+\begin{center}
+\vspace{-2pt}
+\begin{minipage}[t]{.48\linewidth}
+\centering
+\begin{tikzpicture}[x=1cm,y=0.82cm]
+  \node[vdot,label=left:{$x_1$}] (x1) at (0, 3.0) {};
+  \node[vdot,label=left:{$x_2$}] (x2) at (0, 2.0) {};
+  \node[vdot,label=left:{$x_3$}] (x3) at (0, 1.0) {};
+  \node[vdot,label=left:{$x_4$}] (x4) at (0, 0.0) {};
+  \node[vdot,label=right:{$y_1$}] (y1) at (3.0, 3.0) {};
+  \node[vdot,label=right:{$y_2$}] (y2) at (3.0, 2.0) {};
+  \node[vdot,label=right:{$y_3$}] (y3) at (3.0, 1.0) {};
+  \node[vdot,label=right:{$y_4$}] (y4) at (3.0, 0.0) {};
+  \draw[eedge] (x1) -- (y2);
+  \draw[eedge] (x2) -- (y1);
+  \draw[eedge] (x3) -- (y4);
+  \draw[eedge] (x4) -- (y1);
+  \draw[eedge] (x4) -- (y3);
+  \draw[medge] (x1) -- (y1);
+  \draw[medge] (x2) -- (y3);
+  \draw[medge] (x3) -- (y2);
+  \node[font=\footnotesize] at (0, 3.6) {$V_1$};
+  \node[font=\footnotesize] at (3.0, 3.6) {$V_2$};
+\end{tikzpicture}
+\diagramcaption{图 3：二部图 $G_1$（粗线为当前匹配 $M$）}
+\end{minipage}\hfill
+\begin{minipage}[t]{.48\linewidth}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[vnode] (v5) at (90:1.45) {$v_5$};
+  \node[vnode] (v1) at (162:1.45) {$v_1$};
+  \node[vnode] (v2) at (18:1.45) {$v_2$};
+  \node[vnode] (v3) at (234:1.45) {$v_3$};
+  \node[vnode] (v4) at (306:1.45) {$v_4$};
+  \draw[eedge] (v5) -- (v1) -- (v2) -- (v5);
+  \draw[eedge] (v1) -- (v3) -- (v4) -- (v2);
+  \draw[eedge] (v1) -- (v4);
+  \draw[eedge] (v2) -- (v3);
+\end{tikzpicture}
+\diagramcaption{图 4：$5$ 阶无向简单图 $G_2$}
+\end{minipage}
+\vspace{-2pt}
+\end{center}
+\subq{1}{某实验课程有 $4$ 名助教 $V_1 = \{x_1, x_2, x_3, x_4\}$ 与 $4$ 门实验 $V_2 = \{y_1, y_2, y_3, y_4\}$，胜任关系构成二部图 $G_1$（图 3）。\par
+（a）已知当前匹配 $M = \{(x_1, y_1), (x_2, y_3), (x_3, y_2)\}$（图中粗线），从非饱和点 $x_4$ 出发找出一条关于 $M$ 的\textbf{可增广交错路径} $P$，并求对称差 $M' = M \oplus P$ 以获得从 $V_1$ 到 $V_2$ 的完备匹配；\par
+（b）说明为何本题不能直接套用 $t$ 条件（$t \ge 1$），但 $G_1$ 仍满足 Hall 相异性条件。（5 分）}
+\subq{2}{考察图 4 给出的 $5$ 阶无向简单图 $G_2$：\par
+（a）列出各顶点度数，判断 $G_2$ 是欧拉图、半欧拉图还是非欧拉图；若是半欧拉图，请写出一条欧拉通路；\par
+（b）利用哈密顿图的\textbf{充分条件}证明 $G_2$ 是哈密顿图，并写出一条哈密顿回路。（5 分）}
+
+\headq{八}{组合数学：非齐次撞根递推与换元法}{10}
+求解下列两道递推方程（写出特征方程、特征根、特解设法与代初值全过程）：
+\subq{1}{常系数非齐次线性递推：$a_n - 3a_{n-1} + 2a_{n-2} = 2^n$（$n \ge 2$），初值 $a_0 = 3,\; a_1 = 9$；（6 分）}
+\subq{2}{非线性递推（提示：作适当换元）：$b_n^2 - 5b_{n-1}^2 + 6b_{n-2}^2 = 0$（$b_n > 0,\; n \ge 2$），初值 $b_0 = \sqrt{3},\; b_1 = \sqrt{7}$。\mbox{（4 分）}}
+
+\headq{九}{代数系统：函数左复合群与自定义交换环分析}{10}
+\subq{1}{设 $G = \{f_{a,b} \mid f_{a,b}(x) = ax + b,\; a, b \in \mathbb{R},\; a \neq 0\}$ 为全体实系数一次函数构成的集合，定义二元运算为函数的\textbf{左复合} $\circ$，即 $(f_{a,b} \circ f_{c,d})(x) = f_{c,d}(f_{a,b}(x))$。\par
+（a）求出 $f_{a,b} \circ f_{c,d}$ 的显式表达式并验证封闭性；\par
+（b）验证结合律、单位元与逆元，证明 $\langle G, \circ \rangle$ 构成\textbf{群}；\par
+（c）举出具体反例说明 $\langle G, \circ \rangle$ \textbf{不是阿贝尔群}。（6 分）}
+\subq{2}{在实数对集合 $\mathbb{R} \times \mathbb{R}$ 上定义二元运算 $(a, b) \oplus (c, d) = (a + c,\, b + d)$ 与 $(a, b) \odot (c, d) = (ac,\, ad + bc)$。已知 $\langle \mathbb{R} \times \mathbb{R}, \oplus, \odot \rangle$ 是含幺交换环（加法零元为 $(0, 0)$，乘法单位元为 $(1, 0)$），请找出该环中所有的\textbf{可逆元}（写出逆元公式）与所有的\textbf{零因子}，并说明它为何不是域。（4 分）}
+
+\headq{十}{格的代数性质与有限布尔代数综合}{10}
+\subq{1}{在任意格 $\langle L, \preccurlyeq \rangle$ 中，证明\textbf{保序性}：若 $a \preccurlyeq b$ 且 $c \preccurlyeq d$，则 $a \land c \preccurlyeq b \land d$ 且 $a \lor c \preccurlyeq b \lor d$；并据此推证分配不等式 $a \land (b \lor c) \succcurlyeq (a \land b) \lor (a \land c)$。（4 分）}
+\subq{2}{考虑正因子整除格 $\langle S_{20}, \mid \rangle$（$S_{20} = \{1, 2, 4, 5, 10, 20\}$）与 $\langle S_{70}, \mid \rangle$（$S_{70} = \{1, 2, 5, 7, 10, 14, 35, 70\}$），其中 $x \land y = \gcd(x, y)$，$x \lor y = \mathrm{lcm}(x, y)$：\par
+（a）画出 $\langle S_{20}, \mid \rangle$ 的哈斯图，证明它是\textbf{分配格}但\textbf{不是布尔代数}（指出无补元的元素，并用有限布尔代数阶数定理作交叉验证）；\par
+（b）说明 $\langle S_{70}, \mid \rangle$ 是布尔代数，直接写出元素 $10$ 与 $14$ 的补元，并验证子集 $B = \{1, 5, 14, 70\}$ 是否构成 $\langle S_{70}, \mid \rangle$ 的子布尔代数（须检验对 $\land, \lor$ 与补运算的封闭性）。（6 分）}
+
+\end{document}

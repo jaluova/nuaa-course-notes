@@ -1,0 +1,581 @@
+% 使用 XeLaTeX 编译。图形均由 TikZ 绘制，无需外部素材（兼容 Overleaf XeLaTeX）。
+\documentclass[UTF8,10.5pt,fontset=none]{ctexart}
+\usepackage[a4paper,left=19mm,right=19mm,top=20mm,bottom=18mm,headheight=14pt,headsep=5mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\usepackage{amsmath,unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage{array,booktabs,enumitem,fancyhdr,lastpage,needspace,tabularx,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[unicode,hidelinks]{hyperref}
+
+% ================= 版面与间距（舒展不挤、精准满 8 页） =================
+\linespread{1.06}\selectfont
+\setlength{\parindent}{2em}
+\setlength{\parskip}{1.5pt plus 0.6pt minus 0.4pt}
+\setlist[itemize]{leftmargin=1.6em,itemsep=0.8pt,topsep=1.2pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=1.8em,itemsep=0.8pt,topsep=1.2pt,parsep=0pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{3pt plus 1pt minus 0.8pt}%
+  \setlength{\belowdisplayskip}{3pt plus 1pt minus 0.8pt}%
+  \setlength{\abovedisplayshortskip}{1.5pt plus 0.6pt}%
+  \setlength{\belowdisplayshortskip}{1.5pt plus 0.6pt}%
+}
+
+% ================= 页眉与页脚 =================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily 离散数学专题复习讲义 $\cdot$ 模块 1：数理逻辑（第 1--5 章）}
+\fancyhead[R]{\small\sffamily 南京航空航天大学（卢晓珍）}
+\fancyfoot[C]{\small 第 \thepage\ 页\ /\ 共 \pageref{LastPage}\ 页}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% ================= 标题与自定义组件 =================
+\newcommand{\secbar}[2]{%
+  \par\needspace{8\baselineskip}%
+  \vspace{4pt}%
+  \noindent\rule{\linewidth}{0.85pt}\par\vspace{1pt}%
+  \noindent{\large\sffamily\bfseries #1\quad #2}\par\vspace{0.8pt}%
+  \noindent\rule{\linewidth}{0.4pt}\par\vspace{2.5pt}%
+}
+
+\newcommand{\subsecbar}[1]{%
+  \par\needspace{5.5\baselineskip}%
+  \vspace{3.5pt}%
+  \noindent{\normalsize\sffamily\bfseries #1}\par\vspace{1.2pt}%
+}
+
+% 紧凑黑白提示框（基于 lrbox + minipage + \fbox，绝不跨页撕裂）
+\newsavebox{\noteboxcontent}
+\newenvironment{notebox}[1]{%
+  \par\needspace{6\baselineskip}\vspace{3pt}%
+  \begingroup\setlength{\fboxsep}{5pt}\setlength{\fboxrule}{0.6pt}%
+  \begin{lrbox}{\noteboxcontent}%
+  \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule}%
+  \small\noindent{\sffamily\bfseries #1}\par\vspace{1.5pt}%
+}{%
+  \end{minipage}%
+  \end{lrbox}%
+  \noindent\fbox{\usebox{\noteboxcontent}}\endgroup\par\vspace{3.5pt}%
+}
+
+% 开放式例题环境（带防孤行保护）
+\newenvironment{examplebox}[2]{%
+  \par\needspace{6\baselineskip}\vspace{3pt}%
+  \noindent\rule{\linewidth}{0.55pt}\par\vspace{1.2pt}%
+  \noindent{\sffamily\bfseries 【例 #1】#2}\par\vspace{1.5pt}%
+  \noindent\ignorespaces
+}{%
+  \par\vspace{1.2pt}\noindent\rule{\linewidth}{0.35pt}\par\vspace{3pt}%
+}
+
+\newcommand{\proofstep}[3]{(#1)\; & $#2$ & #3 \\}
+\newcommand{\figcaption}[2]{%
+  \par\vspace{2.5pt}{\footnotesize\sffamily 图 #1：#2}\par\vspace{4pt}%
+}
+
+\begin{document}
+
+% ================= 文档抬头 =================
+\thispagestyle{fancy}
+\noindent\begin{minipage}{\linewidth}
+\centering
+  {\LARGE\sffamily\bfseries 《离散数学》专题复习讲义 $\cdot$ 第一块}\\[2pt]
+  {\large\sffamily 数理逻辑（第 1--5 章）}\\[4pt]
+  {\footnotesize 适用课程：南京航空航天大学《离散数学》（卢晓珍老师）\quad$\vert$\quad 考核形式：闭卷、全卷 10 道大题（无选填判断）}
+\end{minipage}\par\vspace{2pt}
+
+% ====================================================================
+\secbar{一、}{本章考情定位与复习路线}
+% ====================================================================
+
+在整门《离散数学》试卷中，数理逻辑（第 1--5 章）通常占据 \textbf{20--30 分}（约 2--3 道大题）。卢晓珍老师在 09-22 习题课（11:25）中明确强调：\textbf{数理逻辑是整张卷子里的“送分拿满板块”}，难题通常留在后期的代数系统部分，因此前五章务必要把每一步规范写全、力争拿满。
+
+\par\vspace{3pt}
+{\centering\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{} l l X @{}}
+\toprule
+\textbf{知识模块} & \textbf{课堂考情分级与依据} & \textbf{常见命题形式与核心要求} \\
+\midrule
+第 1 章：命题与联结词 & 基础工具（08-31、09-01） & 不单独出大题，但嵌入所有应用题的“自然语言符号化”；重点攻克蕴含句型翻译。 \\
+第 2 章：等值演算与主范式 & \textbf{课堂点名必考}（09-01/08/22） & 必考主析取/主合取范式、成真/成假赋值及公式类型判别；常结合实际情境先符号化再求主范式。 \\
+第 3 章：命题逻辑推理 & \textbf{课堂点名必考}（09-14、09-22） & 往年稳定一道 10 分送分大题：直接给前提结论，或给文字题先符号化再证明；重点考直接法与 CP 附加前提法。 \\
+第 4--5 章：一阶符号化与前束范式 & \textbf{课堂点名必考}（09-20/21/22） & 全总个体域 + 特性谓词符号化；一阶等值演算与前束范式三步法（答案不唯一）。 \\
+一阶逻辑推理证明 & \textbf{课堂明确不考}（09-21 16:00） & 老师明言不要求做一阶推理证明，仅需掌握一阶基本等值式、置换规则与求前束范式。 \\
+\bottomrule
+\end{tabularx}\par}\vspace{3pt}
+
+\begin{notebox}{【课堂命题风格与评分提醒（09-21、09-22、12-01 综合）】}
+\begin{itemize}
+  \item \textbf{新情境应用包装}：从前年起改用网络安全、机器人导航、程序设计等计算机应用背景包装逻辑题（不照抄旧题）。本质不变：\textbf{先拆分原子命题，再识别联结词/量词，最后套标准算法}。
+  \item \textbf{步骤分比重极大}：证明题先写“证：”，每行标注规则名与引用行号；文字推理题只要把前提和结论正确符号化即可先得 2--3 分。
+\end{itemize}
+\end{notebox}
+
+% ====================================================================
+\secbar{二、}{第 1 章：命题逻辑基本概念（符号化地基）}
+% ====================================================================
+
+\subsecbar{2.1 命题、真值与五大联结词}
+
+\textbf{直观理解}：命题是\textbf{能判断真假的陈述句}，真值用 $1$（真）或 $0$（假）表示。感叹句、疑问句、祈使句（如“请关门”）、含未定变元的句子（如“$x+1>3$”）以及悖论（“我正在说谎”）都\textbf{不是命题}。不可再拆分的命题叫\textbf{原子命题}（$p,q,r,\dots$），用联结词组合成\textbf{复合命题}。
+
+设 $p,q$ 为任意两个命题，五大联结词的真值定义如下（\textbf{优先级由高到低}：$(\;)\;>\;\neg\;>\;\land\;>\;\lor\;>\;\to\;>\;\leftrightarrow$）：
+
+\par\vspace{3pt}
+{\centering\footnotesize
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{} c c | c c c c c @{}}
+\toprule
+$p$ & $q$ & 否定 $\neg p$ & 合取 $p\land q$ & 析取 $p\lor q$ & 蕴含 $p\to q$ & 等价 $p\leftrightarrow q$ \\
+\midrule
+0 & 0 & 1 & 0 & 0 & \textbf{1} & 1 \\
+0 & 1 & 1 & 0 & 1 & \textbf{1} & 0 \\
+1 & 0 & 0 & 0 & 1 & \textbf{0}（唯一为假） & 0 \\
+1 & 1 & 0 & 1 & 1 & \textbf{1} & 1 \\
+\bottomrule
+\end{tabular}\par}\vspace{3pt}
+
+\noindent\textbf{直观记法}：合取 $\land$ 相当于 C++ 里的 \texttt{\&\&}（全真才真）；析取 $\lor$ 默认是\textbf{相容或}，相当于 \texttt{||}（有真就真；老师在 08-31 说明除非特指，日常“或”一律写 $\lor$）；等价 $\leftrightarrow$ 要求真值相同才为真（充要条件）。
+
+\subsecbar{2.2 蕴含 $p\to q$ 的真值直觉与汉语翻译铁律（08-31 重点）}
+
+蕴含式 $p\to q$ 中，$p$ 叫\textbf{前件}，$q$ 叫\textbf{后件}。把 $p\to q$ 理解为一句承诺——\textbf{“如果你考满分（$p$），我就请你吃饭（$q$）”}：只有当你考了满分（$p=1$）而我赖账（$q=0$）才算违约（命题为 $0$）；若你没考满分（$p=0$），无论请不请客都没违约，命题恒为真（$1$）。记住：\textbf{蕴含式唯有 $1\to 0$ 为假，其余全为真！}
+
+日常汉语转 $p\to q$ 时，务必牢记老师在 08-31 课堂（“天冷穿羽绒服”专题）的核心口诀：\textbf{充分条件放前件，必要条件放后件！}
+
+\par\vspace{3pt}
+{\centering\footnotesize
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\linewidth}{@{} l l X @{}}
+\toprule
+\textbf{日常汉语表达形式} & \textbf{逻辑关系} & \textbf{符号化规则与课堂示例（设 $p$：天冷，$q$：小王穿羽绒服）} \\
+\midrule
+如果 $p$ 则 $q$；若 $p$ 则 $q$；只要 $p$ 就 $q$ & $p$ 是 $q$ 的充分条件 & 写 $p\to q$。例：“只要天冷，小王就穿羽绒服” $\Rightarrow p\to q$。 \\
+只有 $q$ 才 $p$；$p$ 仅当 $q$ & $q$ 是 $p$ 的必要条件 & 仍写 $p\to q$（\textbf{“只有/仅当”后是必要条件，放后件！}）。例：“只有天冷，小王才穿羽绒服” $\Rightarrow q\to p$。 \\
+除非 $q$，否则非 $p$ & $q$ 是 $p$ 的必要条件 & 写 $p\to q$（等价于 $\neg q\to\neg p$）。例：“除非天冷，否则小王不穿羽绒服” $\Rightarrow q\to p$。 \\
+除非 $q$，否则 $p$ & $\neg q$ 推出 $p$ & 写 $\neg q\to p$（等价于 $p\lor q$）。例：“除非下雨（$r$），否则去跑步（$s$）” $\Rightarrow \neg r\to s$。 \\
+$p$ 当且仅当 $q$ & 充分必要条件 & 写 $p\leftrightarrow q$。 \\
+\bottomrule
+\end{tabularx}\par}\vspace{2.5pt}
+
+\noindent\textbf{【补充防错技巧】}遇到“除非 $A$，否则 $B$”绕晕时，直接把“否则”读成“如果不”，一律直译为 $\neg A\to B$，需要时再用假言易位变为 $\neg B\to A$，绝不写反！
+
+\subsecbar{2.3 合式公式、公式类型与快速判定}
+
+给公式 $A$ 的全部 $n$ 个变项指定一组 $0/1$ 真值称为一个\textbf{赋值}（共 $2^n$ 个）：使 $A=1$ 的叫\textbf{成真赋值}，使 $A=0$ 的叫\textbf{成假赋值}。据此分为三类：\textbf{重言式（永真式）}（全部赋值为 $1$）、\textbf{矛盾式（永假式）}（全部赋值为 $0$）、\textbf{可满足式}（至少一个成真赋值；含重言式，若兼具真假则称\textbf{非重言可满足式}）。
+
+\noindent\textbf{课堂快速判别法（09-22 10:30 随堂题）}：
+\begin{itemize}
+  \item \textbf{秒找蕴含式成假赋值}：如求 $(p\lor q)\to\neg r$ 的成假赋值，直抓“$1\to 0$”：须 $\neg r=0$（即 $r=1$）且 $p\lor q=1$（即 $p,q$ 不全为 $0$），立刻得全部成假赋值 $011,\; 101,\; 111$。
+  \item \textbf{秒判重言/矛盾式}：如 $\neg(p\lor q)\land q \Leftrightarrow (\neg p\land\neg q)\land q \Leftrightarrow \neg p\land(\neg q\land q) \Leftrightarrow 0$（矛盾式）；$A\to(A\lor B) \Leftrightarrow \neg A\lor A\lor B \Leftrightarrow 1$（重言式）。
+\end{itemize}
+
+% ====================================================================
+\secbar{三、}{第 2 章：等值演算与主范式（课堂点名必考大题）}
+% ====================================================================
+
+\subsecbar{3.1 命题逻辑 16 条基本等值式汇总}
+
+若公式 $A$ 与 $B$ 在所有赋值下真值相同，称 $A$ 与 $B$ 等值，记作 $A\Leftrightarrow B$。下表带\textbf{星号（*）}的为老师在 09-01、09-07、09-22 反复点名的高频定律：
+
+\par\vspace{3pt}
+{\centering\footnotesize
+\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\linewidth}{@{} l X l X @{}}
+\toprule
+\textbf{定律名称} & \textbf{等值式} & \textbf{定律名称} & \textbf{等值式} \\
+\midrule
+*双重否定律 & $\neg\neg A \Leftrightarrow A$ & 零律 & $A\lor 1 \Leftrightarrow 1,\quad A\land 0 \Leftrightarrow 0$ \\
+幂等律 & $A\lor A \Leftrightarrow A,\quad A\land A \Leftrightarrow A$ & 同一律 & $A\lor 0 \Leftrightarrow A,\quad A\land 1 \Leftrightarrow A$ \\
+交换律 & $A\lor B \Leftrightarrow B\lor A,\quad A\land B \Leftrightarrow B\land A$ & 排中律 & $A\lor \neg A \Leftrightarrow 1$ \\
+结合律 & $(A\lor B)\lor C \Leftrightarrow A\lor(B\lor C)$ & 矛盾律 & $A\land \neg A \Leftrightarrow 0$ \\
+       & $(A\land B)\land C \Leftrightarrow A\land(B\land C)$ & \textbf{*蕴含等值式} & $A\to B \Leftrightarrow \neg A\lor B$ \\
+\textbf{*分配律} & $A\lor(B\land C) \Leftrightarrow (A\lor B)\land(A\lor C)$ & 等价等值式 & $A\leftrightarrow B \Leftrightarrow (A\to B)\land(B\to A)$ \\
+       & $A\land(B\lor C) \Leftrightarrow (A\land B)\lor(A\land C)$ & *假言易位 & $A\to B \Leftrightarrow \neg B\to \neg A$ \\
+\textbf{*德摩根律} & $\neg(A\lor B) \Leftrightarrow \neg A\land \neg B$ & 等价否定等值式 & $A\leftrightarrow B \Leftrightarrow \neg A\leftrightarrow \neg B$ \\
+       & $\neg(A\land B) \Leftrightarrow \neg A\lor \neg B$ & 归谬论 & $(A\to B)\land(A\to \neg B) \Leftrightarrow \neg A$ \\
+*吸收律 & $A\lor(A\land B) \Leftrightarrow A,\quad A\land(A\lor B) \Leftrightarrow A$ & & \\
+\bottomrule
+\end{tabularx}\par}\vspace{2.5pt}
+
+\noindent\textbf{等值演算三步通法}：(1) 见 $\to,\leftrightarrow$ 一律先消成 $\{\neg,\land,\lor\}$；(2) 见括号外有 $\neg$ 立刻用德摩根律送入括号（$\lor\leftrightarrow\land$）；(3) 用分配律、吸收律、零律/同一律化简。
+
+\subsecbar{3.2 极小项、极大项与主范式（彻底防混）}
+
+变项及其否定统称\textbf{文字}；有限个文字的合取叫\textbf{简单合取式}，其析取为析取范式；有限个文字的析取叫\textbf{简单析取式}，其合取为合取范式。为保证表示\textbf{唯一}，引入主范式：
+\begin{itemize}
+  \item \textbf{极小项 $m_i$ 与主析取范式}：含全部 $n$ 个变项（各出现一次）的\textbf{简单合取式}。为什么\textbf{否定记 $0$、本身记 $1$}？因为要让合取式成真（全 $1$），出现 $p$ 必赋 $1$、出现 $\neg q$ 必赋 $0$，所以 $i$ 的二进制恰是该极小项\textbf{唯一成真赋值}！极小项的析取（$\lor$）即\textbf{主析取范式}。
+  \item \textbf{极大项 $M_i$ 与主合取范式}：含全部 $n$ 个变项（各出现一次）的\textbf{简单析取式}。为什么\textbf{否定记 $1$、本身记 $0$}？因为要让析取式成假（全 $0$），出现 $p$ 必赋 $0$、出现 $\neg q$ 必赋 $1$，所以 $i$ 的二进制恰是该极大项\textbf{唯一成假赋值}！极大项的合取（$\land$）即\textbf{主合取范式}。
+\end{itemize}
+
+\par\vspace{3pt}
+{\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabular}{@{} c c c c | c c c c @{}}
+\toprule
+$i$ & $(p,q,r)$ & 极小项 $m_i$（$\neg\to 0$） & 极大项 $M_i$（$\neg\to 1$） & $i$ & $(p,q,r)$ & 极小项 $m_i$（$\neg\to 0$） & 极大项 $M_i$（$\neg\to 1$） \\
+\midrule
+0 & 000 & $\neg p\land\neg q\land\neg r$ & $p\lor q\lor r$ & 4 & 100 & $p\land\neg q\land\neg r$ & $\neg p\lor q\lor r$ \\
+1 & 001 & $\neg p\land\neg q\land r$ & $p\lor q\lor\neg r$ & 5 & 101 & $p\land\neg q\land r$ & $\neg p\lor q\lor\neg r$ \\
+2 & 010 & $\neg p\land q\land\neg r$ & $p\lor\neg q\lor r$ & 6 & 110 & $p\land q\land\neg r$ & $\neg p\lor\neg q\lor r$ \\
+3 & 011 & $\neg p\land q\land r$ & $p\lor\neg q\lor\neg r$ & 7 & 111 & $p\land q\land r$ & $\neg p\lor\neg q\lor\neg r$ \\
+\bottomrule
+\end{tabular}\par}\vspace{3pt}
+
+\begin{notebox}{【主范式考场四大铁律（09-08、09-21、09-22 反复强调）】}
+\begin{enumerate}
+  \item \textbf{联结词别写反}：\textbf{主析取} $=$ 极小项（内部 $\land$）的\textbf{析取}（$\lor$）；\textbf{主合取} $=$ 极大项（内部 $\lor$）的\textbf{合取}（$\land$）。
+  \item \textbf{互补秒换口诀}：对 $n$ 元公式，编码全集为 $\{0,1,\dots,2^n-1\}$。主析取下标 $=$ 全部\textbf{成真赋值}，主合取下标 $=$ 全部\textbf{成假赋值}，\textbf{二者互为补集}！先化出顺手的那个，再取补集秒写另一个。
+  \item \textbf{判公式类型与等值}：含全部 $2^n$ 个 $m_i$（主合取为 $1$）$\Rightarrow$ 重言式；含全部 $2^n$ 个 $M_i$（主析取为 $0$）$\Rightarrow$ 矛盾式；二者均不全 $\Rightarrow$ 非重言可满足式。两公式等值 $\Leftrightarrow$ 主范式相同。
+  \item \textbf{书写规范}：必须\textbf{去重}（幂等律）并按下标\textbf{升序排列}；建议同时写出展开式与简记式（如 $M_0\land M_1\land M_4\land M_6$）。
+\end{enumerate}
+\end{notebox}
+
+\subsecbar{3.3 完整逐步例题（课堂原题 + 应用情境大题）}
+
+\begin{examplebox}{2.1}{【09-22 课堂原题】求公式 $(\neg x\to y)\land (x\to z)$ 的主合取范式与主析取范式。}
+\textbf{解}：记 $A = (\neg x\to y)\land (x\to z)$，变元序 $(x,y,z)$，编码全集 $\{0,1,\dots,7\}$。先消蕴含得“简单析取式的合取”，顺势先求主合取范式：
+\begin{align*}
+A &\Leftrightarrow (\neg\neg x\lor y)\land(\neg x\lor z) && \text{（蕴含等值式）} \\
+  &\Leftrightarrow (x\lor y)\land(\neg x\lor z) && \text{（双重否定律）} \\
+  &\Leftrightarrow \big((x\lor y)\lor(z\land\neg z)\big)\land\big((\neg x\lor z)\lor(y\land\neg y)\big) && \text{（同一律、矛盾律，补齐缺项）} \\
+  &\Leftrightarrow (x\lor y\lor z)\land(x\lor y\lor\neg z)\land(\neg x\lor y\lor z)\land(\neg x\lor\neg y\lor z) && \text{（分配律、交换律）}
+\end{align*}
+按极大项规则（本身记 $0$、否定记 $1$）：$x\lor y\lor z \leftrightarrow 000\,(M_0)$，$x\lor y\lor\neg z \leftrightarrow 001\,(M_1)$，$\neg x\lor y\lor z \leftrightarrow 100\,(M_4)$，$\neg x\lor\neg y\lor z \leftrightarrow 110\,(M_6)$。故\textbf{主合取范式}为：
+$$A \Leftrightarrow (x\lor y\lor z)\land(x\lor y\lor\neg z)\land(\neg x\lor y\lor z)\land(\neg x\lor\neg y\lor z) \Leftrightarrow M_0\land M_1\land M_4\land M_6.$$
+由编码互补，剩余下标为 $\{2,3,5,7\}$（即 $010,011,101,111$），故\textbf{主析取范式}为：
+$$A \Leftrightarrow m_2\lor m_3\lor m_5\lor m_7 \Leftrightarrow (\neg x\land y\land\neg z)\lor(\neg x\land y\land z)\lor(x\land\neg y\land z)\lor(x\land y\land z).$$
+\end{examplebox}
+
+\begin{examplebox}{2.2}{【09-22 课堂原题】求公式 $(p\to \neg q)\to r$ 的主析取范式、主合取范式，并给出全部成假赋值。}
+\textbf{解}：记 $B = (p\to\neg q)\to r$，变元序 $(p,q,r)$。消蕴含并用德摩根律：
+$$B \Leftrightarrow \neg(\neg p\lor\neg q)\lor r \Leftrightarrow (p\land q)\lor r.$$
+已是“简单合取式的析取”，直接补齐缺项求极小项（本身记 $1$、否定记 $0$）：
+\begin{itemize}
+  \item $p\land q$ 缺 $r$：补 $r\lor\neg r$ 得 $110\,(m_6),\; 111\,(m_7)$；
+  \item $r$ 缺 $p,q$：补 $(p\lor\neg p)\land(q\lor\neg q)$，使 $(p,q)$ 遍历 $00,01,10,11$ 且 $r=1$，得 $m_1,m_3,m_5,m_7$（对应 $001,011,101,111$）。
+\end{itemize}
+去重（消多余 $m_7$）并升序排列得\textbf{主析取范式}：$B \Leftrightarrow m_1\lor m_3\lor m_5\lor m_6\lor m_7$。
+取补集 $\{0,2,4\}$ 得\textbf{主合取范式}：$B \Leftrightarrow M_0\land M_2\land M_4 \Leftrightarrow (p\lor q\lor r)\land(p\lor\neg q\lor r)\land(\neg p\lor q\lor r)$。
+主合取范式下标恰对应全部\textbf{成假赋值}：$000,\; 010,\; 100$。
+\end{examplebox}
+
+\begin{examplebox}{2.3}{【09-08 课堂应用题】袁绍需从颜良、文丑、郭援三人中选派一至两人出战，须同时满足：(1) 若颜良去，则文丑也去；(2) 若郭援去，则文丑不能去；(3) 若文丑不去，则颜良或郭援去。用主范式求全部可行派兵方案。}
+\textbf{解}：\textbf{第一步（命题符号化）}：设 $p$：派颜良去，$q$：派文丑去，$r$：派郭援去。三条条件“同时满足”用合取连接：
+$$A = (p\to q)\land (r\to\neg q)\land (\neg q\to(p\lor r)).$$
+\textbf{第二步（求主合取范式）}：
+$$A \Leftrightarrow (\neg p\lor q)\land(\neg r\lor\neg q)\land(\neg\neg q\lor p\lor r) \Leftrightarrow (\neg p\lor q)\land(\neg q\lor\neg r)\land(p\lor q\lor r).$$
+按极大项编码（否定记 $1$、本身记 $0$，顺序 $p,q,r$）补缺项：
+\begin{itemize}
+  \item $\neg p\lor q$（缺 $r$）：$100\,(M_4),\; 101\,(M_5)$；\quad $\neg q\lor\neg r$（缺 $p$）：$011\,(M_3),\; 111\,(M_7)$；\quad $p\lor q\lor r$：$000\,(M_0)$。
+\end{itemize}
+故主合取范式为 $A \Leftrightarrow M_0\land M_3\land M_4\land M_5\land M_7$。
+
+\textbf{第三步（互补得主析取范式并译回方案）}：剩余编码 $\{1,2,6\}$，故
+$$A \Leftrightarrow m_1\lor m_2\lor m_6 \Leftrightarrow (\neg p\land\neg q\land r)\lor(\neg p\land q\land\neg r)\lor(p\land q\land\neg r).$$
+三组赋值均满足“派一至两人”，共有三种可行方案：(1) $001$：只派郭援；(2) $010$：只派文丑；(3) $110$：派颜良和文丑，郭援不去。
+\end{examplebox}
+
+% ====================================================================
+\secbar{四、}{第 3 章：命题逻辑推理理论（必考送分大题）}
+% ====================================================================
+
+\subsecbar{4.1 推理形式结构与自然推理系统 $P$ 常用规则}
+
+设 $A_1,\dots,A_k$ 为\textbf{前提}，$B$ 为\textbf{结论}。称推理 $A_1\land\dots\land A_k\Rightarrow B$ 正确，当且仅当 $(A_1\land\dots\land A_k)\to B$ 为\textbf{重言式}。构造形式证明使用三条操作规则（\textbf{前提引入}、\textbf{结论引入}、\textbf{置换规则}）与下表 10 条高频推理定律：
+
+\par\vspace{3pt}
+{\centering\footnotesize
+\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\linewidth}{@{} l l l X @{}}
+\toprule
+\textbf{规则名称} & \textbf{推理形式（前提 $\Rightarrow$ 结论）} & \textbf{触发信号（见啥用啥）} & \textbf{记忆要点} \\
+\midrule
+*假言推理（MP） & $A\to B,\; A \Rightarrow B$ & 有蕴含 + \textbf{前件} & 肯定前件推后件 \\
+\textbf{*拒取式（MT）} & $A\to B,\; \neg B \Rightarrow \neg A$ & 有蕴含 + \textbf{后件的否定} & 否定后件推前件的否定 \\
+\textbf{*析取三段论（DS）} & $A\lor B,\; \neg A \Rightarrow B$ & 有析取 + \textbf{其中一项的否定} & 排掉一项留另一项 \\
+*假言三段论（HS） & $A\to B,\; B\to C \Rightarrow A\to C$ & 蕴含首尾相接 & 传递链条 \\
+*化简律 & $A\land B \Rightarrow A$（或 $B$） & 已知合取式 & 拆出单支 \\
+*附加律 & $A \Rightarrow A\lor B$ & 需凑出析取前件 & 随意“或”上一项 \\
+*合取引入 & $A,\; B \Rightarrow A\land B$ & 有两个独立结论需合并 & 常配德摩根拼出否定后件 \\
+等价三段论 & $A\leftrightarrow B,\; B\leftrightarrow C \Rightarrow A\leftrightarrow C$ & 等价首尾相接 & 传递性 \\
+构造性二难 & $A\to B,\; C\to D,\; A\lor C \Rightarrow B\lor D$ & 两蕴含 + 前件析取 & 特例：$A\to B,\;\neg A\to B\Rightarrow B$ \\
+破坏性二难 & $A\to B,\; C\to D,\; \neg B\lor\neg D \Rightarrow \neg A\lor\neg C$ & 两蕴含 + 后件否定析取 & 拒取式双支版 \\
+\bottomrule
+\end{tabularx}\par}\vspace{3pt}
+
+\subsecbar{4.2 三大证明法与选规则决策图}
+
+\begin{enumerate}
+  \item \textbf{直接证明法}：从题设前提步步推导直至得出结论 $B$。
+  \item \textbf{附加前提证明法（CP 规则，重点！）}：当结论是蕴含式 $C\to D$ 时，将前件 $C$ 作为\textbf{附加前提}加入，只需推出 $D$ 即可由 CP 规则得 $C\to D$（依据 $(A\land C)\to D\Leftrightarrow A\to(C\to D)$）。老师在 09-15、09-22 强调：\textbf{结论为蕴含式就优先用附加前提法，写出“附加前提引入”即稳拿 1 分！}
+  \item \textbf{归谬法（反证法）}：将结论的否定 $\neg B$ 作为附加前提加入，推出矛盾式（如 $R\land\neg R$）即证原推理有效。当前提几乎全是析取式、缺少单文字切入口时尤为好用。
+\end{enumerate}
+
+\par\needspace{12\baselineskip}\vspace{3pt}
+{\centering
+\begin{tikzpicture}[
+  box/.style={rectangle, draw=black, line width=0.6pt, rounded corners=2pt, align=center, font=\footnotesize, inner sep=3.2pt, minimum height=6.5mm},
+  dec/.style={rectangle, draw=black, line width=0.7pt, fill=black!5, align=center, font=\footnotesize\bfseries, inner sep=3.5pt, minimum height=6.5mm},
+  arr/.style={-{Stealth[length=2.1mm]}, line width=0.6pt}
+]
+  \node[dec, text width=80mm] (start) at (0,0) {读题：若为自然语言，找最后一个“所以/因此”定结论，先符号化};
+  \node[box, text width=66mm] (cp) at (-42mm,-13mm) {\textbf{结论为蕴含式 $C\to D$}\\优先用 \textbf{CP 附加前提法}：把 $C$ 引入前提，转证 $D$};
+  \node[box, text width=66mm] (dir) at (42mm,-13mm) {\textbf{结论非蕴含式}\\优先用 \textbf{直接证明法}（推不动时用 \textbf{归谬法} 引 $\neg B$）};
+  \node[dec, text width=112mm] (scan) at (0,-26mm) {核心推导循环：观察当前已知式中的“单文字”与联结词形态};
+
+  \node[box, text width=35mm, minimum height=12mm] (r1) at (-61.5mm,-41.5mm) {有 $A\to B$ 与 $A$\\$\Downarrow$\\用\textbf{假言推理}得 $B$};
+  \node[box, text width=35mm, minimum height=12mm] (r2) at (-20.5mm,-41.5mm) {有 $A\to B$ 与 $\neg B$\\$\Downarrow$\\用\textbf{拒取式}得 $\neg A$};
+  \node[box, text width=35mm, minimum height=12mm] (r3) at (20.5mm,-41.5mm) {有 $A\lor B$ 与 $\neg A$\\$\Downarrow$\\用\textbf{析取三段论}得 $B$};
+  \node[box, text width=35mm, minimum height=12mm] (r4) at (61.5mm,-41.5mm) {有 $\neg(A\land B)$ 或 $A\land B$\\$\Downarrow$\\\textbf{德摩根}拆否 / \textbf{化简}拆合取};
+
+  \draw[arr] (start.south) -- ++(0,-2.4mm) -| (cp.north);
+  \draw[arr] (start.south) -- ++(0,-2.4mm) -| (dir.north);
+  \draw[arr] (cp.south) -- ++(0,-2.5mm) -| (scan.north);
+  \draw[arr] (dir.south) -- ++(0,-2.5mm) -| (scan.north);
+  \draw[arr] (scan.south) -- ++(0,-3mm) -| (r1.north);
+  \draw[arr] (scan.south) -- ++(0,-3mm) -| (r2.north);
+  \draw[arr] (scan.south) -- ++(0,-3mm) -| (r3.north);
+  \draw[arr] (scan.south) -- ++(0,-3mm) -| (r4.north);
+\end{tikzpicture}
+\figcaption{1}{命题逻辑自然推理选规则速查决策图}
+\par}
+
+\subsecbar{4.3 完整逐步例题（课堂原题 + 去年 10 分真题 + CP 应用题）}
+
+\begin{examplebox}{3.1}{【09-22 课堂原题，直接证明法】在自然推理系统 $P$ 中，由前提 $(\neg y\lor z)\land\neg z,\; x\to y,\; \neg(\neg x\land w)$ 推出结论 $\neg w$。}
+\textbf{思路}：拆开合取前提触发析取三段论得 $\neg y$ $\to$ 配 $x\to y$ 用拒取式得 $\neg x$ $\to$ 对 $\neg(\neg x\land w)$ 用德摩根化出 $x\lor\neg w$ $\to$ 再用析取三段论收官。
+
+\par\needspace{9\baselineskip}\vspace{1.5pt}
+\noindent\textbf{证}：\par\vspace{1pt}
+{\centering\footnotesize
+\renewcommand{\arraystretch}{1.04}
+\begin{tabular}{@{} r l l @{}}
+\proofstep{1}{(\neg y\lor z)\land \neg z}{前提引入}
+\proofstep{2}{\neg y\lor z}{(1) 化简律}
+\proofstep{3}{\neg z}{(1) 化简律}
+\proofstep{4}{\neg y}{(2)(3) 析取三段论（注：课堂亦可由 (1) 一步直接得出）}
+\proofstep{5}{x\to y}{前提引入}
+\proofstep{6}{\neg x}{(4)(5) 拒取式}
+\proofstep{7}{\neg(\neg x\land w)}{前提引入}
+\proofstep{8}{x\lor \neg w}{(7) 置换规则（德摩根律、双重否定律）}
+\proofstep{9}{\neg w}{(6)(8) 析取三段论}
+\end{tabular}\par}\vspace{1.5pt}
+\noindent 综上，原推理有效。
+\end{examplebox}
+
+\begin{examplebox}{3.2}{【去年 10 分真题（09-22 11:25 老师亲讲）】检验以下推理是否正确：\\
+前提：“如果机器人感知到障碍物，则机器人停止移动或改变路径；如果机器人停止移动，则任务会延迟；如果机器人改变路径，则任务会延迟；如果任务会延迟，则路径会变长；路径并没有变长。”\quad 结论：“所以，机器人没有感知到障碍物。”}
+\textbf{解}：\textbf{第一步（符号化，占 2--3 分）}：设 $p$：机器人感知到障碍物，$q$：机器人停止移动，$r$：机器人改变路径，$t$：任务会延迟，$s$：路径变长。前提为 $p\to(q\lor r),\; q\to t,\; r\to t,\; t\to s,\; \neg s$；结论为 $\neg p$。
+
+\par\needspace{9.5\baselineskip}\vspace{1.5pt}
+\noindent\textbf{第二步（构造直接证明）}\quad\textbf{证}：\par\vspace{1pt}
+{\centering\footnotesize
+\renewcommand{\arraystretch}{1.04}
+\begin{tabular}{@{} r l l @{}}
+\proofstep{1}{\neg s}{前提引入}
+\proofstep{2}{t\to s}{前提引入}
+\proofstep{3}{\neg t}{(1)(2) 拒取式}
+\proofstep{4}{r\to t}{前提引入}
+\proofstep{5}{\neg r}{(3)(4) 拒取式}
+\proofstep{6}{q\to t}{前提引入}
+\proofstep{7}{\neg q}{(3)(6) 拒取式}
+\proofstep{8}{\neg q\land \neg r}{(5)(7) 合取引入}
+\proofstep{9}{\neg(q\lor r)}{(8) 置换规则（德摩根律）}
+\proofstep{10}{p\to(q\lor r)}{前提引入}
+\proofstep{11}{\neg p}{(9)(10) 拒取式}
+\end{tabular}\par}\vspace{1.5pt}
+\noindent 综上，原推理有效。\textbf{（评分要点}：(3)(5)(7)(11) 四个拒取式与 (9) 德摩根律各约占 1 分，切忌跳步！）
+\end{examplebox}
+
+\begin{examplebox}{3.3}{【09-22 课堂应用题，CP 附加前提法】“如果他是计科专业本科生或是计科专业研究生，则他学过 Python 且学过 C++；只要他学过 Python 或学过 C++，他就会编程序。因此，如果他是计科专业本科生，则他会编程序。”检验该推理。}
+\textbf{解}：\textbf{第一步（找“因此”定结论并符号化）}：设 $p$：计科本科生，$q$：计科研究生，$r$：学过 Python，$s$：学过 C++，$t$：会编程序。前提：$(p\lor q)\to(r\land s),\; (r\lor s)\to t$；结论：$p\to t$。
+
+\par\needspace{9\baselineskip}\vspace{1.5pt}
+\noindent\textbf{第二步（结论是蕴含式，用附加前提证明法：引入 $p$，转证 $t$）}\quad\textbf{证}：\par\vspace{1pt}
+{\centering\footnotesize
+\renewcommand{\arraystretch}{1.04}
+\begin{tabular}{@{} r l l @{}}
+\proofstep{1}{p}{附加前提引入（稳拿 1 分）}
+\proofstep{2}{p\lor q}{(1) 附加律}
+\proofstep{3}{(p\lor q)\to(r\land s)}{前提引入}
+\proofstep{4}{r\land s}{(2)(3) 假言推理}
+\proofstep{5}{r}{(4) 化简律}
+\proofstep{6}{r\lor s}{(5) 附加律}
+\proofstep{7}{(r\lor s)\to t}{前提引入}
+\proofstep{8}{t}{(6)(7) 假言推理}
+\proofstep{9}{p\to t}{(1)--(8) CP 规则（附加前提证明法）}
+\end{tabular}\par}\vspace{1.5pt}
+\noindent 综上，原推理有效。
+\end{examplebox}
+
+% ====================================================================
+\secbar{五、}{第 4--5 章：一阶逻辑符号化与前束范式（必考大题）}
+% ====================================================================
+
+\subsecbar{5.1 个体词、谓词、量词与特性谓词搭配铁律}
+
+一阶逻辑把命题细分为三类元素：\textbf{个体词}（具体对象为个体常项 $a,b,c$，泛指对象为个体变项 $x,y,z$，其取值范围为\textbf{个体域} $D$；题目未指明时默认为包含宇宙万物的\textbf{全总个体域}）、\textbf{谓词}（刻画个体性质的一元谓词 $M(x)$ 或个体关系的 $n$ 元谓词 $P(x,y)$）、\textbf{量词}（全称量词 $\forall x$“对所有 $x$”与存在量词 $\exists x$“至少存在一个 $x$”）。
+
+\begin{notebox}{【全总个体域 + 特性谓词搭配铁律（09-20、09-22 反复点名）】}
+在全总个体域中，必须先用\textbf{特性谓词}（如 $M(x)$：$x$ 是人）框定对象范围，再写性质 $F(x)$，搭配绝对不能写反：
+\begin{itemize}
+  \item \textbf{全称 $\forall x$ 配蕴含前件}：“所有人都有性质 $F$” $\Rightarrow \forall x\big(M(x)\to F(x)\big)$。\emph{（若误写 $\land$，会宣称宇宙万物全都是人，直接为假！）}
+  \item \textbf{存在 $\exists x$ 配合取项}：“有的人有性质 $F$” $\Rightarrow \exists x\big(M(x)\land F(x)\big)$。\emph{（若误写 $\to$，只要宇宙里有一块石头不是人，蕴含就恒真，失去约束力！）}
+\end{itemize}
+\end{notebox}
+
+\noindent\textbf{09-22 课堂符号化原例（全总个体域）}：
+\begin{enumerate}
+  \item \textbf{“并非每个人都喜欢甜食”}（设 $M(x)$：$x$ 是人，$L(x)$：$x$ 喜欢甜食）：
+  $$\neg\forall x\big(M(x)\to L(x)\big) \;\Longleftrightarrow\; \exists x\big(M(x)\land\neg L(x)\big)\;\text{（等价：“有的人不喜欢甜食”，均可得分）}.$$
+  \item \textbf{“有的人对某些药品过敏”}（设 $M(x)$：$x$ 是人，$D(y)$：$y$ 是药品，$P(x,y)$：$x$ 对 $y$ 过敏）：
+  $$\exists x\Big(M(x)\land \exists y\big(D(y)\land P(x,y)\big)\Big) \quad\text{（亦可等价写成}\;\exists x\exists y\big(M(x)\land D(y)\land P(x,y)\big)\text{）}.$$
+\end{enumerate}
+
+\subsecbar{5.2 辖域、自由/约束出现与换名规则}
+
+在 $\forall x\,A$ 或 $\exists x\,A$ 中，$x$ 是\textbf{指导变元}，$A$ 是其\textbf{辖域}（无括号时仅管紧邻最小子公式）。在辖域内与指导变元同名的 $x$ 叫\textbf{约束出现}，不受同名量词管辖的叫\textbf{自由出现}；无自由出现的公式叫\textbf{闭式}。
+\begin{itemize}
+  \item \textbf{换名规则（求前束范式必用！）}：把某量词的指导变元及其辖域内\textbf{全部约束出现}同时换为\textbf{公式中未出现的新变元}。换名\textbf{严格保持逻辑等值}（如 $\forall x F(x)\Leftrightarrow\forall z F(z)$）。
+  \item \textbf{代替规则}：把某自由变元的全部自由出现换成新变元。\textbf{注意：求前束范式要求与原公式等值，重名时必须用换名规则改约束变元，切忌随意改自由变元！}
+\end{itemize}
+
+\subsecbar{5.3 一阶逻辑基本等值式（注意：一阶推理证明明确不考，09-21 16:00）}
+
+命题逻辑的 16 条等值式全部继续适用，一阶逻辑新增三大类核心等值式（$A(x),B(x)$ 含自由 $x$，\textbf{$B$ 不含自由 $x$}）：
+
+\par\vspace{3pt}
+{\centering\footnotesize
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\linewidth}{@{} l l X @{}}
+\toprule
+\textbf{类别} & \textbf{标准等值式} & \textbf{直觉与防错提醒} \\
+\midrule
+\textbf{*量词否定等值式} & $\neg\forall x A(x) \Leftrightarrow \exists x\neg A(x)$ & \textbf{核心口诀（09-21）}：$\neg$ 只要跨过量词（无论往里移 \\
+ & $\neg\exists x A(x) \Leftrightarrow \forall x\neg A(x)$ & 还是往外提），量词必定取反（$\forall\leftrightarrow\exists$）！ \\
+\midrule
+\textbf{*量词辖域收缩扩张} & $\forall x(A(x)\lor B)\Leftrightarrow\forall x A(x)\lor B$ & $B$ 不含自由 $x$ 时，量词可自由伸进或拉出 $\lor,\land$。 \\
+（$B$ 不含自由 $x$） & $\forall x(A(x)\land B)\Leftrightarrow\forall x A(x)\land B$ & \\
+ & $\exists x(A(x)\lor B)\Leftrightarrow\exists x A(x)\lor B$ & \\
+ & $\exists x(A(x)\land B)\Leftrightarrow\exists x A(x)\land B$ & \\
+ & $\forall x(B\to A(x))\Leftrightarrow B\to\forall x A(x)$ & 变元在\textbf{后件}：拉出量词\textbf{不变}； \\
+ & $\exists x(B\to A(x))\Leftrightarrow B\to\exists x A(x)$ & \\
+ & $\forall x A(x)\to B\Leftrightarrow\exists x(A(x)\to B)$ & \textbf{陷阱}：变元在\textbf{前件}，拉出量词\textbf{必翻转}！ \\
+ & $\exists x A(x)\to B\Leftrightarrow\forall x(A(x)\to B)$ & （不用硬背：先消 $\to$ 成 $\neg P\lor Q$，跨量词自然翻！） \\
+\midrule
+\textbf{*量词分配等值式} & $\forall x(A(x)\land B(x))\Leftrightarrow\forall x A(x)\land\forall x B(x)$ & \textbf{$\forall$ 只对 $\land$ 分配，不对 $\lor$ 分配！} \\
+ & $\exists x(A(x)\lor B(x))\Leftrightarrow\exists x A(x)\lor\exists x B(x)$ & \textbf{$\exists$ 只对 $\lor$ 分配，不对 $\land$ 分配！} \\
+\bottomrule
+\end{tabularx}\par}\vspace{2.5pt}
+
+\noindent\textbf{【一秒记死“不能乱分配”反例】}：(1) $\forall x(A(x)\lor B(x))\not\Leftrightarrow \forall x A(x)\lor\forall x B(x)$（“人人或男或女” $\neq$ “全男或全女”）；(2) $\exists x(A(x)\land B(x))\not\Leftrightarrow \exists x A(x)\land\exists x B(x)$（“存在既奇又偶的数” $\neq$ “存在奇数且存在偶数”）。
+
+\subsecbar{5.4 前束范式三步标准法与决策流程图}
+
+形如 $Q_1 x_1 Q_2 x_2\cdots Q_k x_k B$（$Q_i\in\{\forall,\exists\}$，所有量词在最前且无前导 $\neg$，母式 $B$ 不含任何量词）的公式称为\textbf{前束范式}。任何一阶公式都有等值前束范式，但\textbf{答案不唯一}。
+
+\par\needspace{12\baselineskip}\vspace{4pt}
+{\centering
+\begin{tikzpicture}[
+  stepbox/.style={rectangle, draw=black, line width=0.65pt, rounded corners=2pt, align=left, font=\footnotesize, inner sep=4.5pt, text width=45mm, minimum height=22mm},
+  chkbox/.style={rectangle, draw=black, line width=0.7pt, fill=black!5, rounded corners=2pt, align=center, font=\footnotesize, inner sep=4pt, text width=155mm},
+  arr/.style={-{Stealth[length=2.2mm]}, line width=0.7pt}
+]
+  \node[stepbox] (s1) at (-55mm,0) {\textbf{第一步：换名消重名}\\[2pt]
+    检查同名变元：\\
+    $\bullet$ 同名既自由又约束；\\
+    $\bullet$ 不同量词用了同字母。\\
+    用\textbf{换名规则}改约束变元为新字母。};
+
+  \node[stepbox] (s2) at (0,0) {\textbf{第二步：消蕴含与移否定}\\[2pt]
+    $\bullet$ 用蕴含/等价等值式消掉所有 $\to,\leftrightarrow$；\\
+    $\bullet$ 把量词前的 $\neg$ 向右跨过量词，\textbf{每跨一次量词必取反}（$\forall\leftrightarrow\exists$）。};
+
+  \node[stepbox] (s3) at (55mm,0) {\textbf{第三步：量词提至最前}\\[2pt]
+    因已无重名，反复利用\textbf{量词辖域扩张}把全部量词依次提到公式最前端；相邻同类量词可换序，\textbf{异类量词严禁换序}！};
+
+  \node[chkbox] (chk) at (0,-24mm) {\textbf{交卷前三项验收}：
+    (1) 所有量词是否都在最前面且前面无 $\neg$？\quad
+    (2) 母式内部是否已彻底没有量词？\quad
+    (3) 异类量词（如 $\forall x\exists y$）顺序是否保持正确？};
+
+  \draw[arr] (s1.east) -- (s2.west);
+  \draw[arr] (s2.east) -- (s3.west);
+  \draw[arr] (s3.south) |- ($(chk.north)+(0,4.5mm)$) -- (chk.north);
+\end{tikzpicture}
+\figcaption{2}{一阶逻辑前束范式三步化简标准流程图}
+\par}
+
+\subsecbar{5.5 完整逐步例题（09-22 课堂原题 + 前年 10 分网络安全真题全解）}
+
+\begin{examplebox}{5.1}{【09-22 课堂原题】求公式 $\forall x F(x)\to \exists y\big(G(x,y)\land\neg H(y)\big)$ 的前束范式。}
+\textbf{分析}：前件 $x$ 约束出现，后件 $x$ 自由出现，重名！须用换名规则改前件约束变元 $x$ 为 $z$（不能乱改自由 $x$）。
+
+\noindent\textbf{解}：
+\begin{align*}
+&\forall x F(x)\to \exists y\big(G(x,y)\land\neg H(y)\big) \\
+\Leftrightarrow\;& \forall z F(z)\to \exists y\big(G(x,y)\land\neg H(y)\big) && \text{（第一步：换名，约束 $x$ 换为 $z$）} \\
+\Leftrightarrow\;& \neg\forall z F(z)\lor \exists y\big(G(x,y)\land\neg H(y)\big) && \text{（第二步：蕴含等值式）} \\
+\Leftrightarrow\;& \exists z\neg F(z)\lor \exists y\big(G(x,y)\land\neg H(y)\big) && \text{（第二步：量词否定，$\neg$ 跨 $\forall z$ 变 $\exists z$）} \\
+\Leftrightarrow\;& \exists z\exists y\Big(\neg F(z)\lor\big(G(x,y)\land\neg H(y)\big)\Big) && \text{（第三步：辖域扩张，$z,y$ 互不干扰）}
+\end{align*}
+（化至此即满分；若将母式写回蕴含 $\exists z\exists y\big(F(z)\to(G(x,y)\land\neg H(y))\big)$ 亦等价正确。）
+\end{examplebox}
+
+\begin{examplebox}{5.2}{【09-22 课堂原题】求公式 $\forall x\Big(F(x,y)\to \exists y\big(G(x,y)\land H(x,z)\big)\Big)$ 的前束范式。}
+\textbf{分析}：外层 $\forall x$ 覆盖全式故 $x$ 不重名；$y$ 在 $F(x,y)$ 自由、在 $\exists y(\cdots)$ 约束，须将约束 $y$ 换为 $u$。
+
+\noindent\textbf{解}：
+\begin{align*}
+&\forall x\Big(F(x,y)\to \exists y\big(G(x,y)\land H(x,z)\big)\Big) \\
+\Leftrightarrow\;& \forall x\Big(F(x,y)\to \exists u\big(G(x,u)\land H(x,z)\big)\Big) && \text{（第一步：换名，约束 $y$ 换为 $u$）} \\
+\Leftrightarrow\;& \forall x\Big(\neg F(x,y)\lor \exists u\big(G(x,u)\land H(x,z)\big)\Big) && \text{（第二步：蕴含等值式；无量词前否定）} \\
+\Leftrightarrow\;& \forall x\exists u\Big(\neg F(x,y)\lor\big(G(x,u)\land H(x,z)\big)\Big) && \text{（第三步：辖域扩张，$u$ 不在 $\neg F(x,y)$ 自由出现）}
+\end{align*}
+\textbf{易错提醒}：$\forall x$ 与 $\exists u$ 是异类量词，\textbf{严禁交换顺序写成 $\exists u\forall x$}！
+\end{examplebox}
+
+\begin{examplebox}{5.3}{【前年第一题（10 分，09-21 16:55 讲评：当年两个大班仅 1 人满分）】某网络安全监测系统有以下陈述：
+(1) 设 $p$：系统检测到网络攻击，$q$：防火墙未被绕过，$r$：系统发出警报。将“如果系统检测到网络攻击，则系统发出警报；并且如果防火墙未被绕过，则系统发出警报”符号化，并求其主合取与主析取范式。（5 分）\\
+(2) 全总个体域中，设 $F(x)$：$x$ 是攻击流量，$H(x)$：$x$ 有效，$G(x)$：系统对 $x$ 作出反应。将“如果所有攻击流量都是有效的，那么至少存在一个有效攻击流量，系统会对它作出反应”一阶符号化，并求其前束范式。（5 分）}
+\textbf{解}：\textbf{(1) 命题符号化与主范式}：原命题符号化为 $A = (p\to r)\land(q\to r)\Leftrightarrow(\neg p\lor r)\land(\neg q\lor r)$。按极大项编码（否定记 $1$、本身记 $0$，序 $p,q,r$）补缺项：
+\begin{itemize}
+  \item $\neg p\lor r$（缺 $q$）：得 $(\neg p\lor q\lor r)\land(\neg p\lor\neg q\lor r)$，对应 $100\,(M_4),\; 110\,(M_6)$；
+  \item $\neg q\lor r$（缺 $p$）：得 $(p\lor\neg q\lor r)\land(\neg p\lor\neg q\lor r)$，对应 $010\,(M_2),\; 110\,(M_6)$。
+\end{itemize}
+去重排序得\textbf{主合取范式}：$A\Leftrightarrow(p\lor\neg q\lor r)\land(\neg p\lor q\lor r)\land(\neg p\lor\neg q\lor r)\Leftrightarrow M_2\land M_4\land M_6$；编码互补得\textbf{主析取范式}：$A\Leftrightarrow m_0\lor m_1\lor m_3\lor m_5\lor m_7$。（\emph{阅卷警示}：务必展开成极大/极小项并切忌把否定编码记反！）
+
+\textbf{(2) 一阶逻辑符号化与前束范式}：全称配蕴含、存在配合取，符号化为
+$$B = \forall x\big(F(x)\to H(x)\big) \to \exists x\big(F(x)\land H(x)\land G(x)\big).$$
+按三步法化为前束范式：
+\begin{align*}
+B &\Leftrightarrow \forall x\big(F(x)\to H(x)\big) \to \exists y\big(F(y)\land H(y)\land G(y)\big) && \text{（第一步：换名，后件约束 $x\to y$）} \\
+  &\Leftrightarrow \neg\forall x\big(\neg F(x)\lor H(x)\big) \lor \exists y\big(F(y)\land H(y)\land G(y)\big) && \text{（第二步：两次蕴含等值式）} \\
+  &\Leftrightarrow \exists x\neg\big(\neg F(x)\lor H(x)\big) \lor \exists y\big(F(y)\land H(y)\land G(y)\big) && \text{（第二步：$\neg$ 跨 $\forall x$ 必翻为 $\exists x$！）} \\
+  &\Leftrightarrow \exists x\big(F(x)\land\neg H(x)\big) \lor \exists y\big(F(y)\land H(y)\land G(y)\big) && \text{（德摩根律、双重否定律）} \\
+  &\Leftrightarrow \exists x\exists y\Big(\big(F(x)\land\neg H(x)\big)\lor\big(F(y)\land H(y)\land G(y)\big)\Big) && \text{（第三步：辖域扩张，量词全部提前）}
+\end{align*}
+\end{examplebox}
+
+% ====================================================================
+\secbar{六、}{考前 60 秒自检清单（数理逻辑拿满底线）}
+% ====================================================================
+
+\begin{enumerate}
+  \item \textbf{蕴含方向不写反}：只要 $p$ 就 $q$ 是 $p\to q$；只有 $q$ 才 $p$、除非 $q$ 否则非 $p$ 仍是 $p\to q$（必要条件放后件）；除非 $q$ 否则 $p$ 是 $\neg q\to p$。
+  \item \textbf{极小/极大项不记反}：主析取 $=$ 极小项 $m_i$（合取式，否定记 $0$，成真赋值）的析取；主合取 $=$ 极大项 $M_i$（析取式，否定记 $1$，成假赋值）的合取；二者编码互补，最后务必去重升序排列。
+  \item \textbf{命题推理不跳步}：先写“证：”；文字题找最后一个“所以/因此”定结论；结论是蕴含式优先上 CP 附加前提法；每步必注明行号与规则名（拒取式、析取三段论、德摩根律最高频）。
+  \item \textbf{特性谓词不搭错}：全总个体域下，$\forall x$ 永远配蕴含前件，$\exists x$ 永远配合取项。
+  \item \textbf{前束范式三步不漏}：换名消重名（改约束变元）$\to$ 消蕴含并把 $\neg$ 跨量词右移取反 $\to$ 辖域扩张全部提前（异类量词绝不换序）。
+  \item \textbf{范围边界不跑偏}：$\forall$ 只对 $\land$ 分配，$\exists$ 只对 $\lor$ 分配；一阶逻辑推理证明不考，精力集中在前五条！
+\end{enumerate}
+
+\end{document}

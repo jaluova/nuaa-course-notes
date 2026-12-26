@@ -1,0 +1,778 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1440,
+  "bpm": 90.0,
+  "framesPerBeat": 20,
+  "totalFrames": 6510,
+  "totalDuration": 217.0,
+  "tts": {
+    "provider": "MiniMax Domestic",
+    "model": "speech-2.8-hd",
+    "voiceId": "Chinese (Mandarin)_Gentleman",
+    "speed": 1.0,
+    "pitch": 0
+  },
+  "scenes": [
+    {
+      "id": "s01_hook",
+      "start": 0.0,
+      "end": 19.6667,
+      "startFrame": 0,
+      "endFrame": 590,
+      "durationFrames": 590,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 18.4567,
+      "tailFrames": 26,
+      "tailSec": 0.8667,
+      "audioPath": "/tmp/lisan_ep10_audio/s01_hook.mp3",
+      "subtitles": [
+        {
+          "text": "代数系统、半群、独异点、群",
+          "startMs": 333,
+          "endMs": 4118,
+          "localStartFrame": 10,
+          "localEndFrame": 124,
+          "globalStartFrame": 10,
+          "globalEndFrame": 124
+        },
+        {
+          "text": "阿贝尔群、环、域",
+          "startMs": 4118,
+          "endMs": 6711,
+          "localStartFrame": 124,
+          "localEndFrame": 201,
+          "globalStartFrame": 124,
+          "globalEndFrame": 201
+        },
+        {
+          "text": "名词看着吓人",
+          "startMs": 7011,
+          "endMs": 8435,
+          "localStartFrame": 210,
+          "localEndFrame": 253,
+          "globalStartFrame": 210,
+          "globalEndFrame": 253
+        },
+        {
+          "text": "其实全在同一条升级打怪线上",
+          "startMs": 8435,
+          "endMs": 11018,
+          "localStartFrame": 253,
+          "localEndFrame": 331,
+          "globalStartFrame": 253,
+          "globalEndFrame": 331
+        },
+        {
+          "text": "每多满足一条规矩，就升1级！",
+          "startMs": 11018,
+          "endMs": 14249,
+          "localStartFrame": 331,
+          "localEndFrame": 427,
+          "globalStartFrame": 331,
+          "globalEndFrame": 427
+        },
+        {
+          "text": "今天用一张升级塔",
+          "startMs": 14529,
+          "endMs": 16157,
+          "localStartFrame": 436,
+          "localEndFrame": 485,
+          "globalStartFrame": 436,
+          "globalEndFrame": 485
+        },
+        {
+          "text": "加一套5步证群模板，彻底搞定！",
+          "startMs": 16157,
+          "endMs": 18690,
+          "localStartFrame": 485,
+          "localEndFrame": 561,
+          "globalStartFrame": 485,
+          "globalEndFrame": 561
+        }
+      ]
+    },
+    {
+      "id": "s02_group_tower",
+      "start": 19.6667,
+      "end": 62.6667,
+      "startFrame": 590,
+      "endFrame": 1880,
+      "durationFrames": 1290,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 41.976,
+      "tailFrames": 20,
+      "tailSec": 0.6667,
+      "audioPath": "/tmp/lisan_ep10_audio/s02_group_tower.mp3",
+      "subtitles": [
+        {
+          "text": "动作1：30秒看懂群的4级升级塔",
+          "startMs": 333,
+          "endMs": 4029,
+          "localStartFrame": 10,
+          "localEndFrame": 121,
+          "globalStartFrame": 600,
+          "globalEndFrame": 711
+        },
+        {
+          "text": "0级代数系统，只看封闭",
+          "startMs": 4289,
+          "endMs": 6902,
+          "localStartFrame": 129,
+          "localEndFrame": 207,
+          "globalStartFrame": 719,
+          "globalEndFrame": 797
+        },
+        {
+          "text": "任意两数算完，没跑出集合",
+          "startMs": 6902,
+          "endMs": 9727,
+          "localStartFrame": 207,
+          "localEndFrame": 292,
+          "globalStartFrame": 797,
+          "globalEndFrame": 882
+        },
+        {
+          "text": "加结合律，先算前或后都一样",
+          "startMs": 9987,
+          "endMs": 13769,
+          "localStartFrame": 300,
+          "localEndFrame": 413,
+          "globalStartFrame": 890,
+          "globalEndFrame": 1003
+        },
+        {
+          "text": "升1级叫半群",
+          "startMs": 13769,
+          "endMs": 15861,
+          "localStartFrame": 413,
+          "localEndFrame": 476,
+          "globalStartFrame": 1003,
+          "globalEndFrame": 1066
+        },
+        {
+          "text": "正整数加法没有 0，就停在这",
+          "startMs": 15861,
+          "endMs": 19013,
+          "localStartFrame": 476,
+          "localEndFrame": 570,
+          "globalStartFrame": 1066,
+          "globalEndFrame": 1160
+        },
+        {
+          "text": "加单位元 e，谁跟它算都不变",
+          "startMs": 19341,
+          "endMs": 22646,
+          "localStartFrame": 580,
+          "localEndFrame": 679,
+          "globalStartFrame": 1170,
+          "globalEndFrame": 1269
+        },
+        {
+          "text": "比如 0，升2级叫独异点",
+          "startMs": 22646,
+          "endMs": 26216,
+          "localStartFrame": 679,
+          "localEndFrame": 786,
+          "globalStartFrame": 1269,
+          "globalEndFrame": 1376
+        },
+        {
+          "text": "自然数加法没负数，卡在这！",
+          "startMs": 26216,
+          "endMs": 29260,
+          "localStartFrame": 786,
+          "localEndFrame": 878,
+          "globalStartFrame": 1376,
+          "globalEndFrame": 1468
+        },
+        {
+          "text": "再加每个元素有逆元，能算回 e",
+          "startMs": 29540,
+          "endMs": 32901,
+          "localStartFrame": 886,
+          "localEndFrame": 987,
+          "globalStartFrame": 1476,
+          "globalEndFrame": 1577
+        },
+        {
+          "text": "升3级，正式成群！",
+          "startMs": 32901,
+          "endMs": 35408,
+          "localStartFrame": 987,
+          "localEndFrame": 1062,
+          "globalStartFrame": 1577,
+          "globalEndFrame": 1652
+        },
+        {
+          "text": "最后加交换律，升4级阿贝尔群",
+          "startMs": 35737,
+          "endMs": 39017,
+          "localStartFrame": 1072,
+          "localEndFrame": 1171,
+          "globalStartFrame": 1662,
+          "globalEndFrame": 1761
+        },
+        {
+          "text": "全体整数配加法，满级通关！",
+          "startMs": 39017,
+          "endMs": 42162,
+          "localStartFrame": 1171,
+          "localEndFrame": 1265,
+          "globalStartFrame": 1761,
+          "globalEndFrame": 1855
+        }
+      ]
+    },
+    {
+      "id": "s03_ring_field",
+      "start": 62.6667,
+      "end": 96.0,
+      "startFrame": 1880,
+      "endFrame": 2880,
+      "durationFrames": 1000,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 32.22,
+      "tailFrames": 23,
+      "tailSec": 0.7667,
+      "audioPath": "/tmp/lisan_ep10_audio/s03_ring_field.mp3",
+      "subtitles": [
+        {
+          "text": "顺手25秒，分清双运算的环和域",
+          "startMs": 333,
+          "endMs": 4192,
+          "localStartFrame": 10,
+          "localEndFrame": 126,
+          "globalStartFrame": 1890,
+          "globalEndFrame": 2006
+        },
+        {
+          "text": "环要求加法阿贝尔群，乘法半群",
+          "startMs": 4452,
+          "endMs": 8291,
+          "localStartFrame": 134,
+          "localEndFrame": 249,
+          "globalStartFrame": 2014,
+          "globalEndFrame": 2129
+        },
+        {
+          "text": "加分配律",
+          "startMs": 8291,
+          "endMs": 9576,
+          "localStartFrame": 249,
+          "localEndFrame": 287,
+          "globalStartFrame": 2129,
+          "globalEndFrame": 2167
+        },
+        {
+          "text": "比如整数集，乘法没有分数倒数",
+          "startMs": 9576,
+          "endMs": 12697,
+          "localStartFrame": 287,
+          "localEndFrame": 381,
+          "globalStartFrame": 2167,
+          "globalEndFrame": 2261
+        },
+        {
+          "text": "只是环",
+          "startMs": 12697,
+          "endMs": 13559,
+          "localStartFrame": 381,
+          "localEndFrame": 407,
+          "globalStartFrame": 2261,
+          "globalEndFrame": 2287
+        },
+        {
+          "text": "域再升一格：加法阿贝尔群",
+          "startMs": 13905,
+          "endMs": 17784,
+          "localStartFrame": 417,
+          "localEndFrame": 534,
+          "globalStartFrame": 2297,
+          "globalEndFrame": 2414
+        },
+        {
+          "text": "去掉 0 后乘法也是阿贝尔群",
+          "startMs": 17784,
+          "endMs": 20546,
+          "localStartFrame": 534,
+          "localEndFrame": 616,
+          "globalStartFrame": 2414,
+          "globalEndFrame": 2496
+        },
+        {
+          "text": "加分配律，比如有理数和实数",
+          "startMs": 20546,
+          "endMs": 24300,
+          "localStartFrame": 616,
+          "localEndFrame": 729,
+          "globalStartFrame": 2496,
+          "globalEndFrame": 2609
+        },
+        {
+          "text": "盯紧唯一坑点：乘法为何必须去 0？",
+          "startMs": 24580,
+          "endMs": 28198,
+          "localStartFrame": 737,
+          "localEndFrame": 846,
+          "globalStartFrame": 2617,
+          "globalEndFrame": 2726
+        },
+        {
+          "text": "因为 0 乘任何数都是 0",
+          "startMs": 28198,
+          "endMs": 31092,
+          "localStartFrame": 846,
+          "localEndFrame": 933,
+          "globalStartFrame": 2726,
+          "globalEndFrame": 2813
+        },
+        {
+          "text": "没有乘法逆元！",
+          "startMs": 31092,
+          "endMs": 32410,
+          "localStartFrame": 933,
+          "localEndFrame": 972,
+          "globalStartFrame": 2813,
+          "globalEndFrame": 2852
+        }
+      ]
+    },
+    {
+      "id": "s04_custom_part1",
+      "start": 96.0,
+      "end": 141.3333,
+      "startFrame": 2880,
+      "endFrame": 4240,
+      "durationFrames": 1360,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 44.136,
+      "tailFrames": 25,
+      "tailSec": 0.8333,
+      "audioPath": "/tmp/lisan_ep10_audio/s04_custom_part1.mp3",
+      "subtitles": [
+        {
+          "text": "动作2：压轴大题，自定义运算证群",
+          "startMs": 333,
+          "endMs": 4262,
+          "localStartFrame": 10,
+          "localEndFrame": 128,
+          "globalStartFrame": 2890,
+          "globalEndFrame": 3008
+        },
+        {
+          "text": "死守5步模板",
+          "startMs": 4262,
+          "endMs": 5817,
+          "localStartFrame": 128,
+          "localEndFrame": 175,
+          "globalStartFrame": 3008,
+          "globalEndFrame": 3055
+        },
+        {
+          "text": "在实数去掉 -1 上",
+          "startMs": 6077,
+          "endMs": 7687,
+          "localStartFrame": 182,
+          "localEndFrame": 231,
+          "globalStartFrame": 3062,
+          "globalEndFrame": 3111
+        },
+        {
+          "text": "定义 a * b = a + b + ab",
+          "startMs": 7687,
+          "endMs": 10285,
+          "localStartFrame": 231,
+          "localEndFrame": 309,
+          "globalStartFrame": 3111,
+          "globalEndFrame": 3189
+        },
+        {
+          "text": "证它是阿贝尔群",
+          "startMs": 10285,
+          "endMs": 11817,
+          "localStartFrame": 309,
+          "localEndFrame": 355,
+          "globalStartFrame": 3189,
+          "globalEndFrame": 3235
+        },
+        {
+          "text": "第1步证封闭性，九成同学会忘写！",
+          "startMs": 12097,
+          "endMs": 15620,
+          "localStartFrame": 363,
+          "localEndFrame": 469,
+          "globalStartFrame": 3243,
+          "globalEndFrame": 3349
+        },
+        {
+          "text": "要证 a, b ≠ -1 时，a * b ≠ -1",
+          "startMs": 15937,
+          "endMs": 20017,
+          "localStartFrame": 478,
+          "localEndFrame": 601,
+          "globalStartFrame": 3358,
+          "globalEndFrame": 3481
+        },
+        {
+          "text": "巧招是整体加一：a * b + 1",
+          "startMs": 20277,
+          "endMs": 23394,
+          "localStartFrame": 608,
+          "localEndFrame": 702,
+          "globalStartFrame": 3488,
+          "globalEndFrame": 3582
+        },
+        {
+          "text": "刚好拆成 (a + 1)(b + 1)",
+          "startMs": 23394,
+          "endMs": 26080,
+          "localStartFrame": 702,
+          "localEndFrame": 782,
+          "globalStartFrame": 3582,
+          "globalEndFrame": 3662
+        },
+        {
+          "text": "两项都 ≠ 0，所以结果 ≠ -1",
+          "startMs": 26080,
+          "endMs": 29418,
+          "localStartFrame": 782,
+          "localEndFrame": 883,
+          "globalStartFrame": 3662,
+          "globalEndFrame": 3763
+        },
+        {
+          "text": "落在 S 内！",
+          "startMs": 29418,
+          "endMs": 30544,
+          "localStartFrame": 883,
+          "localEndFrame": 916,
+          "globalStartFrame": 3763,
+          "globalEndFrame": 3796
+        },
+        {
+          "text": "第2步结合律，左右展开完全对称",
+          "startMs": 30861,
+          "endMs": 34480,
+          "localStartFrame": 926,
+          "localEndFrame": 1034,
+          "globalStartFrame": 3806,
+          "globalEndFrame": 3914
+        },
+        {
+          "text": "都等于七项之和，打勾",
+          "startMs": 34480,
+          "endMs": 37669,
+          "localStartFrame": 1034,
+          "localEndFrame": 1130,
+          "globalStartFrame": 3914,
+          "globalEndFrame": 4010
+        },
+        {
+          "text": "第3步交换律",
+          "startMs": 37929,
+          "endMs": 39638,
+          "localStartFrame": 1138,
+          "localEndFrame": 1189,
+          "globalStartFrame": 4018,
+          "globalEndFrame": 4069
+        },
+        {
+          "text": "a + b + ab = b + a + ba",
+          "startMs": 39638,
+          "endMs": 43642,
+          "localStartFrame": 1189,
+          "localEndFrame": 1309,
+          "globalStartFrame": 4069,
+          "globalEndFrame": 4189
+        },
+        {
+          "text": "过关！",
+          "startMs": 43642,
+          "endMs": 44307,
+          "localStartFrame": 1309,
+          "localEndFrame": 1329,
+          "globalStartFrame": 4189,
+          "globalEndFrame": 4209
+        }
+      ]
+    },
+    {
+      "id": "s05_custom_part2",
+      "start": 141.3333,
+      "end": 181.3333,
+      "startFrame": 4240,
+      "endFrame": 5440,
+      "durationFrames": 1200,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 38.988,
+      "tailFrames": 20,
+      "tailSec": 0.6667,
+      "audioPath": "/tmp/lisan_ep10_audio/s05_custom_part2.mp3",
+      "subtitles": [
+        {
+          "text": "后两步最易扣分：列方程求幺求逆",
+          "startMs": 333,
+          "endMs": 3905,
+          "localStartFrame": 10,
+          "localEndFrame": 117,
+          "globalStartFrame": 4250,
+          "globalEndFrame": 4357
+        },
+        {
+          "text": "绝不靠猜！",
+          "startMs": 3905,
+          "endMs": 4831,
+          "localStartFrame": 117,
+          "localEndFrame": 145,
+          "globalStartFrame": 4357,
+          "globalEndFrame": 4385
+        },
+        {
+          "text": "第4步求单位元 e",
+          "startMs": 5091,
+          "endMs": 6902,
+          "localStartFrame": 153,
+          "localEndFrame": 207,
+          "globalStartFrame": 4393,
+          "globalEndFrame": 4447
+        },
+        {
+          "text": "列方程 a * e = a",
+          "startMs": 6902,
+          "endMs": 9281,
+          "localStartFrame": 207,
+          "localEndFrame": 278,
+          "globalStartFrame": 4447,
+          "globalEndFrame": 4518
+        },
+        {
+          "text": "化简得 e(1 + a) = 0",
+          "startMs": 9281,
+          "endMs": 11945,
+          "localStartFrame": 278,
+          "localEndFrame": 358,
+          "globalStartFrame": 4518,
+          "globalEndFrame": 4598
+        },
+        {
+          "text": "因为 1 + a ≠ 0，立刻解出 e = 0",
+          "startMs": 12205,
+          "endMs": 15737,
+          "localStartFrame": 366,
+          "localEndFrame": 472,
+          "globalStartFrame": 4606,
+          "globalEndFrame": 4712
+        },
+        {
+          "text": "且 0 ∈ S！",
+          "startMs": 15737,
+          "endMs": 17051,
+          "localStartFrame": 472,
+          "localEndFrame": 512,
+          "globalStartFrame": 4712,
+          "globalEndFrame": 4752
+        },
+        {
+          "text": "第5步求逆元：列方程 a * x = 0",
+          "startMs": 17397,
+          "endMs": 21207,
+          "localStartFrame": 522,
+          "localEndFrame": 636,
+          "globalStartFrame": 4762,
+          "globalEndFrame": 4876
+        },
+        {
+          "text": "解出 a⁻¹ = -a / (1 + a)",
+          "startMs": 21207,
+          "endMs": 25227,
+          "localStartFrame": 636,
+          "localEndFrame": 757,
+          "globalStartFrame": 4876,
+          "globalEndFrame": 4997
+        },
+        {
+          "text": "盯紧第2个漏分点！",
+          "startMs": 25527,
+          "endMs": 27017,
+          "localStartFrame": 766,
+          "localEndFrame": 811,
+          "globalStartFrame": 5006,
+          "globalEndFrame": 5051
+        },
+        {
+          "text": "千万别直接收笔，必须验证它 ∈ S",
+          "startMs": 27017,
+          "endMs": 30915,
+          "localStartFrame": 811,
+          "localEndFrame": 927,
+          "globalStartFrame": 5051,
+          "globalEndFrame": 5167
+        },
+        {
+          "text": "也就是 ≠ -1",
+          "startMs": 30915,
+          "endMs": 32892,
+          "localStartFrame": 927,
+          "localEndFrame": 987,
+          "globalStartFrame": 5167,
+          "globalEndFrame": 5227
+        },
+        {
+          "text": "若 = -1，会推出 0 = -1，矛盾！",
+          "startMs": 33152,
+          "endMs": 37011,
+          "localStartFrame": 995,
+          "localEndFrame": 1110,
+          "globalStartFrame": 5235,
+          "globalEndFrame": 5350
+        },
+        {
+          "text": "5步齐全，满分落袋！",
+          "startMs": 37161,
+          "endMs": 39151,
+          "localStartFrame": 1115,
+          "localEndFrame": 1175,
+          "globalStartFrame": 5355,
+          "globalEndFrame": 5415
+        }
+      ]
+    },
+    {
+      "id": "s06_recap",
+      "start": 181.3333,
+      "end": 200.3333,
+      "startFrame": 5440,
+      "endFrame": 6010,
+      "durationFrames": 570,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 17.7653,
+      "tailFrames": 27,
+      "tailSec": 0.9,
+      "audioPath": "/tmp/lisan_ep10_audio/s06_recap.mp3",
+      "subtitles": [
+        {
+          "text": "考场三步照抄",
+          "startMs": 333,
+          "endMs": 1847,
+          "localStartFrame": 10,
+          "localEndFrame": 55,
+          "globalStartFrame": 5450,
+          "globalEndFrame": 5495
+        },
+        {
+          "text": "① 按封、结、幺、逆、交逐格认级别",
+          "startMs": 2087,
+          "endMs": 6933,
+          "localStartFrame": 63,
+          "localEndFrame": 208,
+          "globalStartFrame": 5503,
+          "globalEndFrame": 5648
+        },
+        {
+          "text": "② 辨环域",
+          "startMs": 7173,
+          "endMs": 8550,
+          "localStartFrame": 215,
+          "localEndFrame": 256,
+          "globalStartFrame": 5655,
+          "globalEndFrame": 5696
+        },
+        {
+          "text": "看乘法去 0 后能不能成阿贝尔群",
+          "startMs": 8550,
+          "endMs": 11763,
+          "localStartFrame": 256,
+          "localEndFrame": 353,
+          "globalStartFrame": 5696,
+          "globalEndFrame": 5793
+        },
+        {
+          "text": "③ 证自定义群，死守5步",
+          "startMs": 12003,
+          "endMs": 15114,
+          "localStartFrame": 360,
+          "localEndFrame": 453,
+          "globalStartFrame": 5800,
+          "globalEndFrame": 5893
+        },
+        {
+          "text": "绝不漏封闭性和逆元归属！",
+          "startMs": 15114,
+          "endMs": 17998,
+          "localStartFrame": 453,
+          "localEndFrame": 540,
+          "globalStartFrame": 5893,
+          "globalEndFrame": 5980
+        }
+      ]
+    },
+    {
+      "id": "s07_quiz",
+      "start": 200.3333,
+      "end": 217.0,
+      "startFrame": 6010,
+      "endFrame": 6510,
+      "durationFrames": 500,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 13.9753,
+      "tailFrames": 70,
+      "tailSec": 2.3333,
+      "audioPath": "/tmp/lisan_ep10_audio/s07_quiz.mp3",
+      "subtitles": [
+        {
+          "text": "结尾3道阶梯题趁热练手",
+          "startMs": 333,
+          "endMs": 2706,
+          "localStartFrame": 10,
+          "localEndFrame": 81,
+          "globalStartFrame": 6020,
+          "globalEndFrame": 6091
+        },
+        {
+          "text": "第1题10秒心算升级塔",
+          "startMs": 2986,
+          "endMs": 5671,
+          "localStartFrame": 90,
+          "localEndFrame": 170,
+          "globalStartFrame": 6100,
+          "globalEndFrame": 6180
+        },
+        {
+          "text": "第2题列方程求幺求逆",
+          "startMs": 5671,
+          "endMs": 8697,
+          "localStartFrame": 170,
+          "localEndFrame": 261,
+          "globalStartFrame": 6180,
+          "globalEndFrame": 6271
+        },
+        {
+          "text": "第3题辨析环与域",
+          "startMs": 8697,
+          "endMs": 11152,
+          "localStartFrame": 261,
+          "localEndFrame": 335,
+          "globalStartFrame": 6271,
+          "globalEndFrame": 6345
+        },
+        {
+          "text": "现在截屏试算，完整解析放评论区！",
+          "startMs": 11452,
+          "endMs": 14208,
+          "localStartFrame": 344,
+          "localEndFrame": 426,
+          "globalStartFrame": 6354,
+          "globalEndFrame": 6436
+        }
+      ]
+    }
+  ]
+}

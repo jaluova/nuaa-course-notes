@@ -1,0 +1,584 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1440,
+  "bpm": 90.0,
+  "framesPerBeat": 20,
+  "totalFrames": 4890,
+  "totalDuration": 163.0,
+  "tts": {
+    "provider": "MiniMax Domestic",
+    "model": "speech-2.8-hd",
+    "voiceId": "Chinese (Mandarin)_Gentleman",
+    "speed": 1.0,
+    "pitch": 0
+  },
+  "scenes": [
+    {
+      "id": "s01_hook",
+      "start": 0.0,
+      "end": 22.0,
+      "startFrame": 0,
+      "endFrame": 660,
+      "durationFrames": 660,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 20.844,
+      "tailFrames": 24,
+      "tailSec": 0.8,
+      "audioPath": "/tmp/lisan_ep09b_audio/s01_hook.mp3",
+      "subtitles": [
+        {
+          "text": "判哈斯图是不是格",
+          "startMs": 333,
+          "endMs": 2321,
+          "localStartFrame": 10,
+          "localEndFrame": 70,
+          "globalStartFrame": 10,
+          "globalEndFrame": 70
+        },
+        {
+          "text": "以为有总顶、有总底就行？",
+          "startMs": 2321,
+          "endMs": 5034,
+          "localStartFrame": 70,
+          "localEndFrame": 151,
+          "globalStartFrame": 70,
+          "globalEndFrame": 151
+        },
+        {
+          "text": "错！",
+          "startMs": 5034,
+          "endMs": 5864,
+          "localStartFrame": 151,
+          "localEndFrame": 176,
+          "globalStartFrame": 151,
+          "globalEndFrame": 176
+        },
+        {
+          "text": "用人话说：任意两点",
+          "startMs": 6184,
+          "endMs": 8453,
+          "localStartFrame": 186,
+          "localEndFrame": 254,
+          "globalStartFrame": 186,
+          "globalEndFrame": 254
+        },
+        {
+          "text": "往上共同上司要有唯一最低的最小上界",
+          "startMs": 8453,
+          "endMs": 12268,
+          "localStartFrame": 254,
+          "localEndFrame": 368,
+          "globalStartFrame": 254,
+          "globalEndFrame": 368
+        },
+        {
+          "text": "往下共同下属要有唯一最高的最大下界",
+          "startMs": 12268,
+          "endMs": 16103,
+          "localStartFrame": 368,
+          "localEndFrame": 483,
+          "globalStartFrame": 368,
+          "globalEndFrame": 483
+        },
+        {
+          "text": "卡死人的不是有没有界",
+          "startMs": 16465,
+          "endMs": 18660,
+          "localStartFrame": 494,
+          "localEndFrame": 560,
+          "globalStartFrame": 494,
+          "globalEndFrame": 560
+        },
+        {
+          "text": "而是最紧的界是否唯一！",
+          "startMs": 18660,
+          "endMs": 21009,
+          "localStartFrame": 560,
+          "localEndFrame": 630,
+          "globalStartFrame": 560,
+          "globalEndFrame": 630
+        }
+      ]
+    },
+    {
+      "id": "s02_two_steps",
+      "start": 22.0,
+      "end": 56.6667,
+      "startFrame": 660,
+      "endFrame": 1700,
+      "durationFrames": 1040,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 33.516,
+      "tailFrames": 24,
+      "tailSec": 0.8,
+      "audioPath": "/tmp/lisan_ep09b_audio/s02_two_steps.mp3",
+      "subtitles": [
+        {
+          "text": "先看4点菱形，慢放两步法",
+          "startMs": 333,
+          "endMs": 2834,
+          "localStartFrame": 10,
+          "localEndFrame": 85,
+          "globalStartFrame": 670,
+          "globalEndFrame": 745
+        },
+        {
+          "text": "看图规矩：边从下往上指",
+          "startMs": 3134,
+          "endMs": 5836,
+          "localStartFrame": 94,
+          "localEndFrame": 175,
+          "globalStartFrame": 754,
+          "globalEndFrame": 835
+        },
+        {
+          "text": "顺线往上走到的就更大",
+          "startMs": 5836,
+          "endMs": 8014,
+          "localStartFrame": 175,
+          "localEndFrame": 240,
+          "globalStartFrame": 835,
+          "globalEndFrame": 900
+        },
+        {
+          "text": "找 b、c 的最小上界：第1步",
+          "startMs": 8334,
+          "endMs": 11495,
+          "localStartFrame": 250,
+          "localEndFrame": 345,
+          "globalStartFrame": 910,
+          "globalEndFrame": 1005
+        },
+        {
+          "text": "从 b、c 往上爬",
+          "startMs": 11495,
+          "endMs": 13483,
+          "localStartFrame": 345,
+          "localEndFrame": 404,
+          "globalStartFrame": 1005,
+          "globalEndFrame": 1064
+        },
+        {
+          "text": "共同能到的点标金色，这里只有 d",
+          "startMs": 13483,
+          "endMs": 17487,
+          "localStartFrame": 404,
+          "localEndFrame": 525,
+          "globalStartFrame": 1064,
+          "globalEndFrame": 1185
+        },
+        {
+          "text": "第2步，金色里找唯一最低，就是 d",
+          "startMs": 17849,
+          "endMs": 21453,
+          "localStartFrame": 535,
+          "localEndFrame": 644,
+          "globalStartFrame": 1195,
+          "globalEndFrame": 1304
+        },
+        {
+          "text": "对称往下：共同下界只有 a",
+          "startMs": 21793,
+          "endMs": 24148,
+          "localStartFrame": 654,
+          "localEndFrame": 724,
+          "globalStartFrame": 1314,
+          "globalEndFrame": 1384
+        },
+        {
+          "text": "唯一最高就是 a，即最大下界",
+          "startMs": 24148,
+          "endMs": 26418,
+          "localStartFrame": 724,
+          "localEndFrame": 793,
+          "globalStartFrame": 1384,
+          "globalEndFrame": 1453
+        },
+        {
+          "text": "省时技巧：顺线连得上的两点",
+          "startMs": 26758,
+          "endMs": 29296,
+          "localStartFrame": 803,
+          "localEndFrame": 879,
+          "globalStartFrame": 1463,
+          "globalEndFrame": 1539
+        },
+        {
+          "text": "上下界就是自己",
+          "startMs": 29296,
+          "endMs": 30818,
+          "localStartFrame": 879,
+          "localEndFrame": 925,
+          "globalStartFrame": 1539,
+          "globalEndFrame": 1585
+        },
+        {
+          "text": "考场只需盯左右并排的不可比点对！",
+          "startMs": 30818,
+          "endMs": 33693,
+          "localStartFrame": 925,
+          "localEndFrame": 1011,
+          "globalStartFrame": 1585,
+          "globalEndFrame": 1671
+        }
+      ]
+    },
+    {
+      "id": "s03_two_knives",
+      "start": 56.6667,
+      "end": 109.0,
+      "startFrame": 1700,
+      "endFrame": 3270,
+      "durationFrames": 1570,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 51.336,
+      "tailFrames": 19,
+      "tailSec": 0.6333,
+      "audioPath": "/tmp/lisan_ep09b_audio/s03_two_knives.mp3",
+      "subtitles": [
+        {
+          "text": "考场秒判，两把刀",
+          "startMs": 333,
+          "endMs": 2404,
+          "localStartFrame": 10,
+          "localEndFrame": 72,
+          "globalStartFrame": 1710,
+          "globalEndFrame": 1772
+        },
+        {
+          "text": "第1刀 1秒淘汰：缺唯一顶或唯一底",
+          "startMs": 2704,
+          "endMs": 6893,
+          "localStartFrame": 81,
+          "localEndFrame": 207,
+          "globalStartFrame": 1781,
+          "globalEndFrame": 1907
+        },
+        {
+          "text": "直接非格",
+          "startMs": 6893,
+          "endMs": 8107,
+          "localStartFrame": 207,
+          "localEndFrame": 243,
+          "globalStartFrame": 1907,
+          "globalEndFrame": 1943
+        },
+        {
+          "text": "像这4点双顶图，c、d 没封口",
+          "startMs": 8407,
+          "endMs": 12290,
+          "localStartFrame": 252,
+          "localEndFrame": 369,
+          "globalStartFrame": 1952,
+          "globalEndFrame": 2069
+        },
+        {
+          "text": "连共同上界都没有，直接出局！",
+          "startMs": 12290,
+          "endMs": 15087,
+          "localStartFrame": 369,
+          "localEndFrame": 453,
+          "globalStartFrame": 2069,
+          "globalEndFrame": 2153
+        },
+        {
+          "text": "真正坑人的是第2刀",
+          "startMs": 15497,
+          "endMs": 17861,
+          "localStartFrame": 465,
+          "localEndFrame": 536,
+          "globalStartFrame": 2165,
+          "globalEndFrame": 2236
+        },
+        {
+          "text": "有总顶 f、总底 a",
+          "startMs": 17861,
+          "endMs": 20603,
+          "localStartFrame": 536,
+          "localEndFrame": 618,
+          "globalStartFrame": 2236,
+          "globalEndFrame": 2318
+        },
+        {
+          "text": "中间却藏着蝴蝶结交叉，是假格！",
+          "startMs": 20603,
+          "endMs": 24139,
+          "localStartFrame": 618,
+          "localEndFrame": 724,
+          "globalStartFrame": 2318,
+          "globalEndFrame": 2424
+        },
+        {
+          "text": "慢放：盯住下排 b、c，顺箭头往上",
+          "startMs": 24479,
+          "endMs": 28978,
+          "localStartFrame": 734,
+          "localEndFrame": 869,
+          "globalStartFrame": 2434,
+          "globalEndFrame": 2569
+        },
+        {
+          "text": "共同上界有 d、e、f",
+          "startMs": 28978,
+          "endMs": 31972,
+          "localStartFrame": 869,
+          "localEndFrame": 959,
+          "globalStartFrame": 2569,
+          "globalEndFrame": 2659
+        },
+        {
+          "text": "关键来了！",
+          "startMs": 32312,
+          "endMs": 33362,
+          "localStartFrame": 969,
+          "localEndFrame": 1001,
+          "globalStartFrame": 2669,
+          "globalEndFrame": 2701
+        },
+        {
+          "text": "最低的 d 和 e 并排没连线、不可比",
+          "startMs": 33525,
+          "endMs": 36583,
+          "localStartFrame": 1006,
+          "localEndFrame": 1097,
+          "globalStartFrame": 2706,
+          "globalEndFrame": 2797
+        },
+        {
+          "text": "最小上界打平手、不存在！",
+          "startMs": 36583,
+          "endMs": 38835,
+          "localStartFrame": 1097,
+          "localEndFrame": 1165,
+          "globalStartFrame": 2797,
+          "globalEndFrame": 2865
+        },
+        {
+          "text": "倒查上排 d、e 也一样",
+          "startMs": 39155,
+          "endMs": 42262,
+          "localStartFrame": 1175,
+          "localEndFrame": 1268,
+          "globalStartFrame": 2875,
+          "globalEndFrame": 2968
+        },
+        {
+          "text": "下界 a、b、c 里最高 b、c 不可比",
+          "startMs": 42262,
+          "endMs": 47218,
+          "localStartFrame": 1268,
+          "localEndFrame": 1417,
+          "globalStartFrame": 2968,
+          "globalEndFrame": 3117
+        },
+        {
+          "text": "也无最大下界",
+          "startMs": 47218,
+          "endMs": 48866,
+          "localStartFrame": 1417,
+          "localEndFrame": 1466,
+          "globalStartFrame": 3117,
+          "globalEndFrame": 3166
+        },
+        {
+          "text": "考场照抄下方满分模板！",
+          "startMs": 49186,
+          "endMs": 51512,
+          "localStartFrame": 1476,
+          "localEndFrame": 1545,
+          "globalStartFrame": 3176,
+          "globalEndFrame": 3245
+        }
+      ]
+    },
+    {
+      "id": "s04_fix_contrast",
+      "start": 109.0,
+      "end": 142.0,
+      "startFrame": 3270,
+      "endFrame": 4260,
+      "durationFrames": 990,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 31.86,
+      "tailFrames": 24,
+      "tailSec": 0.8,
+      "audioPath": "/tmp/lisan_ep09b_audio/s04_fix_contrast.mp3",
+      "subtitles": [
+        {
+          "text": "怎么一笔治好蝴蝶结？2种手术",
+          "startMs": 333,
+          "endMs": 3170,
+          "localStartFrame": 10,
+          "localEndFrame": 95,
+          "globalStartFrame": 3280,
+          "globalEndFrame": 3365
+        },
+        {
+          "text": "手术 A：交叉正中加交点 m",
+          "startMs": 3470,
+          "endMs": 6825,
+          "localStartFrame": 104,
+          "localEndFrame": 205,
+          "globalStartFrame": 3374,
+          "globalEndFrame": 3475
+        },
+        {
+          "text": "变双菱形，上下界全汇到 m",
+          "startMs": 6825,
+          "endMs": 10262,
+          "localStartFrame": 205,
+          "localEndFrame": 308,
+          "globalStartFrame": 3475,
+          "globalEndFrame": 3578
+        },
+        {
+          "text": "成了格！",
+          "startMs": 10262,
+          "endMs": 11219,
+          "localStartFrame": 308,
+          "localEndFrame": 337,
+          "globalStartFrame": 3578,
+          "globalEndFrame": 3607
+        },
+        {
+          "text": "手术 B：拆掉交叉线 c-d",
+          "startMs": 11605,
+          "endMs": 15175,
+          "localStartFrame": 348,
+          "localEndFrame": 455,
+          "globalStartFrame": 3618,
+          "globalEndFrame": 3725
+        },
+        {
+          "text": "b、c 上界只剩 e、f，最低是 e",
+          "startMs": 15175,
+          "endMs": 19985,
+          "localStartFrame": 455,
+          "localEndFrame": 600,
+          "globalStartFrame": 3725,
+          "globalEndFrame": 3870
+        },
+        {
+          "text": "d、e 下界只剩 a、b，最高是 b",
+          "startMs": 19985,
+          "endMs": 24523,
+          "localStartFrame": 600,
+          "localEndFrame": 736,
+          "globalStartFrame": 3870,
+          "globalEndFrame": 4006
+        },
+        {
+          "text": "也成了格！",
+          "startMs": 24523,
+          "endMs": 25541,
+          "localStartFrame": 736,
+          "localEndFrame": 766,
+          "globalStartFrame": 4006,
+          "globalEndFrame": 4036
+        },
+        {
+          "text": "口诀收尾：先查顶底封没封",
+          "startMs": 25881,
+          "endMs": 28896,
+          "localStartFrame": 776,
+          "localEndFrame": 867,
+          "globalStartFrame": 4046,
+          "globalEndFrame": 4137
+        },
+        {
+          "text": "再盯中间有没有无交点的双人蝴蝶结！",
+          "startMs": 28896,
+          "endMs": 32051,
+          "localStartFrame": 867,
+          "localEndFrame": 962,
+          "globalStartFrame": 4137,
+          "globalEndFrame": 4232
+        }
+      ]
+    },
+    {
+      "id": "s05_quiz",
+      "start": 142.0,
+      "end": 163.0,
+      "startFrame": 4260,
+      "endFrame": 4890,
+      "durationFrames": 630,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 18.4903,
+      "tailFrames": 65,
+      "tailSec": 2.1667,
+      "audioPath": "/tmp/lisan_ep09b_audio/s05_quiz.mp3",
+      "subtitles": [
+        {
+          "text": "结尾3道看图小练，趁热秒判",
+          "startMs": 333,
+          "endMs": 2996,
+          "localStartFrame": 10,
+          "localEndFrame": 90,
+          "globalStartFrame": 4270,
+          "globalEndFrame": 4350
+        },
+        {
+          "text": "第1题：4点双底图，10秒热身",
+          "startMs": 3316,
+          "endMs": 6575,
+          "localStartFrame": 99,
+          "localEndFrame": 197,
+          "globalStartFrame": 4359,
+          "globalEndFrame": 4457
+        },
+        {
+          "text": "第2题：五边形 N₅",
+          "startMs": 6575,
+          "endMs": 8694,
+          "localStartFrame": 197,
+          "localEndFrame": 261,
+          "globalStartFrame": 4457,
+          "globalEndFrame": 4521
+        },
+        {
+          "text": "别被不对称骗了",
+          "startMs": 8694,
+          "endMs": 10435,
+          "localStartFrame": 261,
+          "localEndFrame": 313,
+          "globalStartFrame": 4521,
+          "globalEndFrame": 4573
+        },
+        {
+          "text": "第3题：整除偏序集",
+          "startMs": 10435,
+          "endMs": 12816,
+          "localStartFrame": 313,
+          "localEndFrame": 384,
+          "globalStartFrame": 4573,
+          "globalEndFrame": 4644
+        },
+        {
+          "text": "画图看看哪个数不见了",
+          "startMs": 12816,
+          "endMs": 14989,
+          "localStartFrame": 384,
+          "localEndFrame": 450,
+          "globalStartFrame": 4644,
+          "globalEndFrame": 4710
+        },
+        {
+          "text": "现在截屏试判，详细解析放评论区！",
+          "startMs": 15329,
+          "endMs": 18723,
+          "localStartFrame": 460,
+          "localEndFrame": 562,
+          "globalStartFrame": 4720,
+          "globalEndFrame": 4822
+        }
+      ]
+    }
+  ]
+}

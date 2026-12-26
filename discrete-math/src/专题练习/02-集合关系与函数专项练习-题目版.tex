@@ -1,0 +1,147 @@
+% 使用 XeLaTeX 编译。图形均由 TikZ 绘制，无需外部素材。
+\documentclass[UTF8,10.5pt,fontset=none]{ctexart}
+\usepackage[a4paper,left=19mm,right=19mm,top=19mm,bottom=18mm,headheight=14pt,headsep=5mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\usepackage{amsmath,unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage{array,booktabs,enumitem,fancyhdr,lastpage,needspace,tabularx,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\newcommand{\examfoot}{\fontsize{9}{12}\selectfont 第 \thepage{} 页\enspace / \enspace 共 \pageref*{LastPage} 页}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\examfoot}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{9}{12}\selectfont 南京航空航天大学\enspace·\enspace《离散数学》专项练习（二）：集合、二元关系与函数（第 6--8 章）}
+\fancyhead[R]{\fontsize{9}{12}\selectfont 题目卷}
+\fancyfoot[C]{\examfoot}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.16}
+\raggedbottom
+
+\newcommand{\headq}[3]{\par\Needspace{4\baselineskip}\addvspace{9pt}
+  {\bfseries #1、#2}\hfill{\small（#3 分）}\par\nobreak\vspace{3.5pt}}
+\newcommand{\subq}[2]{\par\vspace{2.5pt}\hangindent=1.9em\hangafter=1
+  \makebox[1.9em][l]{（#1）}#2\par}
+\newcommand{\subsubq}[2]{\par\vspace{1.8pt}\hangindent=3.8em\hangafter=1
+  \hspace*{1.9em}\makebox[1.9em][l]{（#1）}#2\par}
+\newcommand{\diagramcaption}[1]{\par\vspace{2pt}{\small #1}\par}
+\newcommand{\comp}{\mathord{\sim}}
+\newcommand{\card}{\operatorname{card}}
+
+\hypersetup{pdftitle={南京航空航天大学《离散数学》专项练习（二）：集合、二元关系与函数（第 6--8 章）—— 题目卷}}
+
+\begin{document}
+\thispagestyle{plain}
+
+\begin{center}
+  {\fontsize{14.5}{20}\selectfont\bfseries 南京航空航天大学《离散数学》专项练习（二）}\\[3pt]
+  {\fontsize{12}{16}\selectfont\bfseries 集合、二元关系与函数（第 6--8 章）}\\[4pt]
+  {\small 板块专项训练 \quad$\vert$\quad 形式：全卷大题 \qquad 满分：100 分 \qquad 建议时长：100 分钟}\\[6pt]
+  {\small 姓名：\underline{\hspace{28mm}} \qquad 学号：\underline{\hspace{30mm}} \qquad 班级：\underline{\hspace{24mm}}}\\[7pt]
+  \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}
+    \hline
+    题号 & 一 & 二 & 三 & 四 & 五 & 六 & 七 & 八 & 总分 \\
+    \hline
+    得分 & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{0000} \\
+    \hline
+  \end{tabular}\\[5pt]
+  {\fontsize{8.3}{11}\selectfont 说明：本卷共八道大题（无选择、填空、判断题）。证明题须以“证：”起笔并注明推导依据；自然数集约定 $\mathbb{N}=\{0,1,2,\dots\}$（含 $0$），正整数集记作 $\mathbb{Z}^+$；关系合成与函数复合一律采用课程\textbf{左复合}约定，即 $(f\circ g)(x)=g(f(x))$。}
+\end{center}
+\vspace{2pt}
+
+% ===================== 一 =====================
+\headq{一}{集合运算、幂集与包含排斥原理}{12}
+\subq{1}{（5 分）设全集 $E = \{1, 2, 3, 4, 5, 6\}$，集合 $A = \{1, 2, 4\}$，$B = \{2, 3, 5\}$，另设集合 $C = \{\varnothing, \{a\}\}$。}
+\subsubq{a}{（2 分）求集合 $(\comp A) \oplus B$ 与 $(A - B) \times \{0, 1\}$；}
+\subsubq{b}{（3 分）写出幂集 $P(C)$ 的全部元素及其基数 $|P(C)|$，并指出下列四个命题中哪几个为真：$\varnothing \in P(C)$，$\varnothing \subseteq P(C)$，$\{a\} \in P(C)$，$\{\{a\}\} \in P(C)$。}
+\subq{2}{（7 分）请使用\textbf{包含排斥原理}（须明确写出集合定义、各交集基数及容斥展开式，不得仅用文氏图替代）求解：在 $1$ 到 $500$ 的正整数中，}
+\subsubq{a}{（4 分）既不能被 $4$ 整除、又不能被 $6$ 整除、也不能被 $10$ 整除的整数有多少个？}
+\subsubq{b}{（3 分）恰好能被 $4$、$6$、$10$ 中的\textbf{两个}整除的整数有多少个？}
+
+% ===================== 二 =====================
+\headq{二}{集合包含与恒等式证明}{14}
+\subq{1}{（7 分）使用\textbf{元素法}证明下列两个集合命题：}
+\subsubq{a}{（3 分）对任意集合 $A, B$，有 $P(A \cap B) = P(A) \cap P(B)$；}
+\subsubq{b}{（4 分）对任意集合 $A, B, C, D$，有 $(A \times C) \cap (B \times D) = (A \cap B) \times (C \cap D)$。}
+\subq{2}{（7 分）使用\textbf{集合恒等式演算法}证明下列两式（记集合 $X$ 在全集 $E$ 中的绝对补为 $\comp X$，每步推导右侧须注明所依据的运算律或定义）：}
+\subsubq{a}{（3 分）$A - (B - C) = (A - B) \cup (A \cap C)$；}
+\subsubq{b}{（4 分）$(A \oplus B) \cap C = (A \cap C) \oplus (B \cap C)$。}
+
+% ===================== 三 =====================
+\headq{三}{二元关系的表示、左复合与五大性质判别}{12}
+设集合 $A = \{1, 2, 3, 4\}$，定义 $A$ 上的两个二元关系如下：
+\[
+  R = \{\langle 1,1\rangle,\ \langle 1,2\rangle,\ \langle 2,3\rangle,\ \langle 3,1\rangle,\ \langle 4,4\rangle\}, \qquad
+  S = \{\langle 1,4\rangle,\ \langle 2,1\rangle,\ \langle 3,4\rangle,\ \langle 4,2\rangle\}.
+\]
+\subq{1}{（3 分）写出 $R$ 的关系矩阵 $M_R$（行列均按 $1, 2, 3, 4$ 顺序排列），并画出 $R$ 的有向关系图 $G_R$；}
+\subq{2}{（5 分）求逆关系 $R^{-1}$、按课程\textbf{左复合}约定求 $R \circ S$ 及关系的二次幂 $R^2$（均用集合表达式完整写出，并给出 $M_{R\circ S} = M_R \odot M_S$ 的布尔矩阵乘法验算）；}
+\subq{3}{（4 分）逐一判别 $R$ 是否具有自反性、反自反性、对称性、反对称性与传递性；对不成立的性质须举出具体反例，对成立的性质须简述理由。}
+
+% ===================== 四 =====================
+\headq{四}{三大闭包 $r(R),\, s(R),\, t(R)$ 与复合闭包}{12}
+设集合 $A = \{a, b, c, d\}$，其上二元关系为
+\[
+  R = \{\langle a,b\rangle,\ \langle b,c\rangle,\ \langle c,a\rangle,\ \langle c,d\rangle\}.
+\]
+\subq{1}{（4 分）直接写出 $r(R)$ 与 $s(R)$ 的完整集合表达式；}
+\subq{2}{（5 分）利用布尔矩阵乘幂法（或 Warshall 算法）求 $t(R)$ 的关系矩阵 $M_{t(R)}$（写出关键中间步骤），并写出 $t(R)$ 的完整集合表达式；}
+\subq{3}{（3 分）分别求出复合闭包 $s(t(R))$ 与 $t(s(R))$，判断等式 $s(t(R)) = t(s(R))$ 是否成立，并指出哪一个是包含 $R$ 的最小等价关系。}
+
+% ===================== 五 =====================
+\clearpage
+\headq{五}{等价关系证明、等价类、商集与划分}{14}
+\subq{1}{（5 分）设集合 $A = \{1, 2, 3, 4, 5, 6, 7, 8, 9, 10\}$，在 $A$ 上定义二元关系 $R$：对任意 $x, y \in A$，
+\[
+  x R y \iff 5 \mid (x^2 - y^2) \quad\text{（即}\, x^2 - y^2 \,\text{能被}\, 5 \,\text{整除）}.
+\]
+按定义严格证明 $R$ 是 $A$ 上的等价关系；}
+\subq{2}{（5 分）求出上述等价关系 $R$ 的全部等价类并写出商集 $A/R$，据此计算 $R$ 中共包含多少个有序对（即 $|R|$）；}
+\subq{3}{（4 分）设集合 $B = \{1, 2, 3, 4, 5, 6\}$。}
+\subsubq{a}{（2 分）已知 $\pi = \{\{1, 3, 5\},\, \{2, 6\},\, \{4\}\}$ 是 $B$ 的一个划分，写出由 $\pi$ 诱导的等价关系 $R_\pi$（用笛卡尔积并集或有序对集合表示），并计算 $|R_\pi|$；}
+\subsubq{b}{（2 分）判断集合族 $\pi_1 = \{\{1, 2, 3\},\, \{3, 4, 5\},\, \{6\}\}$ 与 $\pi_2 = \{\{1, 4\},\, \{2, 5, 6\},\, \varnothing\}$ 是否为 $B$ 的划分；若不是，请指出各自违反划分定义的哪一条条件。}
+
+% ===================== 六 =====================
+\headq{六}{偏序集、哈斯图与八类特殊元素}{14}
+设 $A = \{1, 2, 3, 4, 6, 9, 12, 18\}$ 为 $36$ 的全部正真因子构成的集合，“$\mid$”为 $A$ 上的整除关系。
+\subq{1}{（6 分）证明 $\langle A, \mid \rangle$ 为偏序集，写出其全部覆盖关系并画出 $\langle A, \mid \rangle$ 的哈斯图；}
+\subq{2}{（4 分）求子集 $B_1 = \{3, 6, 9\}$ 在 $\langle A, \mid \rangle$ 中的最大元、最小元、极大元、极小元、上界、下界、最小上界（上确界）与最大下界（下确界）；}
+\subq{3}{（4 分）求子集 $B_2 = \{2, 4, 9\}$ 在 $\langle A, \mid \rangle$ 中的上述全部八类特殊元素。}
+
+% ===================== 七 =====================
+\headq{七}{函数性质证明、左复合、反函数与像/完全原像}{12}
+\subq{1}{（5 分）函数单满性与反函数：}
+\subsubq{a}{（3 分）设函数 $f: \mathbb{R} \setminus \{1\} \to \mathbb{R} \setminus \{2\}$ 定义为 $f(x) = \dfrac{2x + 1}{x - 1}$。严格按定义证明 $f$ 是双射，并求出其反函数 $f^{-1}$；}
+\subsubq{b}{（2 分）设函数 $h: \mathbb{N} \to \mathbb{N}$ 定义为 $h(n) = 2n + 1$（约定 $\mathbb{N} = \{0, 1, 2, \dots\}$）。判断 $h$ 是否为单射、是否为满射；对不成立的性质举出具体反例，并说明 $h$ 是否存在反函数。}
+\subq{2}{（7 分）设实函数 $p, q: \mathbb{R} \to \mathbb{R}$ 定义为
+\[
+  p(x) = \begin{cases} x + 3, & x \ge 0, \\ -x, & x < 0, \end{cases}
+  \qquad q(x) = 2x - 1.
+\]}
+\subsubq{a}{（4 分）严格按课程约定的\textbf{左复合} $(p \circ q)(x) = q(p(x))$，分别求出 $(p \circ q)(x)$ 与 $(q \circ p)(x)$ 的分段表达式；}
+\subsubq{b}{（3 分）对子集 $S = \{-2, 0, 1\} \subseteq \mathbb{R}$ 与 $T = \{2, 4\} \subseteq \mathbb{R}$，求像 $p(S)$ 与完全原像 $p^{-1}(T)$。}
+
+% ===================== 八 =====================
+\headq{八}{集合等势、双射构造与可数集}{10}
+\subq{1}{（4 分）设全体奇数集合 $\mathbb{Z}_{\mathrm{odd}} = \{2k + 1 \mid k \in \mathbb{Z}\} = \{\dots, -3, -1, 1, 3, \dots\}$。在课程约定 $\mathbb{N} = \{0, 1, 2, \dots\}$ 下，显式构造一个双射 $f: \mathbb{N} \to \mathbb{Z}_{\mathrm{odd}}$，并严格验证其单射性与满射性，从而证明 $\mathbb{N} \approx \mathbb{Z}_{\mathrm{odd}}$；}
+\subq{2}{（3 分）显式构造一个双射 $g: (0, 1) \to (2, 7)$ 并验证双射性，证明开区间 $(0, 1) \approx (2, 7)$；}
+\subq{3}{（3 分）判断下列四个集合是否为\textbf{可数集}，并写出各自的基数（以有穷数、$\aleph_0$ 或 $\aleph$ 表示；对不可数集须简述理由）：
+\[
+  X_1 = \mathbb{Z}^+ \times \mathbb{Q}, \qquad
+  X_2 = [2, 7], \qquad
+  X_3 = P(\mathbb{N}), \qquad
+  X_4 = \{x \in \mathbb{R} \mid x^2 - 5x + 6 = 0\}.
+\]}
+
+\end{document}

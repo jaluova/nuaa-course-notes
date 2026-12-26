@@ -1,0 +1,164 @@
+% 使用 XeLaTeX 编译。图形均由 TikZ 绘制，无需外部素材。
+\documentclass[UTF8,10.5pt,fontset=none]{ctexart}
+\usepackage[a4paper,left=19mm,right=19mm,top=18mm,bottom=17mm,headheight=14pt,headsep=4.5mm,footskip=9.5mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\usepackage{amsmath,unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage{array,booktabs,enumitem,fancyhdr,lastpage,needspace,tabularx,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\newcommand{\examfoot}{\fontsize{9}{12}\selectfont 第 \thepage{} 页\enspace / \enspace 共 \pageref*{LastPage} 页}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\examfoot}\renewcommand{\headrulewidth}{0pt}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{9}{12}\selectfont 《离散数学》二部图与匹配专题巩固练习}
+\fancyhead[R]{\fontsize{9}{12}\selectfont 题目卷}
+\fancyfoot[C]{\examfoot}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.15}
+\raggedbottom
+
+\newcommand{\headq}[3]{\par\Needspace{4\baselineskip}\addvspace{8.5pt}
+  {\bfseries #1、#2}\hfill{\small（#3 分）}\par\nobreak\vspace{3pt}}
+\newcommand{\subq}[2]{\par\vspace{2.2pt}\hangindent=2.2em\hangafter=1
+  \makebox[2.2em][l]{（#1）}#2\par}
+\newcommand{\diagramcaption}[1]{\par\vspace{2pt}{\small #1}\par}
+
+\tikzset{
+  vnode/.style={circle,draw,fill=white,line width=.65pt,inner sep=0pt,minimum size=5.2mm,font=\footnotesize},
+  eedge/.style={draw,line width=.65pt},
+  medge/.style={draw,line width=1.65pt},
+  every picture/.style={font=\small}
+}
+
+\hypersetup{pdftitle={《离散数学》二部图与匹配专题巩固练习——题目卷}}
+
+\begin{document}
+\thispagestyle{plain}
+
+\begin{center}
+  {\fontsize{14.5}{20}\selectfont\bfseries 《离散数学》二部图与匹配专题巩固练习}\\[3pt]
+  {\small 定位：看懂后练熟手感（入门判别 $\to$ 增广实操 $\to$ Hall/$t$ 条件 $\to$ 综合应用） \quad$\vert$\quad 满分：100 分 \quad 建议时长：45 分钟}
+\end{center}
+\vspace{3pt}
+
+\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\small
+  \textbf{【做题前 4 句速查口诀】}\par
+  (1) \textbf{判二部图}：无奇圈 $\iff$ 黑白二染色不撞色（所有树都是二部图；没有三角形也可能有 $5$-圈）。\par
+  (2) \textbf{四类匹配}：\textbf{极大匹配}（再也加不进单条边）$\neq$ \textbf{最大匹配}（全图边数最多）；\textbf{完备匹配}（较小侧 $V_1$ 全配满）vs \textbf{完美匹配}（两边都配满）。\par
+  (3) \textbf{增广路径}：从非饱和点出发，按“非匹配边—匹配边—非匹配边”交替走到另一非饱和点；取对称差 $M' = M \oplus E(\Gamma)$，匹配边数立刻 $+1$。\par
+  (4) \textbf{完备匹配判定}：\textbf{Hall 条件}是充要条件（证“不行”就抓一组人多坑少的子集 $S \subseteq V_1$ 使 $|N(S)| < |S|$）；\textbf{$t$ 条件}是充分非必要条件（若 $V_1$ 每点度数 $\ge t$ 且 $V_2$ 每点度数 $\le t$，直接秒杀）。
+}}
+\vspace{3pt}
+
+% ===================== 一 =====================
+\headq{一}{入门热身：二部图判别与二染色划分}{16}
+\Needspace{12\baselineskip}
+\begin{center}
+\begin{tikzpicture}[x=1.0cm,y=0.9cm]
+  % G1: 6-cycle with chord v1-v4 (bipartite!)
+  \begin{scope}[xshift=0cm]
+    \node[vnode] (a1) at ( 0.0, 2.0) {$v_1$};
+    \node[vnode] (a2) at ( 1.3, 1.4) {$v_2$};
+    \node[vnode] (a3) at ( 1.3, 0.4) {$v_3$};
+    \node[vnode] (a4) at ( 0.0,-0.2) {$v_4$};
+    \node[vnode] (a5) at (-1.3, 0.4) {$v_5$};
+    \node[vnode] (a6) at (-1.3, 1.4) {$v_6$};
+    \draw[eedge] (a1)--(a2)--(a3)--(a4)--(a5)--(a6)--(a1);
+    \draw[eedge] (a1)--(a4);
+    \node[font=\footnotesize] at (0.0, -0.85) {(a) $G_1$};
+  \end{scope}
+
+  % G2: 5-cycle + v6 (not bipartite, odd cycle of length 5!)
+  \begin{scope}[xshift=4.8cm]
+    \node[vnode] (b1) at ( 0.0, 2.0) {$v_1$};
+    \node[vnode] (b2) at ( 1.3, 1.2) {$v_2$};
+    \node[vnode] (b3) at ( 0.8,-0.2) {$v_3$};
+    \node[vnode] (b4) at (-0.8,-0.2) {$v_4$};
+    \node[vnode] (b5) at (-1.3, 1.2) {$v_5$};
+    \node[vnode] (b6) at ( 0.0, 0.85) {$v_6$};
+    \draw[eedge] (b1)--(b2)--(b3)--(b4)--(b5)--(b1);
+    \draw[eedge] (b6)--(b2) (b6)--(b5);
+    \node[font=\footnotesize] at (0.0, -0.85) {(b) $G_2$};
+  \end{scope}
+
+  % G3: 6-vertex tree (bipartite!)
+  \begin{scope}[xshift=9.6cm]
+    \node[vnode] (c1) at ( 0.0, 2.0) {$v_1$};
+    \node[vnode] (c2) at (-1.0, 0.9) {$v_2$};
+    \node[vnode] (c3) at ( 1.0, 0.9) {$v_3$};
+    \node[vnode] (c4) at (-1.7,-0.2) {$v_4$};
+    \node[vnode] (c5) at (-0.3,-0.2) {$v_5$};
+    \node[vnode] (c6) at ( 1.0,-0.2) {$v_6$};
+    \draw[eedge] (c1)--(c2) (c1)--(c3) (c2)--(c4) (c2)--(c5) (c3)--(c6);
+    \node[font=\footnotesize] at (0.0, -0.85) {(c) $G_3$};
+  \end{scope}
+\end{tikzpicture}
+\diagramcaption{图 1\enspace 三个待判别的 $6$ 阶无向图 $G_1, G_2, G_3$}
+\end{center}
+\subq{1}{分别判断图 1 中的 $G_1, G_2, G_3$ 是否为二部图：若是，写出互补顶点子集划分 $\langle V_1, V_2\rangle$；若不是，指出图中具体包含的一条奇圈；（12 分）}
+\subq{2}{简答：完全二部图 $K_{3,4}$ 有多少个顶点、多少条边？任何无向树是否一定是二部图，为什么？（4 分）}
+
+% ===================== 二 =====================
+\headq{二}{概念辨析：极大匹配 vs 最大匹配、完备匹配 vs 完美匹配}{16}
+\Needspace{10\baselineskip}
+\begin{minipage}[c]{0.60\textwidth}
+设二部图 $H = \langle V_1, V_2, E\rangle$ 如右图 2 所示，其中 $V_1 = \{a_1, a_2, a_3\}$，$V_2 = \{b_1, b_2, b_3\}$，图中粗线表示匹配 $M_1 = \{(a_1, b_2),\ (a_2, b_3)\}$。
+\subq{1}{判断 $M_1$ 是否为\textbf{极大匹配}（说明能否再直接加入一条边）；判断 $M_1$ 是否为\textbf{最大匹配}；（6 分）}
+\subq{2}{找出 $M_1$ 的非饱和顶点，并写出一条关于 $M_1$ 的\textbf{可增广交错路径} $\Gamma$；（5 分）}
+\subq{3}{计算对称差 $M_2 = M_1 \oplus E(\Gamma)$，并说明 $M_2$ 属于哪几种匹配（最大 / 完备 / 完美）。（5 分）}
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.36\textwidth}
+\centering
+\begin{tikzpicture}[x=1.0cm,y=0.95cm]
+  \node[vnode] (a1) at (0, 2.0) {$a_1$};
+  \node[vnode] (a2) at (0, 1.0) {$a_2$};
+  \node[vnode] (a3) at (0, 0.0) {$a_3$};
+  \node[vnode] (b1) at (2.4, 2.0) {$b_1$};
+  \node[vnode] (b2) at (2.4, 1.0) {$b_2$};
+  \node[vnode] (b3) at (2.4, 0.0) {$b_3$};
+  \draw[eedge] (a1)--(b1) (a2)--(b2) (a3)--(b3);
+  \draw[medge] (a1)--(b2) (a2)--(b3);
+\end{tikzpicture}
+\diagramcaption{图 2\enspace 二部图 $H$ 与 $M_1$（粗线）}
+\end{minipage}
+
+% ===================== 三 =====================
+\headq{三}{增广路径实操：连续增广构造完美匹配}{18}
+某社团招新面试有 $4$ 位面试官 $V_1 = \{u_1, u_2, u_3, u_4\}$ 与 $4$ 个面试时段 $V_2 = \{t_1, t_2, t_3, t_4\}$，空闲关系如下：$u_1$ 可选 $t_1, t_2$；$u_2$ 可选 $t_1, t_3$；$u_3$ 可选 $t_2, t_3, t_4$；$u_4$ 可选 $t_2, t_4$。当前已排定初始匹配 $M_0 = \{(u_1, t_2),\ (u_3, t_4)\}$。
+\subq{1}{画出对应的二部图（用粗线标出 $M_0$），并写出 $M_0$ 的全部饱和点与非饱和点；（6 分）}
+\subq{2}{先找一条关于 $M_0$ 的长度为 $1$ 的增广路径 $\Gamma_1$，令 $M_1 = M_0 \oplus E(\Gamma_1)$（使 $|M_1| = 3$，提示：让 $u_2$ 匹配 $t_3$）；（4 分）}
+\subq{3}{再基于 $M_1$，从 $V_1$ 中剩下的非饱和点 $u_4$ 出发，找出一条\textbf{长度 $\ge 3$ 的可增广交错路径} $\Gamma_2$，用对称差 $M_2 = M_1 \oplus E(\Gamma_2)$ 求出最终的完美匹配方案。（8 分）}
+
+% ===================== 四 =====================
+\headq{四}{Hall 相异性条件专题：抓反例子集 $S$ 判“能否全部分配”}{18}
+某实验室有 $5$ 名同学 $V_1 = \{s_1, s_2, s_3, s_4, s_5\}$ 和 $5$ 门实验课 $V_2 = \{c_1, c_2, c_3, c_4, c_5\}$，要求每人选 $1$ 门且互不相同。各自满足先修条件的可选课程如下：
+\[
+  s_1:\{c_1, c_2\},\quad s_2:\{c_2, c_3\},\quad s_3:\{c_1, c_3\},\quad s_4:\{c_1, c_2, c_3\},\quad s_5:\{c_3, c_4, c_5\}.
+\]
+\subq{1}{问是否存在让 $5$ 名同学全部选到互不相同课程的分配方案（即 $V_1$ 到 $V_2$ 的完备匹配）？请用 \textbf{Hall 相异性条件}找出一个违反条件的子集 $S \subseteq V_1$，明确写出 $S$、邻域 $N(S)$，并比较 $|S|$ 与 $|N(S)|$；（10 分）}
+\subq{2}{在上述条件下，最多能让几名同学同时选到互不相同的课程？请直接写出一种最大匹配方案；（4 分）}
+\subq{3}{若放宽限制，使 $s_4$ 增加可选课程 $c_4$（即 $s_4$ 可选 $\{c_1, c_2, c_3, c_4\}$），此时是否存在完备匹配？请直接给出一种合法的完备匹配方案验证。（4 分）}
+
+% ===================== 五 =====================
+\headq{五}{$t$ 条件专题：直接秒杀与“充分非必要”辨析}{16}
+某物流中心有 $4$ 辆货车 $V_1 = \{a_1, a_2, a_3, a_4\}$ 和 $5$ 条配送线路 $V_2 = \{r_1, r_2, r_3, r_4, r_5\}$，各车可承运的线路如下：$a_1$ 可走 $r_1, r_2, r_3$；$a_2$ 可走 $r_1, r_4$；$a_3$ 可走 $r_2, r_5$；$a_4$ 可走 $r_3, r_4, r_5$。
+\subq{1}{分别列出 $V_1$ 与 $V_2$ 中每个顶点的度数，利用 \textbf{$t$ 条件}（指明所取整数 $t$）证明一定存在从 $V_1$ 到 $V_2$ 的完备匹配，并写出一种具体的派车方案；（10 分）}
+\subq{2}{\textbf{易错辨析}：若给上述关系再新增一条允许线路 $(a_2, r_2)$（使 $a_2$ 也可走 $r_2$），此时还能否直接套用 $t$ 条件？完备匹配是否仍然存在？这一现象说明了 $t$ 条件的什么性质？（6 分）}
+
+% ===================== 六 =====================
+\headq{六}{期末应用综合：科研仪器预约排班（长度 $5$ 增广路径）}{16}
+某高校实验室有 $4$ 个科研小组 $V_1 = \{g_1, g_2, g_3, g_4\}$ 和 $4$ 台专用仪器 $V_2 = \{m_1, m_2, m_3, m_4\}$，兼容关系为：$g_1$ 可用 $m_1, m_4$；$g_2$ 可用 $m_1, m_2$；$g_3$ 可用 $m_2, m_3$；$g_4$ 可用 $m_2, m_3$。
+\subq{1}{画出对应的二部图 $G$，并统计各顶点度数，说明为何本题\textbf{不能}直接套用 $t$ 条件；（5 分）}
+\subq{2}{假设管理员已先临时分配了 $M_0 = \{(g_1, m_1),\ (g_2, m_2),\ (g_3, m_3)\}$。请找出一条关于 $M_0$ 的\textbf{可增广交错路径} $\Gamma$（注意 $g_4$ 的所有相邻仪器都已被占用，需通过链式调换腾出空位），并通过对称差 $M_1 = M_0 \oplus E(\Gamma)$ 给出使 $4$ 个小组全部用上仪器的完美匹配方案；（8 分）}
+\subq{3}{得到 $M_1$ 后，说明为何无需再继续寻找增广路径，且 $G$ 必然满足 Hall 相异性条件。（3 分）}
+
+\end{document}

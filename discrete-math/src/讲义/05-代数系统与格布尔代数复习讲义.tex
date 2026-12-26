@@ -1,0 +1,880 @@
+% 使用 XeLaTeX 编译。图形均由 TikZ 绘制，无需外部素材（兼容 Overleaf XeLaTeX）。
+\documentclass[UTF8,10.5pt,fontset=none]{ctexart}
+\usepackage[a4paper,left=19mm,right=19mm,top=20mm,bottom=18mm,headheight=14pt,headsep=5mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\usepackage{amsmath,unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage{array,booktabs,enumitem,fancyhdr,lastpage,needspace,tabularx,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[unicode,hidelinks]{hyperref}
+
+% ========= 版面与基础格式 =========
+\linespread{1.05}\selectfont
+\setlength{\parindent}{2em}
+\setlength{\parskip}{1.2pt}
+\setlist[itemize]{leftmargin=1.7em,itemsep=0.8pt,topsep=1.5pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=1.9em,itemsep=0.8pt,topsep=1.5pt,parsep=0pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{3.5pt plus 1pt minus 1pt}%
+  \setlength{\belowdisplayskip}{3.5pt plus 1pt minus 1pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt minus 1pt}%
+  \setlength{\belowdisplayshortskip}{2pt plus 1pt minus 1pt}%
+}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{7pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\belowcaptionskip}{0pt}
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.75}
+
+% 页眉页脚
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily 南京航空航天大学《离散数学》复习讲义}
+\fancyhead[R]{\small\sffamily 第 5 块：代数系统、群环域与格/布尔代数（第 14 章）}
+\fancyfoot[C]{\small 第 \thepage\ 页\ /\ 共 \pageref{LastPage}\ 页}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% 章节标题样式（防孤行）
+\makeatletter
+\renewcommand{\section}[1]{%
+  \needspace{4\baselineskip}%
+  \vspace{6pt}%
+  \refstepcounter{section}%
+  \noindent\rule{\linewidth}{0.85pt}\par\vspace{2pt}%
+  \noindent{\large\bfseries\sffamily \chinese{section}、#1}\par\vspace{1.5pt}%
+  \noindent\rule{\linewidth}{0.35pt}\par\vspace{3.5pt}%
+  \@afterheading
+}
+\renewcommand{\subsection}[1]{%
+  \needspace{3.5\baselineskip}%
+  \vspace{4.5pt}%
+  \refstepcounter{subsection}%
+  \noindent{\normalsize\bfseries\sffamily \thesection.\arabic{subsection}\quad #1}\par\vspace{2pt}%
+  \@afterheading
+}
+\makeatother
+
+% 简洁黑白提示框 / 例题环境（纯标准 LaTeX，零额外宏包依赖）
+\newenvironment{notebox}[1]{%
+  \par\vspace{3pt}\noindent
+  \begin{tabular}{!{\vrule width 1.6pt}p{\dimexpr\linewidth-2\tabcolsep-1.6pt\relax}}
+  \small{\sffamily\bfseries #1}\par\vspace{1.5pt}
+}{%
+  \end{tabular}\par\vspace{3.5pt}
+}
+
+\newenvironment{exambox}[1]{%
+  \par\vspace{3pt}\noindent
+  \begin{tabular}{|p{\dimexpr\linewidth-2\tabcolsep-0.8pt\relax}|}
+  \hline
+  \small\vspace{0.5pt}{\sffamily\bfseries #1}\par\vspace{1.5pt}
+}{%
+  \vspace{0.5pt}\\\hline
+  \end{tabular}\par\vspace{3.5pt}
+}
+
+\newcounter{exno}
+\newenvironment{example}[1]{%
+  \refstepcounter{exno}%
+  \par\vspace{4pt}\needspace{4\baselineskip}%
+  \noindent{\sffamily\bfseries 【例 \theexno】#1}\par\vspace{1.5pt}%
+  \setlength{\parindent}{2em}%
+}{%
+  \par\vspace{2.5pt}%
+}
+
+\newcommand{\tagexam}[1]{{\sffamily\bfseries 【#1】}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\qedsym}{\hfill\raisebox{0.05ex}{\tikz\draw[line width=0.5pt](0,0)rectangle(1.2ex,1.2ex);}}
+
+\begin{document}
+
+% ========= 讲义主标题 =========
+\begin{center}
+  {\LARGE\bfseries\sffamily 《离散数学》第 5 块复习讲义}\\[4pt]
+  {\large\sffamily 代数系统、群环域与格/布尔代数（第 14 章）}\\[5pt]
+  {\small 授课教师：卢晓珍 \quad\textbar\quad 考核形式：闭卷、全卷 10 道大题 \quad\textbar\quad 依据来源：11-23、11-24、11-30、12-01 全程课堂实录}
+\end{center}
+\vspace{2pt}
+
+% ========= 考情与定位 =========
+\begin{exambox}{本章考情定位与复习导航（特别提示：本章无现成 PPT，本讲义按课堂实录完整补齐）}
+\begin{itemize}
+  \item \tagexam{课堂点名往年重点} \textbf{格与布尔代数}（11-30 16:00、11-30 16:55、12-01 11:25）：往年重点考察格的判定、分配格的 $M_3/N_5$ 判别、有界有补格与布尔代数证明。\textbf{去年考了有限布尔代数与幂集格同构的 $S_{30}$ / 三元幂集格正方体哈斯图}；课堂对 $S_{110}$ 和幂集格 $\langle P(B),\cap,\cup,\sim,\varnothing,B\rangle$ 明确给出了 10 分大题的 4 步给分标准。
+  \item \tagexam{课堂点名压轴题风格} \textbf{自定义二元运算或函数复合 + 逐级验证群环域}（11-24 10:30、11-24 11:25、12-01 11:25）：老师多次强调，考试常给“没见过的自定义二元运算”（或结合第 8 章函数复合构造新运算），要求按定义逐条验证构成半群、独异点、群、环或域。切忌被新符号吓住，\textbf{题干怎么定义就怎么代入}。此外老师特别点名\textbf{幂集 $P(B)$ 关于对称差 $\oplus$ 与交集 $\cap$ 构成环}是本课程新学模型，必须掌握。
+  \item \tagexam{课堂说明非最大块} \textbf{同态与同构}（11-30 16:55）：在考试中占分不是最大块（但对信安专业后续密码学非常重要），核心判定（单同态、满同态、同构、自同构）本质上回归第 8 章的单射、满射与双射。
+  \item \tagexam{易混符号预警} 本章中 $\circ, *$ 等符号泛指任意二元运算（不一定指关系/函数复合）；而在格论中，\textbf{$\lor$ 表示最小上界（上确界），$\land$ 表示最大下界（下确界）}，不再表示命题逻辑的析取与合取，审题务必看清语境！
+\end{itemize}
+\end{exambox}
+
+% ============================================================
+\section{二元运算、性质与特异元素}
+% ============================================================
+
+\subsection{二元运算与一元运算的定义}
+
+直观地说，所谓“代数”，就是把中学里熟悉的“数集上的加减乘除”抽象出来：不再管集合里装的是数、矩阵、集合还是函数，也不再管运算长什么样子，只关心\textbf{一个非空集合}以及定义在它上面的\textbf{封闭运算规则}。
+
+设 $S$ 是一个非空集合。
+\begin{itemize}
+  \item 若 $f: S \times S \to S$ 是一个函数，则称 $f$ 为 $S$ 上的\textbf{二元运算}，通常用算符 $\circ, *, \oplus, \otimes$ 等中缀表示：记 $f(\langle x, y\rangle) = x \circ y$。
+  \item 若 $g: S \to S$ 是一个函数，则称 $g$ 为 $S$ 上的\textbf{一元运算}，常记作 $\sim x, -x, x^{-1}, A^T$ 等。
+\end{itemize}
+
+判定一个规则是否为集合 $S$ 上的运算，必须同时检验两条\textbf{核心要求}（11-23 16:55）：
+\begin{enumerate}
+  \item \textbf{处处有定义且结果唯一}：$S$ 中任意元素（或有序对）都能参与运算，且只得出唯一结果；
+  \item \textbf{封闭性}：运算结果必须仍然落回集合 $S$ 内部（不能“跑出” $S$）。
+\end{enumerate}
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{载体集合 $S$} & \textbf{是 $S$ 上的运算（满足封闭且唯一）} & \textbf{不是 $S$ 上的运算（课堂反例，11-23）} \\
+\midrule
+自然数集 $\mathbb{N}$（默认含 $0$） & 普通加法 $+$、乘法 $\times$（二元） & 减法 $-$（$1-2=-1\notin\mathbb{N}$）；除法 $\div$（$0$ 不可作除数且出分数） \\
+整数集 $\mathbb{Z}$ & $+,-,\times$（二元）；求相反数（一元） & 除法 $\div$（$1\div 2\notin\mathbb{Z}$，且除数可为 $0$） \\
+非零实数集 $\mathbb{R}^* = \mathbb{R}\setminus\{0\}$ & $\times,\div$（二元）；求倒数（一元） & $+$、$-$：\textbf{课堂重点反例} $1+(-1)=0\notin\mathbb{R}^*$，$1-1=0\notin\mathbb{R}^*$ \\
+$n$ 阶实矩阵集 $M_n(\mathbb{R})$ & 矩阵加法、乘法（二元）；转置 $A^T$（一元） & 求逆矩阵（奇异矩阵不可逆，不处处有定义） \\
+幂集 $P(B)$ & $\cup,\cap,-,\oplus$（二元）；绝对补 $\sim$（一元） & （以上五种集合运算在 $P(B)$ 上均封闭） \\
+函数集 $S^S = \{f\mid f:S\to S\}$ & 函数复合 $\circ$（二元） & 求反函数 $f^{-1}$（仅双射函数才存在反函数） \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{二元运算的表示法与七大算律}
+
+二元运算有两种常用表示方法：\textbf{解析公式}（适合无穷集，例如在 $\mathbb{R}$ 上定义 $x*y = x$，则 $3*4=3$，切忌用日常算术直觉臆断）与\textbf{运算表}（适合有穷集，行首为左操作数，列首为右操作数，交叉格存放运算结果）。
+
+设 $\circ$ 和 $*$ 都是非空集合 $S$ 上的二元运算，对任意 $x, y, z \in S$，七大基本算律定义如下：
+\begin{enumerate}
+  \item \textbf{交换律}：$x \circ y = y \circ x$。
+  \item \textbf{结合律}：$(x \circ y) \circ z = x \circ (y \circ z)$。
+  \item \textbf{幂等律}：$x \circ x = x$（注意是对\textbf{任意} $x \in S$ 成立，而不是仅对个别元素如 $0+0=0$ 成立）。
+  \item \textbf{分配律}：若 $x * (y \circ z) = (x * y) \circ (x * z)$（左分配律）且 $(y \circ z) * x = (y * x) \circ (z * x)$（右分配律），则称\textbf{$*$ 对 $\circ$ 可分配}。注意方向：普通数集与矩阵中，乘法对加法可分配，但加法对乘法不可分配；幂集中 $\cup$ 与 $\cap$ 互相可分配。
+  \item \textbf{吸收律}：若 $\circ$ 与 $*$ 均满足交换律，且 $x \circ (x * y) = x$ 与 $x * (x \circ y) = x$ 恒成立，则称 $\circ$ 与 $*$ 满足吸收律。
+  \item \textbf{消去律}（11-24 10:30）：设 $\theta$ 为 $\circ$ 的零元（若存在）。若对任意 $x, y, z \in S$（其中\textbf{被消去的 $x$ 不能为零元 $\theta$}），满足
+  \[
+    (x \neq \theta \;\land\; x \circ y = x \circ z) \implies y = z \quad\text{（左消去律）}, \qquad
+    (x \neq \theta \;\land\; y \circ x = z \circ x) \implies y = z \quad\text{（右消去律）},
+  \]
+  则称 $\circ$ 满足消去律。
+\end{enumerate}
+
+\begin{notebox}{课堂常见集合与运算的算律速查表（还原 11-23 16:55 \& 11-24 10:30 课堂总结）}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\linewidth}{@{}lcccc>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{集合与运算} & \textbf{交换律} & \textbf{结合律} & \textbf{幂等律} & \textbf{消去律} & \textbf{双向分配/吸收说明} \\
+\midrule
+$\mathbb{Z},\mathbb{Q},\mathbb{R}$ 上 $+$ & 是 & 是 & 否 & 是 & $\times$ 对 $+$ 可分配，$+$ 对 $\times$ 不可；无吸收律 \\
+$\mathbb{Z},\mathbb{Q},\mathbb{R}$ 上 $\times$ & 是 & 是 & 否 & 是（$x\neq 0$） & （同上） \\
+$M_n(\mathbb{R})$（$n\ge 2$）上 $+$ & 是 & 是 & 否 & 是 & 矩阵乘对矩阵加左右可分配；无吸收律 \\
+$M_n(\mathbb{R})$（$n\ge 2$）上 $\times$ & \textbf{否} & 是 & 否 & \textbf{否} & （存在非零奇异矩阵使 $AB=AC$ 但 $B\neq C$） \\
+$P(B)$ 上 $\cup$、$\cap$ & 是 & 是 & 是 & \textbf{否} & $\cup$ 与 $\cap$ 互相可分配，且满足吸收律 \\
+$P(B)$ 上相对补 $-$ & 否 & 否 & 否 & 否 & $A-A=\varnothing\neq A$ \\
+$P(B)$ 上对称差 $\oplus$ & 是 & 是 & \textbf{否} & \textbf{是} & $A\oplus A=\varnothing$；$\cap$ 对 $\oplus$ 可分配 \\
+$A^A$（$|A|\ge 2$）上函数复合 $\circ$ & \textbf{否} & 是 & 否 & 否 & 复合不可交换、不幂等 \\
+\bottomrule
+\end{tabularx}
+\end{notebox}
+
+\subsection{三大特异元素：单位元、零元与逆元}
+
+特异元素是判定独异点、群、环、域的核心抓手（11-23 16:55、11-24 10:30、12-01 11:25）。设 $\circ$ 是 $S$ 上的二元运算：
+\begin{enumerate}
+  \item \textbf{单位元（又称幺元）$e$}：
+  \begin{itemize}
+    \item 若存在 $e_l \in S$ 使 $\forall x \in S,\; e_l \circ x = x$，称 $e_l$ 为\textbf{左单位元}；
+    \item 若存在 $e_r \in S$ 使 $\forall x \in S,\; x \circ e_r = x$，称 $e_r$ 为\textbf{右单位元}；
+    \item 若 $e$ 既是左单位元又是右单位元（$\forall x \in S,\; e \circ x = x \circ e = x$），则称 $e$ 为\textbf{单位元}。
+  \end{itemize}
+  \textbf{唯一性定理}：若 $S$ 关于 $\circ$ 同时存在左单位元 $e_l$ 和右单位元 $e_r$，则必有 $e_l = e_l \circ e_r = e_r$，且该单位元唯一。（证唯一：若另有单位元 $e'$，则 $e' = e \circ e' = e$。）
+  \item \textbf{零元 $\theta$}：
+  \begin{itemize}
+    \item 若存在 $\theta_l \in S$ 使 $\forall x \in S,\; \theta_l \circ x = \theta_l$，称 $\theta_l$ 为\textbf{左零元}；
+    \item 若存在 $\theta_r \in S$ 使 $\forall x \in S,\; x \circ \theta_r = \theta_r$，称 $\theta_r$ 为\textbf{右零元}；
+    \item 若 $\theta$ 既是左零元又是右零元（$\forall x \in S,\; \theta \circ x = x \circ \theta = \theta$），则称 $\theta$ 为\textbf{零元}。
+  \end{itemize}
+  \textbf{唯一性定理}：若同时存在 $\theta_l$ 与 $\theta_r$，则 $\theta_l = \theta_l \circ \theta_r = \theta_r$，且零元唯一。（注：当 $|S| > 1$ 且 $e, \theta$ 均存在时，必有 $e \neq \theta$；否则任取 $x\in S$ 有 $x = x \circ e = x \circ \theta = \theta$，与 $|S|>1$ 矛盾。）
+  \item \textbf{逆元 $x^{-1}$}（\textbf{大前提：$\circ$ 必先存在单位元 $e$}）：
+  \begin{itemize}
+    \item 对给定 $x \in S$，若存在 $y_l \in S$ 使 $y_l \circ x = e$，称 $y_l$ 为 $x$ 的\textbf{左逆元}；
+    \item 若存在 $y_r \in S$ 使 $x \circ y_r = e$，称 $y_r$ 为 $x$ 的\textbf{右逆元}；
+    \item 若 $y$ 既是 $x$ 的左逆元又是右逆元（$y \circ x = x \circ y = e$），称 $y$ 为 $x$ 的\textbf{逆元}，记作 $x^{-1}$，并称 $x$ \textbf{可逆}。
+  \end{itemize}
+  \textbf{可结合运算下逆元的唯一性定理}（11-24 10:30 课堂重点证法）：设 $\circ$ 是 $S$ 上\textbf{可结合}的二元运算且存在单位元 $e$。若 $x \in S$ 同时有左逆元 $y_l$ 和右逆元 $y_r$，则
+  \[
+    y_l = y_l \circ e = y_l \circ (x \circ y_r) = (y_l \circ x) \circ y_r = e \circ y_r = y_r.
+  \]
+  记 $y = y_l = y_r$，若另有逆元 $y'$，同理 $y' = y' \circ e = y' \circ (x \circ y) = (y' \circ x) \circ y = e \circ y = y$，故 $x$ 的逆元唯一。\textbf{（老师课堂提醒：该证明必须用到结合律，若没用到结合律一定写错了！）}
+\end{enumerate}
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}lccc>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{代数系统} & \textbf{单位元 $e$} & \textbf{零元 $\theta$} & \textbf{可逆元素} & \textbf{元素 $x$ 的逆元 $x^{-1}$} \\
+\midrule
+$\langle \mathbb{Z}/\mathbb{Q}/\mathbb{R}, +\rangle$ & $0$ & 无 & 全体元素 & $-x$（相反数） \\
+$\langle \mathbb{Q}/\mathbb{R}, \times\rangle$ & $1$ & $0$ & 非零元素（$x\neq 0$） & $1/x$（倒数；$\mathbb{Z}$ 中仅 $\pm 1$ 可逆） \\
+$\langle M_n(\mathbb{R}), +\rangle$ & 零矩阵 $O$ & 无 & 全体矩阵 & $-A$（负矩阵） \\
+$\langle M_n(\mathbb{R}), \times\rangle$ & 单位矩阵 $E$ & 零矩阵 $O$ & 可逆矩阵（$|A|\neq 0$） & $A^{-1}$（逆矩阵） \\
+$\langle P(B), \cup\rangle$ & $\varnothing$ & $B$ & 仅 $\varnothing$ & $\varnothing^{-1}=\varnothing$ \\
+$\langle P(B), \cap\rangle$ & $B$ & $\varnothing$ & 仅 $B$ & $B^{-1}=B$ \\
+$\langle P(B), \oplus\rangle$ & $\varnothing$ & 无 & 全体子集 & $X^{-1} = X$（自身，因 $X\oplus X=\varnothing$） \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{notebox}{补充梳理：运算表五步速判法（适合有穷集考题）}
+拿到一个有穷集合 $S$ 的二元运算表，按以下顺序扫一眼即可出答案：
+\begin{enumerate}
+  \item \textbf{封闭性}：表中所有结果格均属于集合 $S$；
+  \item \textbf{交换律}：表内元素关于主对角线（左上至右下）完全对称；\textbf{幂等律}：主对角线依次恰好是表头各元素本身；
+  \item \textbf{单位元 $e$}：找出与顶部表头一模一样的行（行首即 $e_l$）和与左侧表头一模一样的列（列首即 $e_r$），交汇即 $e$；
+  \item \textbf{零元 $\theta$}：找出全行都是同一个元素 $\theta$ 的行（左零元）和全列都是该元素的列（右零元）；
+  \item \textbf{逆元}：在表中标出所有等于单位元 $e$ 的格子，若 $(x,y)$ 格与 $(y,x)$ 格均为 $e$，则 $x$ 与 $y$ 互为逆元。
+\end{enumerate}
+\end{notebox}
+
+\begin{example}{（11-24 10:30 课堂原题）自定义二元运算的算律与三大特异元素求解}
+在有理数集 $\mathbb{Q}$ 上定义二元运算 $*$：$x * y = x + y + 2xy$（对任意 $x, y \in \mathbb{Q}$）。\\
+（1）验证 $*$ 是否满足交换律和结合律；\quad（2）求 $*$ 的单位元、零元以及所有可逆元素的逆元。
+
+\noindent{\sffamily\bfseries 解：}首先，对任意 $x, y \in \mathbb{Q}$，显然 $x+y+2xy \in \mathbb{Q}$ 且结果唯一，故 $*$ 是 $\mathbb{Q}$ 上的二元运算。
+
+（1）\textbf{交换律}：对任意 $x, y \in \mathbb{Q}$，有
+\[
+  y * x = y + x + 2yx = x + y + 2xy = x * y,
+\]
+故 $*$ 满足交换律。
+
+\textbf{结合律}：对任意 $x, y, z \in \mathbb{Q}$，分别计算左右两边：
+\begin{align*}
+  (x * y) * z &= (x + y + 2xy) + z + 2(x + y + 2xy)z = x + y + z + 2xy + 2xz + 2yz + 4xyz, \\
+  x * (y * z) &= x + (y + z + 2yz) + 2x(y + z + 2yz) = x + y + z + 2xy + 2xz + 2yz + 4xyz.
+\end{align*}
+两边相等，故 $*$ 满足结合律。
+
+（2）因为 $*$ 满足交换律，左/右单位元、左/右零元、左/右逆元均重合，只需按单侧列方程即可。
+
+\textbf{求单位元 $e$}：设单位元为 $e \in \mathbb{Q}$，要求对任意 $x \in \mathbb{Q}$ 均有 $x * e = x$，即
+\[
+  x + e + 2xe = x \iff e(1 + 2x) = 0 \quad (\forall x \in \mathbb{Q}).
+\]
+因为 $x$ 任意，不能令 $1+2x=0$，故必有 $e = 0 \in \mathbb{Q}$。检验 $0 * x = x * 0 = x$ 成立，因此单位元为 $e = 0$。
+
+\textbf{求零元 $\theta$}：设零元为 $\theta \in \mathbb{Q}$，要求对任意 $x \in \mathbb{Q}$ 均有 $x * \theta = \theta$，即
+\[
+  x + \theta + 2x\theta = \theta \iff x(1 + 2\theta) = 0 \quad (\forall x \in \mathbb{Q}).
+\]
+因 $x$ 任意，必有 $1 + 2\theta = 0$，解得 $\theta = -\dfrac{1}{2} \in \mathbb{Q}$。检验 $x * \left(-\dfrac{1}{2}\right) = -\dfrac{1}{2}$ 成立，故零元为 $\theta = -\dfrac{1}{2}$。
+
+\textbf{求可逆元素及其逆元}：对给定 $x \in \mathbb{Q}$，设其逆元为 $y \in \mathbb{Q}$，则需满足 $x * y = e = 0$，即
+\[
+  x + y + 2xy = 0 \iff y(1 + 2x) = -x.
+\]
+当 $1 + 2x = 0$ 即 $x = -\dfrac{1}{2}$ 时，方程变为 $0 = \dfrac{1}{2}$ 无解（零元无逆元）；当 $x \neq -\dfrac{1}{2}$ 时，解得唯一有理数
+\[
+  y = -\frac{x}{2x + 1} \in \mathbb{Q}.
+\]
+\textbf{结论}：除零元 $-\dfrac{1}{2}$ 外，任意 $x \in \mathbb{Q}\setminus\left\{-\dfrac{1}{2}\right\}$ 均可逆，其唯一逆元为 $x^{-1} = -\dfrac{x}{2x+1}$。
+
+\noindent{\sffamily\bfseries 演示补充（运算表判别，11-23 课堂原例 $P(\{a,b\})$ 上的对称差 $\oplus$）：}
+设 $S = P(\{a,b\}) = \{\varnothing, \{a\}, \{b\}, \{a,b\}\}$，对称差运算表如下。由表一眼可见：（a）结果均在 $S$ 内 $\Rightarrow$ 封闭；（b）关于主对角线对称 $\Rightarrow$ 可交换；（c）主对角线全为 $\varnothing$ 而非表头本身 $\Rightarrow$ 不幂等；（d）首行与顶部表头一致、首列与左侧表头一致 $\Rightarrow$ 单位元 $e=\varnothing$；（e）无全同某元素的行/列 $\Rightarrow$ 无零元；（f）主对角线全为 $e=\varnothing \Rightarrow$ 每个元素的逆元就是它自己。
+\begin{center}
+\small
+\begin{tabular}{c|cccc}
+\toprule
+$\oplus$ & $\varnothing$ & $\{a\}$ & $\{b\}$ & $\{a,b\}$ \\
+\midrule
+$\varnothing$ & $\varnothing$ & $\{a\}$ & $\{b\}$ & $\{a,b\}$ \\
+$\{a\}$ & $\{a\}$ & $\varnothing$ & $\{a,b\}$ & $\{b\}$ \\
+$\{b\}$ & $\{b\}$ & $\{a,b\}$ & $\varnothing$ & $\{a\}$ \\
+$\{a,b\}$ & $\{a,b\}$ & $\{b\}$ & $\{a\}$ & $\varnothing$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{example}
+
+% ============================================================
+\newpage
+\section{代数系统与典型代数结构（半群、独异点、群、环、域）}
+% ============================================================
+
+\subsection{代数系统与同类型代数系统}
+
+由一个非空集合 $S$ 以及定义在 $S$ 上的有限个一元或二元运算 $f_1, \dots, f_k$（必要时可附加若干与运算相关的特异元素作为\textbf{代数常数} $c_1, \dots, c_r$）组成的系统，称为\textbf{代数系统}，记作 $V = \langle S, f_1, \dots, f_k, c_1, \dots, c_r \rangle$。
+
+\textbf{同类型代数系统}（11-24 10:30、12-01 11:25）：如果两个代数系统 $V_1$ 与 $V_2$ 满足：（1）运算个数相同；（2）对应运算的元数相同（同为一元或同为二元）；（3）代数常数的个数相同，则称它们是\textbf{同类型的代数系统}。
+\begin{itemize}
+  \item \textbf{课堂原例 1}：$V_1 = \langle \mathbb{R}, +, \cdot, 0, 1 \rangle$ 与 $V_2 = \langle P(B), \cup, \cap, \varnothing, B \rangle$ 均含“2 个二元运算 + 2 个代数常数”，是同类型代数系统；但二者的代数性质差异极大（如 $V_1$ 有消去律、无吸收律，$V_2$ 无消去律、有双向分配律和吸收律）。可见\textbf{同类型只看外在规格，不保证性质相同}。
+  \item \textbf{课堂原例 2}（12-01 11:25）：正因子格 $\langle S_{30}, \gcd, \lcm, 1, 30 \rangle$ 与三元幂集格 $\langle P(\{a,b,c\}), \cap, \cup, \varnothing, \{a,b,c\} \rangle$ 不仅同类型，而且在第三节将看到二者连结构都完全同构。
+\end{itemize}
+
+\subsection{典型代数结构的完整升级阶梯}
+
+从最基础的代数系统出发，每增加一条公理（算律或特异元素存在性），代数结构就“升级”一层。下面的升级链图和对照表务必烂熟于心，考试证明题就是沿着这条阶梯逐条过关：
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=0.88cm, inner xsep=4pt, inner ysep=2.5pt, font=\small},
+  arr/.style={-{Stealth[length=5pt]}, thick},
+  lbl/.style={font=\scriptsize, align=center}
+]
+  % 第一行：单运算升级链
+  \node[box, minimum width=1.9cm] (alg) at (0, 0) {\textbf{代数系统}\\$\langle S,\circ\rangle$};
+  \node[box, minimum width=1.5cm] (semi) at (3.3, 0) {\textbf{半群}\\（可结合）};
+  \node[box, minimum width=2.0cm] (mon) at (6.85, 0) {\textbf{独异点}\\（含幺半群）};
+  \node[box, minimum width=1.65cm] (grp) at (10.4, 0) {\textbf{群}\\$\langle G,\circ\rangle$};
+  \node[box, minimum width=2.0cm] (abel) at (13.95, 0) {\textbf{阿贝尔群}\\（交换群）};
+
+  \draw[arr] (alg) -- node[above, lbl] {$+$ 结合律} (semi);
+  \draw[arr] (semi) -- node[above, lbl] {$+$ 单位元 $e$} (mon);
+  \draw[arr] (mon) -- node[above, lbl] {$+$ $\forall x$ 有逆元} (grp);
+  \draw[arr] (grp) -- node[above, lbl] {$+$ 交换律} (abel);
+
+  % 第二行：双运算升级链
+  \node[box, minimum width=2.15cm] (ring) at (2.1, -2.35) {\textbf{环}\\$\langle R,+,\cdot\rangle$};
+  \node[box, minimum width=2.7cm] (idom) at (8.0, -2.35) {\textbf{交换含幺环 / 整环}\\（加乘交换、含 $1$、无零因子）};
+  \node[box, minimum width=2.05cm] (fld) at (13.95, -2.35) {\textbf{域}\\$\langle F,+,\cdot\rangle$};
+
+  % 从第一行无交叉汇入环
+  \draw[arr] (semi.south) -- ++(0,-0.52) -| ([xshift=-0.35cm]ring.north)
+    node[pos=0.25, above, lbl, yshift=1pt] {$\langle R,\cdot\rangle$ 为半群};
+  \draw[arr] (abel.south) -- ++(0,-0.86) -| ([xshift=0.35cm]ring.north)
+    node[pos=0.25, above, lbl, yshift=1pt] {$\langle R,+\rangle$ 为阿贝尔群，且 $\cdot$ 对 $+$ 满足左、右分配律};
+
+  % 第二行横向升级
+  \draw[arr] (ring) -- node[above, lbl] {$+$ 乘交换、含幺\\无非零零因子} (idom);
+  \draw[arr] (idom) -- node[above, lbl] {$+$ 非零元均有\\乘法逆元} (fld);
+
+  % 底部直达虚线（课堂定义直达通道）
+  \draw[arr, dashed] (ring.south) -- ++(0,-0.42) -| (fld.south)
+    node[pos=0.25, below, lbl, yshift=-1pt] {课堂直达定义：环 $+$ 乘法可交换 $+$ $|R|\ge 2$ $+$ 对任意 $a\in R\setminus\{0\}$ 均存在乘法逆元 $a^{-1}\in R$};
+\end{tikzpicture}
+\caption{典型代数系统升级链示意图（单运算：代数系统至阿贝尔群；双运算：环至域）}
+\end{figure}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\linewidth}{@{}ll>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{代数结构} & \textbf{标准记号} & \textbf{逐条判定条件（证明题得分清单）} \\
+\midrule
+半群 & $\langle S,\circ\rangle$ & （1）$\circ$ 封闭且唯一；（2）$\circ$ 满足\textbf{结合律}。 \\
+独异点（含幺半群） & $\langle S,\circ,e\rangle$ & （1）是半群；（2）存在关于 $\circ$ 的\textbf{单位元 $e\in S$}。 \\
+群 & $\langle G,\circ\rangle$ & （1）是独异点；（2）对任意 $a\in G$，存在\textbf{逆元 $a^{-1}\in G$}。 \\
+阿贝尔群（交换群） & $\langle G,\circ\rangle$ & （1）是群；（2）$\circ$ 满足\textbf{交换律}。 \\
+环 & $\langle R,+,\cdot\rangle$ & （1）$\langle R,+\rangle$ 是\textbf{阿贝尔群}（含 4 条：封闭、结合、零元 $0$、负元 $-a$、交换）；（2）$\langle R,\cdot\rangle$ 是\textbf{半群}（封闭、结合）；（3）$\cdot$ 对 $+$ 满足\textbf{左、右分配律}。 \\
+交换环 / 含幺环 / 整环 & $\langle R,+,\cdot\rangle$ & 在环基础上：乘可交换 $\to$ 交换环；乘有单位元 $1$ $\to$ 含幺环；若 $|R|\ge 2$ 且无非零零因子（$a\neq 0, b\neq 0 \implies ab\neq 0$）的交换含幺环 $\to$ 整环。 \\
+域 & $\langle F,+,\cdot\rangle$ & 在环基础上：（1）乘法可交换；（2）$|F|\ge 2$（至少有非零元，即 $1\neq 0$）；（3）去掉加法单位元 $0$ 后，任意 $a\in F\setminus\{0\}$ 均有\textbf{乘法逆元 $a^{-1}\in F$}。（等价于：$\langle F,+\rangle$ 与 $\langle F\setminus\{0\},\cdot\rangle$ 均为阿贝尔群，且 $\cdot$ 对 $+$ 可分配。） \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{群与环的延伸概念、核心性质与经典判例}
+
+\begin{enumerate}
+  \item \textbf{群的阶与基本性质}（11-24 11:25）：载体集合 $G$ 的基数 $|G|$ 称为群的\textbf{阶}；$|G|$ 有限称有限群，否则称无限群。任意群 $G$ 都具备：（a）单位元唯一、每元逆元唯一；（b）$(a^{-1})^{-1} = a$，$(a\circ b)^{-1} = b^{-1}\circ a^{-1}$（穿脱鞋原理）；（c）\textbf{群必满足左、右消去律}（证明：$a\circ b = a\circ c \implies a^{-1}\circ(a\circ b) = a^{-1}\circ(a\circ c) \implies b = c$）；（d）除 1 元平凡群外，群中不含零元。
+  \item \textbf{子群}：设 $H$ 是群 $G$ 的非空子集。若 $H$ 关于 $G$ 的原运算也构成群，则称 $H$ 为 $G$ 的\textbf{子群}，记作 $H \le G$。
+  \begin{itemize}
+    \item \tagexam{补充梳理：子群快捷判定定理} 非空子集 $H \subseteq G$ 是子群 $\iff$ 对任意 $a,b \in H$，有 $a\circ b \in H$ 且 $a^{-1}\in H$（可合并为一步：$\forall a,b\in H,\; a\circ b^{-1}\in H$）。
+    \item \textbf{课堂原例}：$n\mathbb{Z}=\{nk\mid k\in\mathbb{Z}\}$ 是整数加群 $\langle\mathbb{Z},+\rangle$ 的子群；其中 $n=0$ 得 $\{0\}$、$n=1$ 得 $\mathbb{Z}$ 称为\textbf{平凡子群}，$2\mathbb{Z}$（全体偶数）是非平凡子群。
+  \end{itemize}
+  \item \textbf{群的直积与群码应用}（11-24 11:25）：
+  \begin{itemize}
+    \item 两个群 $G_1=\langle A,*\rangle, G_2=\langle B,\circ\rangle$ 在笛卡尔积 $A\times B$ 上按分量定义 $\langle a_1,b_1\rangle \bullet \langle a_2,b_2\rangle = \langle a_1*a_2, b_1\circ b_2\rangle$，所得 $\langle A\times B,\bullet\rangle$ 仍构成群，称为\textbf{直积} $G_1\times G_2$（如 $\mathbb{Z}_3\times\mathbb{Z}_2$ 中 $\langle 1,0\rangle\bullet\langle 2,1\rangle = \langle (1+2)\bmod 3, (0+1)\bmod 2\rangle = \langle 0,1\rangle$）。
+    \item \textbf{群码}：7 位二进制码字（4 位数据位 + 3 位模 2 校验位）按位模 2 加 $\oplus_2$ 构成群，单位元为全零码 $0000000$，每个码字的逆元是它自身。
+  \end{itemize}
+\end{enumerate}
+
+\begin{notebox}{课堂经典结构判别速查（考试最易踩坑的 6 个实例，11-24 10:30 \& 11:25）}
+\begin{itemize}
+  \item $\langle \mathbb{Z}^+, +\rangle$（正整数加）只是\textbf{半群}（不含 $0$，无单位元）；$\langle \mathbb{N}, +\rangle$ 是\textbf{独异点}（有 $0$，但非零元无相反数）；$\langle \mathbb{Z}, +\rangle$ 才是\textbf{阿贝尔群}。
+  \item 设 $x*y = y$ 定义在 $\mathbb{R}^*$ 上（11-24 课堂原例）：$(x*y)*z = y*z = z = x*z = x*(y*z)$，故为\textbf{半群}；但任何 $x$ 都是左单位元却不存在右单位元（故无单位元），在半群处截止！
+  \item 函数复合 $\langle A^A, \circ\rangle$（$|A|\ge 2$）是\textbf{独异点}（结合律成立，单位元是恒等函数 $I_A$），但\textbf{不是群}（非双射函数无反函数）。
+  \item $n$ 阶实可逆矩阵乘法 $\langle GL_n(\mathbb{R}), \times\rangle$（$n\ge 2$）是\textbf{非交换群}；$n$ 阶实矩阵环 $\langle M_n(\mathbb{R}), +, \times\rangle$ 是\textbf{非交换含幺环}（不是域，乘法不可交换且奇异矩阵无逆）。
+  \item \textbf{【课堂重点新模型】幂集环 $\langle P(B), \oplus, \cap\rangle$}（对称差当“加”、交集当“乘”）：$\langle P(B),\oplus\rangle$ 为阿贝尔群（单位元 $\varnothing$，每元逆元是自身），$\langle P(B),\cap\rangle$ 为可交换含幺半群（单位元 $B$），且 $\cap$ 对 $\oplus$ 可分配，故为\textbf{交换含幺环}。但当 $|B|\ge 2$ 时\textbf{不是域}——因为对非空真子集 $X\subsetneq B$，找不到 $Y\in P(B)$ 使 $X\cap Y = B$！
+  \item 整数环 $\langle \mathbb{Z}, +, \cdot\rangle$ 是\textbf{整环}但\textbf{不是域}（$2$ 无整数倒数）；模 $n$ 剩余类环 $\langle \mathbb{Z}_n, \oplus_n, \otimes_n\rangle$ 恒为交换含幺环，\textbf{当且仅当 $n$ 为素数时才是域}。
+\end{itemize}
+\end{notebox}
+
+\subsection{考场必练完整证明大题（2 道）}
+
+\begin{example}{（自定义运算验证阿贝尔群——呼应 12-01 老师压轴题提醒）}
+设集合 $S = \mathbb{R}\setminus\{-1\}$，在 $S$ 上定义二元运算 $*$：$a * b = a + b + ab$（对任意 $a, b \in S$）。\\
+（1）证明代数系统 $\langle S, * \rangle$ 构成阿贝尔群；\quad（2）在 $\langle S, *\rangle$ 中解方程 $2 * x * 3 = 5$。
+
+\noindent{\sffamily\bfseries 证（1）：}按阿贝尔群定义，逐条验证封闭性、结合律、单位元、逆元与交换律：
+
+\textbf{第一步（验证封闭性——最易漏写的扣分点！）}：任取 $a, b \in S$，即 $a, b \in \mathbb{R}$ 且 $a \neq -1, b \neq -1$。显然 $a*b = a+b+ab \in \mathbb{R}$ 且结果唯一。下证 $a*b \neq -1$：
+\[
+  (a * b) + 1 = a + b + ab + 1 = (a + 1)(b + 1).
+\]
+因为 $a \neq -1$ 且 $b \neq -1$，故 $a+1 \neq 0$ 且 $b+1 \neq 0$，从而 $(a+1)(b+1) \neq 0$，即 $a * b \neq -1$。因此 $a * b \in S$，$*$ 在 $S$ 上封闭，$\langle S, *\rangle$ 是代数系统。
+
+\textbf{第二步（验证结合律 $\to$ 半群）}：任取 $a, b, c \in S$，有
+\begin{align*}
+  (a * b) * c &= (a + b + ab) + c + (a + b + ab)c = a + b + c + ab + ac + bc + abc, \\
+  a * (b * c) &= a + (b + c + bc) + a(b + c + bc) = a + b + c + ab + ac + bc + abc.
+\end{align*}
+故 $(a*b)*c = a*(b*c)$，$*$ 满足结合律，$\langle S, *\rangle$ 是半群。
+
+\textbf{第三步（验证交换律）}：任取 $a, b \in S$，有 $b * a = b + a + ba = a + b + ab = a * b$，故 $*$ 满足交换律。
+
+\textbf{第四步（求单位元 $\to$ 独异点）}：令 $e = 0 \in S$（因 $0 \neq -1$）。对任意 $a \in S$，有
+\[
+  a * 0 = 0 * a = a + 0 + a\cdot 0 = a.
+\]
+故 $e = 0$ 是 $\langle S, *\rangle$ 的单位元，$\langle S, *\rangle$ 是独异点。
+
+\textbf{第五步（验证每元可逆 $\to$ 群，结合第三步得阿贝尔群）}：任取 $a \in S$（$a \neq -1$），解方程 $a * b = 0$，即 $a + b + ab = 0 \implies b(a+1) = -a$，得
+\[
+  b = -\frac{a}{a + 1}.
+\]
+必须检验 $b \in S$（即 $b \neq -1$）：计算 $b + 1 = -\dfrac{a}{a+1} + 1 = \dfrac{1}{a+1} \neq 0$，故 $b \neq -1$，即 $b \in S$。且由交换律知 $a * b = b * a = 0$，所以每个 $a \in S$ 均有逆元 $a^{-1} = -\dfrac{a}{a+1} \in S$。
+
+综上，$\langle S, * \rangle$ 构成阿贝尔群。\qedsym
+
+\noindent{\sffamily\bfseries 解（2）：}在阿贝尔群 $\langle S, *\rangle$ 中，先计算 $2 * 3 = 2 + 3 + 2\times 3 = 11$，方程化为 $11 * x = 5$。\\
+元素 $11$ 的逆元为 $11^{-1} = -\dfrac{11}{11+1} = -\dfrac{11}{12}$。方程两边同时左乘 $11^{-1}$ 得
+\[
+  x = 11^{-1} * 5 = \left(-\frac{11}{12}\right) + 5 + \left(-\frac{11}{12}\right)\times 5 = \frac{-11 + 60 - 55}{12} = -\frac{6}{12} = -\frac{1}{2} \in S.
+\]
+（验算：$2 * \left(-\dfrac{1}{2}\right) * 3 = 11 * \left(-\dfrac{1}{2}\right) = 11 - \dfrac{1}{2} - \dfrac{11}{2} = 5$，正确！）
+\end{example}
+
+\begin{example}{（有限模算术验证环与域的规范步骤——衔接 11-24 课堂模 $n$ 整数环）}
+设 $\mathbb{Z}_5 = \{0, 1, 2, 3, 4\}$，定义模 $5$ 加法 $a \oplus_5 b = (a+b)\bmod 5$ 和模 $5$ 乘法 $a \otimes_5 b = (ab)\bmod 5$。\\
+（1）证明 $\langle \mathbb{Z}_5, \oplus_5, \otimes_5 \rangle$ 构成一个域；\quad（2）简述为何 $\langle \mathbb{Z}_6, \oplus_6, \otimes_6 \rangle$ 仅构成环而不构成域。
+
+\noindent{\sffamily\bfseries 证（1）：}先列出 $\oplus_5$ 与 $\otimes_5$ 的运算表，便于直观核验每一条公理：
+\begin{center}
+\small
+\begin{tabular}{c|ccccc}
+\toprule
+$\oplus_5$ & $0$ & $1$ & $2$ & $3$ & $4$ \\
+\midrule
+$0$ & $0$ & $1$ & $2$ & $3$ & $4$ \\
+$1$ & $1$ & $2$ & $3$ & $4$ & $0$ \\
+$2$ & $2$ & $3$ & $4$ & $0$ & $1$ \\
+$3$ & $3$ & $4$ & $0$ & $1$ & $2$ \\
+$4$ & $4$ & $0$ & $1$ & $2$ & $3$ \\
+\bottomrule
+\end{tabular}
+\hspace{1.6cm}
+\begin{tabular}{c|ccccc}
+\toprule
+$\otimes_5$ & $0$ & $1$ & $2$ & $3$ & $4$ \\
+\midrule
+$0$ & $0$ & $0$ & $0$ & $0$ & $0$ \\
+$1$ & $0$ & $1$ & $2$ & $3$ & $4$ \\
+$2$ & $0$ & $2$ & $4$ & $1$ & $3$ \\
+$3$ & $0$ & $3$ & $1$ & $4$ & $2$ \\
+$4$ & $0$ & $4$ & $3$ & $2$ & $1$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{enumerate}
+  \item \textbf{验证 $\langle \mathbb{Z}_5, \oplus_5 \rangle$ 为阿贝尔群}：
+  \begin{itemize}
+    \item 封闭性：任意整数模 $5$ 的余数唯一落在 $\{0,1,2,3,4\}=\mathbb{Z}_5$ 中（运算表结果均在 $\mathbb{Z}_5$ 内）；
+    \item 结合律与交换律：由整数加法的结合律、交换律及同余性质，对任意 $a,b,c\in\mathbb{Z}_5$，有 $(a\oplus_5 b)\oplus_5 c = (a+b+c)\bmod 5 = a\oplus_5(b\oplus_5 c)$ 且 $a\oplus_5 b = (a+b)\bmod 5 = b\oplus_5 a$；
+    \item 加法单位元：$0 \in \mathbb{Z}_5$ 满足 $a \oplus_5 0 = 0 \oplus_5 a = a$；
+    \item 加法逆元（负元）：查 $\oplus_5$ 表中 $0$ 的位置，有 $-0=0,\; -1=4,\; -2=3,\; -3=2,\; -4=1$（通式：非零元 $a$ 的负元为 $5-a\in\mathbb{Z}_5$），每个元素均存在加法逆元。故 $\langle \mathbb{Z}_5, \oplus_5\rangle$ 为阿贝尔群。
+  \end{itemize}
+  \item \textbf{验证 $\langle \mathbb{Z}_5, \otimes_5 \rangle$ 为半群且 $\otimes_5$ 对 $\oplus_5$ 满足分配律（证得环）}：
+  \begin{itemize}
+    \item 封闭性与结合律：任意 $a,b,c\in\mathbb{Z}_5$，结果在 $\mathbb{Z}_5$ 中唯一，且 $(a\otimes_5 b)\otimes_5 c = (abc)\bmod 5 = a\otimes_5(b\otimes_5 c)$；
+    \item 分配律：由整数乘法对加法的分配律与模运算性质，有 $a\otimes_5(b\oplus_5 c) = [a(b+c)]\bmod 5 = (ab+ac)\bmod 5 = (a\otimes_5 b)\oplus_5(a\otimes_5 c)$，由下文乘法交换律同时得右分配律。至此 $\langle \mathbb{Z}_5, \oplus_5, \otimes_5\rangle$ 已构成环。
+  \end{itemize}
+  \item \textbf{验证构成域的附加条件}：
+  \begin{itemize}
+    \item 乘法交换律：$a\otimes_5 b = (ab)\bmod 5 = (ba)\bmod 5 = b\otimes_5 a$（表关于主对角线对称）；
+    \item 元素个数与乘法单位元：$|\mathbb{Z}_5| = 5 \ge 2$，且 $1\in\mathbb{Z}_5$ 满足 $1\otimes_5 a = a\otimes_5 1 = a$；
+    \item 非零元均有乘法逆元：去掉加法单位元 $0$ 得 $\mathbb{Z}_5\setminus\{0\} = \{1,2,3,4\}$，查 $\otimes_5$ 表中 $1$ 的位置可得：
+    \[
+      1^{-1} = 1,\quad 2^{-1} = 3,\quad 3^{-1} = 2,\quad 4^{-1} = 4 \quad(\text{均属于 }\mathbb{Z}_5).
+    \]
+  \end{itemize}
+\end{enumerate}
+综上，$\langle \mathbb{Z}_5, \oplus_5, \otimes_5 \rangle$ 构成一个域（5 元有限域 $\mathrm{GF}(5)$）。\qedsym
+
+\noindent{\sffamily\bfseries 解（2）：}同理可证 $\langle \mathbb{Z}_6, \oplus_6, \otimes_6\rangle$ 是交换含幺环（加法单位元 $0$、乘法单位元 $1$）。但因 $6=2\times 3$ 为合数，在 $\mathbb{Z}_6\setminus\{0\}$ 中出现\textbf{零因子} $2 \otimes_6 3 = 0$。考察元素 $2$：对任意 $y \in \mathbb{Z}_6$，$2y$ 必为偶数，$(2y)\bmod 6 \in \{0,2,4\}$，永不可能等于 $1$，故 $2$（以及 $3, 4$）不存在乘法逆元，因此 $\langle \mathbb{Z}_6, \oplus_6, \otimes_6\rangle$ \textbf{不是域}。
+\end{example}
+
+% ============================================================
+\section{格与布尔代数（往年重点！）}
+% ============================================================
+
+\subsection{格的两种等价定义（偏序格与代数格）}
+
+\textbf{1. 偏序格（由第 7 章偏序集诱导）}：设 $\langle S, \preceq \rangle$ 是偏序集。若对\textbf{任意}两个元素 $x, y \in S$，二元子集 $\{x, y\}$ 在 $S$ 中都存在\textbf{最小上界（上确界）} $\operatorname{lub}\{x, y\}$ 和\textbf{最大下界（下确界）} $\operatorname{glb}\{x, y\}$，则称 $\langle S, \preceq \rangle$ 为一个\textbf{格}。
+
+由于最小上界与最大下界只要存在就必定唯一，可以把求它们看作 $S$ 上的两个二元运算（11-30 16:00）：
+\[
+  x \lor y \triangleq \operatorname{lub}\{x, y\} \quad\text{（读作并/联结）}, \qquad
+  x \land y \triangleq \operatorname{glb}\{x, y\} \quad\text{（读作交/交会）}.
+\]
+\textbf{课堂三大经典格模型}：
+\begin{itemize}
+  \item \textbf{正因子整除格} $\langle S_n, D \rangle$（$S_n$ 为正整数 $n$ 的全体正因子，$D$ 为整除关系）：$x \lor y = \lcm(x,y)$（最小公倍数），$x \land y = \gcd(x,y)$（最大公约数）。例如 $S_8=\{1,2,4,8\}$ 呈一条链，$S_6=\{1,2,3,6\}$ 呈菱形，$S_{30}$ 呈立方体。
+  \item \textbf{幂集格} $\langle P(B), \subseteq \rangle$：$X \lor Y = X \cup Y$，$X \land Y = X \cap Y$。
+  \item \textbf{全序链} $\langle \mathbb{Z}, \le \rangle$：$x \lor y = \max(x, y)$，$x \land y = \min(x, y)$。
+\end{itemize}
+
+\textbf{2. 代数格（等价定义）}：设 $\langle L, \land, \lor \rangle$ 是含两个二元运算的代数系统。若对任意 $a, b, c \in L$ 满足：
+\begin{itemize}
+  \item \textbf{交换律}：$a \land b = b \land a$，$a \lor b = b \lor a$；
+  \item \textbf{结合律}：$(a \land b)\land c = a\land(b\land c)$，$(a \lor b)\lor c = a\lor(b\lor c)$；
+  \item \textbf{吸收律}：$a \land (a \lor b) = a$，$a \lor (a \land b) = a$；
+\end{itemize}
+则称 $\langle L, \land, \lor \rangle$ 为一个格。它与偏序格完全等价，偏序关系可由运算唯一还原：$a \preceq b \iff a \land b = a \iff a \lor b = b$。
+
+\par\vspace{4pt}
+\begin{center}
+\begin{tikzpicture}[
+  v/.style={circle, fill=black, inner sep=1.5pt},
+  lbl/.style={font=\small},
+  subcap/.style={font=\footnotesize, align=center}
+]
+  % (a) 缺公共上界与下界
+  \node[v] (a1) at (0, 0) {}; \node[lbl, below=2pt] at (a1) {$a$};
+  \node[v] (b1) at (1.9, 0) {}; \node[lbl, below=2pt] at (b1) {$b$};
+  \node[v] (c1) at (0.55, 1.0) {}; \node[lbl, left=2pt] at (c1) {$c$};
+  \node[v] (d1) at (1.9, 1.0) {}; \node[lbl, right=2pt] at (d1) {$d$};
+  \node[v] (e1) at (0, 2.0) {}; \node[lbl, above=2pt] at (e1) {$e$};
+  \node[v] (f1) at (1.9, 2.0) {}; \node[lbl, above=2pt] at (f1) {$f$};
+  \draw (a1)--(c1) (b1)--(c1) (b1)--(d1) (c1)--(e1) (c1)--(f1) (d1)--(f1);
+  \node[subcap] at (0.95, -0.72) {(a) 非格：$\{a,b\}$ 无下界，\\$\{e,f\}$ 无上界};
+
+  % (b) 课堂原反例 C 图：有下界但无最大下界
+  \begin{scope}[xshift=6.3cm]
+    \node[v] (a2) at (1.05, 0) {}; \node[lbl, below=2pt] at (a2) {$a$};
+    \node[v] (b2) at (0, 0.68) {}; \node[lbl, left=2pt] at (b2) {$b$};
+    \node[v] (c2) at (2.1, 0.68) {}; \node[lbl, right=2pt] at (c2) {$c$};
+    \node[v] (d2) at (0, 1.52) {}; \node[lbl, left=2pt] at (d2) {$d$};
+    \node[v] (e2) at (2.1, 1.52) {}; \node[lbl, right=2pt] at (e2) {$e$};
+    \node[v] (f2) at (1.05, 2.2) {}; \node[lbl, above=2pt] at (f2) {$f$};
+    \draw (a2)--(b2) (a2)--(c2) (b2)--(d2) (b2)--(e2) (c2)--(d2) (c2)--(e2) (d2)--(f2) (e2)--(f2);
+    \node[subcap] at (1.05, -0.72) {(b) 非格（11-30 课堂反例）：\\$\{d,e\}$ 的下界为 $\{a,b,c\}$，因 $b,c$ 不可比而无 $\operatorname{glb}\{d,e\}$};
+  \end{scope}
+\end{tikzpicture}
+\par\vspace{3pt}\refstepcounter{figure}{\small 图 \thefigure：两类典型的“非格”偏序集反例（判断非格只需找出任意一对缺失上确界或下确界的元素）}
+\end{center}
+\vspace{4pt}
+
+\begin{notebox}{课堂原推导（11-30 16:00）：为何代数格定义不单列幂等律？——由吸收律直接推出幂等律！}
+设 $\land, \lor$ 满足吸收律。对任意 $a \in L$：
+\begin{itemize}
+  \item 在吸收律 $a \land (a \lor b) = a$ 中取 $b = a$，得 $a = a \land (a \lor a)$。将它代入 $a \lor a$ 的第二个 $a$，再把 $(a \lor a)$ 看作整体 $b'$ 用另一条吸收律 $a \lor (a \land b') = a$，即得
+  \[
+    a \lor a = a \lor \bigl(a \land (a \lor a)\bigr) = a.
+  \]
+  \item 对偶地，把 $a = a \lor (a \land a)$ 代入 $a \land a$ 的第二个 $a$，即得 $a \land a = a \land \bigl(a \lor (a \land a)\bigr) = a$。
+\end{itemize}
+\end{notebox}
+
+\subsection{分配格及其 $M_3/N_5$ 判别定理}
+
+\textbf{定义}：设 $\langle L, \land, \lor \rangle$ 是一个格。若对任意 $a, b, c \in L$，满足分配律
+\[
+  a \land (b \lor c) = (a \land b) \lor (a \land c) \qquad\text{且}\qquad a \lor (b \land c) = (a \lor b) \land (a \lor c),
+\]
+则称 $L$ 为\textbf{分配格}。（注：在格中，上述两条分配律彼此等价，验证其中一条即可！）
+
+\begin{exambox}{【必背判别定理】分配格的禁用子格刻画（11-30 16:00 \& 12-01 11:25 重点强调）}
+\textbf{定理}：一个格 $L$ 是分配格，\textbf{当且仅当} $L$ 中\textbf{不含有}与\textbf{钻石格 $M_3$} 或\textbf{五角格 $N_5$} 同构的\textbf{子格}。\\
+\textbf{重要推论}：（1）元素个数\textbf{少于 $5$ 个}的格必为分配格；（2）任意一条\textbf{链}必为分配格。\\
+\textbf{课堂类比记忆}：平面图判别看 $K_5$ 与 $K_{3,3}$（$<5$ 阶简单图必平面）；分配格判别看 $M_3$ 与 $N_5$（$<5$ 元格必分配）！\\
+\textbf{防错提醒}：所谓“子格”$S \subseteq L$，要求 $S$ 关于\textbf{原格 $L$ 的 $\lor, \land$ 运算封闭}（即 $S$ 中任意两元在原格 $L$ 里算出的 $\lor,\land$ 仍落在 $S$ 中），不能只看哈斯图的子图边！
+\end{exambox}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  v/.style={circle, fill=black, inner sep=1.5pt},
+  vh/.style={circle, draw=black, fill=white, inner sep=1.5pt},
+  lbl/.style={font=\small},
+  subcap/.style={font=\footnotesize, align=center}
+]
+  % M3 钻石格
+  \node[v] (ma) at (1.35, 0) {};    \node[lbl, below=2pt] at (ma) {$a$};
+  \node[v] (mb) at (0.2, 1.15) {};  \node[lbl, left=2pt] at (mb) {$b$};
+  \node[v] (mc) at (1.35, 1.15) {}; \node[lbl, right=2pt] at (mc) {$c$};
+  \node[v] (md) at (2.5, 1.15) {};  \node[lbl, right=2pt] at (md) {$d$};
+  \node[v] (me) at (1.35, 2.3) {};  \node[lbl, above=2pt] at (me) {$e$};
+  \draw (ma)--(mb)--(me) (ma)--(mc)--(me) (ma)--(md)--(me);
+  \node[subcap] at (1.35, -0.75) {钻石格 $M_3$\\（非分配，但有补）};
+
+  % N5 五角格
+  \begin{scope}[xshift=4.7cm]
+    \node[v] (na) at (1.25, 0) {};    \node[lbl, below=2pt] at (na) {$a$};
+    \node[v] (nb) at (0.15, 1.15) {}; \node[lbl, left=2pt] at (nb) {$b$};
+    \node[v] (nc) at (2.35, 0.75) {}; \node[lbl, right=2pt] at (nc) {$c$};
+    \node[v] (nd) at (2.35, 1.55) {}; \node[lbl, right=2pt] at (nd) {$d$};
+    \node[v] (ne) at (1.25, 2.3) {};  \node[lbl, above=2pt] at (ne) {$e$};
+    \draw (na)--(nb)--(ne) (na)--(nc)--(nd)--(ne);
+    \node[subcap] at (1.25, -0.75) {五角格 $N_5$\\（非分配，但有补）};
+  \end{scope}
+
+  % 6 元非分配格（内嵌 N5 子格示例）
+  \begin{scope}[xshift=9.6cm]
+    \node[v]  (la) at (1.35, 0) {};    \node[lbl, below=2pt] at (la) {$a$};
+    \node[v]  (lb) at (0.15, 0.75) {}; \node[lbl, left=2pt] at (lb) {$b$};
+    \node[vh] (le) at (0.15, 1.55) {}; \node[lbl, left=2pt] at (le) {$e$};
+    \node[v]  (lc) at (2.55, 0.75) {}; \node[lbl, right=2pt] at (lc) {$c$};
+    \node[v]  (ld) at (2.55, 1.55) {}; \node[lbl, right=2pt] at (ld) {$d$};
+    \node[v]  (lf) at (1.35, 2.3) {};  \node[lbl, above=2pt] at (lf) {$f$};
+    % 粗实线显示构成子格的骨架，空心点 e 及其两段边用细线
+    \draw[thick] (la)--(lb) (la)--(lc)--(ld)--(lf);
+    \draw (lb)--(le)--(lf);
+    \draw[dashed, thick] (lb) to[bend left=18] (lf);
+    \node[subcap] at (1.35, -0.75) {6 元格 $L_6$：实心点 $\{a,b,c,d,f\}$\\构成与 $N_5$ 同构的子格};
+  \end{scope}
+\end{tikzpicture}
+\caption{钻石格 $M_3$、五角格 $N_5$ 与用 $N_5$ 否定 6 元格 $L_6$ 为分配格的示意图}
+\end{figure}
+
+\textbf{课堂分配律反例验算}（11-30 16:00）：
+\begin{itemize}
+  \item 在钻石格 $M_3$ 中：$b \land (c \lor d) = b \land e = b$，但 $(b \land c) \lor (b \land d) = a \lor a = a \neq b$，故 $M_3$ 不是分配格。
+  \item 在五角格 $N_5$ 中：$d \land (b \lor c) = d \land e = d$，但 $(d \land b) \lor (d \land c) = a \lor c = c \neq d$，故 $N_5$ 不是分配格。
+  \item 在右图 $6$ 元格 $L_6$ 中：考察 5 元子集 $S = \{a, b, c, d, f\}$（去掉空心点 $e$）。核查运算封闭性：$b\lor c = b\lor d = f \in S$，$b\land c = b\land d = a \in S$，其余可比对的 $\lor,\land$ 显然留在 $S$ 内。因此 $S$ 是 $L_6$ 的子格且 $S \cong N_5$（图中虚弧表示在子格 $S$ 中 $f$ 直接覆盖 $b$），故 $L_6$ \textbf{不是分配格}！（同理，若在 $M_3$ 顶部再加一点 $f$ 覆盖 $e$，子格 $\{a,b,c,d,e\}\cong M_3$，亦非分配格。）
+\end{itemize}
+
+\subsection{有界格、有补格与布尔代数}
+
+\begin{enumerate}
+  \item \textbf{有界格}：在格 $L$ 中，若存在全下界 $0$（$\forall x\in L,\; 0\preceq x$）和全上界 $1$（$\forall x\in L,\; x\preceq 1$），则称 $L$ 为\textbf{有界格}，记作 $\langle L, \land, \lor, 0, 1\rangle$。（任何\textbf{有限格}必为有界格，取全体元素的交即 $0$、全体元素的并即 $1$。）
+  \item \textbf{补元与有补格}：在有界格 $L$ 中，对元素 $a \in L$，若存在 $b \in L$ 使得
+  \[
+    a \land b = 0 \qquad\text{且}\qquad a \lor b = 1,
+  \]
+  则称 $b$ 为 $a$ 的\textbf{补元}（显然 $a$ 与 $b$ 互为补元，且 $0$ 与 $1$ 恒互为补元）。若 $L$ 中\textbf{每一个元素}都至少存在一个补元，则称 $L$ 为\textbf{有补格}。
+  \begin{itemize}
+    \item \textbf{【重要定理】有界分配格中，若某元素存在补元，则其补元必唯一！}（3 行优雅证法：设 $b,c$ 均为 $a$ 的补元，则 $b = b\land 1 = b\land(a\lor c) = (b\land a)\lor(b\land c) = 0\lor(b\land c) = b\land c$；对称地 $c = c\land b = b\land c = b$。）
+    \item \textbf{非分配格中补元可不唯一}（11-30 16:00 课堂对比）：在 $M_3$ 中，$b$ 有两个补元 $c$ 和 $d$；在 $N_5$ 中，$b$ 有两个补元 $c$ 和 $d$（而 $c$ 与 $d$ 的补元均只有 $b$）——故 $M_3$ 与 $N_5$ 都是有补格，但因不是分配格而\textbf{不是布尔代数}！相反，在 3 元链 $a < b < c$ 中，中间元素 $b$ 没有任何补元，故它不是有补格。
+  \end{itemize}
+  \item \textbf{布尔代数（布尔格）}：一个格如果既是\textbf{有补格}又是\textbf{分配格}，即\textbf{有补分配格}，则称为\textbf{布尔格}或\textbf{布尔代数}，记作 $\langle B, \land, \lor, ', 0, 1\rangle$（因分配格中补元唯一，求补 $'$ 构成良定义的一元运算）。
+\end{enumerate}
+
+\begin{example}{（11-30 16:55 课堂原题：标准 4 步满分证明）}
+证明：对任意集合 $B$，幂集代数系统 $\langle P(B), \cap, \cup, \sim, \varnothing, B \rangle$ 构成布尔代数。
+
+\noindent{\sffamily\bfseries 证：}按布尔代数 = 有补分配格的定义，分四步验证（每步对应考场给分点）：
+\begin{enumerate}
+  \item \textbf{证是格}：在 $P(B)$ 上，集合交 $\cap$ 与并 $\cup$ 封闭，且对任意 $X, Y, Z \in P(B)$ 均满足交换律（$X\cap Y=Y\cap X$，$X\cup Y=Y\cup X$）、结合律（$(X\cap Y)\cap Z=X\cap(Y\cap Z)$，$(X\cup Y)\cup Z=X\cup(Y\cup Z)$）与吸收律（$X\cap(X\cup Y)=X$，$X\cup(X\cap Y)=X$）。由格的代数定义，$\langle P(B), \cap, \cup \rangle$ 是格。
+  \item \textbf{证是分配格}：由集合恒等式，对任意 $X, Y, Z \in P(B)$ 有 $X\cap(Y\cup Z)=(X\cap Y)\cup(X\cap Z)$ 且 $X\cup(Y\cap Z)=(X\cup Y)\cap(X\cup Z)$，故 $\langle P(B), \cap, \cup\rangle$ 是分配格。
+  \item \textbf{证是有界格}：在对应的偏序关系 $\subseteq$ 下，对任意 $X \in P(B)$ 恒有 $\varnothing \subseteq X \subseteq B$（或等价地 $X\cap\varnothing=\varnothing,\; X\cup B=B$），故全下界为 $\varnothing$，全上界为 $B$，是有界格。
+  \item \textbf{证是有补格}：对任意 $X \in P(B)$，取其绝对补 $\sim X = B - X \in P(B)$，满足
+  \[
+    X \cap (\sim X) = \varnothing \quad\text{（全下界）}, \qquad X \cup (\sim X) = B \quad\text{（全上界）},
+  \]
+  因此每个元素均存在补元，是有补格。
+\end{enumerate}
+综上，$\langle P(B), \cap, \cup, \sim, \varnothing, B \rangle$ 是有补分配格，从而构成布尔代数。\qedsym
+\end{example}
+
+\subsection{有限布尔代数结构定理、$S_{30}/S_{110}$ 与反例 $S_{12}$}
+
+\begin{exambox}{【去年真题核心】有限布尔代数结构定理（11-30 16:55 重点讲解）}
+\textbf{定理}：任何一个\textbf{有限布尔代数} $B$ 的元素个数必为 $2^n$（$n \in \mathbb{N}$），且 $B$ 必与某 $n$ 元集合的幂集格 $\langle P(A), \cap, \cup, \sim, \varnothing, A\rangle$ \textbf{同构}。\\
+因此，按元素个数分类，有限布尔代数的哈斯图结构在同构意义下是唯一的：$2^0=1$ 元（单点）、$2^1=2$ 元（单边链）、$2^2=4$ 元（菱形）、$2^3=8$ 元（\textbf{正方体}，去年考过！）。
+\end{exambox}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  v/.style={circle, fill=black, inner sep=1.5pt},
+  lbl/.style={font=\footnotesize},
+  subcap/.style={font=\small}
+]
+  % 左侧：S_30 正因子格立方体
+  \node[v] (s1)  at (0, 0) {};       \node[lbl, below=2pt] at (s1) {$1$};
+  \node[v] (s2)  at (-2.1, 1.15) {}; \node[lbl, left=3pt]  at (s2) {$2$};
+  \node[v] (s3)  at (0, 1.15) {};    \node[lbl, above=4pt] at (s3) {$3$};
+  \node[v] (s5)  at (2.1, 1.15) {};  \node[lbl, right=3pt] at (s5) {$5$};
+  \node[v] (s6)  at (-2.1, 2.75) {}; \node[lbl, left=3pt]  at (s6) {$6$};
+  \node[v] (s10) at (0, 2.75) {};    \node[lbl, below=5pt] at (s10) {$10$};
+  \node[v] (s15) at (2.1, 2.75) {};  \node[lbl, right=3pt] at (s15) {$15$};
+  \node[v] (s30) at (0, 3.9) {};     \node[lbl, above=2pt] at (s30) {$30$};
+  \draw (s1)--(s2) (s1)--(s3) (s1)--(s5)
+        (s2)--(s6) (s2)--(s10)
+        (s3)--(s6) (s3)--(s15)
+        (s5)--(s10) (s5)--(s15)
+        (s6)--(s30) (s10)--(s30) (s15)--(s30);
+  \node[subcap] at (0, -0.68) {正因子格 $\langle S_{30}, D\rangle$（$30=2\times 3\times 5$）};
+
+  % 中间同构符号
+  \draw[{Stealth[length=5pt]}-{Stealth[length=5pt]}, thick] (3.05, 1.95) -- node[above=3pt, font=\normalsize] {$\cong$} node[below=3pt, font=\scriptsize] {同构映射 $f$} (4.85, 1.95);
+
+  % 右侧：P({a,b,c}) 幂集格立方体
+  \begin{scope}[xshift=8.0cm]
+    \node[v] (p0)   at (0, 0) {};       \node[lbl, below=2pt] at (p0) {$\varnothing$};
+    \node[v] (pa)   at (-2.1, 1.15) {}; \node[lbl, left=3pt]  at (pa) {$\{a\}$};
+    \node[v] (pb)   at (0, 1.15) {};    \node[lbl, above=4pt] at (pb) {$\{b\}$};
+    \node[v] (pc)   at (2.1, 1.15) {};  \node[lbl, right=3pt] at (pc) {$\{c\}$};
+    \node[v] (pab)  at (-2.1, 2.75) {}; \node[lbl, left=3pt]  at (pab) {$\{a,b\}$};
+    \node[v] (pac)  at (0, 2.75) {};    \node[lbl, below=5pt] at (pac) {$\{a,c\}$};
+    \node[v] (pbc)  at (2.1, 2.75) {};  \node[lbl, right=3pt] at (pbc) {$\{b,c\}$};
+    \node[v] (pabc) at (0, 3.9) {};     \node[lbl, above=2pt] at (pabc) {$\{a,b,c\}$};
+    \draw (p0)--(pa) (p0)--(pb) (p0)--(pc)
+          (pa)--(pab) (pa)--(pac)
+          (pb)--(pab) (pb)--(pbc)
+          (pc)--(pac) (pc)--(pbc)
+          (pab)--(pabc) (pac)--(pabc) (pbc)--(pabc);
+    \node[subcap] at (0, -0.68) {三元幂集格 $\langle P(\{a,b,c\}), \subseteq\rangle$};
+  \end{scope}
+\end{tikzpicture}
+\caption{8 元有限布尔代数的经典同构图：正因子格 $\langle S_{30}, D\rangle \cong \langle P(\{a,b,c\}), \subseteq\rangle$}
+\end{figure}
+
+\begin{center}
+\small
+\begin{tabular}{c|cccccccc}
+\toprule
+$x \in S_{30}$ & $1$ & $2$ & $3$ & $5$ & $6$ & $10$ & $15$ & $30$ \\
+\midrule
+同构像 $f(x) \in P(\{a,b,c\})$ & $\varnothing$ & $\{a\}$ & $\{b\}$ & $\{c\}$ & $\{a,b\}$ & $\{a,c\}$ & $\{b,c\}$ & $\{a,b,c\}$ \\
+$x$ 在 $S_{30}$ 中的补元 $x' = 30/x$ & $30$ & $15$ & $10$ & $6$ & $5$ & $3$ & $2$ & $1$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{example}{（11-30 16:00 课堂原题 $S_{110}$ 与反例 $S_{12}$ 深度对比）}
+（1）证明正因子集 $S_{110}$ 关于最大公约数 $\gcd$ 与最小公倍数 $\lcm$ 构成布尔代数；\\
+（2）判断正因子格 $\langle S_{12}, D\rangle$ 与 $\langle S_{24}, D\rangle$ 是否构成布尔代数，并说明理由。
+
+\noindent{\sffamily\bfseries 证（1）：}素因数分解 $110 = 2 \times 5 \times 11$，得 $S_{110} = \{1, 2, 5, 11, 10, 22, 55, 110\}$（其哈斯图与图 4 中的 $S_{30}$ 完全同构，把 $2,3,5$ 依次换为 $2,5,11$ 即可）。按 10 分大题四步规范作答：
+\begin{enumerate}
+  \item \textbf{是格}：在整除偏序 $D$ 下，对任意 $x, y \in S_{110}$，$\operatorname{glb}\{x,y\} = \gcd(x,y) \in S_{110}$ 且 $\operatorname{lub}\{x,y\} = \lcm(x,y) \in S_{110}$ 均存在，故 $\langle S_{110}, \gcd, \lcm\rangle$ 是格；
+  \item \textbf{是分配格}：对任意 $x, y, z \in S_{110}$，由算术基本定理（按素因子指数取 $\min/\max$），有 $\gcd(x, \lcm(y,z)) = \lcm(\gcd(x,y), \gcd(x,z))$，故满足分配律，是分配格（也可结合哈斯图说明不含 $M_3$ 或 $N_5$ 子格）；
+  \item \textbf{是有界格}：全下界为 $0 = 1$（整除所有元素），全上界为 $1 = 110$（被所有元素整除）；
+  \item \textbf{是有补格}：元素 $x$ 与 $y$ 互为补元当且仅当 $\gcd(x,y)=1$（\textbf{必须互素！}）且 $\lcm(x,y)=110$。逐一列出所有 8 个元素的补元配对：
+  \[
+    1' = 110,\quad 110' = 1;\qquad 2' = 55,\quad 55' = 2;\qquad 5' = 22,\quad 22' = 5;\qquad 10' = 11,\quad 11' = 10.
+  \]
+  （课堂防错提示：不能错把 $22$ 与 $55$ 配对，因为 $\gcd(22,55)=11\neq 1$！）每个元素均有补元。
+\end{enumerate}
+综上，$\langle S_{110}, \gcd, \lcm\rangle$ 是有补分配格，故构成布尔代数。\qedsym
+
+\noindent{\sffamily\bfseries 解（2）：}二者\textbf{均不是布尔代数}。
+\begin{itemize}
+  \item \textbf{对 $S_{12} = \{1, 2, 3, 4, 6, 12\}$}（$12 = 2^2 \times 3$）：
+  \begin{enumerate}
+    \item \textbf{结构定理秒判}：$|S_{12}| = 6$ 不是 $2^n$ 的形式，由有限布尔代数结构定理，必不是布尔代数。
+    \item \textbf{定义严格否证（更推荐写入卷面）}：全下界为 $1$，全上界为 $12$。考察元素 $2 \in S_{12}$：若 $y \in S_{12}$ 是 $2$ 的补元，需同时满足 $\gcd(2, y)=1$ 且 $\lcm(2, y)=12$。由 $\gcd(2,y)=1$ 知 $y$ 只能是奇数 $1$ 或 $3$，但 $\lcm(2,1)=2\neq 12$ 且 $\lcm(2,3)=6\neq 12$。故元素 $2$（及 $6$）没有补元，$S_{12}$ 不是有补格，从而不是布尔代数。
+  \end{enumerate}
+  \item \textbf{对 $S_{24} = \{1,2,3,4,6,8,12,24\}$}（$24 = 2^3 \times 3$）：\textbf{特别注意防骗陷阱！}虽然 $|S_{24}| = 8 = 2^3$ 恰好是 $2$ 的幂，但它仍\textbf{不是}布尔代数！因为元素 $2$ 的互素因子只有 $1, 3$，而 $\lcm(2,1)=2\neq 24$、$\lcm(2,3)=6\neq 24$，故 $2$（及 $4,6,12$）无补元，不是有补格。
+\end{itemize}
+\textbf{一语点破规律}：正因子格 $\langle S_n, D\rangle$ 构成布尔代数 $\iff$ \textbf{$n$ 不含任何平方素因子}（即 $n = p_1 p_2 \cdots p_k$ 为互不相同素数的乘积）。
+\end{example}
+
+% ============================================================
+\section{代数系统的同态与同构（精简实用）}
+% ============================================================
+
+\subsection{定义、分类与保持的性质}
+
+设 $V_1 = \langle A, * \rangle$ 与 $V_2 = \langle B, \circ \rangle$ 是\textbf{同类型}代数系统（含多个运算或代数常数时，须对每个对应运算与常数均保持）。设 $f: A \to B$ 是一个函数，若对任意 $x, y \in A$ 都满足
+\[
+  f(x * y) = f(x) \circ f(y) \qquad\text{（口诀：先运算再映射 $=$ 先映射再运算）},
+\]
+则称 $f$ 是从 $V_1$ 到 $V_2$ 的\textbf{同态映射}（简称同态），称 $f(V_1) = \langle f(A), \circ \rangle$ 为 $V_1$ 在 $f$ 下的同态像。
+
+\textbf{同态分类（本质完全回归第 8 章函数性质，11-30 16:55）}：
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}lll>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{函数 $f:A\to B$ 的性质} & \textbf{不同系统（$V_1\to V_2$）} & \textbf{同一系统（$V\to V$）} & \textbf{验证要点（第 8 章回顾）} \\
+\midrule
+一般同态 & 同态 & 自同态 & 只需验 $f(x*y) = f(x)\circ f(y)$ \\
+$f$ 为单射 & 单同态 & 单自同态 & $f(x_1)=f(x_2) \implies x_1=x_2$ \\
+$f$ 为满射 & 满同态 & 满自同态 & $\forall b\in B,\;\exists a\in A$ 使 $f(a)=b$（值域 $=B$） \\
+$f$ 为双射 & \textbf{同构}（记 $V_1\cong V_2$） & \textbf{自同构} & 既单又满（两系统结构完全一致，仅元素换了名字） \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{同态保持的性质（11-30 16:55 课堂原话）}：若 $f: V_1 \to V_2$ 是同态，则 $*$ 在 $V_1$ 中满足的\textbf{交换律、结合律、幂等律}（以及分配律、吸收律，还有特异元素：若 $e$ 是单位元则 $f(e)$ 是同态像 $f(V_1)$ 的单位元，零元与逆元亦然）在同态像 $f(V_1)$ 中均得以保持；\textbf{但消去律可能是例外}！
+\begin{itemize}
+  \item \textbf{消去律不被同态保持的反例}：满同态 $f: \langle \mathbb{Z}, \cdot\rangle \to \langle \mathbb{Z}_6, \otimes_6\rangle,\; f(x) = x\bmod 6$。$\mathbb{Z}$ 上乘法满足消去律（$x\neq 0$），但 $\mathbb{Z}_6$ 中 $2\otimes_6 1 = 2\otimes_6 4 = 2$（$2\neq 0$）却有 $1\neq 4$，消去律失效。
+\end{itemize}
+
+\subsection{11-30 课堂三个原例完整还原}
+
+\begin{example}{（11-30 16:55 课堂 3 个原例：同态验证与类型判别）}
+分别验证下列映射是否为同态，并指出其具体类型（单同态、满同态、同构、自同态等）：\\
+（1）$V_1 = \langle \mathbb{Z}, +\rangle$，$V_2 = \langle \mathbb{Z}_n, \oplus_n\rangle$（$n \ge 2$），映射 $f: \mathbb{Z} \to \mathbb{Z}_n,\; f(x) = x \bmod n$；\\
+（2）$V_1 = \langle \mathbb{R}, +\rangle$，$V_2 = \langle \mathbb{R}^*, \cdot\rangle$（$\mathbb{R}^*=\mathbb{R}\setminus\{0\}$），映射 $g: \mathbb{R} \to \mathbb{R}^*,\; g(x) = e^x$；\\
+（3）$V = \langle \mathbb{Z}, +\rangle$，任取常数 $a \in \mathbb{Z}$，映射 $f_a: \mathbb{Z} \to \mathbb{Z},\; f_a(x) = ax$，按 $a$ 的取值分类讨论。
+
+\noindent{\sffamily\bfseries 解：}
+\begin{enumerate}
+  \item \textbf{验证 $f(x) = x \bmod n$}：对任意 $x, y \in \mathbb{Z}$，由同余性质有
+  \[
+    f(x + y) = (x + y)\bmod n = \bigl((x\bmod n) + (y\bmod n)\bigr)\bmod n = f(x) \oplus_n f(y),
+  \]
+  故 $f$ 是同态。对任意 $r \in \mathbb{Z}_n = \{0,1,\dots,n-1\}$，取 $x=r\in\mathbb{Z}$ 即有 $f(r)=r$，故 $f$ 为\textbf{满射}；但 $f(0)=f(n)=0$ 而 $0\neq n$，故\textbf{非单射}。综上，$f$ 是从 $\langle \mathbb{Z},+\rangle$ 到 $\langle \mathbb{Z}_n,\oplus_n\rangle$ 的\textbf{满同态}。
+  \item \textbf{验证 $g(x) = e^x$}：对任意 $x, y \in \mathbb{R}$，有 $e^x \in \mathbb{R}^*$ 且
+  \[
+    g(x + y) = e^{x+y} = e^x \cdot e^y = g(x) \cdot g(y),
+  \]
+  故 $g$ 是同态。因指数函数 $e^x$ 在 $\mathbb{R}$ 上严格单调递增，若 $e^{x_1}=e^{x_2}$ 必有 $x_1=x_2$，故 $g$ 为\textbf{单射}；但对任意 $x\in\mathbb{R}$ 恒有 $e^x > 0$，负数（如 $-1\in\mathbb{R}^*$）无原像，故\textbf{非满射}。综上，$g$ 是\textbf{单同态}。（注：若将陪域缩小为正实数乘法群 $\langle \mathbb{R}^+, \cdot\rangle$，则 $g$ 既是单射又是满射，成为\textbf{同构}！）
+  \item \textbf{分类讨论 $f_a(x) = ax$}：对任意 $x, y \in \mathbb{Z}$，有
+  \[
+    f_a(x + y) = a(x + y) = ax + ay = f_a(x) + f_a(y),
+  \]
+  故无论 $a \in \mathbb{Z}$ 取何值，$f_a$ 都是 $V = \langle \mathbb{Z}, +\rangle$ 上的\textbf{自同态}。进一步按 $a$ 分类：
+  \begin{itemize}
+    \item 当 $a = 0$ 时：$f_0(x) \equiv 0$，将所有元素都映至加法单位元 $0$，称为\textbf{零同态}（既非单射也非满射）；
+    \item 当 $a = 1$ 或 $a = -1$ 时：$f_1(x) = x$、$f_{-1}(x) = -x$ 均显然既是单射又是满射（双射），故为\textbf{自同构}；
+    \item 当 $a \notin \{0, 1, -1\}$（即 $|a| \ge 2$）时：若 $ax_1 = ax_2$，因 $a \neq 0$ 可消去得 $x_1 = x_2$，故为\textbf{单射}；但方程 $ax = 1$ 无整数解，即 $1 \notin \ran(f_a)$，故\textbf{非满射}。因此此时 $f_a$ 为\textbf{单自同态}。
+  \end{itemize}
+\end{enumerate}
+\end{example}
+
+% ============================================================
+\section{考场防错总清单与大题答题模板}
+% ============================================================
+
+\begin{notebox}{第 14 章考场高频丢分点清单（考前最后扫一遍！）}
+\begin{enumerate}
+  \item \textbf{证群/环/域漏写“封闭性”或漏验“逆元落在载体集合内”}：例如例 2 中 $S=\mathbb{R}\setminus\{-1\}$，不仅要算出 $a*b$ 和 $a^{-1}$，必须明确证出 $a*b \neq -1$ 与 $a^{-1} \neq -1$，否则扣步骤分。
+  \item \textbf{求逆元忘记排除分母为零的情况（零元无逆元）}：如例 1 中 $y = -\dfrac{x}{2x+1}$ 必须注明 $x \neq -\dfrac{1}{2}$；证域时是去掉\textbf{加法单位元 $0$} 后验证其余元素有\textbf{乘法逆元}，切勿混淆两个单位元。
+  \item \textbf{画立方体哈斯图（如 $S_{30}, S_{110}, P(\{a,b,c\})$）漏掉覆盖原则}：哈斯图只连直接覆盖边（不能把 $11$ 直接连到 $110$，因中间隔了 $22$ 和 $55$）；画前先做素因数分解，按素因子个数分层（$0, 1, 2, 3$ 层）绝不会歪！
+  \item \textbf{把“元素个数等于 $2^n$”当成布尔代数的充分条件}：元素数为 $2^n$ 只是\textbf{必要条件}！反例 $S_{24}$ 有 $8=2^3$ 个元素，但因含平方素因子 $2^3$，元素 $2$ 无补元，不是布尔代数。
+  \item \textbf{判别分配格找的子集不是子格}：检验找到的 5 元子集是否同构于 $M_3$ 或 $N_5$ 时，必须确认这 5 个元素关于\textbf{原格}的 $\lor$ 和 $\land$ 运算封闭。
+\end{enumerate}
+\end{notebox}
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{高频大题题型} & \textbf{标准满分答题骨架} \\
+\midrule
+验证自定义运算构成阿贝尔群 / 域 & 写“证：”$\to$（1）封闭性与结果唯一性 $\to$（2）结合律 $\to$（3）单位元 $e\in S$ $\to$（4）每元逆元 $a^{-1}\in S$ $\to$（5）交换律；（若是环/域，再补乘法半群、左右分配律、乘法交换、$|F|\ge 2$ 及非零元乘逆）$\to$ 写结论。 \\
+证明某系统构成布尔代数（10 分大题） & 写“证：”$\to$（1）证是格（偏序查任意两元有 $\operatorname{lub},\operatorname{glb}$；或代数查交换/结合/吸收）$\to$（2）证是分配格（分配律或不含 $M_3,N_5$ 子格）$\to$（3）指出全下界 $0$ 与全上界 $1$（有界格）$\to$（4）逐一给出每个元素的补元并核验 $a\land b=0, a\lor b=1$（有补格）$\to$ 得出是有补分配格即布尔代数。 \\
+判断并分类同态映射 & 先证同态方程 $f(x*y)=f(x)\circ f(y)$ $\to$ 再按第 8 章判单射（$f(x_1)=f(x_2)\Rightarrow x_1=x_2$）与满射（值域是否等于陪域）$\to$ 写清具体类型名称。 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\end{document}

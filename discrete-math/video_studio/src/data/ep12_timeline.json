@@ -1,0 +1,843 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1440,
+  "bpm": 90.0,
+  "framesPerBeat": 20,
+  "totalFrames": 6940,
+  "totalDuration": 231.3333,
+  "tts": {
+    "provider": "MiniMax Domestic",
+    "model": "speech-2.8-hd",
+    "voiceId": "Chinese (Mandarin)_Gentleman",
+    "speed": 1.0,
+    "pitch": 0
+  },
+  "scenes": [
+    {
+      "id": "s01_hook",
+      "start": 0.0,
+      "end": 19.6667,
+      "startFrame": 0,
+      "endFrame": 590,
+      "durationFrames": 590,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 18.6399,
+      "tailFrames": 20,
+      "tailSec": 0.6667,
+      "audioPath": "/tmp/lisan_ep12_audio/s01_hook.mp3",
+      "subtitles": [
+        {
+          "text": "4名工程师配4个岗位",
+          "startMs": 333,
+          "endMs": 2685,
+          "localStartFrame": 10,
+          "localEndFrame": 81,
+          "globalStartFrame": 10,
+          "globalEndFrame": 81
+        },
+        {
+          "text": "前3人先到先得挑走3岗",
+          "startMs": 2685,
+          "endMs": 5812,
+          "localStartFrame": 81,
+          "localEndFrame": 174,
+          "globalStartFrame": 81,
+          "globalEndFrame": 174
+        },
+        {
+          "text": "第4人只胜任已被占的岗",
+          "startMs": 5812,
+          "endMs": 8499,
+          "localStartFrame": 174,
+          "localEndFrame": 255,
+          "globalStartFrame": 174,
+          "globalEndFrame": 255
+        },
+        {
+          "text": "是不是就配不齐了？",
+          "startMs": 8499,
+          "endMs": 9997,
+          "localStartFrame": 255,
+          "localEndFrame": 300,
+          "globalStartFrame": 255,
+          "globalEndFrame": 300
+        },
+        {
+          "text": "根本不用推倒重来！",
+          "startMs": 10277,
+          "endMs": 11956,
+          "localStartFrame": 308,
+          "localEndFrame": 359,
+          "globalStartFrame": 308,
+          "globalEndFrame": 359
+        },
+        {
+          "text": "只要拉一条换岗连锁路",
+          "startMs": 11956,
+          "endMs": 14134,
+          "localStartFrame": 359,
+          "localEndFrame": 424,
+          "globalStartFrame": 359,
+          "globalEndFrame": 424
+        },
+        {
+          "text": "把路上已选和未选边红灰互换",
+          "startMs": 14134,
+          "endMs": 17175,
+          "localStartFrame": 424,
+          "localEndFrame": 515,
+          "globalStartFrame": 424,
+          "globalEndFrame": 515
+        },
+        {
+          "text": "匹配数立刻 +1！",
+          "startMs": 17175,
+          "endMs": 18873,
+          "localStartFrame": 515,
+          "localEndFrame": 566,
+          "globalStartFrame": 515,
+          "globalEndFrame": 566
+        }
+      ]
+    },
+    {
+      "id": "s02_bipartite",
+      "start": 19.6667,
+      "end": 53.6667,
+      "startFrame": 590,
+      "endFrame": 1610,
+      "durationFrames": 1020,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 33.048,
+      "tailFrames": 18,
+      "tailSec": 0.6,
+      "audioPath": "/tmp/lisan_ep12_audio/s02_bipartite.mp3",
+      "subtitles": [
+        {
+          "text": "题型1：10秒判别二部图",
+          "startMs": 333,
+          "endMs": 2987,
+          "localStartFrame": 10,
+          "localEndFrame": 90,
+          "globalStartFrame": 600,
+          "globalEndFrame": 680
+        },
+        {
+          "text": "口诀是黑白染色等于无奇圈",
+          "startMs": 2987,
+          "endMs": 5992,
+          "localStartFrame": 90,
+          "localEndFrame": 180,
+          "globalStartFrame": 680,
+          "globalEndFrame": 770
+        },
+        {
+          "text": "二部图充要条件：不含任何奇数长圈",
+          "startMs": 6272,
+          "endMs": 10233,
+          "localStartFrame": 188,
+          "localEndFrame": 307,
+          "globalStartFrame": 778,
+          "globalEndFrame": 897
+        },
+        {
+          "text": "等价于用两种颜色给顶点染色",
+          "startMs": 10233,
+          "endMs": 13372,
+          "localStartFrame": 307,
+          "localEndFrame": 401,
+          "globalStartFrame": 897,
+          "globalEndFrame": 991
+        },
+        {
+          "text": "相连两点不同色",
+          "startMs": 13372,
+          "endMs": 15088,
+          "localStartFrame": 401,
+          "localEndFrame": 453,
+          "globalStartFrame": 991,
+          "globalEndFrame": 1043
+        },
+        {
+          "text": "看左图 A：4点环外挂一条边",
+          "startMs": 15417,
+          "endMs": 18383,
+          "localStartFrame": 463,
+          "localEndFrame": 551,
+          "globalStartFrame": 1053,
+          "globalEndFrame": 1141
+        },
+        {
+          "text": "金红交替染色零冲突",
+          "startMs": 18383,
+          "endMs": 20832,
+          "localStartFrame": 551,
+          "localEndFrame": 625,
+          "globalStartFrame": 1141,
+          "globalEndFrame": 1215
+        },
+        {
+          "text": "直接拆出 V₁ 和 V₂，是二部图！",
+          "startMs": 20832,
+          "endMs": 24187,
+          "localStartFrame": 625,
+          "localEndFrame": 726,
+          "globalStartFrame": 1215,
+          "globalEndFrame": 1316
+        },
+        {
+          "text": "看右图 B：含三角形奇圈",
+          "startMs": 24467,
+          "endMs": 27116,
+          "localStartFrame": 734,
+          "localEndFrame": 813,
+          "globalStartFrame": 1324,
+          "globalEndFrame": 1403
+        },
+        {
+          "text": "染到第3点同色相撞",
+          "startMs": 27116,
+          "endMs": 29641,
+          "localStartFrame": 813,
+          "localEndFrame": 889,
+          "globalStartFrame": 1403,
+          "globalEndFrame": 1479
+        },
+        {
+          "text": "朱红圈出长3奇圈，非二部图！",
+          "startMs": 29641,
+          "endMs": 33237,
+          "localStartFrame": 889,
+          "localEndFrame": 997,
+          "globalStartFrame": 1479,
+          "globalEndFrame": 1587
+        }
+      ]
+    },
+    {
+      "id": "s03_augment_walk",
+      "start": 53.6667,
+      "end": 117.6667,
+      "startFrame": 1610,
+      "endFrame": 3530,
+      "durationFrames": 1920,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 62.82,
+      "tailFrames": 25,
+      "tailSec": 0.8333,
+      "audioPath": "/tmp/lisan_ep12_audio/s03_augment_walk.mp3",
+      "subtitles": [
+        {
+          "text": "题型2 核心大戏",
+          "startMs": 333,
+          "endMs": 1886,
+          "localStartFrame": 10,
+          "localEndFrame": 57,
+          "globalStartFrame": 1620,
+          "globalEndFrame": 1667
+        },
+        {
+          "text": "手把手找可增广交错路径 P",
+          "startMs": 1886,
+          "endMs": 5179,
+          "localStartFrame": 57,
+          "localEndFrame": 155,
+          "globalStartFrame": 1667,
+          "globalEndFrame": 1765
+        },
+        {
+          "text": "看这张 4×4 二部图 G",
+          "startMs": 5459,
+          "endMs": 7445,
+          "localStartFrame": 164,
+          "localEndFrame": 223,
+          "globalStartFrame": 1774,
+          "globalEndFrame": 1833
+        },
+        {
+          "text": "当前匹配 M 是3条粗红实线",
+          "startMs": 7445,
+          "endMs": 10245,
+          "localStartFrame": 223,
+          "localEndFrame": 307,
+          "globalStartFrame": 1833,
+          "globalEndFrame": 1917
+        },
+        {
+          "text": "x₁ 配 y₁、x₂ 配 y₂、x₃ 配 y₃",
+          "startMs": 10245,
+          "endMs": 14705,
+          "localStartFrame": 307,
+          "localEndFrame": 441,
+          "globalStartFrame": 1917,
+          "globalEndFrame": 2051
+        },
+        {
+          "text": "其余5条细灰线是非匹配边",
+          "startMs": 14705,
+          "endMs": 17387,
+          "localStartFrame": 441,
+          "localEndFrame": 522,
+          "globalStartFrame": 2051,
+          "globalEndFrame": 2132
+        },
+        {
+          "text": "慢动作3步找增广路！",
+          "startMs": 17687,
+          "endMs": 19886,
+          "localStartFrame": 531,
+          "localEndFrame": 597,
+          "globalStartFrame": 2141,
+          "globalEndFrame": 2207
+        },
+        {
+          "text": "第1步，圈出非饱和点",
+          "startMs": 20185,
+          "endMs": 22656,
+          "localStartFrame": 606,
+          "localEndFrame": 680,
+          "globalStartFrame": 2216,
+          "globalEndFrame": 2290
+        },
+        {
+          "text": "也就是没连红粗线的孤单点",
+          "startMs": 22656,
+          "endMs": 25995,
+          "localStartFrame": 680,
+          "localEndFrame": 780,
+          "globalStartFrame": 2290,
+          "globalEndFrame": 2390
+        },
+        {
+          "text": "左边 x₄，右边 y₄",
+          "startMs": 25995,
+          "endMs": 28955,
+          "localStartFrame": 780,
+          "localEndFrame": 869,
+          "globalStartFrame": 2390,
+          "globalEndFrame": 2479
+        },
+        {
+          "text": "第2步，从 x₄ 出发",
+          "startMs": 29297,
+          "endMs": 31646,
+          "localStartFrame": 879,
+          "localEndFrame": 949,
+          "globalStartFrame": 2489,
+          "globalEndFrame": 2559
+        },
+        {
+          "text": "严格按走细线、退粗线交替推进",
+          "startMs": 31646,
+          "endMs": 35083,
+          "localStartFrame": 949,
+          "localEndFrame": 1052,
+          "globalStartFrame": 2559,
+          "globalEndFrame": 2662
+        },
+        {
+          "text": "x₄ 走细线到 y₁",
+          "startMs": 35343,
+          "endMs": 37588,
+          "localStartFrame": 1060,
+          "localEndFrame": 1128,
+          "globalStartFrame": 2670,
+          "globalEndFrame": 2738
+        },
+        {
+          "text": "y₁ 退粗线到 x₁",
+          "startMs": 37848,
+          "endMs": 39583,
+          "localStartFrame": 1135,
+          "localEndFrame": 1187,
+          "globalStartFrame": 2745,
+          "globalEndFrame": 2797
+        },
+        {
+          "text": "x₁ 走细线到 y₃",
+          "startMs": 39843,
+          "endMs": 42216,
+          "localStartFrame": 1195,
+          "localEndFrame": 1266,
+          "globalStartFrame": 2805,
+          "globalEndFrame": 2876
+        },
+        {
+          "text": "y₃ 退粗线到 x₃",
+          "startMs": 42476,
+          "endMs": 44338,
+          "localStartFrame": 1274,
+          "localEndFrame": 1330,
+          "globalStartFrame": 2884,
+          "globalEndFrame": 2940
+        },
+        {
+          "text": "x₃ 走细线，直达非饱和点 y₄！",
+          "startMs": 44598,
+          "endMs": 47482,
+          "localStartFrame": 1338,
+          "localEndFrame": 1424,
+          "globalStartFrame": 2948,
+          "globalEndFrame": 3034
+        },
+        {
+          "text": "数一下，共5条边，3细2粗",
+          "startMs": 47837,
+          "endMs": 51045,
+          "localStartFrame": 1435,
+          "localEndFrame": 1531,
+          "globalStartFrame": 3045,
+          "globalEndFrame": 3141
+        },
+        {
+          "text": "首尾都非饱和",
+          "startMs": 51045,
+          "endMs": 53705,
+          "localStartFrame": 1531,
+          "localEndFrame": 1611,
+          "globalStartFrame": 3141,
+          "globalEndFrame": 3221
+        },
+        {
+          "text": "第3步贴上考场定义",
+          "startMs": 53985,
+          "endMs": 56626,
+          "localStartFrame": 1620,
+          "localEndFrame": 1699,
+          "globalStartFrame": 3230,
+          "globalEndFrame": 3309
+        },
+        {
+          "text": "起点和终点都非饱和的交错路径",
+          "startMs": 56626,
+          "endMs": 60169,
+          "localStartFrame": 1699,
+          "localEndFrame": 1805,
+          "globalStartFrame": 3309,
+          "globalEndFrame": 3415
+        },
+        {
+          "text": "就是可增广交错路径 P！",
+          "startMs": 60169,
+          "endMs": 63010,
+          "localStartFrame": 1805,
+          "localEndFrame": 1890,
+          "globalStartFrame": 3415,
+          "globalEndFrame": 3500
+        }
+      ]
+    },
+    {
+      "id": "s04_sym_diff",
+      "start": 117.6667,
+      "end": 157.3333,
+      "startFrame": 3530,
+      "endFrame": 4720,
+      "durationFrames": 1190,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 38.7,
+      "tailFrames": 19,
+      "tailSec": 0.6333,
+      "audioPath": "/tmp/lisan_ep12_audio/s04_sym_diff.mp3",
+      "subtitles": [
+        {
+          "text": "找到路怎么翻边？",
+          "startMs": 333,
+          "endMs": 1650,
+          "localStartFrame": 10,
+          "localEndFrame": 50,
+          "globalStartFrame": 3540,
+          "globalEndFrame": 3580
+        },
+        {
+          "text": "用对称差 M' = M ⊕ E(P)",
+          "startMs": 1650,
+          "endMs": 5470,
+          "localStartFrame": 50,
+          "localEndFrame": 164,
+          "globalStartFrame": 3580,
+          "globalEndFrame": 3694
+        },
+        {
+          "text": "记死翻牌口诀！",
+          "startMs": 5470,
+          "endMs": 6886,
+          "localStartFrame": 164,
+          "localEndFrame": 207,
+          "globalStartFrame": 3694,
+          "globalEndFrame": 3737
+        },
+        {
+          "text": "在路径 P 上：原粗红变细灰",
+          "startMs": 7166,
+          "endMs": 10282,
+          "localStartFrame": 215,
+          "localEndFrame": 308,
+          "globalStartFrame": 3745,
+          "globalEndFrame": 3838
+        },
+        {
+          "text": "踢掉 (x₁, y₁) 和 (x₃, y₃)",
+          "startMs": 10282,
+          "endMs": 13433,
+          "localStartFrame": 308,
+          "localEndFrame": 403,
+          "globalStartFrame": 3838,
+          "globalEndFrame": 3933
+        },
+        {
+          "text": "原细灰变粗红",
+          "startMs": 13433,
+          "endMs": 14900,
+          "localStartFrame": 403,
+          "localEndFrame": 447,
+          "globalStartFrame": 3933,
+          "globalEndFrame": 3977
+        },
+        {
+          "text": "纳入 (x₄, y₁)、(x₁, y₃)、(x₃, y₄)",
+          "startMs": 14900,
+          "endMs": 19604,
+          "localStartFrame": 447,
+          "localEndFrame": 588,
+          "globalStartFrame": 3977,
+          "globalEndFrame": 4118
+        },
+        {
+          "text": "不在路径 P 上的边原封不动",
+          "startMs": 19953,
+          "endMs": 21999,
+          "localStartFrame": 599,
+          "localEndFrame": 660,
+          "globalStartFrame": 4129,
+          "globalEndFrame": 4190
+        },
+        {
+          "text": "保留 (x₂, y₂)！",
+          "startMs": 21999,
+          "endMs": 23475,
+          "localStartFrame": 660,
+          "localEndFrame": 704,
+          "globalStartFrame": 4190,
+          "globalEndFrame": 4234
+        },
+        {
+          "text": "看匹配数变化",
+          "startMs": 23775,
+          "endMs": 25172,
+          "localStartFrame": 713,
+          "localEndFrame": 755,
+          "globalStartFrame": 4243,
+          "globalEndFrame": 4285
+        },
+        {
+          "text": "从 3 变成 3 - 2 + 3 = 4",
+          "startMs": 25172,
+          "endMs": 28506,
+          "localStartFrame": 755,
+          "localEndFrame": 855,
+          "globalStartFrame": 4285,
+          "globalEndFrame": 4385
+        },
+        {
+          "text": "正好等于 |V₁|",
+          "startMs": 28506,
+          "endMs": 30200,
+          "localStartFrame": 855,
+          "localEndFrame": 906,
+          "globalStartFrame": 4385,
+          "globalEndFrame": 4436
+        },
+        {
+          "text": "考场必答一句",
+          "startMs": 30480,
+          "endMs": 32025,
+          "localStartFrame": 914,
+          "localEndFrame": 961,
+          "globalStartFrame": 4444,
+          "globalEndFrame": 4491
+        },
+        {
+          "text": "M' 饱和了 V₁ 全部4点",
+          "startMs": 32025,
+          "endMs": 34408,
+          "localStartFrame": 961,
+          "localEndFrame": 1032,
+          "globalStartFrame": 4491,
+          "globalEndFrame": 4562
+        },
+        {
+          "text": "它是从 V₁ 到 V₂ 的完备匹配",
+          "startMs": 34408,
+          "endMs": 37578,
+          "localStartFrame": 1032,
+          "localEndFrame": 1127,
+          "globalStartFrame": 4562,
+          "globalEndFrame": 4657
+        },
+        {
+          "text": "也是最大匹配！",
+          "startMs": 37578,
+          "endMs": 38867,
+          "localStartFrame": 1127,
+          "localEndFrame": 1166,
+          "globalStartFrame": 4657,
+          "globalEndFrame": 4696
+        }
+      ]
+    },
+    {
+      "id": "s05_hall_vs_t",
+      "start": 157.3333,
+      "end": 211.3333,
+      "startFrame": 4720,
+      "endFrame": 6340,
+      "durationFrames": 1620,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 52.956,
+      "tailFrames": 21,
+      "tailSec": 0.7,
+      "audioPath": "/tmp/lisan_ep12_audio/s05_hall_vs_t.mp3",
+      "subtitles": [
+        {
+          "text": "题型3 必考辨析：Hall 条件与 t 条件",
+          "startMs": 333,
+          "endMs": 4029,
+          "localStartFrame": 10,
+          "localEndFrame": 121,
+          "globalStartFrame": 4730,
+          "globalEndFrame": 4841
+        },
+        {
+          "text": "先看 t 条件为何在图 G 上失效",
+          "startMs": 4309,
+          "endMs": 7359,
+          "localStartFrame": 129,
+          "localEndFrame": 221,
+          "globalStartFrame": 4849,
+          "globalEndFrame": 4941
+        },
+        {
+          "text": "它要求左边最小度数 ≥ t",
+          "startMs": 7359,
+          "endMs": 10581,
+          "localStartFrame": 221,
+          "localEndFrame": 317,
+          "globalStartFrame": 4941,
+          "globalEndFrame": 5037
+        },
+        {
+          "text": "右边最大度数 ≤ t",
+          "startMs": 10581,
+          "endMs": 13126,
+          "localStartFrame": 317,
+          "localEndFrame": 394,
+          "globalStartFrame": 5037,
+          "globalEndFrame": 5114
+        },
+        {
+          "text": "算图 G：x₄ 度数 = 1",
+          "startMs": 13386,
+          "endMs": 16094,
+          "localStartFrame": 402,
+          "localEndFrame": 483,
+          "globalStartFrame": 5122,
+          "globalEndFrame": 5203
+        },
+        {
+          "text": "y₁ 度数 = 3，找不到满足的 t！",
+          "startMs": 16094,
+          "endMs": 18615,
+          "localStartFrame": 483,
+          "localEndFrame": 558,
+          "globalStartFrame": 5203,
+          "globalEndFrame": 5278
+        },
+        {
+          "text": "牢记：t 条件只是充分不必要条件",
+          "startMs": 18945,
+          "endMs": 22023,
+          "localStartFrame": 568,
+          "localEndFrame": 661,
+          "globalStartFrame": 5288,
+          "globalEndFrame": 5381
+        },
+        {
+          "text": "不满足它，绝不代表无完备匹配！",
+          "startMs": 22023,
+          "endMs": 24731,
+          "localStartFrame": 661,
+          "localEndFrame": 742,
+          "globalStartFrame": 5381,
+          "globalEndFrame": 5462
+        },
+        {
+          "text": "Hall 条件才是充要条件！",
+          "startMs": 25031,
+          "endMs": 27378,
+          "localStartFrame": 751,
+          "localEndFrame": 821,
+          "globalStartFrame": 5471,
+          "globalEndFrame": 5541
+        },
+        {
+          "text": "翻译成人话：任挑 k 个人",
+          "startMs": 27378,
+          "endMs": 30434,
+          "localStartFrame": 821,
+          "localEndFrame": 913,
+          "globalStartFrame": 5541,
+          "globalEndFrame": 5633
+        },
+        {
+          "text": "候选岗位合集不少于 k 个",
+          "startMs": 30434,
+          "endMs": 32942,
+          "localStartFrame": 913,
+          "localEndFrame": 988,
+          "globalStartFrame": 5633,
+          "globalEndFrame": 5708
+        },
+        {
+          "text": "一招秒两类题：正面看",
+          "startMs": 33273,
+          "endMs": 35924,
+          "localStartFrame": 998,
+          "localEndFrame": 1078,
+          "globalStartFrame": 5718,
+          "globalEndFrame": 5798
+        },
+        {
+          "text": "图 G 已有完备匹配",
+          "startMs": 35924,
+          "endMs": 39275,
+          "localStartFrame": 1078,
+          "localEndFrame": 1178,
+          "globalStartFrame": 5798,
+          "globalEndFrame": 5898
+        },
+        {
+          "text": "必满足 Hall 条件",
+          "startMs": 39275,
+          "endMs": 40894,
+          "localStartFrame": 1178,
+          "localEndFrame": 1227,
+          "globalStartFrame": 5898,
+          "globalEndFrame": 5947
+        },
+        {
+          "text": "反例抓人多坑少",
+          "startMs": 41174,
+          "endMs": 43139,
+          "localStartFrame": 1235,
+          "localEndFrame": 1294,
+          "globalStartFrame": 5955,
+          "globalEndFrame": 6014
+        },
+        {
+          "text": "x₁、x₂、x₃ 只连 y₁、y₂ 两岗",
+          "startMs": 43139,
+          "endMs": 48455,
+          "localStartFrame": 1294,
+          "localEndFrame": 1454,
+          "globalStartFrame": 6014,
+          "globalEndFrame": 6174
+        },
+        {
+          "text": "2 < 3 违背 Hall 条件",
+          "startMs": 48455,
+          "endMs": 51560,
+          "localStartFrame": 1454,
+          "localEndFrame": 1547,
+          "globalStartFrame": 6174,
+          "globalEndFrame": 6267
+        },
+        {
+          "text": "绝无完备匹配！",
+          "startMs": 51560,
+          "endMs": 53148,
+          "localStartFrame": 1547,
+          "localEndFrame": 1594,
+          "globalStartFrame": 6267,
+          "globalEndFrame": 6314
+        }
+      ]
+    },
+    {
+      "id": "s06_quiz",
+      "start": 211.3333,
+      "end": 231.3333,
+      "startFrame": 6340,
+      "endFrame": 6940,
+      "durationFrames": 600,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 17.2609,
+      "tailFrames": 72,
+      "tailSec": 2.4,
+      "audioPath": "/tmp/lisan_ep12_audio/s06_quiz.mp3",
+      "subtitles": [
+        {
+          "text": "结尾3道阶梯题趁热练手",
+          "startMs": 333,
+          "endMs": 2276,
+          "localStartFrame": 10,
+          "localEndFrame": 68,
+          "globalStartFrame": 6350,
+          "globalEndFrame": 6408
+        },
+        {
+          "text": "第1题：10秒判5点图是不是二部图",
+          "startMs": 2556,
+          "endMs": 6230,
+          "localStartFrame": 77,
+          "localEndFrame": 187,
+          "globalStartFrame": 6417,
+          "globalEndFrame": 6527
+        },
+        {
+          "text": "第2题口算对称差翻边",
+          "startMs": 6230,
+          "endMs": 8981,
+          "localStartFrame": 187,
+          "localEndFrame": 269,
+          "globalStartFrame": 6527,
+          "globalEndFrame": 6609
+        },
+        {
+          "text": "第3题辨析骑手派单中的 Hall 与 t 条件",
+          "startMs": 8981,
+          "endMs": 13242,
+          "localStartFrame": 269,
+          "localEndFrame": 397,
+          "globalStartFrame": 6609,
+          "globalEndFrame": 6737
+        },
+        {
+          "text": "现在截屏试算",
+          "startMs": 13542,
+          "endMs": 14926,
+          "localStartFrame": 406,
+          "localEndFrame": 448,
+          "globalStartFrame": 6746,
+          "globalEndFrame": 6788
+        },
+        {
+          "text": "完整解析与答案放在评论区！",
+          "startMs": 14926,
+          "endMs": 17494,
+          "localStartFrame": 448,
+          "localEndFrame": 525,
+          "globalStartFrame": 6788,
+          "globalEndFrame": 6865
+        }
+      ]
+    }
+  ]
+}

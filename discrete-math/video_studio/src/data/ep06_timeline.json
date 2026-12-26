@@ -1,0 +1,778 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1440,
+  "bpm": 90.0,
+  "framesPerBeat": 20,
+  "totalFrames": 7010,
+  "totalDuration": 233.6667,
+  "tts": {
+    "provider": "MiniMax Domestic",
+    "model": "speech-2.8-hd",
+    "voiceId": "Chinese (Mandarin)_Gentleman",
+    "speed": 1.0,
+    "pitch": 0
+  },
+  "scenes": [
+    {
+      "id": "s01_hook",
+      "start": 0.0,
+      "end": 17.0,
+      "startFrame": 0,
+      "endFrame": 510,
+      "durationFrames": 510,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 15.8084,
+      "tailFrames": 25,
+      "tailSec": 0.8333,
+      "audioPath": "/tmp/lisan_ep06_audio/s01_hook.mp3",
+      "subtitles": [
+        {
+          "text": "无向树是离散数学最稳的送分大题",
+          "startMs": 333,
+          "endMs": 3043,
+          "localStartFrame": 10,
+          "localEndFrame": 91,
+          "globalStartFrame": 10,
+          "globalEndFrame": 91
+        },
+        {
+          "text": "一句话记住什么是树",
+          "startMs": 3363,
+          "endMs": 5363,
+          "localStartFrame": 101,
+          "localEndFrame": 161,
+          "globalStartFrame": 101,
+          "globalEndFrame": 161
+        },
+        {
+          "text": "所有点连成一片，但绝不绕成圈",
+          "startMs": 5363,
+          "endMs": 8208,
+          "localStartFrame": 161,
+          "localEndFrame": 246,
+          "globalStartFrame": 161,
+          "globalEndFrame": 246
+        },
+        {
+          "text": "只要攥紧黄金等式",
+          "startMs": 8548,
+          "endMs": 10294,
+          "localStartFrame": 256,
+          "localEndFrame": 309,
+          "globalStartFrame": 256,
+          "globalEndFrame": 309
+        },
+        {
+          "text": "边数 m = 点数 n - 1",
+          "startMs": 10294,
+          "endMs": 12839,
+          "localStartFrame": 309,
+          "localEndFrame": 385,
+          "globalStartFrame": 309,
+          "globalEndFrame": 385
+        },
+        {
+          "text": "后面3道大题全是照步骤拿满分",
+          "startMs": 12839,
+          "endMs": 16041,
+          "localStartFrame": 385,
+          "localEndFrame": 481,
+          "globalStartFrame": 385,
+          "globalEndFrame": 481
+        }
+      ]
+    },
+    {
+      "id": "s02_tree_eq",
+      "start": 17.0,
+      "end": 61.6667,
+      "startFrame": 510,
+      "endFrame": 1850,
+      "durationFrames": 1340,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 43.488,
+      "tailFrames": 25,
+      "tailSec": 0.8333,
+      "audioPath": "/tmp/lisan_ep06_audio/s02_tree_eq.mp3",
+      "subtitles": [
+        {
+          "text": "题型1：万能树叶方程，30秒秒杀",
+          "startMs": 333,
+          "endMs": 4447,
+          "localStartFrame": 10,
+          "localEndFrame": 133,
+          "globalStartFrame": 520,
+          "globalEndFrame": 643
+        },
+        {
+          "text": "把 m = n - 1 塞进握手定理",
+          "startMs": 4747,
+          "endMs": 8027,
+          "localStartFrame": 142,
+          "localEndFrame": 241,
+          "globalStartFrame": 652,
+          "globalEndFrame": 751
+        },
+        {
+          "text": "立刻变成 2(n - 1) = ∑ d(v)",
+          "startMs": 8027,
+          "endMs": 12280,
+          "localStartFrame": 241,
+          "localEndFrame": 368,
+          "globalStartFrame": 751,
+          "globalEndFrame": 878
+        },
+        {
+          "text": "树叶就是度数为 1 的端点",
+          "startMs": 12280,
+          "endMs": 15096,
+          "localStartFrame": 368,
+          "localEndFrame": 453,
+          "globalStartFrame": 878,
+          "globalEndFrame": 963
+        },
+        {
+          "text": "看例题：树有3 个 4 度点",
+          "startMs": 15457,
+          "endMs": 18065,
+          "localStartFrame": 464,
+          "localEndFrame": 542,
+          "globalStartFrame": 974,
+          "globalEndFrame": 1052
+        },
+        {
+          "text": "2 个 3 度点、2 个 2 度点",
+          "startMs": 18065,
+          "endMs": 20618,
+          "localStartFrame": 542,
+          "localEndFrame": 619,
+          "globalStartFrame": 1052,
+          "globalEndFrame": 1129
+        },
+        {
+          "text": "其余全是树叶",
+          "startMs": 20618,
+          "endMs": 22268,
+          "localStartFrame": 619,
+          "localEndFrame": 668,
+          "globalStartFrame": 1129,
+          "globalEndFrame": 1178
+        },
+        {
+          "text": "求树叶数 x 和总点数 n",
+          "startMs": 22268,
+          "endMs": 25249,
+          "localStartFrame": 668,
+          "localEndFrame": 757,
+          "globalStartFrame": 1178,
+          "globalEndFrame": 1267
+        },
+        {
+          "text": "总点数 n = 7 + x，代入方程",
+          "startMs": 25569,
+          "endMs": 30396,
+          "localStartFrame": 767,
+          "localEndFrame": 912,
+          "globalStartFrame": 1277,
+          "globalEndFrame": 1422
+        },
+        {
+          "text": "2(6 + x) = 12 + 6 + 4 + x",
+          "startMs": 30396,
+          "endMs": 35314,
+          "localStartFrame": 912,
+          "localEndFrame": 1059,
+          "globalStartFrame": 1422,
+          "globalEndFrame": 1569
+        },
+        {
+          "text": "即 12 + 2x = 22 + x",
+          "startMs": 35669,
+          "endMs": 39832,
+          "localStartFrame": 1070,
+          "localEndFrame": 1195,
+          "globalStartFrame": 1580,
+          "globalEndFrame": 1705
+        },
+        {
+          "text": "秒出 x = 10 片树叶",
+          "startMs": 39832,
+          "endMs": 42508,
+          "localStartFrame": 1195,
+          "localEndFrame": 1275,
+          "globalStartFrame": 1705,
+          "globalEndFrame": 1785
+        },
+        {
+          "text": "总点数 n = 17！",
+          "startMs": 42508,
+          "endMs": 43673,
+          "localStartFrame": 1275,
+          "localEndFrame": 1310,
+          "globalStartFrame": 1785,
+          "globalEndFrame": 1820
+        }
+      ]
+    },
+    {
+      "id": "s03_kruskal",
+      "start": 61.6667,
+      "end": 97.0,
+      "startFrame": 1850,
+      "endFrame": 2910,
+      "durationFrames": 1060,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 34.164,
+      "tailFrames": 25,
+      "tailSec": 0.8333,
+      "audioPath": "/tmp/lisan_ep06_audio/s03_kruskal.mp3",
+      "subtitles": [
+        {
+          "text": "题型2：Kruskal 最小生成树",
+          "startMs": 333,
+          "endMs": 3646,
+          "localStartFrame": 10,
+          "localEndFrame": 109,
+          "globalStartFrame": 1860,
+          "globalEndFrame": 1959
+        },
+        {
+          "text": "规则就三句：边权从小到大排",
+          "startMs": 3946,
+          "endMs": 7284,
+          "localStartFrame": 118,
+          "localEndFrame": 219,
+          "globalStartFrame": 1968,
+          "globalEndFrame": 2069
+        },
+        {
+          "text": "挑便宜的连，会成圈就划掉跳过",
+          "startMs": 7284,
+          "endMs": 10858,
+          "localStartFrame": 219,
+          "localEndFrame": 326,
+          "globalStartFrame": 2069,
+          "globalEndFrame": 2176
+        },
+        {
+          "text": "连满 n - 1 条立刻收工！",
+          "startMs": 10858,
+          "endMs": 13227,
+          "localStartFrame": 326,
+          "localEndFrame": 397,
+          "globalStartFrame": 2176,
+          "globalEndFrame": 2247
+        },
+        {
+          "text": "看5点7边带权图，要选 4 条边",
+          "startMs": 13547,
+          "endMs": 16385,
+          "localStartFrame": 406,
+          "localEndFrame": 492,
+          "globalStartFrame": 2256,
+          "globalEndFrame": 2342
+        },
+        {
+          "text": "先连边 1 和边 2",
+          "startMs": 16685,
+          "endMs": 18291,
+          "localStartFrame": 501,
+          "localEndFrame": 549,
+          "globalStartFrame": 2351,
+          "globalEndFrame": 2399
+        },
+        {
+          "text": "轮到边 3，连 v₁ 和 v₃",
+          "startMs": 18641,
+          "endMs": 21084,
+          "localStartFrame": 559,
+          "localEndFrame": 633,
+          "globalStartFrame": 2409,
+          "globalEndFrame": 2483
+        },
+        {
+          "text": "瞬间围成三角形闭合圈，打叉跳过！",
+          "startMs": 21084,
+          "endMs": 24334,
+          "localStartFrame": 633,
+          "localEndFrame": 730,
+          "globalStartFrame": 2483,
+          "globalEndFrame": 2580
+        },
+        {
+          "text": "接着连边 4 和边 5，都没成圈",
+          "startMs": 24654,
+          "endMs": 27492,
+          "localStartFrame": 740,
+          "localEndFrame": 825,
+          "globalStartFrame": 2590,
+          "globalEndFrame": 2675
+        },
+        {
+          "text": "凑满 4 条边直接收官！",
+          "startMs": 27792,
+          "endMs": 29876,
+          "localStartFrame": 834,
+          "localEndFrame": 896,
+          "globalStartFrame": 2684,
+          "globalEndFrame": 2746
+        },
+        {
+          "text": "边 6、边 7 不用看",
+          "startMs": 29876,
+          "endMs": 31660,
+          "localStartFrame": 896,
+          "localEndFrame": 950,
+          "globalStartFrame": 2746,
+          "globalEndFrame": 2800
+        },
+        {
+          "text": "总权 1 + 2 + 4 + 5 = 12！",
+          "startMs": 31660,
+          "endMs": 34344,
+          "localStartFrame": 950,
+          "localEndFrame": 1030,
+          "globalStartFrame": 2800,
+          "globalEndFrame": 2880
+        }
+      ]
+    },
+    {
+      "id": "s04_huffman_build",
+      "start": 97.0,
+      "end": 144.6667,
+      "startFrame": 2910,
+      "endFrame": 4340,
+      "durationFrames": 1430,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 46.44,
+      "tailFrames": 26,
+      "tailSec": 0.8667,
+      "audioPath": "/tmp/lisan_ep06_audio/s04_huffman_build.mp3",
+      "subtitles": [
+        {
+          "text": "题型3：Huffman 最优二叉树",
+          "startMs": 333,
+          "endMs": 3124,
+          "localStartFrame": 10,
+          "localEndFrame": 94,
+          "globalStartFrame": 2920,
+          "globalEndFrame": 3004
+        },
+        {
+          "text": "每次挑池子里最小的两个数合并放回",
+          "startMs": 3424,
+          "endMs": 7139,
+          "localStartFrame": 103,
+          "localEndFrame": 214,
+          "globalStartFrame": 3013,
+          "globalEndFrame": 3124
+        },
+        {
+          "text": "直到合成一棵大树",
+          "startMs": 7139,
+          "endMs": 8849,
+          "localStartFrame": 214,
+          "localEndFrame": 265,
+          "globalStartFrame": 3124,
+          "globalEndFrame": 3175
+        },
+        {
+          "text": "最后左枝标 0、右枝标 1",
+          "startMs": 8849,
+          "endMs": 11857,
+          "localStartFrame": 265,
+          "localEndFrame": 356,
+          "globalStartFrame": 3175,
+          "globalEndFrame": 3266
+        },
+        {
+          "text": "看 5 个权值：{2, 3, 5, 7, 13}",
+          "startMs": 12177,
+          "endMs": 16895,
+          "localStartFrame": 365,
+          "localEndFrame": 507,
+          "globalStartFrame": 3275,
+          "globalEndFrame": 3417
+        },
+        {
+          "text": "2 + 3 = 5",
+          "startMs": 17237,
+          "endMs": 18958,
+          "localStartFrame": 517,
+          "localEndFrame": 569,
+          "globalStartFrame": 3427,
+          "globalEndFrame": 3479
+        },
+        {
+          "text": "5 + 5 = 10",
+          "startMs": 18958,
+          "endMs": 20741,
+          "localStartFrame": 569,
+          "localEndFrame": 622,
+          "globalStartFrame": 3479,
+          "globalEndFrame": 3532
+        },
+        {
+          "text": "7 + 10 = 17",
+          "startMs": 20741,
+          "endMs": 22833,
+          "localStartFrame": 622,
+          "localEndFrame": 685,
+          "globalStartFrame": 3532,
+          "globalEndFrame": 3595
+        },
+        {
+          "text": "最后 13 + 17 = 30（树根）！",
+          "startMs": 22833,
+          "endMs": 26773,
+          "localStartFrame": 685,
+          "localEndFrame": 803,
+          "globalStartFrame": 3595,
+          "globalEndFrame": 3713
+        },
+        {
+          "text": "左 0 右 1 顺着树根往下读：13→0",
+          "startMs": 27093,
+          "endMs": 31668,
+          "localStartFrame": 813,
+          "localEndFrame": 950,
+          "globalStartFrame": 3723,
+          "globalEndFrame": 3860
+        },
+        {
+          "text": "7→10，5→110，2→1110，3→1111",
+          "startMs": 31668,
+          "endMs": 38719,
+          "localStartFrame": 950,
+          "localEndFrame": 1162,
+          "globalStartFrame": 3860,
+          "globalEndFrame": 4072
+        },
+        {
+          "text": "所有码都在叶子上",
+          "startMs": 39109,
+          "endMs": 40752,
+          "localStartFrame": 1173,
+          "localEndFrame": 1223,
+          "globalStartFrame": 4083,
+          "globalEndFrame": 4133
+        },
+        {
+          "text": "谁也不是别人的开头，所以叫前缀码",
+          "startMs": 40752,
+          "endMs": 44892,
+          "localStartFrame": 1223,
+          "localEndFrame": 1347,
+          "globalStartFrame": 4133,
+          "globalEndFrame": 4257
+        },
+        {
+          "text": "解码绝无歧义",
+          "startMs": 44892,
+          "endMs": 46637,
+          "localStartFrame": 1347,
+          "localEndFrame": 1399,
+          "globalStartFrame": 4257,
+          "globalEndFrame": 4309
+        }
+      ]
+    },
+    {
+      "id": "s05_huffman_weight",
+      "start": 144.6667,
+      "end": 193.6667,
+      "startFrame": 4340,
+      "endFrame": 5810,
+      "durationFrames": 1470,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 47.844,
+      "tailFrames": 24,
+      "tailSec": 0.8,
+      "audioPath": "/tmp/lisan_ep06_audio/s05_huffman_weight.mp3",
+      "subtitles": [
+        {
+          "text": "算完树别急，必考树权 W(T) 和节约率",
+          "startMs": 333,
+          "endMs": 3728,
+          "localStartFrame": 10,
+          "localEndFrame": 112,
+          "globalStartFrame": 4350,
+          "globalEndFrame": 4452
+        },
+        {
+          "text": "树权自带双校验：定义法",
+          "startMs": 4028,
+          "endMs": 7139,
+          "localStartFrame": 121,
+          "localEndFrame": 214,
+          "globalStartFrame": 4461,
+          "globalEndFrame": 4554
+        },
+        {
+          "text": "权值乘码长相加",
+          "startMs": 7139,
+          "endMs": 9384,
+          "localStartFrame": 214,
+          "localEndFrame": 282,
+          "globalStartFrame": 4554,
+          "globalEndFrame": 4622
+        },
+        {
+          "text": "13×1 + 7×2 + 5×3 + 2×4 + 3×4 = 62",
+          "startMs": 9384,
+          "endMs": 15956,
+          "localStartFrame": 282,
+          "localEndFrame": 479,
+          "globalStartFrame": 4622,
+          "globalEndFrame": 4819
+        },
+        {
+          "text": "秒算验算：所有合并内部节点相加",
+          "startMs": 16321,
+          "endMs": 21234,
+          "localStartFrame": 490,
+          "localEndFrame": 637,
+          "globalStartFrame": 4830,
+          "globalEndFrame": 4977
+        },
+        {
+          "text": "5 + 10 + 17 + 30 = 62！",
+          "startMs": 21234,
+          "endMs": 25219,
+          "localStartFrame": 637,
+          "localEndFrame": 757,
+          "globalStartFrame": 4977,
+          "globalEndFrame": 5097
+        },
+        {
+          "text": "两数一致稳拿满分",
+          "startMs": 25219,
+          "endMs": 27866,
+          "localStartFrame": 757,
+          "localEndFrame": 836,
+          "globalStartFrame": 5097,
+          "globalEndFrame": 5176
+        },
+        {
+          "text": "再算节约率",
+          "startMs": 28237,
+          "endMs": 29737,
+          "localStartFrame": 847,
+          "localEndFrame": 892,
+          "globalStartFrame": 5187,
+          "globalEndFrame": 5232
+        },
+        {
+          "text": "5 个符号用等长码要 3 位",
+          "startMs": 29737,
+          "endMs": 33084,
+          "localStartFrame": 892,
+          "localEndFrame": 993,
+          "globalStartFrame": 5232,
+          "globalEndFrame": 5333
+        },
+        {
+          "text": "总长 3 × 30 = 90",
+          "startMs": 33084,
+          "endMs": 36708,
+          "localStartFrame": 993,
+          "localEndFrame": 1101,
+          "globalStartFrame": 5333,
+          "globalEndFrame": 5441
+        },
+        {
+          "text": "节约 (90 - 62) / 90 ≈ 31.1%",
+          "startMs": 36708,
+          "endMs": 42812,
+          "localStartFrame": 1101,
+          "localEndFrame": 1284,
+          "globalStartFrame": 5441,
+          "globalEndFrame": 5624
+        },
+        {
+          "text": "记住：左右对调编码会变",
+          "startMs": 43112,
+          "endMs": 45584,
+          "localStartFrame": 1293,
+          "localEndFrame": 1368,
+          "globalStartFrame": 5633,
+          "globalEndFrame": 5708
+        },
+        {
+          "text": "但最小树权永远唯一！",
+          "startMs": 45584,
+          "endMs": 48039,
+          "localStartFrame": 1368,
+          "localEndFrame": 1441,
+          "globalStartFrame": 5708,
+          "globalEndFrame": 5781
+        }
+      ]
+    },
+    {
+      "id": "s06_recap",
+      "start": 193.6667,
+      "end": 215.6667,
+      "startFrame": 5810,
+      "endFrame": 6470,
+      "durationFrames": 660,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 20.8691,
+      "tailFrames": 23,
+      "tailSec": 0.7667,
+      "audioPath": "/tmp/lisan_ep06_audio/s06_recap.mp3",
+      "subtitles": [
+        {
+          "text": "考场三步照抄",
+          "startMs": 333,
+          "endMs": 2067,
+          "localStartFrame": 10,
+          "localEndFrame": 62,
+          "globalStartFrame": 5820,
+          "globalEndFrame": 5872
+        },
+        {
+          "text": "① 算树叶",
+          "startMs": 2347,
+          "endMs": 3547,
+          "localStartFrame": 70,
+          "localEndFrame": 106,
+          "globalStartFrame": 5880,
+          "globalEndFrame": 5916
+        },
+        {
+          "text": "套 2(n - 1) = ∑ d(v)",
+          "startMs": 3547,
+          "endMs": 6508,
+          "localStartFrame": 106,
+          "localEndFrame": 195,
+          "globalStartFrame": 5916,
+          "globalEndFrame": 6005
+        },
+        {
+          "text": "树叶度数 = 1",
+          "startMs": 6508,
+          "endMs": 7913,
+          "localStartFrame": 195,
+          "localEndFrame": 237,
+          "globalStartFrame": 6005,
+          "globalEndFrame": 6047
+        },
+        {
+          "text": "② 画 Kruskal",
+          "startMs": 8193,
+          "endMs": 10023,
+          "localStartFrame": 246,
+          "localEndFrame": 301,
+          "globalStartFrame": 6056,
+          "globalEndFrame": 6111
+        },
+        {
+          "text": "从小到大挑边、遇圈跳过、选满 n - 1 条停",
+          "startMs": 10023,
+          "endMs": 14618,
+          "localStartFrame": 301,
+          "localEndFrame": 439,
+          "globalStartFrame": 6111,
+          "globalEndFrame": 6249
+        },
+        {
+          "text": "③ 做 Huffman",
+          "startMs": 14898,
+          "endMs": 16832,
+          "localStartFrame": 447,
+          "localEndFrame": 505,
+          "globalStartFrame": 6257,
+          "globalEndFrame": 6315
+        },
+        {
+          "text": "合最小两数、左 0 右 1、内部节点相加验算",
+          "startMs": 16832,
+          "endMs": 21102,
+          "localStartFrame": 505,
+          "localEndFrame": 633,
+          "globalStartFrame": 6315,
+          "globalEndFrame": 6443
+        }
+      ]
+    },
+    {
+      "id": "s07_quiz",
+      "start": 215.6667,
+      "end": 233.6667,
+      "startFrame": 6470,
+      "endFrame": 7010,
+      "durationFrames": 540,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 15.6807,
+      "tailFrames": 59,
+      "tailSec": 1.9667,
+      "audioPath": "/tmp/lisan_ep06_audio/s07_quiz.mp3",
+      "subtitles": [
+        {
+          "text": "最后3道阶梯题趁热练手",
+          "startMs": 333,
+          "endMs": 2404,
+          "localStartFrame": 10,
+          "localEndFrame": 72,
+          "globalStartFrame": 6480,
+          "globalEndFrame": 6542
+        },
+        {
+          "text": "第1题10秒心算树叶数",
+          "startMs": 2724,
+          "endMs": 4997,
+          "localStartFrame": 82,
+          "localEndFrame": 150,
+          "globalStartFrame": 6552,
+          "globalEndFrame": 6620
+        },
+        {
+          "text": "第2题练 Huffman 树权与编码",
+          "startMs": 4997,
+          "endMs": 8152,
+          "localStartFrame": 150,
+          "localEndFrame": 245,
+          "globalStartFrame": 6620,
+          "globalEndFrame": 6715
+        },
+        {
+          "text": "第3题专练等长编码节约率",
+          "startMs": 8152,
+          "endMs": 11239,
+          "localStartFrame": 245,
+          "localEndFrame": 337,
+          "globalStartFrame": 6715,
+          "globalEndFrame": 6807
+        },
+        {
+          "text": "现在截屏试算，完整解析放评论区",
+          "startMs": 11579,
+          "endMs": 14605,
+          "localStartFrame": 347,
+          "localEndFrame": 438,
+          "globalStartFrame": 6817,
+          "globalEndFrame": 6908
+        },
+        {
+          "text": "算完来核对",
+          "startMs": 14605,
+          "endMs": 15914,
+          "localStartFrame": 438,
+          "localEndFrame": 477,
+          "globalStartFrame": 6908,
+          "globalEndFrame": 6947
+        }
+      ]
+    }
+  ]
+}

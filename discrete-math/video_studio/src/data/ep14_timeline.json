@@ -1,0 +1,753 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1440,
+  "bpm": 90.0,
+  "framesPerBeat": 20,
+  "totalFrames": 6960,
+  "totalDuration": 232.0,
+  "tts": {
+    "provider": "MiniMax Domestic",
+    "model": "speech-2.8-hd",
+    "voiceId": "Chinese (Mandarin)_Gentleman",
+    "speed": 1.0,
+    "pitch": 0
+  },
+  "scenes": [
+    {
+      "id": "s01_hook",
+      "start": 0.0,
+      "end": 19.0,
+      "startFrame": 0,
+      "endFrame": 570,
+      "durationFrames": 570,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 17.9202,
+      "tailFrames": 22,
+      "tailSec": 0.7333,
+      "audioPath": "/tmp/lisan_ep14_audio/s01_hook.mp3",
+      "subtitles": [
+        {
+          "text": "期末关系与计数两大失分王",
+          "startMs": 333,
+          "endMs": 2915,
+          "localStartFrame": 10,
+          "localEndFrame": 87,
+          "globalStartFrame": 10,
+          "globalEndFrame": 87
+        },
+        {
+          "text": "第一，划完等价类商集",
+          "startMs": 3195,
+          "endMs": 5363,
+          "localStartFrame": 96,
+          "localEndFrame": 161,
+          "globalStartFrame": 96,
+          "globalEndFrame": 161
+        },
+        {
+          "text": "还是算漏关系里的有序对总数",
+          "startMs": 5363,
+          "endMs": 7565,
+          "localStartFrame": 161,
+          "localEndFrame": 227,
+          "globalStartFrame": 161,
+          "globalEndFrame": 227
+        },
+        {
+          "text": "第二，反对称关系和满射计数公式",
+          "startMs": 7845,
+          "endMs": 10994,
+          "localStartFrame": 235,
+          "localEndFrame": 330,
+          "globalStartFrame": 235,
+          "globalEndFrame": 330
+        },
+        {
+          "text": "死背一上考场就写混！",
+          "startMs": 10994,
+          "endMs": 12992,
+          "localStartFrame": 330,
+          "localEndFrame": 390,
+          "globalStartFrame": 330,
+          "globalEndFrame": 390
+        },
+        {
+          "text": "今天用「切蛋糕」加「矩阵三分区」",
+          "startMs": 13272,
+          "endMs": 15925,
+          "localStartFrame": 398,
+          "localEndFrame": 478,
+          "globalStartFrame": 398,
+          "globalEndFrame": 478
+        },
+        {
+          "text": "一眼看透，再也不背错！",
+          "startMs": 15925,
+          "endMs": 18153,
+          "localStartFrame": 478,
+          "localEndFrame": 545,
+          "globalStartFrame": 478,
+          "globalEndFrame": 545
+        }
+      ]
+    },
+    {
+      "id": "s02_equiv_cake",
+      "start": 19.0,
+      "end": 70.3333,
+      "startFrame": 570,
+      "endFrame": 2110,
+      "durationFrames": 1540,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 50.112,
+      "tailFrames": 26,
+      "tailSec": 0.8667,
+      "audioPath": "/tmp/lisan_ep14_audio/s02_equiv_cake.mp3",
+      "subtitles": [
+        {
+          "text": "题型 1，等价关系与商集划分",
+          "startMs": 333,
+          "endMs": 3681,
+          "localStartFrame": 10,
+          "localEndFrame": 110,
+          "globalStartFrame": 580,
+          "globalEndFrame": 680
+        },
+        {
+          "text": "集合 A = {1..8}",
+          "startMs": 3931,
+          "endMs": 5618,
+          "localStartFrame": 118,
+          "localEndFrame": 169,
+          "globalStartFrame": 688,
+          "globalEndFrame": 739
+        },
+        {
+          "text": "3 | (x - y) 就有关联",
+          "startMs": 5618,
+          "endMs": 8475,
+          "localStartFrame": 169,
+          "localEndFrame": 254,
+          "globalStartFrame": 739,
+          "globalEndFrame": 824
+        },
+        {
+          "text": "3 行证等价：自反，x - x = 0",
+          "startMs": 8725,
+          "endMs": 13092,
+          "localStartFrame": 262,
+          "localEndFrame": 393,
+          "globalStartFrame": 832,
+          "globalEndFrame": 963
+        },
+        {
+          "text": "对称，差 = 3k ⇒ 反差 = -3k",
+          "startMs": 13092,
+          "endMs": 17318,
+          "localStartFrame": 393,
+          "localEndFrame": 520,
+          "globalStartFrame": 963,
+          "globalEndFrame": 1090
+        },
+        {
+          "text": "传递，两式相加仍是 3 的倍数",
+          "startMs": 17318,
+          "endMs": 21338,
+          "localStartFrame": 520,
+          "localEndFrame": 640,
+          "globalStartFrame": 1090,
+          "globalEndFrame": 1210
+        },
+        {
+          "text": "接着「切蛋糕」",
+          "startMs": 21661,
+          "endMs": 24038,
+          "localStartFrame": 650,
+          "localEndFrame": 721,
+          "globalStartFrame": 1220,
+          "globalEndFrame": 1291
+        },
+        {
+          "text": "按除 3 余数分成 3 块",
+          "startMs": 24038,
+          "endMs": 26683,
+          "localStartFrame": 721,
+          "localEndFrame": 800,
+          "globalStartFrame": 1291,
+          "globalEndFrame": 1370
+        },
+        {
+          "text": "{1,4,7}、{2,5,8}、{3,6}",
+          "startMs": 26683,
+          "endMs": 31003,
+          "localStartFrame": 800,
+          "localEndFrame": 930,
+          "globalStartFrame": 1370,
+          "globalEndFrame": 1500
+        },
+        {
+          "text": "大小 3、3、2",
+          "startMs": 31003,
+          "endMs": 33972,
+          "localStartFrame": 930,
+          "localEndFrame": 1019,
+          "globalStartFrame": 1500,
+          "globalEndFrame": 1589
+        },
+        {
+          "text": "秒算有序对总数：块内两两配对",
+          "startMs": 34232,
+          "endMs": 37342,
+          "localStartFrame": 1027,
+          "localEndFrame": 1120,
+          "globalStartFrame": 1597,
+          "globalEndFrame": 1690
+        },
+        {
+          "text": "跨块 0 对，3² + 3² + 2²",
+          "startMs": 37342,
+          "endMs": 41883,
+          "localStartFrame": 1120,
+          "localEndFrame": 1256,
+          "globalStartFrame": 1690,
+          "globalEndFrame": 1826
+        },
+        {
+          "text": "= 22！",
+          "startMs": 41883,
+          "endMs": 43049,
+          "localStartFrame": 1256,
+          "localEndFrame": 1291,
+          "globalStartFrame": 1826,
+          "globalEndFrame": 1861
+        },
+        {
+          "text": "顺记划分体检 3 条",
+          "startMs": 43369,
+          "endMs": 45397,
+          "localStartFrame": 1301,
+          "localEndFrame": 1362,
+          "globalStartFrame": 1871,
+          "globalEndFrame": 1932
+        },
+        {
+          "text": "每块非空无空集，两两互斥",
+          "startMs": 45397,
+          "endMs": 48219,
+          "localStartFrame": 1362,
+          "localEndFrame": 1447,
+          "globalStartFrame": 1932,
+          "globalEndFrame": 2017
+        },
+        {
+          "text": "并起来正好等于 A！",
+          "startMs": 48219,
+          "endMs": 50305,
+          "localStartFrame": 1447,
+          "localEndFrame": 1509,
+          "globalStartFrame": 2017,
+          "globalEndFrame": 2079
+        }
+      ]
+    },
+    {
+      "id": "s03_matrix_zones",
+      "start": 70.3333,
+      "end": 118.3333,
+      "startFrame": 2110,
+      "endFrame": 3550,
+      "durationFrames": 1440,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 46.908,
+      "tailFrames": 22,
+      "tailSec": 0.7333,
+      "audioPath": "/tmp/lisan_ep14_audio/s03_matrix_zones.mp3",
+      "subtitles": [
+        {
+          "text": "题型 2，关系矩阵三分区",
+          "startMs": 333,
+          "endMs": 3207,
+          "localStartFrame": 10,
+          "localEndFrame": 96,
+          "globalStartFrame": 2120,
+          "globalEndFrame": 2206
+        },
+        {
+          "text": "告别死背 6 条公式",
+          "startMs": 3207,
+          "endMs": 5179,
+          "localStartFrame": 96,
+          "localEndFrame": 155,
+          "globalStartFrame": 2206,
+          "globalEndFrame": 2265
+        },
+        {
+          "text": "拿 3×3 矩阵打样，推 n 元通用公式",
+          "startMs": 5429,
+          "endMs": 8696,
+          "localStartFrame": 163,
+          "localEndFrame": 261,
+          "globalStartFrame": 2273,
+          "globalEndFrame": 2371
+        },
+        {
+          "text": "先把矩阵染两区：主对角线共 n 格",
+          "startMs": 8946,
+          "endMs": 13024,
+          "localStartFrame": 268,
+          "localEndFrame": 391,
+          "globalStartFrame": 2378,
+          "globalEndFrame": 2501
+        },
+        {
+          "text": "非对角格子沿对角线两两配对",
+          "startMs": 13024,
+          "endMs": 16185,
+          "localStartFrame": 391,
+          "localEndFrame": 486,
+          "globalStartFrame": 2501,
+          "globalEndFrame": 2596
+        },
+        {
+          "text": "共 n(n-1)/2 对",
+          "startMs": 16185,
+          "endMs": 19086,
+          "localStartFrame": 486,
+          "localEndFrame": 573,
+          "globalStartFrame": 2596,
+          "globalEndFrame": 2683
+        },
+        {
+          "text": "开始填空：全部关系",
+          "startMs": 19393,
+          "endMs": 22197,
+          "localStartFrame": 582,
+          "localEndFrame": 666,
+          "globalStartFrame": 2692,
+          "globalEndFrame": 2776
+        },
+        {
+          "text": "n² 格各选 0 或 1，就是 2^(n²)",
+          "startMs": 22197,
+          "endMs": 25980,
+          "localStartFrame": 666,
+          "localEndFrame": 779,
+          "globalStartFrame": 2776,
+          "globalEndFrame": 2889
+        },
+        {
+          "text": "自反锁死对角线全 1",
+          "startMs": 26230,
+          "endMs": 28653,
+          "localStartFrame": 787,
+          "localEndFrame": 860,
+          "globalStartFrame": 2897,
+          "globalEndFrame": 2970
+        },
+        {
+          "text": "反自反锁死全 0，余下任填",
+          "startMs": 28653,
+          "endMs": 32313,
+          "localStartFrame": 860,
+          "localEndFrame": 969,
+          "globalStartFrame": 2970,
+          "globalEndFrame": 3079
+        },
+        {
+          "text": "都是 2^(n²-n)",
+          "startMs": 32313,
+          "endMs": 35209,
+          "localStartFrame": 969,
+          "localEndFrame": 1056,
+          "globalStartFrame": 3079,
+          "globalEndFrame": 3166
+        },
+        {
+          "text": "对称关系：对角线任填",
+          "startMs": 35521,
+          "endMs": 38567,
+          "localStartFrame": 1066,
+          "localEndFrame": 1157,
+          "globalStartFrame": 3176,
+          "globalEndFrame": 3267
+        },
+        {
+          "text": "每对对称格只能填 (0,0) 或 (1,1) 两种",
+          "startMs": 38567,
+          "endMs": 42965,
+          "localStartFrame": 1157,
+          "localEndFrame": 1289,
+          "globalStartFrame": 3267,
+          "globalEndFrame": 3399
+        },
+        {
+          "text": "合起来就是 2^(n(n+1)/2)！",
+          "startMs": 42965,
+          "endMs": 47101,
+          "localStartFrame": 1289,
+          "localEndFrame": 1413,
+          "globalStartFrame": 3399,
+          "globalEndFrame": 3523
+        }
+      ]
+    },
+    {
+      "id": "s04_antisym",
+      "start": 118.3333,
+      "end": 163.3333,
+      "startFrame": 3550,
+      "endFrame": 4900,
+      "durationFrames": 1350,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 43.776,
+      "tailFrames": 26,
+      "tailSec": 0.8667,
+      "audioPath": "/tmp/lisan_ep14_audio/s04_antisym.mp3",
+      "subtitles": [
+        {
+          "text": "全章最易背错的反对称关系",
+          "startMs": 333,
+          "endMs": 2524,
+          "localStartFrame": 10,
+          "localEndFrame": 76,
+          "globalStartFrame": 3560,
+          "globalEndFrame": 3626
+        },
+        {
+          "text": "看这一幕永不翻车！",
+          "startMs": 2524,
+          "endMs": 4447,
+          "localStartFrame": 76,
+          "localEndFrame": 133,
+          "globalStartFrame": 3626,
+          "globalEndFrame": 3683
+        },
+        {
+          "text": "盯紧每对非对角对称格",
+          "startMs": 4707,
+          "endMs": 7481,
+          "localStartFrame": 141,
+          "localEndFrame": 224,
+          "globalStartFrame": 3691,
+          "globalEndFrame": 3774
+        },
+        {
+          "text": "列出 4 种组合：(0,0) ✓",
+          "startMs": 7481,
+          "endMs": 10835,
+          "localStartFrame": 224,
+          "localEndFrame": 325,
+          "globalStartFrame": 3774,
+          "globalEndFrame": 3875
+        },
+        {
+          "text": "(1,0) ✓，(0,1) ✓",
+          "startMs": 10835,
+          "endMs": 13813,
+          "localStartFrame": 325,
+          "localEndFrame": 414,
+          "globalStartFrame": 3875,
+          "globalEndFrame": 3964
+        },
+        {
+          "text": "唯独 (1,1) 撞车禁止！",
+          "startMs": 13813,
+          "endMs": 16508,
+          "localStartFrame": 414,
+          "localEndFrame": 495,
+          "globalStartFrame": 3964,
+          "globalEndFrame": 4045
+        },
+        {
+          "text": "所以每对非对角格，恰有 3 种合法填法",
+          "startMs": 16768,
+          "endMs": 20882,
+          "localStartFrame": 503,
+          "localEndFrame": 626,
+          "globalStartFrame": 4053,
+          "globalEndFrame": 4176
+        },
+        {
+          "text": "主对角线 n 格依然各有 2 种",
+          "startMs": 21183,
+          "endMs": 23940,
+          "localStartFrame": 635,
+          "localEndFrame": 718,
+          "globalStartFrame": 4185,
+          "globalEndFrame": 4268
+        },
+        {
+          "text": "填 0 或 1 都不违背反对称",
+          "startMs": 23940,
+          "endMs": 26586,
+          "localStartFrame": 718,
+          "localEndFrame": 798,
+          "globalStartFrame": 4268,
+          "globalEndFrame": 4348
+        },
+        {
+          "text": "乘起来",
+          "startMs": 26846,
+          "endMs": 27615,
+          "localStartFrame": 805,
+          "localEndFrame": 828,
+          "globalStartFrame": 4355,
+          "globalEndFrame": 4378
+        },
+        {
+          "text": "反对称关系数就是 2ⁿ · 3^(n(n-1)/2)！",
+          "startMs": 27615,
+          "endMs": 33480,
+          "localStartFrame": 828,
+          "localEndFrame": 1004,
+          "globalStartFrame": 4378,
+          "globalEndFrame": 4554
+        },
+        {
+          "text": "顺手秒杀既对称又反对称",
+          "startMs": 33793,
+          "endMs": 37416,
+          "localStartFrame": 1014,
+          "localEndFrame": 1122,
+          "globalStartFrame": 4564,
+          "globalEndFrame": 4672
+        },
+        {
+          "text": "对称格只能填 (0,0) 一种",
+          "startMs": 37416,
+          "endMs": 40328,
+          "localStartFrame": 1122,
+          "localEndFrame": 1210,
+          "globalStartFrame": 4672,
+          "globalEndFrame": 4760
+        },
+        {
+          "text": "只剩对角线任选，就是 2ⁿ！",
+          "startMs": 40328,
+          "endMs": 43968,
+          "localStartFrame": 1210,
+          "localEndFrame": 1319,
+          "globalStartFrame": 4760,
+          "globalEndFrame": 4869
+        }
+      ]
+    },
+    {
+      "id": "s05_func_count",
+      "start": 163.3333,
+      "end": 210.0,
+      "startFrame": 4900,
+      "endFrame": 6300,
+      "durationFrames": 1400,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 45.54,
+      "tailFrames": 23,
+      "tailSec": 0.7667,
+      "audioPath": "/tmp/lisan_ep14_audio/s05_func_count.mp3",
+      "subtitles": [
+        {
+          "text": "题型 3，有限集函数计数三连",
+          "startMs": 333,
+          "endMs": 3970,
+          "localStartFrame": 10,
+          "localEndFrame": 119,
+          "globalStartFrame": 4910,
+          "globalEndFrame": 5019
+        },
+        {
+          "text": "4 球 3 箱一眼看透",
+          "startMs": 3970,
+          "endMs": 6026,
+          "localStartFrame": 119,
+          "localEndFrame": 181,
+          "globalStartFrame": 5019,
+          "globalEndFrame": 5081
+        },
+        {
+          "text": "设 |A| = 4，|B| = 3",
+          "startMs": 6276,
+          "endMs": 9369,
+          "localStartFrame": 188,
+          "localEndFrame": 281,
+          "globalStartFrame": 5088,
+          "globalEndFrame": 5181
+        },
+        {
+          "text": "第 1 问，A 到 B 全部函数",
+          "startMs": 9619,
+          "endMs": 13221,
+          "localStartFrame": 289,
+          "localEndFrame": 397,
+          "globalStartFrame": 5189,
+          "globalEndFrame": 5297
+        },
+        {
+          "text": "4 球各挑 3 箱，3⁴ = 81",
+          "startMs": 13221,
+          "endMs": 18389,
+          "localStartFrame": 397,
+          "localEndFrame": 552,
+          "globalStartFrame": 5297,
+          "globalEndFrame": 5452
+        },
+        {
+          "text": "第 2 问，B 到 A 单射",
+          "startMs": 18709,
+          "endMs": 21211,
+          "localStartFrame": 561,
+          "localEndFrame": 636,
+          "globalStartFrame": 5461,
+          "globalEndFrame": 5536
+        },
+        {
+          "text": "一对一不撞箱",
+          "startMs": 21211,
+          "endMs": 23445,
+          "localStartFrame": 636,
+          "localEndFrame": 703,
+          "globalStartFrame": 5536,
+          "globalEndFrame": 5603
+        },
+        {
+          "text": "依次选 4、3、2 个位置，共 24 个",
+          "startMs": 23445,
+          "endMs": 28454,
+          "localStartFrame": 703,
+          "localEndFrame": 854,
+          "globalStartFrame": 5603,
+          "globalEndFrame": 5754
+        },
+        {
+          "text": "第 3 问，A 到 B 满射，3 箱一个不能空",
+          "startMs": 28714,
+          "endMs": 32666,
+          "localStartFrame": 861,
+          "localEndFrame": 980,
+          "globalStartFrame": 5761,
+          "globalEndFrame": 5880
+        },
+        {
+          "text": "容斥扣空箱：全部 81",
+          "startMs": 32955,
+          "endMs": 35626,
+          "localStartFrame": 989,
+          "localEndFrame": 1069,
+          "globalStartFrame": 5889,
+          "globalEndFrame": 5969
+        },
+        {
+          "text": "减至少 1 箱空 3×2⁴ = 48",
+          "startMs": 35626,
+          "endMs": 39552,
+          "localStartFrame": 1069,
+          "localEndFrame": 1187,
+          "globalStartFrame": 5969,
+          "globalEndFrame": 6087
+        },
+        {
+          "text": "加回至少 2 箱空 3×1⁴ = 3",
+          "startMs": 39552,
+          "endMs": 43684,
+          "localStartFrame": 1187,
+          "localEndFrame": 1311,
+          "globalStartFrame": 6087,
+          "globalEndFrame": 6211
+        },
+        {
+          "text": "算出 36 个满射！",
+          "startMs": 43684,
+          "endMs": 45730,
+          "localStartFrame": 1311,
+          "localEndFrame": 1372,
+          "globalStartFrame": 6211,
+          "globalEndFrame": 6272
+        }
+      ]
+    },
+    {
+      "id": "s06_quiz",
+      "start": 210.0,
+      "end": 232.0,
+      "startFrame": 6300,
+      "endFrame": 6960,
+      "durationFrames": 660,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 19.2494,
+      "tailFrames": 72,
+      "tailSec": 2.4,
+      "audioPath": "/tmp/lisan_ep14_audio/s06_quiz.mp3",
+      "subtitles": [
+        {
+          "text": "结尾 3 道阶梯题，趁热检验手感",
+          "startMs": 333,
+          "endMs": 3855,
+          "localStartFrame": 10,
+          "localEndFrame": 116,
+          "globalStartFrame": 6310,
+          "globalEndFrame": 6416
+        },
+        {
+          "text": "第 1 题",
+          "startMs": 4115,
+          "endMs": 5002,
+          "localStartFrame": 123,
+          "localEndFrame": 150,
+          "globalStartFrame": 6423,
+          "globalEndFrame": 6450
+        },
+        {
+          "text": "10 秒心算划分诱导的有序对总数",
+          "startMs": 5002,
+          "endMs": 8076,
+          "localStartFrame": 150,
+          "localEndFrame": 242,
+          "globalStartFrame": 6450,
+          "globalEndFrame": 6542
+        },
+        {
+          "text": "第 2 题",
+          "startMs": 8076,
+          "endMs": 9181,
+          "localStartFrame": 242,
+          "localEndFrame": 275,
+          "globalStartFrame": 6542,
+          "globalEndFrame": 6575
+        },
+        {
+          "text": "写出 3 元集对称与反对称个数",
+          "startMs": 9181,
+          "endMs": 12265,
+          "localStartFrame": 275,
+          "localEndFrame": 368,
+          "globalStartFrame": 6575,
+          "globalEndFrame": 6668
+        },
+        {
+          "text": "第 3 题，用容斥原理求满射个数",
+          "startMs": 12265,
+          "endMs": 15869,
+          "localStartFrame": 368,
+          "localEndFrame": 476,
+          "globalStartFrame": 6668,
+          "globalEndFrame": 6776
+        },
+        {
+          "text": "现在截屏试算，完整解析放评论区！",
+          "startMs": 16169,
+          "endMs": 19482,
+          "localStartFrame": 485,
+          "localEndFrame": 584,
+          "globalStartFrame": 6785,
+          "globalEndFrame": 6884
+        }
+      ]
+    }
+  ]
+}

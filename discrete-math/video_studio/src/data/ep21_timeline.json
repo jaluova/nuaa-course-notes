@@ -1,0 +1,753 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1440,
+  "bpm": 90.0,
+  "framesPerBeat": 20,
+  "totalFrames": 6950,
+  "totalDuration": 231.6667,
+  "tts": {
+    "provider": "MiniMax Domestic",
+    "model": "speech-2.8-hd",
+    "voiceId": "Chinese (Mandarin)_Gentleman",
+    "speed": 1.0,
+    "pitch": 0
+  },
+  "scenes": [
+    {
+      "id": "s01_hook",
+      "start": 0.0,
+      "end": 16.0,
+      "startFrame": 0,
+      "endFrame": 480,
+      "durationFrames": 480,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 14.9898,
+      "tailFrames": 20,
+      "tailSec": 0.6667,
+      "audioPath": "/tmp/lisan_ep21_audio/s01_hook.mp3",
+      "subtitles": [
+        {
+          "text": "代数系统最后3块高频考点",
+          "startMs": 333,
+          "endMs": 2451,
+          "localStartFrame": 10,
+          "localEndFrame": 74,
+          "globalStartFrame": 10,
+          "globalEndFrame": 74
+        },
+        {
+          "text": "有限群找子群总漏掉某个",
+          "startMs": 2691,
+          "endMs": 5573,
+          "localStartFrame": 81,
+          "localEndFrame": 167,
+          "globalStartFrame": 81,
+          "globalEndFrame": 167
+        },
+        {
+          "text": "同态、单满同态、同构总混淆",
+          "startMs": 5573,
+          "endMs": 9647,
+          "localStartFrame": 167,
+          "localEndFrame": 289,
+          "globalStartFrame": 167,
+          "globalEndFrame": 289
+        },
+        {
+          "text": "证满同态保单位元总忘写为何必须满射",
+          "startMs": 9647,
+          "endMs": 13806,
+          "localStartFrame": 289,
+          "localEndFrame": 414,
+          "globalStartFrame": 289,
+          "globalEndFrame": 414
+        },
+        {
+          "text": "今天一次收官！",
+          "startMs": 14046,
+          "endMs": 15223,
+          "localStartFrame": 421,
+          "localEndFrame": 457,
+          "globalStartFrame": 421,
+          "globalEndFrame": 457
+        }
+      ]
+    },
+    {
+      "id": "s02_order_subgroups",
+      "start": 16.0,
+      "end": 73.3333,
+      "startFrame": 480,
+      "endFrame": 2200,
+      "durationFrames": 1720,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 56.34,
+      "tailFrames": 19,
+      "tailSec": 0.6333,
+      "audioPath": "/tmp/lisan_ep21_audio/s02_order_subgroups.mp3",
+      "subtitles": [
+        {
+          "text": "题型1",
+          "startMs": 333,
+          "endMs": 1188,
+          "localStartFrame": 10,
+          "localEndFrame": 36,
+          "globalStartFrame": 490,
+          "globalEndFrame": 516
+        },
+        {
+          "text": "有限群运算表、元素阶与拉格朗日找子群",
+          "startMs": 1188,
+          "endMs": 5945,
+          "localStartFrame": 36,
+          "localEndFrame": 178,
+          "globalStartFrame": 516,
+          "globalEndFrame": 658
+        },
+        {
+          "text": "看模 10 乘法群 ℤ₁₀*",
+          "startMs": 6165,
+          "endMs": 8409,
+          "localStartFrame": 185,
+          "localEndFrame": 252,
+          "globalStartFrame": 665,
+          "globalEndFrame": 732
+        },
+        {
+          "text": "元素 {1, 3, 7, 9}",
+          "startMs": 8409,
+          "endMs": 11747,
+          "localStartFrame": 252,
+          "localEndFrame": 352,
+          "globalStartFrame": 732,
+          "globalEndFrame": 832
+        },
+        {
+          "text": "填 4×4 运算表：单位元是 1",
+          "startMs": 11747,
+          "endMs": 15586,
+          "localStartFrame": 352,
+          "localEndFrame": 468,
+          "globalStartFrame": 832,
+          "globalEndFrame": 948
+        },
+        {
+          "text": "3×7 ≡ 1 (mod 10)",
+          "startMs": 15586,
+          "endMs": 16782,
+          "localStartFrame": 468,
+          "localEndFrame": 503,
+          "globalStartFrame": 948,
+          "globalEndFrame": 983
+        },
+        {
+          "text": "故 3 与 7 互逆，9 自逆",
+          "startMs": 16782,
+          "endMs": 20136,
+          "localStartFrame": 503,
+          "localEndFrame": 604,
+          "globalStartFrame": 983,
+          "globalEndFrame": 1084
+        },
+        {
+          "text": "元素阶",
+          "startMs": 20397,
+          "endMs": 21456,
+          "localStartFrame": 612,
+          "localEndFrame": 644,
+          "globalStartFrame": 1092,
+          "globalEndFrame": 1124
+        },
+        {
+          "text": "即反复自乘首次回 1 的步数",
+          "startMs": 21456,
+          "endMs": 24387,
+          "localStartFrame": 644,
+          "localEndFrame": 732,
+          "globalStartFrame": 1124,
+          "globalEndFrame": 1212
+        },
+        {
+          "text": "|1| = 1",
+          "startMs": 24387,
+          "endMs": 25892,
+          "localStartFrame": 732,
+          "localEndFrame": 777,
+          "globalStartFrame": 1212,
+          "globalEndFrame": 1257
+        },
+        {
+          "text": "9² = 81 ≡ 1 (mod 10)，阶是 2",
+          "startMs": 25892,
+          "endMs": 29530,
+          "localStartFrame": 777,
+          "localEndFrame": 886,
+          "globalStartFrame": 1257,
+          "globalEndFrame": 1366
+        },
+        {
+          "text": "3 经 3, 9, 7, 1，阶是 4",
+          "startMs": 29530,
+          "endMs": 33428,
+          "localStartFrame": 886,
+          "localEndFrame": 1003,
+          "globalStartFrame": 1366,
+          "globalEndFrame": 1483
+        },
+        {
+          "text": "|7| = 4",
+          "startMs": 33428,
+          "endMs": 34798,
+          "localStartFrame": 1003,
+          "localEndFrame": 1044,
+          "globalStartFrame": 1483,
+          "globalEndFrame": 1524
+        },
+        {
+          "text": "拉格朗日找子群：|G| = 4",
+          "startMs": 35085,
+          "endMs": 38025,
+          "localStartFrame": 1053,
+          "localEndFrame": 1141,
+          "globalStartFrame": 1533,
+          "globalEndFrame": 1621
+        },
+        {
+          "text": "子群阶必整除 4，仅 1, 2, 4",
+          "startMs": 38025,
+          "endMs": 42323,
+          "localStartFrame": 1141,
+          "localEndFrame": 1270,
+          "globalStartFrame": 1621,
+          "globalEndFrame": 1750
+        },
+        {
+          "text": "1 和 4 得平凡子群 {1} 与 ℤ₁₀*",
+          "startMs": 42543,
+          "endMs": 47459,
+          "localStartFrame": 1276,
+          "localEndFrame": 1424,
+          "globalStartFrame": 1756,
+          "globalEndFrame": 1904
+        },
+        {
+          "text": "2阶子群含 1 配 2阶元，只有 9",
+          "startMs": 47459,
+          "endMs": 52098,
+          "localStartFrame": 1424,
+          "localEndFrame": 1563,
+          "globalStartFrame": 1904,
+          "globalEndFrame": 2043
+        },
+        {
+          "text": "验 9⊗9 = 1，3个子群全收！",
+          "startMs": 52098,
+          "endMs": 56514,
+          "localStartFrame": 1563,
+          "localEndFrame": 1695,
+          "globalStartFrame": 2043,
+          "globalEndFrame": 2175
+        }
+      ]
+    },
+    {
+      "id": "s03_group_laws",
+      "start": 73.3333,
+      "end": 107.6667,
+      "startFrame": 2200,
+      "endFrame": 3230,
+      "durationFrames": 1030,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 33.372,
+      "tailFrames": 18,
+      "tailSec": 0.6,
+      "audioPath": "/tmp/lisan_ep21_audio/s03_group_laws.mp3",
+      "subtitles": [
+        {
+          "text": "顺手收下群公理2行必考证明，考场照抄",
+          "startMs": 333,
+          "endMs": 4238,
+          "localStartFrame": 10,
+          "localEndFrame": 127,
+          "globalStartFrame": 2210,
+          "globalEndFrame": 2327
+        },
+        {
+          "text": "一是穿脱鞋定理",
+          "startMs": 4478,
+          "endMs": 6328,
+          "localStartFrame": 134,
+          "localEndFrame": 190,
+          "globalStartFrame": 2334,
+          "globalEndFrame": 2390
+        },
+        {
+          "text": "(a * b)^-1 = b^-1 * a^-1",
+          "startMs": 6328,
+          "endMs": 9452,
+          "localStartFrame": 190,
+          "localEndFrame": 284,
+          "globalStartFrame": 2390,
+          "globalEndFrame": 2484
+        },
+        {
+          "text": "直觉很简单：先穿袜再穿鞋",
+          "startMs": 9692,
+          "endMs": 13010,
+          "localStartFrame": 291,
+          "localEndFrame": 390,
+          "globalStartFrame": 2491,
+          "globalEndFrame": 2590
+        },
+        {
+          "text": "脱时必须先脱鞋再脱袜！",
+          "startMs": 13010,
+          "endMs": 16024,
+          "localStartFrame": 390,
+          "localEndFrame": 481,
+          "globalStartFrame": 2590,
+          "globalEndFrame": 2681
+        },
+        {
+          "text": "一行证毕",
+          "startMs": 16313,
+          "endMs": 17340,
+          "localStartFrame": 489,
+          "localEndFrame": 520,
+          "globalStartFrame": 2689,
+          "globalEndFrame": 2720
+        },
+        {
+          "text": "用结合律先把中间 b 与 b^-1 消成 e",
+          "startMs": 17340,
+          "endMs": 20849,
+          "localStartFrame": 520,
+          "localEndFrame": 625,
+          "globalStartFrame": 2720,
+          "globalEndFrame": 2825
+        },
+        {
+          "text": "再消 a 得 e，对称方向同理！",
+          "startMs": 20849,
+          "endMs": 23551,
+          "localStartFrame": 625,
+          "localEndFrame": 707,
+          "globalStartFrame": 2825,
+          "globalEndFrame": 2907
+        },
+        {
+          "text": "二是左消去律：a * b = a * c",
+          "startMs": 23791,
+          "endMs": 27962,
+          "localStartFrame": 714,
+          "localEndFrame": 839,
+          "globalStartFrame": 2914,
+          "globalEndFrame": 3039
+        },
+        {
+          "text": "两边左乘 a^-1，结合律立刻约掉 a",
+          "startMs": 27962,
+          "endMs": 31811,
+          "localStartFrame": 839,
+          "localEndFrame": 954,
+          "globalStartFrame": 3039,
+          "globalEndFrame": 3154
+        },
+        {
+          "text": "得 b = c！",
+          "startMs": 31811,
+          "endMs": 33536,
+          "localStartFrame": 954,
+          "localEndFrame": 1006,
+          "globalStartFrame": 3154,
+          "globalEndFrame": 3206
+        }
+      ]
+    },
+    {
+      "id": "s04_homo_types",
+      "start": 107.6667,
+      "end": 164.0,
+      "startFrame": 3230,
+      "endFrame": 4920,
+      "durationFrames": 1690,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 55.188,
+      "tailFrames": 24,
+      "tailSec": 0.8,
+      "audioPath": "/tmp/lisan_ep21_audio/s04_homo_types.mp3",
+      "subtitles": [
+        {
+          "text": "题型2，同态4级辨析，盯紧一式",
+          "startMs": 333,
+          "endMs": 4436,
+          "localStartFrame": 10,
+          "localEndFrame": 133,
+          "globalStartFrame": 3240,
+          "globalEndFrame": 3363
+        },
+        {
+          "text": "f(a * b) = f(a) ∘ f(b)",
+          "startMs": 4436,
+          "endMs": 8826,
+          "localStartFrame": 133,
+          "localEndFrame": 265,
+          "globalStartFrame": 3363,
+          "globalEndFrame": 3495
+        },
+        {
+          "text": "人话就是先算再映等于先映再算！",
+          "startMs": 8826,
+          "endMs": 13329,
+          "localStartFrame": 265,
+          "localEndFrame": 400,
+          "globalStartFrame": 3495,
+          "globalEndFrame": 3630
+        },
+        {
+          "text": "满足即同态",
+          "startMs": 13549,
+          "endMs": 15297,
+          "localStartFrame": 406,
+          "localEndFrame": 459,
+          "globalStartFrame": 3636,
+          "globalEndFrame": 3689
+        },
+        {
+          "text": "加单射是单同态，加满射是满同态",
+          "startMs": 15297,
+          "endMs": 20116,
+          "localStartFrame": 459,
+          "localEndFrame": 603,
+          "globalStartFrame": 3689,
+          "globalEndFrame": 3833
+        },
+        {
+          "text": "既单又满即同构",
+          "startMs": 20116,
+          "endMs": 22621,
+          "localStartFrame": 603,
+          "localEndFrame": 679,
+          "globalStartFrame": 3833,
+          "globalEndFrame": 3909
+        },
+        {
+          "text": "例 A：实数加到正实数乘，f(x) = e^x",
+          "startMs": 22881,
+          "endMs": 28749,
+          "localStartFrame": 686,
+          "localEndFrame": 862,
+          "globalStartFrame": 3916,
+          "globalEndFrame": 4092
+        },
+        {
+          "text": "e^(x+y) = e^x · e^y，保运算",
+          "startMs": 28969,
+          "endMs": 36029,
+          "localStartFrame": 869,
+          "localEndFrame": 1081,
+          "globalStartFrame": 4099,
+          "globalEndFrame": 4311
+        },
+        {
+          "text": "单调递增单射，值域全正实数满射",
+          "startMs": 36029,
+          "endMs": 40589,
+          "localStartFrame": 1081,
+          "localEndFrame": 1218,
+          "globalStartFrame": 4311,
+          "globalEndFrame": 4448
+        },
+        {
+          "text": "同构！",
+          "startMs": 40589,
+          "endMs": 41361,
+          "localStartFrame": 1218,
+          "localEndFrame": 1241,
+          "globalStartFrame": 4448,
+          "globalEndFrame": 4471
+        },
+        {
+          "text": "例 B：整数加到模 3 加法",
+          "startMs": 41581,
+          "endMs": 44251,
+          "localStartFrame": 1247,
+          "localEndFrame": 1328,
+          "globalStartFrame": 4477,
+          "globalEndFrame": 4558
+        },
+        {
+          "text": "g(k) = k mod 3",
+          "startMs": 44251,
+          "endMs": 46427,
+          "localStartFrame": 1328,
+          "localEndFrame": 1393,
+          "globalStartFrame": 4558,
+          "globalEndFrame": 4623
+        },
+        {
+          "text": "保运算且覆盖 {0, 1, 2} 满射",
+          "startMs": 46593,
+          "endMs": 51330,
+          "localStartFrame": 1398,
+          "localEndFrame": 1540,
+          "globalStartFrame": 4628,
+          "globalEndFrame": 4770
+        },
+        {
+          "text": "但 g(0) = g(3) 非单射",
+          "startMs": 51330,
+          "endMs": 54277,
+          "localStartFrame": 1540,
+          "localEndFrame": 1628,
+          "globalStartFrame": 4770,
+          "globalEndFrame": 4858
+        },
+        {
+          "text": "仅满同态！",
+          "startMs": 54277,
+          "endMs": 55363,
+          "localStartFrame": 1628,
+          "localEndFrame": 1661,
+          "globalStartFrame": 4858,
+          "globalEndFrame": 4891
+        }
+      ]
+    },
+    {
+      "id": "s05_onto_proof",
+      "start": 164.0,
+      "end": 210.3333,
+      "startFrame": 4920,
+      "endFrame": 6310,
+      "durationFrames": 1390,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 45.216,
+      "tailFrames": 23,
+      "tailSec": 0.7667,
+      "audioPath": "/tmp/lisan_ep21_audio/s05_onto_proof.mp3",
+      "subtitles": [
+        {
+          "text": "题型3，满同态保单位元与保逆元证明",
+          "startMs": 333,
+          "endMs": 4238,
+          "localStartFrame": 10,
+          "localEndFrame": 127,
+          "globalStartFrame": 4930,
+          "globalEndFrame": 5047
+        },
+        {
+          "text": "设 f 是 A 到 B 满同态",
+          "startMs": 4458,
+          "endMs": 6793,
+          "localStartFrame": 134,
+          "localEndFrame": 204,
+          "globalStartFrame": 5054,
+          "globalEndFrame": 5124
+        },
+        {
+          "text": "e_A 是 A 单位元",
+          "startMs": 6793,
+          "endMs": 8948,
+          "localStartFrame": 204,
+          "localEndFrame": 268,
+          "globalStartFrame": 5124,
+          "globalEndFrame": 5188
+        },
+        {
+          "text": "证 f(e_A) = e_B",
+          "startMs": 8948,
+          "endMs": 10628,
+          "localStartFrame": 268,
+          "localEndFrame": 319,
+          "globalStartFrame": 5188,
+          "globalEndFrame": 5239
+        },
+        {
+          "text": "任取 b ∈ B",
+          "startMs": 10848,
+          "endMs": 12418,
+          "localStartFrame": 325,
+          "localEndFrame": 373,
+          "globalStartFrame": 5245,
+          "globalEndFrame": 5293
+        },
+        {
+          "text": "由满射性",
+          "startMs": 12418,
+          "endMs": 13361,
+          "localStartFrame": 373,
+          "localEndFrame": 401,
+          "globalStartFrame": 5293,
+          "globalEndFrame": 5321
+        },
+        {
+          "text": "存在 a ∈ A 使 f(a) = b",
+          "startMs": 13361,
+          "endMs": 16205,
+          "localStartFrame": 401,
+          "localEndFrame": 486,
+          "globalStartFrame": 5321,
+          "globalEndFrame": 5406
+        },
+        {
+          "text": "算 b ∘ f(e_A) = f(a) ∘ f(e_A)",
+          "startMs": 16473,
+          "endMs": 20724,
+          "localStartFrame": 494,
+          "localEndFrame": 622,
+          "globalStartFrame": 5414,
+          "globalEndFrame": 5542
+        },
+        {
+          "text": "合并得 f(a * e_A)",
+          "startMs": 20724,
+          "endMs": 23403,
+          "localStartFrame": 622,
+          "localEndFrame": 702,
+          "globalStartFrame": 5542,
+          "globalEndFrame": 5622
+        },
+        {
+          "text": "等于 f(a) 即 b，左乘同理！",
+          "startMs": 23403,
+          "endMs": 26648,
+          "localStartFrame": 702,
+          "localEndFrame": 799,
+          "globalStartFrame": 5622,
+          "globalEndFrame": 5719
+        },
+        {
+          "text": "为何必须满射？",
+          "startMs": 26868,
+          "endMs": 28451,
+          "localStartFrame": 806,
+          "localEndFrame": 854,
+          "globalStartFrame": 5726,
+          "globalEndFrame": 5774
+        },
+        {
+          "text": "若不满射",
+          "startMs": 28451,
+          "endMs": 29602,
+          "localStartFrame": 854,
+          "localEndFrame": 888,
+          "globalStartFrame": 5774,
+          "globalEndFrame": 5808
+        },
+        {
+          "text": "像集外局外人 b₀ 无原像",
+          "startMs": 29602,
+          "endMs": 32420,
+          "localStartFrame": 888,
+          "localEndFrame": 973,
+          "globalStartFrame": 5808,
+          "globalEndFrame": 5893
+        },
+        {
+          "text": "f(e_A) 管不到整个 B！",
+          "startMs": 32420,
+          "endMs": 34488,
+          "localStartFrame": 973,
+          "localEndFrame": 1035,
+          "globalStartFrame": 5893,
+          "globalEndFrame": 5955
+        },
+        {
+          "text": "一行顺推保逆元",
+          "startMs": 34761,
+          "endMs": 37380,
+          "localStartFrame": 1043,
+          "localEndFrame": 1121,
+          "globalStartFrame": 5963,
+          "globalEndFrame": 6041
+        },
+        {
+          "text": "f(a) ∘ f(a^-1) = f(e_A) = e_B",
+          "startMs": 37380,
+          "endMs": 41653,
+          "localStartFrame": 1121,
+          "localEndFrame": 1250,
+          "globalStartFrame": 6041,
+          "globalEndFrame": 6170
+        },
+        {
+          "text": "故 f(a^-1) = [f(a)]^-1！",
+          "startMs": 41653,
+          "endMs": 45412,
+          "localStartFrame": 1250,
+          "localEndFrame": 1362,
+          "globalStartFrame": 6170,
+          "globalEndFrame": 6282
+        }
+      ]
+    },
+    {
+      "id": "s06_quiz",
+      "start": 210.3333,
+      "end": 231.6667,
+      "startFrame": 6310,
+      "endFrame": 6950,
+      "durationFrames": 640,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 18.3916,
+      "tailFrames": 78,
+      "tailSec": 2.6,
+      "audioPath": "/tmp/lisan_ep21_audio/s06_quiz.mp3",
+      "subtitles": [
+        {
+          "text": "最后3道阶梯自测题",
+          "startMs": 333,
+          "endMs": 2230,
+          "localStartFrame": 10,
+          "localEndFrame": 67,
+          "globalStartFrame": 6320,
+          "globalEndFrame": 6377
+        },
+        {
+          "text": "第1题 10秒写 ℤ₆ 中 2 和 3 的阶",
+          "startMs": 2470,
+          "endMs": 6949,
+          "localStartFrame": 74,
+          "localEndFrame": 208,
+          "globalStartFrame": 6384,
+          "globalEndFrame": 6518
+        },
+        {
+          "text": "第2题用拉格朗日找 ℤ₆ 全部子群",
+          "startMs": 6949,
+          "endMs": 10862,
+          "localStartFrame": 208,
+          "localEndFrame": 326,
+          "globalStartFrame": 6518,
+          "globalEndFrame": 6636
+        },
+        {
+          "text": "第3题判整数映到偶数的 2k 属哪一级同态",
+          "startMs": 10862,
+          "endMs": 15373,
+          "localStartFrame": 326,
+          "localEndFrame": 461,
+          "globalStartFrame": 6636,
+          "globalEndFrame": 6771
+        },
+        {
+          "text": "现在截屏试算，解析见评论区！",
+          "startMs": 15613,
+          "endMs": 18625,
+          "localStartFrame": 468,
+          "localEndFrame": 559,
+          "globalStartFrame": 6778,
+          "globalEndFrame": 6869
+        }
+      ]
+    }
+  ]
+}

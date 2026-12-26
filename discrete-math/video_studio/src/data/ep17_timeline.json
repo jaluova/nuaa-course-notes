@@ -1,0 +1,708 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1440,
+  "bpm": 90.0,
+  "framesPerBeat": 20,
+  "totalFrames": 6390,
+  "totalDuration": 213.0,
+  "tts": {
+    "provider": "MiniMax Domestic",
+    "model": "speech-2.8-hd",
+    "voiceId": "Chinese (Mandarin)_Gentleman",
+    "speed": 1.0,
+    "pitch": 0
+  },
+  "scenes": [
+    {
+      "id": "s01_hook",
+      "start": 0.0,
+      "end": 19.6667,
+      "startFrame": 0,
+      "endFrame": 590,
+      "durationFrames": 590,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 18.4458,
+      "tailFrames": 26,
+      "tailSec": 0.8667,
+      "audioPath": "/tmp/lisan_ep17_audio/s01_hook.mp3",
+      "subtitles": [
+        {
+          "text": "二元关系大题，考场最易在 3处栽跟头",
+          "startMs": 333,
+          "endMs": 4029,
+          "localStartFrame": 10,
+          "localEndFrame": 121,
+          "globalStartFrame": 10,
+          "globalEndFrame": 121
+        },
+        {
+          "text": "① 左复合 R ∘ S 方向写反",
+          "startMs": 4269,
+          "endMs": 7873,
+          "localStartFrame": 128,
+          "localEndFrame": 236,
+          "globalStartFrame": 128,
+          "globalEndFrame": 236
+        },
+        {
+          "text": "② 5大性质漏反例",
+          "startMs": 8093,
+          "endMs": 10315,
+          "localStartFrame": 243,
+          "localEndFrame": 309,
+          "globalStartFrame": 243,
+          "globalEndFrame": 309
+        },
+        {
+          "text": "或混掉不自反与反自反",
+          "startMs": 10315,
+          "endMs": 12335,
+          "localStartFrame": 309,
+          "localEndFrame": 370,
+          "globalStartFrame": 309,
+          "globalEndFrame": 370
+        },
+        {
+          "text": "③ s(t(R)) 与 t(s(R)) 傻傻分不清",
+          "startMs": 12555,
+          "endMs": 15601,
+          "localStartFrame": 377,
+          "localEndFrame": 468,
+          "globalStartFrame": 377,
+          "globalEndFrame": 468
+        },
+        {
+          "text": "今天用 3×3 小矩阵，一次讲透！",
+          "startMs": 15841,
+          "endMs": 18679,
+          "localStartFrame": 475,
+          "localEndFrame": 560,
+          "globalStartFrame": 475,
+          "globalEndFrame": 560
+        }
+      ]
+    },
+    {
+      "id": "s02_left_comp",
+      "start": 19.6667,
+      "end": 72.3333,
+      "startFrame": 590,
+      "endFrame": 2170,
+      "durationFrames": 1580,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 51.408,
+      "tailFrames": 27,
+      "tailSec": 0.9,
+      "audioPath": "/tmp/lisan_ep17_audio/s02_left_comp.mp3",
+      "subtitles": [
+        {
+          "text": "题型1：布尔矩阵乘法秒算左复合",
+          "startMs": 333,
+          "endMs": 4749,
+          "localStartFrame": 10,
+          "localEndFrame": 142,
+          "globalStartFrame": 600,
+          "globalEndFrame": 732
+        },
+        {
+          "text": "集合 A = {1, 2, 3}",
+          "startMs": 4989,
+          "endMs": 7214,
+          "localStartFrame": 150,
+          "localEndFrame": 216,
+          "globalStartFrame": 740,
+          "globalEndFrame": 806
+        },
+        {
+          "text": "R 含 ⟨1,2⟩、⟨2,3⟩、⟨3,1⟩",
+          "startMs": 7214,
+          "endMs": 10864,
+          "localStartFrame": 216,
+          "localEndFrame": 326,
+          "globalStartFrame": 806,
+          "globalEndFrame": 916
+        },
+        {
+          "text": "S 含 ⟨1,1⟩、⟨2,1⟩、⟨3,2⟩",
+          "startMs": 10864,
+          "endMs": 14444,
+          "localStartFrame": 326,
+          "localEndFrame": 433,
+          "globalStartFrame": 916,
+          "globalEndFrame": 1023
+        },
+        {
+          "text": "牢记方向铁律：先走左 R 到中转 y",
+          "startMs": 14684,
+          "endMs": 17956,
+          "localStartFrame": 441,
+          "localEndFrame": 539,
+          "globalStartFrame": 1031,
+          "globalEndFrame": 1129
+        },
+        {
+          "text": "再走右 S 到终点 z",
+          "startMs": 17956,
+          "endMs": 19658,
+          "localStartFrame": 539,
+          "localEndFrame": 590,
+          "globalStartFrame": 1129,
+          "globalEndFrame": 1180
+        },
+        {
+          "text": "换成矩阵，刚好是 M_R ⊙ M_S",
+          "startMs": 19949,
+          "endMs": 23890,
+          "localStartFrame": 598,
+          "localEndFrame": 717,
+          "globalStartFrame": 1188,
+          "globalEndFrame": 1307
+        },
+        {
+          "text": "行点列，布尔加 1 + 1 = 1！",
+          "startMs": 23890,
+          "endMs": 27395,
+          "localStartFrame": 717,
+          "localEndFrame": 822,
+          "globalStartFrame": 1307,
+          "globalEndFrame": 1412
+        },
+        {
+          "text": "第一行点三列得 1 0 0，即 ⟨1,1⟩",
+          "startMs": 27655,
+          "endMs": 31306,
+          "localStartFrame": 830,
+          "localEndFrame": 939,
+          "globalStartFrame": 1420,
+          "globalEndFrame": 1529
+        },
+        {
+          "text": "第二行得 0 1 0，即 ⟨2,2⟩",
+          "startMs": 31306,
+          "endMs": 34729,
+          "localStartFrame": 939,
+          "localEndFrame": 1042,
+          "globalStartFrame": 1529,
+          "globalEndFrame": 1632
+        },
+        {
+          "text": "第三行得 1 0 0，即 ⟨3,1⟩",
+          "startMs": 34729,
+          "endMs": 38132,
+          "localStartFrame": 1042,
+          "localEndFrame": 1144,
+          "globalStartFrame": 1632,
+          "globalEndFrame": 1734
+        },
+        {
+          "text": "顺手记两招：R² 就是矩阵自乘",
+          "startMs": 38417,
+          "endMs": 42354,
+          "localStartFrame": 1153,
+          "localEndFrame": 1271,
+          "globalStartFrame": 1743,
+          "globalEndFrame": 1861
+        },
+        {
+          "text": "得 ⟨1,3⟩、⟨2,1⟩、⟨3,2⟩",
+          "startMs": 42354,
+          "endMs": 45480,
+          "localStartFrame": 1271,
+          "localEndFrame": 1364,
+          "globalStartFrame": 1861,
+          "globalEndFrame": 1954
+        },
+        {
+          "text": "逆关系 R^-1 直接转置",
+          "startMs": 45720,
+          "endMs": 48439,
+          "localStartFrame": 1372,
+          "localEndFrame": 1453,
+          "globalStartFrame": 1962,
+          "globalEndFrame": 2043
+        },
+        {
+          "text": "⟨2,1⟩、⟨3,2⟩、⟨1,3⟩！",
+          "startMs": 48439,
+          "endMs": 51588,
+          "localStartFrame": 1453,
+          "localEndFrame": 1548,
+          "globalStartFrame": 2043,
+          "globalEndFrame": 2138
+        }
+      ]
+    },
+    {
+      "id": "s03_five_props",
+      "start": 72.3333,
+      "end": 119.6667,
+      "startFrame": 2170,
+      "endFrame": 3590,
+      "durationFrames": 1420,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 45.972,
+      "tailFrames": 30,
+      "tailSec": 1.0,
+      "audioPath": "/tmp/lisan_ep17_audio/s03_five_props.mp3",
+      "subtitles": [
+        {
+          "text": "题型2：矩阵配有向图，5秒扫清5大性质",
+          "startMs": 333,
+          "endMs": 5388,
+          "localStartFrame": 10,
+          "localEndFrame": 162,
+          "globalStartFrame": 2180,
+          "globalEndFrame": 2332
+        },
+        {
+          "text": "看关系 R1",
+          "startMs": 5628,
+          "endMs": 6593,
+          "localStartFrame": 169,
+          "localEndFrame": 198,
+          "globalStartFrame": 2339,
+          "globalEndFrame": 2368
+        },
+        {
+          "text": "⟨1,1⟩、⟨1,2⟩、⟨2,2⟩、⟨2,3⟩",
+          "startMs": 6593,
+          "endMs": 11414,
+          "localStartFrame": 198,
+          "localEndFrame": 342,
+          "globalStartFrame": 2368,
+          "globalEndFrame": 2512
+        },
+        {
+          "text": "先扫主对角线：自反要全为 1",
+          "startMs": 11654,
+          "endMs": 14999,
+          "localStartFrame": 350,
+          "localEndFrame": 450,
+          "globalStartFrame": 2520,
+          "globalEndFrame": 2620
+        },
+        {
+          "text": "缺 ⟨3,3⟩，否！",
+          "startMs": 14999,
+          "endMs": 17011,
+          "localStartFrame": 450,
+          "localEndFrame": 510,
+          "globalStartFrame": 2620,
+          "globalEndFrame": 2680
+        },
+        {
+          "text": "反自反要全为 0，有 ⟨1,1⟩，也否！",
+          "startMs": 17231,
+          "endMs": 21566,
+          "localStartFrame": 517,
+          "localEndFrame": 647,
+          "globalStartFrame": 2687,
+          "globalEndFrame": 2817
+        },
+        {
+          "text": "不自反 ≠ 反自反",
+          "startMs": 21717,
+          "endMs": 24125,
+          "localStartFrame": 652,
+          "localEndFrame": 724,
+          "globalStartFrame": 2822,
+          "globalEndFrame": 2894
+        },
+        {
+          "text": "再看镜像位：对称要完全镜像",
+          "startMs": 24365,
+          "endMs": 27784,
+          "localStartFrame": 731,
+          "localEndFrame": 834,
+          "globalStartFrame": 2901,
+          "globalEndFrame": 3004
+        },
+        {
+          "text": "有 ⟨1,2⟩ 没 ⟨2,1⟩，否！",
+          "startMs": 27784,
+          "endMs": 30952,
+          "localStartFrame": 834,
+          "localEndFrame": 929,
+          "globalStartFrame": 3004,
+          "globalEndFrame": 3099
+        },
+        {
+          "text": "反对称看有无双向箭头，全单向，是！",
+          "startMs": 31192,
+          "endMs": 35353,
+          "localStartFrame": 936,
+          "localEndFrame": 1061,
+          "globalStartFrame": 3106,
+          "globalEndFrame": 3231
+        },
+        {
+          "text": "最后看传递",
+          "startMs": 35593,
+          "endMs": 36936,
+          "localStartFrame": 1068,
+          "localEndFrame": 1108,
+          "globalStartFrame": 3238,
+          "globalEndFrame": 3278
+        },
+        {
+          "text": "⟨1,2⟩、⟨2,3⟩ 连上了",
+          "startMs": 36936,
+          "endMs": 39601,
+          "localStartFrame": 1108,
+          "localEndFrame": 1188,
+          "globalStartFrame": 3278,
+          "globalEndFrame": 3358
+        },
+        {
+          "text": "却缺 ⟨1,3⟩，否！",
+          "startMs": 39601,
+          "endMs": 42053,
+          "localStartFrame": 1188,
+          "localEndFrame": 1262,
+          "globalStartFrame": 3358,
+          "globalEndFrame": 3432
+        },
+        {
+          "text": "考场铁律：判否必写具体反例有序对！",
+          "startMs": 42341,
+          "endMs": 46165,
+          "localStartFrame": 1270,
+          "localEndFrame": 1385,
+          "globalStartFrame": 3440,
+          "globalEndFrame": 3555
+        }
+      ]
+    },
+    {
+      "id": "s04_st_vs_ts",
+      "start": 119.6667,
+      "end": 167.0,
+      "startFrame": 3590,
+      "endFrame": 5010,
+      "durationFrames": 1420,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 46.044,
+      "tailFrames": 28,
+      "tailSec": 0.9333,
+      "audioPath": "/tmp/lisan_ep17_audio/s04_st_vs_ts.mp3",
+      "subtitles": [
+        {
+          "text": "题型3：必考坑",
+          "startMs": 333,
+          "endMs": 2279,
+          "localStartFrame": 10,
+          "localEndFrame": 68,
+          "globalStartFrame": 3600,
+          "globalEndFrame": 3658
+        },
+        {
+          "text": "s(t(R)) = t(s(R)) 吗？",
+          "startMs": 2279,
+          "endMs": 5179,
+          "localStartFrame": 68,
+          "localEndFrame": 155,
+          "globalStartFrame": 3658,
+          "globalEndFrame": 3745
+        },
+        {
+          "text": "三点折线现场翻车：集合 {a, b, c}",
+          "startMs": 5439,
+          "endMs": 9451,
+          "localStartFrame": 163,
+          "localEndFrame": 284,
+          "globalStartFrame": 3753,
+          "globalEndFrame": 3874
+        },
+        {
+          "text": "R 只有 ⟨a,b⟩ 和 ⟨c,b⟩ 2条边",
+          "startMs": 9451,
+          "endMs": 12630,
+          "localStartFrame": 284,
+          "localEndFrame": 379,
+          "globalStartFrame": 3874,
+          "globalEndFrame": 3969
+        },
+        {
+          "text": "左边算 s(t(R))：没有2步通路",
+          "startMs": 12890,
+          "endMs": 15662,
+          "localStartFrame": 387,
+          "localEndFrame": 470,
+          "globalStartFrame": 3977,
+          "globalEndFrame": 4060
+        },
+        {
+          "text": "t(R) 原地不变",
+          "startMs": 15662,
+          "endMs": 17161,
+          "localStartFrame": 470,
+          "localEndFrame": 515,
+          "globalStartFrame": 4060,
+          "globalEndFrame": 4105
+        },
+        {
+          "text": "再对称补反边，只得到 4对",
+          "startMs": 17161,
+          "endMs": 20081,
+          "localStartFrame": 515,
+          "localEndFrame": 602,
+          "globalStartFrame": 4105,
+          "globalEndFrame": 4192
+        },
+        {
+          "text": "翻车了！",
+          "startMs": 20341,
+          "endMs": 21263,
+          "localStartFrame": 610,
+          "localEndFrame": 638,
+          "globalStartFrame": 4200,
+          "globalEndFrame": 4228
+        },
+        {
+          "text": "冒出 a→b→c，却缺捷径 ⟨a,c⟩",
+          "startMs": 21429,
+          "endMs": 25237,
+          "localStartFrame": 643,
+          "localEndFrame": 757,
+          "globalStartFrame": 4233,
+          "globalEndFrame": 4347
+        },
+        {
+          "text": "对称把传递性破坏了！",
+          "startMs": 25237,
+          "endMs": 27215,
+          "localStartFrame": 757,
+          "localEndFrame": 816,
+          "globalStartFrame": 4347,
+          "globalEndFrame": 4406
+        },
+        {
+          "text": "右边算 t(s(R))：先对称成双向链",
+          "startMs": 27475,
+          "endMs": 30775,
+          "localStartFrame": 824,
+          "localEndFrame": 923,
+          "globalStartFrame": 4414,
+          "globalEndFrame": 4513
+        },
+        {
+          "text": "再取传递闭包",
+          "startMs": 30775,
+          "endMs": 32327,
+          "localStartFrame": 923,
+          "localEndFrame": 970,
+          "globalStartFrame": 4513,
+          "globalEndFrame": 4560
+        },
+        {
+          "text": "一口气补齐 a↔c 往返和 3个自环",
+          "startMs": 32327,
+          "endMs": 35881,
+          "localStartFrame": 970,
+          "localEndFrame": 1076,
+          "globalStartFrame": 4560,
+          "globalEndFrame": 4666
+        },
+        {
+          "text": "占满全部 9对！",
+          "startMs": 35881,
+          "endMs": 37441,
+          "localStartFrame": 1076,
+          "localEndFrame": 1123,
+          "globalStartFrame": 4666,
+          "globalEndFrame": 4713
+        },
+        {
+          "text": "4对 vs 9对，结论刻进脑子",
+          "startMs": 37753,
+          "endMs": 41272,
+          "localStartFrame": 1133,
+          "localEndFrame": 1238,
+          "globalStartFrame": 4723,
+          "globalEndFrame": 4828
+        },
+        {
+          "text": "s(t(R)) ⊊ t(s(R))",
+          "startMs": 41272,
+          "endMs": 44847,
+          "localStartFrame": 1238,
+          "localEndFrame": 1345,
+          "globalStartFrame": 4828,
+          "globalEndFrame": 4935
+        },
+        {
+          "text": "两者一般不等！",
+          "startMs": 44847,
+          "endMs": 46221,
+          "localStartFrame": 1345,
+          "localEndFrame": 1387,
+          "globalStartFrame": 4935,
+          "globalEndFrame": 4977
+        }
+      ]
+    },
+    {
+      "id": "s05_min_equiv",
+      "start": 167.0,
+      "end": 190.6667,
+      "startFrame": 5010,
+      "endFrame": 5720,
+      "durationFrames": 710,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 22.572,
+      "tailFrames": 22,
+      "tailSec": 0.7333,
+      "audioPath": "/tmp/lisan_ep17_audio/s05_min_equiv.mp3",
+      "subtitles": [
+        {
+          "text": "黄金口诀",
+          "startMs": 333,
+          "endMs": 1378,
+          "localStartFrame": 10,
+          "localEndFrame": 41,
+          "globalStartFrame": 5020,
+          "globalEndFrame": 5051
+        },
+        {
+          "text": "求包含 R 的最小等价关系",
+          "startMs": 1378,
+          "endMs": 3747,
+          "localStartFrame": 41,
+          "localEndFrame": 112,
+          "globalStartFrame": 5051,
+          "globalEndFrame": 5122
+        },
+        {
+          "text": "死守这个顺序！",
+          "startMs": 3747,
+          "endMs": 5086,
+          "localStartFrame": 112,
+          "localEndFrame": 153,
+          "globalStartFrame": 5122,
+          "globalEndFrame": 5163
+        },
+        {
+          "text": "先自反 r，补齐自环防孤立点",
+          "startMs": 5326,
+          "endMs": 8337,
+          "localStartFrame": 160,
+          "localEndFrame": 250,
+          "globalStartFrame": 5170,
+          "globalEndFrame": 5260
+        },
+        {
+          "text": "再对称 s，单向变双向",
+          "startMs": 8557,
+          "endMs": 11348,
+          "localStartFrame": 257,
+          "localEndFrame": 340,
+          "globalStartFrame": 5267,
+          "globalEndFrame": 5350
+        },
+        {
+          "text": "最后传递 t 封口，焊死等价类",
+          "startMs": 11568,
+          "endMs": 14278,
+          "localStartFrame": 347,
+          "localEndFrame": 428,
+          "globalStartFrame": 5357,
+          "globalEndFrame": 5438
+        },
+        {
+          "text": "记牢公式 t(s(r(R)))",
+          "startMs": 14518,
+          "endMs": 16705,
+          "localStartFrame": 436,
+          "localEndFrame": 501,
+          "globalStartFrame": 5446,
+          "globalEndFrame": 5511
+        },
+        {
+          "text": "无孤立点时等于 t(s(R))",
+          "startMs": 16705,
+          "endMs": 19445,
+          "localStartFrame": 501,
+          "localEndFrame": 583,
+          "globalStartFrame": 5511,
+          "globalEndFrame": 5593
+        },
+        {
+          "text": "传递永远压轴，绝不被对称破坏！",
+          "startMs": 19593,
+          "endMs": 22767,
+          "localStartFrame": 588,
+          "localEndFrame": 683,
+          "globalStartFrame": 5598,
+          "globalEndFrame": 5693
+        }
+      ]
+    },
+    {
+      "id": "s06_quiz",
+      "start": 190.6667,
+      "end": 213.0,
+      "startFrame": 5720,
+      "endFrame": 6390,
+      "durationFrames": 670,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 19.4327,
+      "tailFrames": 77,
+      "tailSec": 2.5667,
+      "audioPath": "/tmp/lisan_ep17_audio/s06_quiz.mp3",
+      "subtitles": [
+        {
+          "text": "3道阶梯自测题趁热练手",
+          "startMs": 333,
+          "endMs": 3170,
+          "localStartFrame": 10,
+          "localEndFrame": 95,
+          "globalStartFrame": 5730,
+          "globalEndFrame": 5815
+        },
+        {
+          "text": "第1题看对角线秒判自反与反自反",
+          "startMs": 3410,
+          "endMs": 7188,
+          "localStartFrame": 102,
+          "localEndFrame": 216,
+          "globalStartFrame": 5822,
+          "globalEndFrame": 5936
+        },
+        {
+          "text": "第2题区分左复合 R ∘ S 与 S ∘ R",
+          "startMs": 7408,
+          "endMs": 12335,
+          "localStartFrame": 222,
+          "localEndFrame": 370,
+          "globalStartFrame": 5942,
+          "globalEndFrame": 6090
+        },
+        {
+          "text": "第3题辨析复合闭包与最小等价关系",
+          "startMs": 12555,
+          "endMs": 16414,
+          "localStartFrame": 377,
+          "localEndFrame": 492,
+          "globalStartFrame": 6097,
+          "globalEndFrame": 6212
+        },
+        {
+          "text": "现在截屏试算，解析放评论区！",
+          "startMs": 16654,
+          "endMs": 19666,
+          "localStartFrame": 500,
+          "localEndFrame": 590,
+          "globalStartFrame": 6220,
+          "globalEndFrame": 6310
+        }
+      ]
+    }
+  ]
+}

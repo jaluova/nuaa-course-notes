@@ -1,0 +1,4 @@
+skia-python==144.1
+numpy==2.2.6
+pymupdf==1.28.2
+pillow==12.3.0

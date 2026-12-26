@@ -1,0 +1,128 @@
+% 使用 XeLaTeX 编译。图形均由 TikZ 绘制，无需外部素材。
+\documentclass[UTF8,10.5pt,fontset=none]{ctexart}
+\usepackage[a4paper,left=19mm,right=19mm,top=15mm,bottom=15mm,headheight=14pt,headsep=4mm,footskip=9mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\usepackage{amsmath,unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage{array,booktabs,enumitem,fancyhdr,lastpage,needspace,tabularx,tikz}
+\usetikzlibrary{arrows.meta,decorations.markings}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\newcommand{\examfoot}{\fontsize{9}{12}\selectfont 第 \thepage{} 页\enspace / \enspace 共 \pageref*{LastPage} 页}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\examfoot}\renewcommand{\headrulewidth}{0pt}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{9}{12}\selectfont 《离散数学 I (2)》 2022--2023 学年第一学期期末考试试卷}
+\fancyhead[R]{\fontsize{9}{12}\selectfont 题目卷}
+\fancyfoot[C]{\examfoot}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.10}
+\raggedbottom
+
+\newcommand{\headq}[1]{\par\Needspace{3\baselineskip}\addvspace{6pt}
+  {\bfseries #1.}\enspace}
+\newcommand{\subq}[2]{\par\vspace{2.2pt}\hangindent=2.2em\hangafter=1
+  \makebox[2.2em][l]{（#1）}#2\par}
+
+\tikzset{
+  vcirc/.style={circle,draw,fill=white,line width=.65pt,inner sep=0pt,minimum size=3.8pt},
+  midarrow/.style={line width=.7pt,decoration={markings,mark=at position 0.52 with {\arrow{Stealth[length=5.5pt,width=4pt]}}},postaction={decorate}},
+  every picture/.style={font=\small}
+}
+
+\hypersetup{pdftitle={《离散数学 I (2)》2022--2023 学年第一学期期末考试试卷——题目卷}}
+
+\begin{document}
+\thispagestyle{plain}
+
+\begin{center}
+  {\fontsize{14.5}{20}\selectfont\bfseries 《离散数学 I (2)》}\\[3pt]
+  {\fontsize{13}{18}\selectfont\bfseries 2022--2023 学年第一学期期末考试试卷}\\[5pt]
+  {\small 电子重排清晰版 \quad$\vert$\quad 全卷共十道大题}
+\end{center}
+\vspace{3pt}
+
+% ===================== 1 =====================
+\headq{1}设 $G = (p \lor q) \land r$。
+\subq{1}{求主析取范式；}
+\subq{2}{求所有的成真赋值和成假赋值。}
+
+% ===================== 2 =====================
+\headq{2}在自然推理系统中构造下面推理的证明。
+\subq{1}{前提：$(p \lor q) \to r,\quad r \to s,\quad \neg s$；\qquad 结论：$\neg p \land \neg q$；}
+\subq{2}{前提：$p \lor q,\quad p \to \neg r,\quad s \to t,\quad \neg s \to r,\quad \neg t$；\qquad 结论：$m \to q$。}
+
+% ===================== 3 =====================
+\headq{3}完成下列各小题。
+\subq{1}{求公式 $\neg\big((\forall x)F(x, y) \to (\exists y)G(x, y)\big) \lor (\exists x)H(x)$ 的前束范式；}
+\subq{2}{已知 $\neg\forall x\,(P(x) \land Q(x)) \lor \neg\forall x\,\neg P(x) \lor \exists x\,Q(x)$，判断谓词公式类型。}
+
+% ===================== 4 =====================
+\headq{4}已知 $a = \{\{\{1, 2, 3\}\},\ \{\{1, 4\}\},\ \{\{0, 2\}\}\}$。
+\subq{1}{求 $\bigcup a$、$\bigcap a$；}
+\subq{2}{求 $\bigcup\bigcup a$、$\bigcup\bigcap a$、$\bigcap\bigcup a$。}
+
+% ===================== 5 =====================
+\headq{5}设 $A = \{a, b, c, d\}$，$R_1, R_2, R_3$ 为 $A$ 上的二元关系，其中
+\[
+  R_1 = \{\langle a, a\rangle,\ \langle a, b\rangle,\ \langle b, b\rangle,\ \langle c, a\rangle,\ \langle c, d\rangle\},\quad
+  R_2 = \{\langle a, a\rangle,\ \langle b, b\rangle\},\quad
+  R_3 = \{\langle a, d\rangle,\ \langle b, c\rangle,\ \langle b, d\rangle\}.
+\]
+\subq{1}{求 $R_1 \circ R_1$；\qquad（2）求 $R_1 \circ R_2$；\qquad（3）求 $R_1 \circ R_2 \circ R_3$；\qquad（4）求 $R_1^2$。}
+
+% ===================== 6 =====================
+\headq{6}设 $f: \mathbb{R} \times \mathbb{R} \to \mathbb{R} \times \mathbb{R}$，定义为 $f(\langle x, y\rangle) = \langle x + y,\ x - y\rangle$。
+\subq{1}{证明 $f$ 是单射的；\qquad（2）证明 $f$ 是满射的；}
+\subq{3}{求 $f$ 的逆函数 $f^{-1}$；\qquad（4）求 $f \circ f$ 以及 $f^{-1} \circ f$。}
+
+% ===================== 7 =====================
+\par\Needspace{9\baselineskip}\addvspace{6pt}
+\begin{minipage}[c]{0.55\textwidth}
+  {\bfseries 7.}\enspace 有向图 $D$ 如图所示，完成以下内容。
+  \subq{1}{求长度不大于 $3$ 的通路的条数；}
+  \subq{2}{求长度不大于 $3$ 的回路的条数。}
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.40\textwidth}
+  \centering
+  \begin{tikzpicture}[x=1.0cm,y=0.82cm]
+    \node[vcirc,label=above:{$v_1$}] (v1) at (0.0, 2.0) {};
+    \node[vcirc,label=below:{$v_2$}] (v2) at (0.0, 0.0) {};
+    \node[vcirc,label=below:{$v_3$}] (v3) at (2.8, 0.0) {};
+    \node[vcirc,label=above:{$v_4$}] (v4) at (2.8, 2.0) {};
+
+    \draw[midarrow] (v1) to[bend right=22] (v2);
+    \draw[midarrow] (v1) to[bend left=22] (v2);
+    \draw[midarrow] (v1) -- (v3);
+    \draw[midarrow] (v2) -- (v3);
+    \draw[midarrow] (v3) to[bend left=18] (v4);
+    \draw[midarrow] (v4) to[bend left=18] (v3);
+  \end{tikzpicture}
+\end{minipage}
+
+% ===================== 8 =====================
+\headq{8}一个图中，如果去掉一条边，该边原来所在的图被分成两部分（不连通），则称该边为割边。设 $G$ 是连通的 $k$ 正则二部图，其中 $k \ge 2$，证明 $G$ 中无割边。
+
+% ===================== 9 =====================
+\headq{9}完成下列各小题。
+\subq{1}{一个由 $a, b, c$ 组成的长度为 $6$ 的字符序列，要求 $a$ 出现 $2$ 次或 $3$ 次，$b$ 出现奇数次，$c$ 出现 $1$ 次，求符合要求的字符序列的总数；}
+\subq{2}{已知
+\[
+  \begin{cases}
+    H(n) + H(n - 1) - 3H(n - 2) - 5H(n - 3) - 2H(n - 4) = 0, \\
+    H(0) = 1,\quad H(1) = 0,\quad H(2) = 1,\quad H(3) = 2,
+  \end{cases}
+\]
+求递推方程的解。}
+
+% ===================== 10 =====================
+\headq{10}设 $A = \{1, 2, 3, 4, 6, 12\}$，$R$ 是 $A$ 上的二元关系，$R = \{\langle x, y\rangle \mid x \mid y\}$。画出哈斯图，并判断该偏序集是否为有补格；若是，则列出每个元素的补元；若不是，请说明原因。
+
+\end{document}

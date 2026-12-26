@@ -1,0 +1,735 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1440,
+  "bpm": 90.0,
+  "framesPerBeat": 20,
+  "totalFrames": 6740,
+  "totalDuration": 224.6667,
+  "tts": {
+    "provider": "MiniMax Domestic",
+    "model": "speech-2.8-hd",
+    "voiceId": "Chinese (Mandarin)_Gentleman",
+    "speed": 1.0,
+    "pitch": 0
+  },
+  "scenes": [
+    {
+      "id": "s01_hook",
+      "start": 0.0,
+      "end": 18.3333,
+      "startFrame": 0,
+      "endFrame": 550,
+      "durationFrames": 550,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 17.0726,
+      "tailFrames": 27,
+      "tailSec": 0.9,
+      "audioPath": "/tmp/lisan_ep16_audio/s01_hook.mp3",
+      "subtitles": [
+        {
+          "text": "数理逻辑最容易丢分的两个反套路题型",
+          "startMs": 333,
+          "endMs": 3507,
+          "localStartFrame": 10,
+          "localEndFrame": 105,
+          "globalStartFrame": 10,
+          "globalEndFrame": 105
+        },
+        {
+          "text": "第一",
+          "startMs": 3787,
+          "endMs": 4599,
+          "localStartFrame": 114,
+          "localEndFrame": 138,
+          "globalStartFrame": 114,
+          "globalEndFrame": 138
+        },
+        {
+          "text": "给有限个体域证两个量词公式不等值",
+          "startMs": 4599,
+          "endMs": 8312,
+          "localStartFrame": 138,
+          "localEndFrame": 249,
+          "globalStartFrame": 138,
+          "globalEndFrame": 249
+        },
+        {
+          "text": "不知道怎么赋值",
+          "startMs": 8312,
+          "endMs": 9910,
+          "localStartFrame": 249,
+          "localEndFrame": 297,
+          "globalStartFrame": 249,
+          "globalEndFrame": 297
+        },
+        {
+          "text": "第二，命题推理直接推卡壳",
+          "startMs": 10190,
+          "endMs": 13083,
+          "localStartFrame": 306,
+          "localEndFrame": 392,
+          "globalStartFrame": 306,
+          "globalEndFrame": 392
+        },
+        {
+          "text": "忘了用归谬法借力打力",
+          "startMs": 13083,
+          "endMs": 15291,
+          "localStartFrame": 392,
+          "localEndFrame": 459,
+          "globalStartFrame": 392,
+          "globalEndFrame": 459
+        },
+        {
+          "text": "今天两招彻底打通！",
+          "startMs": 15571,
+          "endMs": 17306,
+          "localStartFrame": 467,
+          "localEndFrame": 519,
+          "globalStartFrame": 467,
+          "globalEndFrame": 519
+        }
+      ]
+    },
+    {
+      "id": "s02_expand_rule",
+      "start": 18.3333,
+      "end": 51.6667,
+      "startFrame": 550,
+      "endFrame": 1550,
+      "durationFrames": 1000,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 32.328,
+      "tailFrames": 20,
+      "tailSec": 0.6667,
+      "audioPath": "/tmp/lisan_ep16_audio/s02_expand_rule.mp3",
+      "subtitles": [
+        {
+          "text": "先拿走底层钥匙",
+          "startMs": 333,
+          "endMs": 1971,
+          "localStartFrame": 10,
+          "localEndFrame": 59,
+          "globalStartFrame": 560,
+          "globalEndFrame": 609
+        },
+        {
+          "text": "在有限个体域 D = {a, b} 上消去量词",
+          "startMs": 1971,
+          "endMs": 6282,
+          "localStartFrame": 59,
+          "localEndFrame": 188,
+          "globalStartFrame": 609,
+          "globalEndFrame": 738
+        },
+        {
+          "text": "全称量词 ∀x A(x)",
+          "startMs": 6562,
+          "endMs": 9899,
+          "localStartFrame": 197,
+          "localEndFrame": 297,
+          "globalStartFrame": 747,
+          "globalEndFrame": 847
+        },
+        {
+          "text": "意思就是全都要，直接拆成合取",
+          "startMs": 9899,
+          "endMs": 12985,
+          "localStartFrame": 297,
+          "localEndFrame": 390,
+          "globalStartFrame": 847,
+          "globalEndFrame": 940
+        },
+        {
+          "text": "A(a) ∧ A(b)",
+          "startMs": 12985,
+          "endMs": 15076,
+          "localStartFrame": 390,
+          "localEndFrame": 452,
+          "globalStartFrame": 940,
+          "globalEndFrame": 1002
+        },
+        {
+          "text": "存在量词 ∃x A(x)",
+          "startMs": 15417,
+          "endMs": 19385,
+          "localStartFrame": 463,
+          "localEndFrame": 582,
+          "globalStartFrame": 1013,
+          "globalEndFrame": 1132
+        },
+        {
+          "text": "意思就是至少一个，直接拆成析取",
+          "startMs": 19385,
+          "endMs": 23202,
+          "localStartFrame": 582,
+          "localEndFrame": 696,
+          "globalStartFrame": 1132,
+          "globalEndFrame": 1246
+        },
+        {
+          "text": "A(a) ∨ A(b)",
+          "startMs": 23202,
+          "endMs": 25209,
+          "localStartFrame": 696,
+          "localEndFrame": 756,
+          "globalStartFrame": 1246,
+          "globalEndFrame": 1306
+        },
+        {
+          "text": "记住核心：只要个体域只有两个元素",
+          "startMs": 25489,
+          "endMs": 28904,
+          "localStartFrame": 765,
+          "localEndFrame": 867,
+          "globalStartFrame": 1315,
+          "globalEndFrame": 1417
+        },
+        {
+          "text": "一阶公式瞬间退化成高中就会算的命题真值表！",
+          "startMs": 28904,
+          "endMs": 32506,
+          "localStartFrame": 867,
+          "localEndFrame": 975,
+          "globalStartFrame": 1417,
+          "globalEndFrame": 1525
+        }
+      ]
+    },
+    {
+      "id": "s03_counter_ex",
+      "start": 51.6667,
+      "end": 112.6667,
+      "startFrame": 1550,
+      "endFrame": 3380,
+      "durationFrames": 1830,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 59.796,
+      "tailFrames": 26,
+      "tailSec": 0.8667,
+      "audioPath": "/tmp/lisan_ep16_audio/s03_counter_ex.mp3",
+      "subtitles": [
+        {
+          "text": "题型 1：手把手造反例",
+          "startMs": 333,
+          "endMs": 3344,
+          "localStartFrame": 10,
+          "localEndFrame": 100,
+          "globalStartFrame": 1560,
+          "globalEndFrame": 1650
+        },
+        {
+          "text": "取 D = {a, b}",
+          "startMs": 3584,
+          "endMs": 5434,
+          "localStartFrame": 108,
+          "localEndFrame": 163,
+          "globalStartFrame": 1658,
+          "globalEndFrame": 1713
+        },
+        {
+          "text": "证 ∃x(P(x) ∧ Q(x))",
+          "startMs": 5434,
+          "endMs": 8738,
+          "localStartFrame": 163,
+          "localEndFrame": 262,
+          "globalStartFrame": 1713,
+          "globalEndFrame": 1812
+        },
+        {
+          "text": "与 ∃x P(x) ∧ ∃x Q(x) 不等值",
+          "startMs": 8738,
+          "endMs": 12482,
+          "localStartFrame": 262,
+          "localEndFrame": 374,
+          "globalStartFrame": 1812,
+          "globalEndFrame": 1924
+        },
+        {
+          "text": "先展开",
+          "startMs": 12722,
+          "endMs": 13710,
+          "localStartFrame": 382,
+          "localEndFrame": 411,
+          "globalStartFrame": 1932,
+          "globalEndFrame": 1961
+        },
+        {
+          "text": "左式是 (P(a)∧Q(a)) ∨ (P(b)∧Q(b))",
+          "startMs": 13710,
+          "endMs": 18571,
+          "localStartFrame": 411,
+          "localEndFrame": 557,
+          "globalStartFrame": 1961,
+          "globalEndFrame": 2107
+        },
+        {
+          "text": "右式是 (P(a)∨P(b)) ∧ (Q(a)∨Q(b))",
+          "startMs": 18571,
+          "endMs": 23071,
+          "localStartFrame": 557,
+          "localEndFrame": 692,
+          "globalStartFrame": 2107,
+          "globalEndFrame": 2242
+        },
+        {
+          "text": "祭出万能 2×2 对角错位法！",
+          "startMs": 23321,
+          "endMs": 25729,
+          "localStartFrame": 700,
+          "localEndFrame": 772,
+          "globalStartFrame": 2250,
+          "globalEndFrame": 2322
+        },
+        {
+          "text": "令 P(a) = 1、P(b) = 0",
+          "startMs": 26033,
+          "endMs": 29123,
+          "localStartFrame": 781,
+          "localEndFrame": 874,
+          "globalStartFrame": 2331,
+          "globalEndFrame": 2424
+        },
+        {
+          "text": "Q(a) = 0、Q(b) = 1",
+          "startMs": 29123,
+          "endMs": 31906,
+          "localStartFrame": 874,
+          "localEndFrame": 957,
+          "globalStartFrame": 2424,
+          "globalEndFrame": 2507
+        },
+        {
+          "text": "对角亮红是 1，副对角是 0",
+          "startMs": 31906,
+          "endMs": 35267,
+          "localStartFrame": 957,
+          "localEndFrame": 1058,
+          "globalStartFrame": 2507,
+          "globalEndFrame": 2608
+        },
+        {
+          "text": "代值：左式是 (1∧0) ∨ (0∧1)",
+          "startMs": 35507,
+          "endMs": 38776,
+          "localStartFrame": 1065,
+          "localEndFrame": 1163,
+          "globalStartFrame": 2615,
+          "globalEndFrame": 2713
+        },
+        {
+          "text": "= 0（假）",
+          "startMs": 38776,
+          "endMs": 41342,
+          "localStartFrame": 1163,
+          "localEndFrame": 1240,
+          "globalStartFrame": 2713,
+          "globalEndFrame": 2790
+        },
+        {
+          "text": "右式是 (1∨0) ∧ (0∨1)",
+          "startMs": 41342,
+          "endMs": 44617,
+          "localStartFrame": 1240,
+          "localEndFrame": 1339,
+          "globalStartFrame": 2790,
+          "globalEndFrame": 2889
+        },
+        {
+          "text": "= 1（真）！",
+          "startMs": 44617,
+          "endMs": 45938,
+          "localStartFrame": 1339,
+          "localEndFrame": 1378,
+          "globalStartFrame": 2889,
+          "globalEndFrame": 2928
+        },
+        {
+          "text": "一真一假，不逻辑等值！",
+          "startMs": 46178,
+          "endMs": 48551,
+          "localStartFrame": 1385,
+          "localEndFrame": 1457,
+          "globalStartFrame": 2935,
+          "globalEndFrame": 3007
+        },
+        {
+          "text": "收句通杀口诀",
+          "startMs": 48857,
+          "endMs": 50604,
+          "localStartFrame": 1466,
+          "localEndFrame": 1518,
+          "globalStartFrame": 3016,
+          "globalEndFrame": 3068
+        },
+        {
+          "text": "∃ 对 ∧、∀ 对 ∨ 都拆不开",
+          "startMs": 50604,
+          "endMs": 55019,
+          "localStartFrame": 1518,
+          "localEndFrame": 1651,
+          "globalStartFrame": 3068,
+          "globalEndFrame": 3201
+        },
+        {
+          "text": "统统用对角错位 1,0 / 0,1 秒杀！",
+          "startMs": 55019,
+          "endMs": 59972,
+          "localStartFrame": 1651,
+          "localEndFrame": 1799,
+          "globalStartFrame": 3201,
+          "globalEndFrame": 3349
+        }
+      ]
+    },
+    {
+      "id": "s04_binary_quant",
+      "start": 112.6667,
+      "end": 151.3333,
+      "startFrame": 3380,
+      "endFrame": 4540,
+      "durationFrames": 1160,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 37.62,
+      "tailFrames": 21,
+      "tailSec": 0.7,
+      "audioPath": "/tmp/lisan_ep16_audio/s04_binary_quant.mp3",
+      "subtitles": [
+        {
+          "text": "进阶秒杀：二元谓词换序反例",
+          "startMs": 333,
+          "endMs": 4366,
+          "localStartFrame": 10,
+          "localEndFrame": 131,
+          "globalStartFrame": 3390,
+          "globalEndFrame": 3511
+        },
+        {
+          "text": "在 D = {0, 1} 上",
+          "startMs": 4606,
+          "endMs": 7107,
+          "localStartFrame": 138,
+          "localEndFrame": 213,
+          "globalStartFrame": 3518,
+          "globalEndFrame": 3593
+        },
+        {
+          "text": "证 ∀x∃y R(x,y)",
+          "startMs": 7107,
+          "endMs": 11756,
+          "localStartFrame": 213,
+          "localEndFrame": 353,
+          "globalStartFrame": 3593,
+          "globalEndFrame": 3733
+        },
+        {
+          "text": "与 ∃y∀x R(x,y) 不等值",
+          "startMs": 11756,
+          "endMs": 16186,
+          "localStartFrame": 353,
+          "localEndFrame": 486,
+          "globalStartFrame": 3733,
+          "globalEndFrame": 3866
+        },
+        {
+          "text": "直接取相等关系：R(x,y): x = y",
+          "startMs": 16436,
+          "endMs": 20624,
+          "localStartFrame": 493,
+          "localEndFrame": 619,
+          "globalStartFrame": 3873,
+          "globalEndFrame": 3999
+        },
+        {
+          "text": "矩阵刚好是单位阵！",
+          "startMs": 20624,
+          "endMs": 22512,
+          "localStartFrame": 619,
+          "localEndFrame": 675,
+          "globalStartFrame": 3999,
+          "globalEndFrame": 4055
+        },
+        {
+          "text": "左式说每行至少有一个 1",
+          "startMs": 22803,
+          "endMs": 25779,
+          "localStartFrame": 684,
+          "localEndFrame": 773,
+          "globalStartFrame": 4064,
+          "globalEndFrame": 4153
+        },
+        {
+          "text": "人人都有自己，真值 = 1",
+          "startMs": 25779,
+          "endMs": 28415,
+          "localStartFrame": 773,
+          "localEndFrame": 852,
+          "globalStartFrame": 4153,
+          "globalEndFrame": 4232
+        },
+        {
+          "text": "右式说存在某一列全为 1",
+          "startMs": 28665,
+          "endMs": 31665,
+          "localStartFrame": 860,
+          "localEndFrame": 950,
+          "globalStartFrame": 4240,
+          "globalEndFrame": 4330
+        },
+        {
+          "text": "即有人等于所有人，真值 = 0！",
+          "startMs": 31665,
+          "endMs": 35171,
+          "localStartFrame": 950,
+          "localEndFrame": 1055,
+          "globalStartFrame": 4330,
+          "globalEndFrame": 4435
+        },
+        {
+          "text": "一真一假，瞬间证毕！",
+          "startMs": 35411,
+          "endMs": 37784,
+          "localStartFrame": 1062,
+          "localEndFrame": 1134,
+          "globalStartFrame": 4442,
+          "globalEndFrame": 4514
+        }
+      ]
+    },
+    {
+      "id": "s05_reductio",
+      "start": 151.3333,
+      "end": 204.6667,
+      "startFrame": 4540,
+      "endFrame": 6140,
+      "durationFrames": 1600,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 52.38,
+      "tailFrames": 18,
+      "tailSec": 0.6,
+      "audioPath": "/tmp/lisan_ep16_audio/s05_reductio.mp3",
+      "subtitles": [
+        {
+          "text": "题型 2：归谬法推理满分模板",
+          "startMs": 333,
+          "endMs": 3472,
+          "localStartFrame": 10,
+          "localEndFrame": 104,
+          "globalStartFrame": 4550,
+          "globalEndFrame": 4644
+        },
+        {
+          "text": "已知前提 p → q、q → r、¬r ∨ s、¬s",
+          "startMs": 3712,
+          "endMs": 9786,
+          "localStartFrame": 111,
+          "localEndFrame": 294,
+          "globalStartFrame": 4651,
+          "globalEndFrame": 4834
+        },
+        {
+          "text": "证结论 ¬p",
+          "startMs": 9786,
+          "endMs": 11112,
+          "localStartFrame": 294,
+          "localEndFrame": 333,
+          "globalStartFrame": 4834,
+          "globalEndFrame": 4873
+        },
+        {
+          "text": "牢记3步铁律",
+          "startMs": 11427,
+          "endMs": 13215,
+          "localStartFrame": 343,
+          "localEndFrame": 396,
+          "globalStartFrame": 4883,
+          "globalEndFrame": 4936
+        },
+        {
+          "text": "① 结论取反当附加前提",
+          "startMs": 13215,
+          "endMs": 16370,
+          "localStartFrame": 396,
+          "localEndFrame": 491,
+          "globalStartFrame": 4936,
+          "globalEndFrame": 5031
+        },
+        {
+          "text": "这里 ¬(¬p) ≡ p",
+          "startMs": 16370,
+          "endMs": 18527,
+          "localStartFrame": 491,
+          "localEndFrame": 556,
+          "globalStartFrame": 5031,
+          "globalEndFrame": 5096
+        },
+        {
+          "text": "② 多米诺推演撞出矛盾 A ∧ ¬A",
+          "startMs": 18527,
+          "endMs": 22969,
+          "localStartFrame": 556,
+          "localEndFrame": 689,
+          "globalStartFrame": 5096,
+          "globalEndFrame": 5229
+        },
+        {
+          "text": "③ 假设崩溃，原结论得证！",
+          "startMs": 22969,
+          "endMs": 26165,
+          "localStartFrame": 689,
+          "localEndFrame": 785,
+          "globalStartFrame": 5229,
+          "globalEndFrame": 5325
+        },
+        {
+          "text": "看规范9步证明表",
+          "startMs": 26475,
+          "endMs": 28291,
+          "localStartFrame": 794,
+          "localEndFrame": 849,
+          "globalStartFrame": 5334,
+          "globalEndFrame": 5389
+        },
+        {
+          "text": "第1步附加前提 p，第2步 p → q",
+          "startMs": 28511,
+          "endMs": 31802,
+          "localStartFrame": 855,
+          "localEndFrame": 954,
+          "globalStartFrame": 5395,
+          "globalEndFrame": 5494
+        },
+        {
+          "text": "第3步假言推理得 q",
+          "startMs": 31802,
+          "endMs": 33740,
+          "localStartFrame": 954,
+          "localEndFrame": 1012,
+          "globalStartFrame": 5494,
+          "globalEndFrame": 5552
+        },
+        {
+          "text": "第4步 q → r，第5步假言推理得 r",
+          "startMs": 33960,
+          "endMs": 39235,
+          "localStartFrame": 1019,
+          "localEndFrame": 1177,
+          "globalStartFrame": 5559,
+          "globalEndFrame": 5717
+        },
+        {
+          "text": "第6步 ¬r ∨ s，第7步析取三段论得 s",
+          "startMs": 39455,
+          "endMs": 44045,
+          "localStartFrame": 1184,
+          "localEndFrame": 1321,
+          "globalStartFrame": 5724,
+          "globalEndFrame": 5861
+        },
+        {
+          "text": "第8步前提 ¬s",
+          "startMs": 44265,
+          "endMs": 46162,
+          "localStartFrame": 1328,
+          "localEndFrame": 1385,
+          "globalStartFrame": 5868,
+          "globalEndFrame": 5925
+        },
+        {
+          "text": "第9步合取引入得 s ∧ ¬s 矛盾！",
+          "startMs": 46305,
+          "endMs": 49398,
+          "localStartFrame": 1389,
+          "localEndFrame": 1482,
+          "globalStartFrame": 5929,
+          "globalEndFrame": 6022
+        },
+        {
+          "text": "假设崩溃，¬p 满分得证！",
+          "startMs": 49638,
+          "endMs": 52556,
+          "localStartFrame": 1489,
+          "localEndFrame": 1577,
+          "globalStartFrame": 6029,
+          "globalEndFrame": 6117
+        }
+      ]
+    },
+    {
+      "id": "s06_quiz",
+      "start": 204.6667,
+      "end": 224.6667,
+      "startFrame": 6140,
+      "endFrame": 6740,
+      "durationFrames": 600,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 17.2145,
+      "tailFrames": 73,
+      "tailSec": 2.4333,
+      "audioPath": "/tmp/lisan_ep16_audio/s06_quiz.mp3",
+      "subtitles": [
+        {
+          "text": "结尾3道阶梯题趁热练手",
+          "startMs": 333,
+          "endMs": 2485,
+          "localStartFrame": 10,
+          "localEndFrame": 75,
+          "globalStartFrame": 6150,
+          "globalEndFrame": 6215
+        },
+        {
+          "text": "第1题10秒展开全称量词",
+          "startMs": 2765,
+          "endMs": 5189,
+          "localStartFrame": 83,
+          "localEndFrame": 156,
+          "globalStartFrame": 6223,
+          "globalEndFrame": 6296
+        },
+        {
+          "text": "第2题用对角错位证明两个全称公式不等值",
+          "startMs": 5189,
+          "endMs": 9536,
+          "localStartFrame": 156,
+          "localEndFrame": 286,
+          "globalStartFrame": 6296,
+          "globalEndFrame": 6426
+        },
+        {
+          "text": "第3题用归谬法完成矛盾推理",
+          "startMs": 9536,
+          "endMs": 12859,
+          "localStartFrame": 286,
+          "localEndFrame": 386,
+          "globalStartFrame": 6426,
+          "globalEndFrame": 6526
+        },
+        {
+          "text": "现在截屏试算",
+          "startMs": 13159,
+          "endMs": 14748,
+          "localStartFrame": 395,
+          "localEndFrame": 442,
+          "globalStartFrame": 6535,
+          "globalEndFrame": 6582
+        },
+        {
+          "text": "完整步骤和答案放评论区！",
+          "startMs": 14748,
+          "endMs": 17447,
+          "localStartFrame": 442,
+          "localEndFrame": 523,
+          "globalStartFrame": 6582,
+          "globalEndFrame": 6663
+        }
+      ]
+    }
+  ]
+}

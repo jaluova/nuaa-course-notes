@@ -1,0 +1,789 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1440,
+  "bpm": 90.0,
+  "framesPerBeat": 20,
+  "totalFrames": 6840,
+  "totalDuration": 228.0,
+  "tts": {
+    "provider": "MiniMax Domestic",
+    "model": "speech-2.8-hd",
+    "voiceId": "Chinese (Mandarin)_Gentleman",
+    "speed": 1.0,
+    "pitch": 0
+  },
+  "scenes": [
+    {
+      "id": "s01_hook",
+      "start": 0.0,
+      "end": 19.0,
+      "startFrame": 0,
+      "endFrame": 570,
+      "durationFrames": 570,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 17.9323,
+      "tailFrames": 22,
+      "tailSec": 0.7333,
+      "audioPath": "/tmp/lisan_ep13_audio/s01_hook.mp3",
+      "subtitles": [
+        {
+          "text": "单运算的群刚过关",
+          "startMs": 333,
+          "endMs": 2008,
+          "localStartFrame": 10,
+          "localEndFrame": 60,
+          "globalStartFrame": 10,
+          "globalEndFrame": 60
+        },
+        {
+          "text": "一升级到双运算的环和域",
+          "startMs": 2008,
+          "endMs": 4200,
+          "localStartFrame": 60,
+          "localEndFrame": 126,
+          "globalStartFrame": 60,
+          "globalEndFrame": 126
+        },
+        {
+          "text": "期末代数压轴题就疯狂丢分",
+          "startMs": 4200,
+          "endMs": 6758,
+          "localStartFrame": 126,
+          "localEndFrame": 203,
+          "globalStartFrame": 126,
+          "globalEndFrame": 203
+        },
+        {
+          "text": "今天一口气拆透3块硬骨头",
+          "startMs": 7038,
+          "endMs": 9411,
+          "localStartFrame": 211,
+          "localEndFrame": 282,
+          "globalStartFrame": 211,
+          "globalEndFrame": 282
+        },
+        {
+          "text": "自定义双运算证含幺交换环",
+          "startMs": 9651,
+          "endMs": 12818,
+          "localStartFrame": 290,
+          "localEndFrame": 385,
+          "globalStartFrame": 290,
+          "globalEndFrame": 385
+        },
+        {
+          "text": "抓零因子与可逆元判域",
+          "startMs": 12818,
+          "endMs": 15495,
+          "localStartFrame": 385,
+          "localEndFrame": 465,
+          "globalStartFrame": 385,
+          "globalEndFrame": 465
+        },
+        {
+          "text": "还有5步拿下非阿贝尔群！",
+          "startMs": 15495,
+          "endMs": 18165,
+          "localStartFrame": 465,
+          "localEndFrame": 545,
+          "globalStartFrame": 465,
+          "globalEndFrame": 545
+        }
+      ]
+    },
+    {
+      "id": "s02_ring_tower",
+      "start": 19.0,
+      "end": 54.3333,
+      "startFrame": 570,
+      "endFrame": 1630,
+      "durationFrames": 1060,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 34.092,
+      "tailFrames": 27,
+      "tailSec": 0.9,
+      "audioPath": "/tmp/lisan_ep13_audio/s02_ring_tower.mp3",
+      "subtitles": [
+        {
+          "text": "先用一张5级升级塔",
+          "startMs": 333,
+          "endMs": 2319,
+          "localStartFrame": 10,
+          "localEndFrame": 70,
+          "globalStartFrame": 580,
+          "globalEndFrame": 640
+        },
+        {
+          "text": "看透环到域的晋级路线",
+          "startMs": 2319,
+          "endMs": 4447,
+          "localStartFrame": 70,
+          "localEndFrame": 133,
+          "globalStartFrame": 640,
+          "globalEndFrame": 703
+        },
+        {
+          "text": "底线是环：加法先成阿贝尔群",
+          "startMs": 4707,
+          "endMs": 8958,
+          "localStartFrame": 141,
+          "localEndFrame": 269,
+          "globalStartFrame": 711,
+          "globalEndFrame": 839
+        },
+        {
+          "text": "乘法至少是半群",
+          "startMs": 8958,
+          "endMs": 10866,
+          "localStartFrame": 269,
+          "localEndFrame": 326,
+          "globalStartFrame": 839,
+          "globalEndFrame": 896
+        },
+        {
+          "text": "再加乘法对加法分配律",
+          "startMs": 10866,
+          "endMs": 13431,
+          "localStartFrame": 326,
+          "localEndFrame": 403,
+          "globalStartFrame": 896,
+          "globalEndFrame": 973
+        },
+        {
+          "text": "乘法加交换律，升交换环",
+          "startMs": 13691,
+          "endMs": 16746,
+          "localStartFrame": 411,
+          "localEndFrame": 502,
+          "globalStartFrame": 981,
+          "globalEndFrame": 1072
+        },
+        {
+          "text": "再有乘法幺元，升含幺交换环",
+          "startMs": 16746,
+          "endMs": 20151,
+          "localStartFrame": 502,
+          "localEndFrame": 605,
+          "globalStartFrame": 1072,
+          "globalEndFrame": 1175
+        },
+        {
+          "text": "关键关卡来了：什么叫零因子？",
+          "startMs": 20493,
+          "endMs": 23713,
+          "localStartFrame": 615,
+          "localEndFrame": 711,
+          "globalStartFrame": 1185,
+          "globalEndFrame": 1281
+        },
+        {
+          "text": "人话就是两个非零活人相乘",
+          "startMs": 23713,
+          "endMs": 26571,
+          "localStartFrame": 711,
+          "localEndFrame": 797,
+          "globalStartFrame": 1281,
+          "globalEndFrame": 1367
+        },
+        {
+          "text": "结果变成零元！",
+          "startMs": 26571,
+          "endMs": 27812,
+          "localStartFrame": 797,
+          "localEndFrame": 834,
+          "globalStartFrame": 1367,
+          "globalEndFrame": 1404
+        },
+        {
+          "text": "排掉零因子，升整环",
+          "startMs": 28072,
+          "endMs": 30260,
+          "localStartFrame": 842,
+          "localEndFrame": 908,
+          "globalStartFrame": 1412,
+          "globalEndFrame": 1478
+        },
+        {
+          "text": "最后每个非零元都有乘法逆元",
+          "startMs": 30260,
+          "endMs": 33262,
+          "localStartFrame": 908,
+          "localEndFrame": 998,
+          "globalStartFrame": 1478,
+          "globalEndFrame": 1568
+        },
+        {
+          "text": "满级成域！",
+          "startMs": 33262,
+          "endMs": 34276,
+          "localStartFrame": 998,
+          "localEndFrame": 1028,
+          "globalStartFrame": 1568,
+          "globalEndFrame": 1598
+        }
+      ]
+    },
+    {
+      "id": "s03_custom_ring",
+      "start": 54.3333,
+      "end": 112.0,
+      "startFrame": 1630,
+      "endFrame": 3360,
+      "durationFrames": 1730,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 56.664,
+      "tailFrames": 20,
+      "tailSec": 0.6667,
+      "audioPath": "/tmp/lisan_ep13_audio/s03_custom_ring.mp3",
+      "subtitles": [
+        {
+          "text": "题型1",
+          "startMs": 333,
+          "endMs": 1437,
+          "localStartFrame": 10,
+          "localEndFrame": 43,
+          "globalStartFrame": 1640,
+          "globalEndFrame": 1673
+        },
+        {
+          "text": "在整数集上定义 a ⊕ b = a + b + 1",
+          "startMs": 1437,
+          "endMs": 6172,
+          "localStartFrame": 43,
+          "localEndFrame": 185,
+          "globalStartFrame": 1673,
+          "globalEndFrame": 1815
+        },
+        {
+          "text": "a ⊙ b = ab + a + b",
+          "startMs": 6172,
+          "endMs": 9908,
+          "localStartFrame": 185,
+          "localEndFrame": 297,
+          "globalStartFrame": 1815,
+          "globalEndFrame": 1927
+        },
+        {
+          "text": "证它是含幺交换环但不是域",
+          "startMs": 9908,
+          "endMs": 13364,
+          "localStartFrame": 297,
+          "localEndFrame": 401,
+          "globalStartFrame": 1927,
+          "globalEndFrame": 2031
+        },
+        {
+          "text": "先看圈加：封闭、结合、交换全成立",
+          "startMs": 13624,
+          "endMs": 18725,
+          "localStartFrame": 409,
+          "localEndFrame": 562,
+          "globalStartFrame": 2039,
+          "globalEndFrame": 2192
+        },
+        {
+          "text": "考场头号陷阱！",
+          "startMs": 18965,
+          "endMs": 20433,
+          "localStartFrame": 569,
+          "localEndFrame": 613,
+          "globalStartFrame": 2199,
+          "globalEndFrame": 2243
+        },
+        {
+          "text": "解 a ⊕ 0ᵣ = a",
+          "startMs": 20601,
+          "endMs": 23029,
+          "localStartFrame": 618,
+          "localEndFrame": 691,
+          "globalStartFrame": 2248,
+          "globalEndFrame": 2321
+        },
+        {
+          "text": "算出加法零元竟是 -1，逆元 -a - 2",
+          "startMs": 23029,
+          "endMs": 27203,
+          "localStartFrame": 691,
+          "localEndFrame": 816,
+          "globalStartFrame": 2321,
+          "globalEndFrame": 2446
+        },
+        {
+          "text": "成阿贝尔群",
+          "startMs": 27203,
+          "endMs": 28384,
+          "localStartFrame": 816,
+          "localEndFrame": 852,
+          "globalStartFrame": 2446,
+          "globalEndFrame": 2482
+        },
+        {
+          "text": "再看圈乘：同样封闭、结合、交换",
+          "startMs": 28644,
+          "endMs": 32773,
+          "localStartFrame": 859,
+          "localEndFrame": 983,
+          "globalStartFrame": 2489,
+          "globalEndFrame": 2613
+        },
+        {
+          "text": "解 a ⊙ 1ᵣ = a",
+          "startMs": 32773,
+          "endMs": 35244,
+          "localStartFrame": 983,
+          "localEndFrame": 1057,
+          "globalStartFrame": 2613,
+          "globalEndFrame": 2687
+        },
+        {
+          "text": "算出乘法幺元反而是 0！",
+          "startMs": 35244,
+          "endMs": 38245,
+          "localStartFrame": 1057,
+          "localEndFrame": 1147,
+          "globalStartFrame": 2687,
+          "globalEndFrame": 2777
+        },
+        {
+          "text": "千万别把 0 和 -1 搞反",
+          "startMs": 38245,
+          "endMs": 40317,
+          "localStartFrame": 1147,
+          "localEndFrame": 1210,
+          "globalStartFrame": 2777,
+          "globalEndFrame": 2840
+        },
+        {
+          "text": "接着验分配律",
+          "startMs": 40633,
+          "endMs": 42526,
+          "localStartFrame": 1219,
+          "localEndFrame": 1276,
+          "globalStartFrame": 2849,
+          "globalEndFrame": 2906
+        },
+        {
+          "text": "左右展开都是6项完全相等",
+          "startMs": 42526,
+          "endMs": 45084,
+          "localStartFrame": 1276,
+          "localEndFrame": 1353,
+          "globalStartFrame": 2906,
+          "globalEndFrame": 2983
+        },
+        {
+          "text": "故为含幺交换环",
+          "startMs": 45084,
+          "endMs": 47313,
+          "localStartFrame": 1353,
+          "localEndFrame": 1419,
+          "globalStartFrame": 2983,
+          "globalEndFrame": 3049
+        },
+        {
+          "text": "为何不是域？",
+          "startMs": 47573,
+          "endMs": 48886,
+          "localStartFrame": 1427,
+          "localEndFrame": 1467,
+          "globalStartFrame": 3057,
+          "globalEndFrame": 3097
+        },
+        {
+          "text": "取非零元 1，解 1 ⊙ x = 0",
+          "startMs": 48886,
+          "endMs": 52159,
+          "localStartFrame": 1467,
+          "localEndFrame": 1565,
+          "globalStartFrame": 3097,
+          "globalEndFrame": 3195
+        },
+        {
+          "text": "得 x = -1/2，不是整数",
+          "startMs": 52159,
+          "endMs": 54866,
+          "localStartFrame": 1565,
+          "localEndFrame": 1646,
+          "globalStartFrame": 3195,
+          "globalEndFrame": 3276
+        },
+        {
+          "text": "无乘法逆元，不是域！",
+          "startMs": 54866,
+          "endMs": 56854,
+          "localStartFrame": 1646,
+          "localEndFrame": 1706,
+          "globalStartFrame": 3276,
+          "globalEndFrame": 3336
+        }
+      ]
+    },
+    {
+      "id": "s04_zero_divisors",
+      "start": 112.0,
+      "end": 162.0,
+      "startFrame": 3360,
+      "endFrame": 4860,
+      "durationFrames": 1500,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 48.816,
+      "tailFrames": 25,
+      "tailSec": 0.8333,
+      "audioPath": "/tmp/lisan_ep13_audio/s04_zero_divisors.mp3",
+      "subtitles": [
+        {
+          "text": "题型2，抓零因子与可逆元秒判域",
+          "startMs": 333,
+          "endMs": 3937,
+          "localStartFrame": 10,
+          "localEndFrame": 118,
+          "globalStartFrame": 3370,
+          "globalEndFrame": 3478
+        },
+        {
+          "text": "先看 ℤ₆：2·3、4·3 ≡ 0",
+          "startMs": 4197,
+          "endMs": 8477,
+          "localStartFrame": 126,
+          "localEndFrame": 254,
+          "globalStartFrame": 3486,
+          "globalEndFrame": 3614
+        },
+        {
+          "text": "故 2, 3, 4 是零因子",
+          "startMs": 8477,
+          "endMs": 11426,
+          "localStartFrame": 254,
+          "localEndFrame": 343,
+          "globalStartFrame": 3614,
+          "globalEndFrame": 3703
+        },
+        {
+          "text": "仅 1, 5 可逆，非域",
+          "startMs": 11426,
+          "endMs": 14162,
+          "localStartFrame": 343,
+          "localEndFrame": 425,
+          "globalStartFrame": 3703,
+          "globalEndFrame": 3785
+        },
+        {
+          "text": "换成素数 ℤ₅",
+          "startMs": 14402,
+          "endMs": 15996,
+          "localStartFrame": 432,
+          "localEndFrame": 480,
+          "globalStartFrame": 3792,
+          "globalEndFrame": 3840
+        },
+        {
+          "text": "无零因子、非零元全可逆",
+          "startMs": 15996,
+          "endMs": 19233,
+          "localStartFrame": 480,
+          "localEndFrame": 577,
+          "globalStartFrame": 3840,
+          "globalEndFrame": 3937
+        },
+        {
+          "text": "立刻成域！",
+          "startMs": 19233,
+          "endMs": 20444,
+          "localStartFrame": 577,
+          "localEndFrame": 613,
+          "globalStartFrame": 3937,
+          "globalEndFrame": 3973
+        },
+        {
+          "text": "口诀：ℤₙ 是域，当且仅当 n 是素数",
+          "startMs": 20601,
+          "endMs": 25354,
+          "localStartFrame": 618,
+          "localEndFrame": 761,
+          "globalStartFrame": 3978,
+          "globalEndFrame": 4121
+        },
+        {
+          "text": "再看实数对环",
+          "startMs": 25614,
+          "endMs": 26998,
+          "localStartFrame": 768,
+          "localEndFrame": 810,
+          "globalStartFrame": 4128,
+          "globalEndFrame": 4170
+        },
+        {
+          "text": "分量乘法 = (ac, bd)",
+          "startMs": 26998,
+          "endMs": 30704,
+          "localStartFrame": 810,
+          "localEndFrame": 921,
+          "globalStartFrame": 4170,
+          "globalEndFrame": 4281
+        },
+        {
+          "text": "零元 (0, 0)，幺元 (1, 1)",
+          "startMs": 30704,
+          "endMs": 34976,
+          "localStartFrame": 921,
+          "localEndFrame": 1049,
+          "globalStartFrame": 4281,
+          "globalEndFrame": 4409
+        },
+        {
+          "text": "两分量都 ≠ 0 才可逆",
+          "startMs": 35285,
+          "endMs": 37715,
+          "localStartFrame": 1059,
+          "localEndFrame": 1131,
+          "globalStartFrame": 4419,
+          "globalEndFrame": 4491
+        },
+        {
+          "text": "逆元各自取倒数",
+          "startMs": 37715,
+          "endMs": 39650,
+          "localStartFrame": 1131,
+          "localEndFrame": 1190,
+          "globalStartFrame": 4491,
+          "globalEndFrame": 4550
+        },
+        {
+          "text": "恰好一个分量 = 0",
+          "startMs": 39650,
+          "endMs": 41623,
+          "localStartFrame": 1190,
+          "localEndFrame": 1249,
+          "globalStartFrame": 4550,
+          "globalEndFrame": 4609
+        },
+        {
+          "text": "如 (a, 0) ⊙ (0, b) = (0, 0)",
+          "startMs": 41623,
+          "endMs": 46343,
+          "localStartFrame": 1249,
+          "localEndFrame": 1390,
+          "globalStartFrame": 4609,
+          "globalEndFrame": 4750
+        },
+        {
+          "text": "全是零因子，必不是域！",
+          "startMs": 46343,
+          "endMs": 49001,
+          "localStartFrame": 1390,
+          "localEndFrame": 1470,
+          "globalStartFrame": 4750,
+          "globalEndFrame": 4830
+        }
+      ]
+    },
+    {
+      "id": "s05_non_abelian",
+      "start": 162.0,
+      "end": 208.0,
+      "startFrame": 4860,
+      "endFrame": 6240,
+      "durationFrames": 1380,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 44.856,
+      "tailFrames": 24,
+      "tailSec": 0.8,
+      "audioPath": "/tmp/lisan_ep13_audio/s05_non_abelian.mp3",
+      "subtitles": [
+        {
+          "text": "题型3，5步证非阿贝尔群",
+          "startMs": 333,
+          "endMs": 3855,
+          "localStartFrame": 10,
+          "localEndFrame": 116,
+          "globalStartFrame": 4870,
+          "globalEndFrame": 4976
+        },
+        {
+          "text": "看上三角矩阵群 G，左上角 a ≠ 0",
+          "startMs": 4095,
+          "endMs": 8118,
+          "localStartFrame": 123,
+          "localEndFrame": 244,
+          "globalStartFrame": 4983,
+          "globalEndFrame": 5104
+        },
+        {
+          "text": "底行 (0, 1)",
+          "startMs": 8118,
+          "endMs": 9243,
+          "localStartFrame": 244,
+          "localEndFrame": 277,
+          "globalStartFrame": 5104,
+          "globalEndFrame": 5137
+        },
+        {
+          "text": "① 封闭，乘积底行仍 (0, 1)",
+          "startMs": 9483,
+          "endMs": 12753,
+          "localStartFrame": 284,
+          "localEndFrame": 383,
+          "globalStartFrame": 5144,
+          "globalEndFrame": 5243
+        },
+        {
+          "text": "左上角 ac ≠ 0",
+          "startMs": 12753,
+          "endMs": 14657,
+          "localStartFrame": 383,
+          "localEndFrame": 440,
+          "globalStartFrame": 5243,
+          "globalEndFrame": 5300
+        },
+        {
+          "text": "② 结合，矩阵乘法天然成立",
+          "startMs": 14657,
+          "endMs": 17823,
+          "localStartFrame": 440,
+          "localEndFrame": 535,
+          "globalStartFrame": 5300,
+          "globalEndFrame": 5395
+        },
+        {
+          "text": "③ 单位元，单位阵在 G 内",
+          "startMs": 18113,
+          "endMs": 21396,
+          "localStartFrame": 543,
+          "localEndFrame": 642,
+          "globalStartFrame": 5403,
+          "globalEndFrame": 5502
+        },
+        {
+          "text": "④ 逆元，左上角 1/a、右上角 -b/a",
+          "startMs": 21396,
+          "endMs": 27020,
+          "localStartFrame": 642,
+          "localEndFrame": 811,
+          "globalStartFrame": 5502,
+          "globalEndFrame": 5671
+        },
+        {
+          "text": "验证属于 G",
+          "startMs": 27020,
+          "endMs": 28381,
+          "localStartFrame": 811,
+          "localEndFrame": 851,
+          "globalStartFrame": 5671,
+          "globalEndFrame": 5711
+        },
+        {
+          "text": "⑤ 举反例：A 第一行 (2, 1)",
+          "startMs": 28621,
+          "endMs": 31592,
+          "localStartFrame": 859,
+          "localEndFrame": 948,
+          "globalStartFrame": 5719,
+          "globalEndFrame": 5808
+        },
+        {
+          "text": "B 第一行 (1, 3)，AB 右上角得 7",
+          "startMs": 31592,
+          "endMs": 35949,
+          "localStartFrame": 948,
+          "localEndFrame": 1078,
+          "globalStartFrame": 5808,
+          "globalEndFrame": 5938
+        },
+        {
+          "text": "BA 得 4，不相等，证毕！",
+          "startMs": 35949,
+          "endMs": 38842,
+          "localStartFrame": 1078,
+          "localEndFrame": 1165,
+          "globalStartFrame": 5938,
+          "globalEndFrame": 6025
+        },
+        {
+          "text": "遇到一次函数左复合群，同一套5步",
+          "startMs": 39137,
+          "endMs": 42208,
+          "localStartFrame": 1174,
+          "localEndFrame": 1266,
+          "globalStartFrame": 6034,
+          "globalEndFrame": 6126
+        },
+        {
+          "text": "切记先算左边，再喂右边！",
+          "startMs": 42208,
+          "endMs": 45051,
+          "localStartFrame": 1266,
+          "localEndFrame": 1352,
+          "globalStartFrame": 6126,
+          "globalEndFrame": 6212
+        }
+      ]
+    },
+    {
+      "id": "s06_quiz",
+      "start": 208.0,
+      "end": 228.0,
+      "startFrame": 6240,
+      "endFrame": 6840,
+      "durationFrames": 600,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 17.1345,
+      "tailFrames": 75,
+      "tailSec": 2.5,
+      "audioPath": "/tmp/lisan_ep13_audio/s06_quiz.mp3",
+      "subtitles": [
+        {
+          "text": "最后3道阶梯自测题",
+          "startMs": 333,
+          "endMs": 2102,
+          "localStartFrame": 10,
+          "localEndFrame": 63,
+          "globalStartFrame": 6250,
+          "globalEndFrame": 6303
+        },
+        {
+          "text": "第1题10秒找 ℤ₈ 零因子与可逆元",
+          "startMs": 2342,
+          "endMs": 6431,
+          "localStartFrame": 70,
+          "localEndFrame": 193,
+          "globalStartFrame": 6310,
+          "globalEndFrame": 6433
+        },
+        {
+          "text": "第2题算自定义环里 2 的加、乘逆元",
+          "startMs": 6431,
+          "endMs": 10504,
+          "localStartFrame": 193,
+          "localEndFrame": 315,
+          "globalStartFrame": 6433,
+          "globalEndFrame": 6555
+        },
+        {
+          "text": "第3题秒判实数对环两个元素",
+          "startMs": 10504,
+          "endMs": 14398,
+          "localStartFrame": 315,
+          "localEndFrame": 432,
+          "globalStartFrame": 6555,
+          "globalEndFrame": 6672
+        },
+        {
+          "text": "现在截屏试算，答案见评论区！",
+          "startMs": 14658,
+          "endMs": 17367,
+          "localStartFrame": 440,
+          "localEndFrame": 521,
+          "globalStartFrame": 6680,
+          "globalEndFrame": 6761
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "episode": "ep20_stars_bars_tiling_nonlinear_rec",
+  "title": "隔板法不定方程、铺砖递推建模与非线性换元",
+  "fps": 30,
+  "totalFrames": 6610,
+  "finalHoldGlobalFrame": 6546,
+  "labRangesFrames": [
+    [520, 2040],
+    [3610, 5020]
+  ],
+  "audioEventMap": [
+    { "sceneId": "s01_hook", "localFrame": 12, "globalFrame": 12, "sfxId": "paper_turn", "vol": 0.24, "pan": -0.05 },
+    { "sceneId": "s01_hook", "localFrame": 95, "globalFrame": 95, "sfxId": "mech_tick", "vol": 0.22, "pan": -0.08 },
+    { "sceneId": "s01_hook", "localFrame": 158, "globalFrame": 158, "sfxId": "mech_tick", "vol": 0.22, "pan": 0.0 },
+    { "sceneId": "s01_hook", "localFrame": 224, "globalFrame": 224, "sfxId": "marker_swipe", "vol": 0.26, "pan": 0.08 },
+    { "sceneId": "s01_hook", "localFrame": 352, "globalFrame": 352, "sfxId": "pen_write", "vol": 0.25, "pan": 0.0 },
+    { "sceneId": "s01_hook", "localFrame": 500, "globalFrame": 500, "sfxId": "camera_whoosh", "vol": 0.28, "pan": 0.0 },
+
+    { "sceneId": "s02_stars_bars", "localFrame": 14, "globalFrame": 534, "sfxId": "ui_pop", "vol": 0.24, "pan": 0.0 },
+    { "sceneId": "s02_stars_bars", "localFrame": 184, "globalFrame": 704, "sfxId": "pen_write", "vol": 0.24, "pan": -0.06 },
+    { "sceneId": "s02_stars_bars", "localFrame": 292, "globalFrame": 812, "sfxId": "soft_chime", "vol": 0.25, "pan": 0.0 },
+    { "sceneId": "s02_stars_bars", "localFrame": 355, "globalFrame": 875, "sfxId": "mech_tick", "vol": 0.23, "pan": -0.06 },
+    { "sceneId": "s02_stars_bars", "localFrame": 637, "globalFrame": 1157, "sfxId": "marker_swipe", "vol": 0.27, "pan": 0.0 },
+    { "sceneId": "s02_stars_bars", "localFrame": 862, "globalFrame": 1382, "sfxId": "soft_chime", "vol": 0.25, "pan": 0.0 },
+    { "sceneId": "s02_stars_bars", "localFrame": 938, "globalFrame": 1458, "sfxId": "mech_tick", "vol": 0.23, "pan": 0.06 },
+    { "sceneId": "s02_stars_bars", "localFrame": 1132, "globalFrame": 1652, "sfxId": "marker_swipe", "vol": 0.27, "pan": 0.0 },
+    { "sceneId": "s02_stars_bars", "localFrame": 1324, "globalFrame": 1844, "sfxId": "keystroke", "vol": 0.23, "pan": 0.04 },
+    { "sceneId": "s02_stars_bars", "localFrame": 1405, "globalFrame": 1925, "sfxId": "soft_chime", "vol": 0.26, "pan": 0.0 },
+    { "sceneId": "s02_stars_bars", "localFrame": 1500, "globalFrame": 2020, "sfxId": "camera_whoosh", "vol": 0.28, "pan": 0.0 },
+
+    { "sceneId": "s03_tiling_model", "localFrame": 14, "globalFrame": 2054, "sfxId": "paper_turn", "vol": 0.24, "pan": 0.0 },
+    { "sceneId": "s03_tiling_model", "localFrame": 296, "globalFrame": 2336, "sfxId": "marker_swipe", "vol": 0.27, "pan": 0.0 },
+    { "sceneId": "s03_tiling_model", "localFrame": 376, "globalFrame": 2416, "sfxId": "ui_pop", "vol": 0.24, "pan": -0.06 },
+    { "sceneId": "s03_tiling_model", "localFrame": 606, "globalFrame": 2646, "sfxId": "ui_pop", "vol": 0.24, "pan": 0.06 },
+    { "sceneId": "s03_tiling_model", "localFrame": 874, "globalFrame": 2914, "sfxId": "pen_write", "vol": 0.24, "pan": 0.0 },
+    { "sceneId": "s03_tiling_model", "localFrame": 1018, "globalFrame": 3058, "sfxId": "mech_tick", "vol": 0.23, "pan": -0.04 },
+    { "sceneId": "s03_tiling_model", "localFrame": 1176, "globalFrame": 3216, "sfxId": "keystroke", "vol": 0.23, "pan": 0.04 },
+    { "sceneId": "s03_tiling_model", "localFrame": 1378, "globalFrame": 3418, "sfxId": "soft_chime", "vol": 0.26, "pan": 0.0 },
+    { "sceneId": "s03_tiling_model", "localFrame": 1550, "globalFrame": 3590, "sfxId": "camera_whoosh", "vol": 0.28, "pan": 0.0 },
+
+    { "sceneId": "s04_nonlinear_sub", "localFrame": 14, "globalFrame": 3624, "sfxId": "ui_pop", "vol": 0.24, "pan": 0.0 },
+    { "sceneId": "s04_nonlinear_sub", "localFrame": 125, "globalFrame": 3735, "sfxId": "pen_write", "vol": 0.24, "pan": -0.05 },
+    { "sceneId": "s04_nonlinear_sub", "localFrame": 414, "globalFrame": 4024, "sfxId": "marker_swipe", "vol": 0.27, "pan": 0.0 },
+    { "sceneId": "s04_nonlinear_sub", "localFrame": 562, "globalFrame": 4172, "sfxId": "keystroke", "vol": 0.23, "pan": -0.04 },
+    { "sceneId": "s04_nonlinear_sub", "localFrame": 718, "globalFrame": 4328, "sfxId": "keystroke", "vol": 0.23, "pan": 0.04 },
+    { "sceneId": "s04_nonlinear_sub", "localFrame": 922, "globalFrame": 4532, "sfxId": "ui_pop", "vol": 0.24, "pan": 0.0 },
+    { "sceneId": "s04_nonlinear_sub", "localFrame": 1036, "globalFrame": 4646, "sfxId": "marker_swipe", "vol": 0.28, "pan": 0.0 },
+    { "sceneId": "s04_nonlinear_sub", "localFrame": 1188, "globalFrame": 4798, "sfxId": "soft_chime", "vol": 0.26, "pan": 0.0 },
+    { "sceneId": "s04_nonlinear_sub", "localFrame": 1390, "globalFrame": 5000, "sfxId": "camera_whoosh", "vol": 0.28, "pan": 0.0 },
+
+    { "sceneId": "s05_cheat_sheet", "localFrame": 14, "globalFrame": 5034, "sfxId": "paper_turn", "vol": 0.24, "pan": 0.0 },
+    { "sceneId": "s05_cheat_sheet", "localFrame": 68, "globalFrame": 5088, "sfxId": "ui_pop", "vol": 0.24, "pan": 0.0 },
+    { "sceneId": "s05_cheat_sheet", "localFrame": 146, "globalFrame": 5166, "sfxId": "mech_tick", "vol": 0.22, "pan": -0.06 },
+    { "sceneId": "s05_cheat_sheet", "localFrame": 230, "globalFrame": 5250, "sfxId": "mech_tick", "vol": 0.22, "pan": 0.0 },
+    { "sceneId": "s05_cheat_sheet", "localFrame": 352, "globalFrame": 5372, "sfxId": "mech_tick", "vol": 0.22, "pan": 0.06 },
+    { "sceneId": "s05_cheat_sheet", "localFrame": 444, "globalFrame": 5464, "sfxId": "marker_swipe", "vol": 0.26, "pan": 0.0 },
+    { "sceneId": "s05_cheat_sheet", "localFrame": 596, "globalFrame": 5616, "sfxId": "pen_write", "vol": 0.24, "pan": 0.0 },
+    { "sceneId": "s05_cheat_sheet", "localFrame": 790, "globalFrame": 5810, "sfxId": "camera_whoosh", "vol": 0.28, "pan": 0.0 },
+
+    { "sceneId": "s06_quiz", "localFrame": 62, "globalFrame": 5892, "sfxId": "ui_pop", "vol": 0.22, "pan": -0.05 },
+    { "sceneId": "s06_quiz", "localFrame": 222, "globalFrame": 6052, "sfxId": "ui_pop", "vol": 0.22, "pan": 0.0 },
+    { "sceneId": "s06_quiz", "localFrame": 428, "globalFrame": 6258, "sfxId": "ui_pop", "vol": 0.22, "pan": 0.05 },
+    { "sceneId": "s06_quiz", "localFrame": 620, "globalFrame": 6450, "sfxId": "soft_chime", "vol": 0.24, "pan": 0.0 }
+  ]
+}

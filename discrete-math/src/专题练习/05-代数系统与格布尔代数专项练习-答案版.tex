@@ -1,0 +1,399 @@
+% 使用 XeLaTeX 编译。图形均由 TikZ 绘制，无需外部素材。
+\documentclass[UTF8,10.5pt,fontset=none]{ctexart}
+\usepackage[a4paper,left=19mm,right=19mm,top=19mm,bottom=18mm,headheight=14pt,headsep=5mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\usepackage{amsmath,unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage{array,booktabs,enumitem,fancyhdr,lastpage,needspace,tabularx,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\newcommand{\examfoot}{\fontsize{9}{12}\selectfont 第 \thepage{} 页\enspace / \enspace 共 \pageref*{LastPage} 页}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{8.5}{12}\selectfont 南京航空航天大学\enspace·\enspace《离散数学》专项练习（五）：代数系统、群环域、格与布尔代数}
+\fancyhead[R]{\fontsize{8.5}{12}\selectfont 参考答案与评分要点}
+\fancyfoot[C]{\examfoot}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.13}
+\raggedbottom
+
+\newcommand{\headq}[3]{\par\Needspace{5\baselineskip}\addvspace{8pt}
+  {\bfseries #1、#2}\hfill{\small（#3 分）}\par\nobreak\vspace{2.8pt}}
+\newcommand{\subq}[2]{\par\vspace{2.2pt}\hangindent=1.9em\hangafter=1
+  \makebox[1.9em][l]{（#1）}#2\par}
+\newcommand{\subsubq}[2]{\par\vspace{1.8pt}\hangindent=3.8em\hangafter=1
+  \hspace*{1.9em}\makebox[1.9em][l]{（#1）}#2\par}
+\newcommand{\score}[1]{\unskip\penalty50\hspace{0.7em}\null\nobreak\hfill\mbox{\small（#1）}}
+\newcommand{\tip}[1]{\par\vspace{2.5pt}{\small\textbf{【易错点拨】}#1}\par}
+\newcommand{\diagramcaption}[1]{\par\vspace{2pt}{\small #1}\par}
+\newcommand{\comp}{\mathord{\sim}}
+
+\tikzset{
+  dotnode/.style={circle,draw,fill=black,inner sep=0pt,minimum size=4.2pt},
+  gedge/.style={draw,line width=.65pt},
+  every picture/.style={font=\small}
+}
+
+\hypersetup{pdftitle={南京航空航天大学《离散数学》专项练习（五）：代数系统、群环域、格与布尔代数（第 14 章）—— 参考答案与评分要点}}
+
+\begin{document}
+
+\begin{center}
+  {\fontsize{14}{19}\selectfont\bfseries 南京航空航天大学《离散数学》专项练习（五）}\\[3pt]
+  {\fontsize{11.5}{15}\selectfont\bfseries 代数系统、群环域、格与布尔代数（第 14 章）—— 参考答案与评分要点}
+\end{center}
+\vspace{2pt}
+
+% ===================== 一 =====================
+\headq{一}{有限集二元运算表、运算律与特异元素}{12}
+\subq{1}{对照运算表逐条判别四大算律：
+\begin{itemize}[leftmargin=2em,itemsep=1pt,topsep=2pt]
+  \item \textbf{封闭性：满足}。表中 $16$ 个运算结果全部落在集合 $A = \{a, b, c, d\}$ 内且唯一确定。\score{1 分}
+  \item \textbf{交换律：满足}。运算表内各元素关于主对角线（左上至右下）完全对称，即对任意 $x, y \in A$ 均有 $x * y = y * x$。\score{1 分}
+  \item \textbf{幂等律：不满足}。主对角线元素依次为 $d, b, b, d$，与表头 $a, b, c, d$ 不一致；例如 $a * a = d \neq a$（或 $c * c = b \neq c$）。\score{1 分}
+  \item \textbf{消去律：不满足}。由第（2）问知零元为 $\theta = d$。取\textbf{非零元} $a \in A$（$a \neq d$），有 $a * b = a = a * c$，但 $b \neq c$（或 $a * a = d = a * d$ 而 $a \neq d$），故左、右消去律均不成立。\score{1 分}
+\end{itemize}}
+
+\subq{2}{\textbf{单位元 $e$：}第 $b$ 行从左到右为 $a, b, c, d$（与顶部表头完全一致），第 $b$ 列从上到下亦为 $a, b, c, d$（与左侧表头一致），即对任意 $x \in A$ 有 $b * x = x * b = x$，故单位元为 $e = \mathbf{b}$。\score{1.5 分}\par
+\textbf{零元 $\theta$：}第 $d$ 行全为 $d$，第 $d$ 列全为 $d$，即对任意 $x \in A$ 有 $d * x = x * d = d$，故零元为 $\theta = \mathbf{d}$。\score{1.5 分}\par
+\textbf{全部可逆元素及其逆元：}在运算表中寻找结果为单位元 $b$ 的全部位置，仅有 $(b, b)$ 与 $(c, c)$ 两处：
+\[
+  b * b = b \implies b^{-1} = b; \qquad c * c = b \implies c^{-1} = c.
+\]
+故全部可逆元为 $b$ 与 $c$（各自逆元为其自身）。而第 $a$ 行结果仅为 $\{a, d\}$、第 $d$ 行全为 $d$，均不含单位元 $b$，因此 $a$ 与 $d$ \textbf{不可逆}。\score{2 分}}
+
+\subq{3}{\textbf{是独异点，但不是群}。\par
+理由：（1）$*$ 在 $A$ 上封闭、已知满足结合律（故为半群），且存在单位元 $e = b \in A$，满足独异点（含幺半群）的全部定义条件，故 $\langle A, * \rangle$ 是（可交换）独异点；\score{1.5 分}\par
+（2）群要求载体集合中\textbf{每一个元素}均存在逆元，而本题中 $a$ 与零元 $d$ 均无逆元（也可补充：基数大于 $1$ 的群绝不含零元），故 $\langle A, * \rangle$ 不是群。\score{1.5 分}}
+\tip{（1）判消去律时务必先找出零元 $\theta$，并举出\textbf{被消去元素 $x \neq \theta$} 的反例（如本题取 $a \neq d$）；若误拿零元 $d * a = d * b$ 作反例，在课程口径下不算有效反例！（2）本题运算表实质上是 $\langle \mathbb{Z}_4, \otimes_4 \rangle$ 在换名 $a\leftrightarrow 2,\, b\leftrightarrow 1,\, c\leftrightarrow 3,\, d\leftrightarrow 0$ 下的同构表示。}
+
+% ===================== 二 =====================
+\headq{二}{自定义二元运算的代数结构阶梯证明}{14}
+\subq{1}{证：按“代数系统 $\to$ 半群 $\to$ 独异点 $\to$ 群 $\to$ 阿贝尔群”阶梯逐项验证：
+\begin{enumerate}[leftmargin=2em,itemsep=2pt,topsep=2pt]
+  \item \textbf{代数系统（封闭性与结果唯一性）：}任取 $a, b \in S = \mathbb{R}\setminus\left\{\frac{1}{2}\right\}$，显然 $a * b = a + b - 2ab \in \mathbb{R}$ 且唯一确定。下证 $a * b \neq \frac{1}{2}$：计算
+  \[
+    1 - 2(a * b) = 1 - 2(a + b - 2ab) = 1 - 2a - 2b + 4ab = (1 - 2a)(1 - 2b).
+  \]
+  因 $a \neq \frac{1}{2}$ 且 $b \neq \frac{1}{2}$，故 $1 - 2a \neq 0$ 且 $1 - 2b \neq 0$，从而 $(1 - 2a)(1 - 2b) \neq 0$，即 $a * b \neq \frac{1}{2}$。因此 $a * b \in S$，$*$ 在 $S$ 上封闭，$\langle S, * \rangle$ 构成\textbf{代数系统}。\score{2 分}
+  \item \textbf{半群（结合律）：}任取 $a, b, c \in S$，分别展开左右两边：
+  \begin{align*}
+    (a * b) * c &= (a + b - 2ab) + c - 2(a + b - 2ab)c = a + b + c - 2ab - 2ac - 2bc + 4abc, \\
+    a * (b * c) &= a + (b + c - 2bc) - 2a(b + c - 2bc) = a + b + c - 2ab - 2ac - 2bc + 4abc.
+  \end{align*}
+  故 $(a * b) * c = a * (b * c)$，$*$ 满足结合律，$\langle S, * \rangle$ 构成\textbf{半群}。\score{2 分}
+  \item \textbf{独异点（单位元）：}设单位元为 $e \in S$，由 $a * e = a$ 得 $a + e - 2ae = a \implies e(1 - 2a) = 0$。因对任意 $a \in S$ 均有 $1 - 2a \neq 0$，故必有 $e = 0$。检验 $0 \neq \frac{1}{2}$（即 $0 \in S$），且对任意 $a \in S$ 有 $a * 0 = 0 * a = a + 0 - 0 = a$。故单位元为 $e = \mathbf{0}$，$\langle S, * \rangle$ 构成\textbf{独异点}。\score{2 分}
+  \item \textbf{群（任意元素存在逆元且落在 $S$ 中）：}任取 $a \in S$（$1 - 2a \neq 0$），解方程 $a * b = e = 0$：
+  \[
+    a + b - 2ab = 0 \implies b(1 - 2a) = -a \implies b = \frac{a}{2a - 1}.
+  \]
+  必须检验 $b \in S$（即 $b \neq \frac{1}{2}$）：计算
+  \[
+    1 - 2b = 1 - \frac{2a}{2a - 1} = \frac{-1}{2a - 1} \neq 0,
+  \]
+  故 $b \neq \frac{1}{2}$，即 $b \in S$。再验算 $a * b = b * a = a + \frac{a}{2a-1} - \frac{2a^2}{2a-1} = \frac{2a^2-a+a-2a^2}{2a-1} = 0 = e$。因此任意 $a \in S$ 存在唯一逆元 $a^{-1} = \dfrac{a}{2a - 1} \in S$，$\langle S, * \rangle$ 构成\textbf{群}。\score{3 分}
+  \item \textbf{阿贝尔群（交换律）：}任取 $a, b \in S$，有 $b * a = b + a - 2ba = a + b - 2ab = a * b$，满足交换律。综上，$\langle S, * \rangle$ 构成\textbf{阿贝尔群}。\score{1 分}
+\end{enumerate}}
+
+\subq{2}{在群 $\langle S, * \rangle$ 中，先由逆元公式求 $3$ 的逆元：
+\[
+  3^{-1} = \frac{3}{2 \times 3 - 1} = \frac{3}{5} \in S. \tag*{\small（1 分）}
+\]
+将方程 $3 * x = 7$ 两边同时左乘 $3^{-1}$，由结合律、逆元与单位元定义得
+\begin{align*}
+  3^{-1} * (3 * x) = 3^{-1} * 7
+  &\implies (3^{-1} * 3) * x = \frac{3}{5} * 7 \implies 0 * x = \frac{3}{5} * 7 \\
+  &\implies x = \frac{3}{5} + 7 - 2 \times \frac{3}{5} \times 7 = \frac{3 + 35 - 42}{5} = \mathbf{-\frac{4}{5}} \in S. \tag*{\small（2 分）}
+\end{align*}
+\textbf{代入验算：}$3 * \left(-\dfrac{4}{5}\right) = 3 + \left(-\dfrac{4}{5}\right) - 2 \times 3 \times \left(-\dfrac{4}{5}\right) = 3 - \dfrac{4}{5} + \dfrac{24}{5} = 3 + 4 = 7$，与方程右边一致。\score{1 分}}
+\tip{载体挖去单个点的自定义群证明（如本题 $S = \mathbb{R}\setminus\{\frac{1}{2}\}$），\textbf{最常扣分的两个细节}是：（1）只说 $a*b \in \mathbb{R}$ 而漏证 $a*b \neq \frac{1}{2}$（用因式分解 $1-2(a*b)=(1-2a)(1-2b)$ 最利落）；（2）求出 $a^{-1} = \frac{a}{2a-1}$ 后漏证 $a^{-1} \neq \frac{1}{2}$。}
+
+% ===================== 三 =====================
+\headq{三}{有限群、子群判别与群的基础性质证明}{12}
+\subq{1}{（a）$\langle \mathbb{Z}_8^*, \otimes_8 \rangle$ 的运算表如下：\score{2 分}
+\par\vspace{3pt}
+\begin{center}
+\begin{tabular}{c|cccc}
+  \toprule
+  $\otimes_8$ & $1$ & $3$ & $5$ & $7$ \\
+  \midrule
+  $1$ & $1$ & $3$ & $5$ & $7$ \\
+  $3$ & $3$ & $1$ & $7$ & $5$ \\
+  $5$ & $5$ & $7$ & $1$ & $3$ \\
+  $7$ & $7$ & $5$ & $3$ & $1$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+\vspace{2pt}
+（b）单位元为 $e = 1$。由主对角线全为 $1$（$1^2\equiv 3^2\equiv 5^2\equiv 7^2\equiv 1 \pmod 8$）直接得各元素的逆元与阶：\score{2 分}
+\begin{itemize}[leftmargin=2em,itemsep=1pt,topsep=1pt]
+  \item $1^{-1} = 1$，阶 $|1| = 1$；\qquad $3^{-1} = 3$，阶 $|3| = 2$；
+  \item $5^{-1} = 5$，阶 $|5| = 2$；\qquad $7^{-1} = 7$，阶 $|7| = 2$。
+\end{itemize}
+（c）任何子群必含单位元 $1$ 且对 $\otimes_8$ 与求逆封闭（此处每元逆元即自身，故只需验封闭性）。按子集基数逐一排查：
+\begin{itemize}[leftmargin=2em,itemsep=1pt,topsep=1pt]
+  \item $1$ 元子群：$H_1 = \{1\}$（平凡子群）；
+  \item $2$ 元子群：$H_2 = \{1, 3\}$、$H_3 = \{1, 5\}$、$H_4 = \{1, 7\}$（均对 $\otimes_8$ 封闭，为非平凡真子群）；
+  \item $3$ 元子集：任意含 $1$ 及另外两元的 $3$ 元子集（如 $\{1, 3, 5\}$），因 $3 \otimes_8 5 = 7$ 跑出子集而不封闭（亦可由拉格朗日定理：$3 \nmid 4$），故无 $3$ 元子群；
+  \item $4$ 元子群：$H_5 = \mathbb{Z}_8^* = \{1, 3, 5, 7\}$（平凡子群）。
+\end{itemize}
+综上，共有 \textbf{$5$ 个子群}：平凡子群 $\{1\}, \mathbb{Z}_8^*$；非平凡真子群 $\{1, 3\}, \{1, 5\}, \{1, 7\}$。\score{3 分}}
+
+\subq{2}{（a）证：欲证 $(a * b)^{-1} = b^{-1} * a^{-1}$，由群中逆元的唯一性，只需验证 $b^{-1} * a^{-1}$ 既是 $a * b$ 的左逆元又是右逆元。利用结合律、逆元定义与单位元定义：\score{3 分}
+\begin{align*}
+  (a * b) * (b^{-1} * a^{-1}) &= a * (b * b^{-1}) * a^{-1} = a * e * a^{-1} = a * a^{-1} = e, \\
+  (b^{-1} * a^{-1}) * (a * b) &= b^{-1} * (a^{-1} * a) * b = b^{-1} * e * b = b^{-1} * b = e.
+\end{align*}
+因此 $b^{-1} * a^{-1}$ 是 $a * b$ 的逆元，即 $(a * b)^{-1} = b^{-1} * a^{-1}$。\par
+（b）证：因为 $\langle G, * \rangle$ 是群，故 $a \in G$ 必存在逆元 $a^{-1} \in G$。在等式 $a * b = a * c$ 两边同时\textbf{左乘} $a^{-1}$，依次利用结合律、逆元定义与单位元定义：\score{2 分}
+\[
+  a^{-1} * (a * b) = a^{-1} * (a * c)
+  \implies (a^{-1} * a) * b = (a^{-1} * a) * c
+  \implies e * b = e * c
+  \implies b = c.
+\]
+故群的左消去律成立。}
+\tip{（1）$\langle \mathbb{Z}_8^*, \otimes_8 \rangle$ 同构于著名的 Klein 四元群 $V_4$，其所有非单位元的阶均为 $2$，因此没有任何元素能生成整个群（不是循环群），共有 $3$ 个 $2$ 阶真子群；（2）证明 $(a*b)^{-1}=b^{-1}*a^{-1}$ 与左消去律时，\textbf{切忌默认群满足交换律}——乘 $a^{-1}$ 必须在等式\textbf{同一侧}（本题为左侧）进行。}
+
+% ===================== 四 =====================
+\headq{四}{环、零因子与域的综合判定}{14}
+\subq{1}{证：逐项验证 $\langle F, +, \cdot \rangle$ 满足域的全部定义条件：\par
+\textbf{第一步：验证 $\langle F, + \rangle$ 是阿贝尔群。}\score{2.5 分}
+\begin{itemize}[leftmargin=2em,itemsep=1pt,topsep=1pt]
+  \item 封闭性：任取 $x = a + b\sqrt{2},\; y = c + d\sqrt{2} \in F$（$a, b, c, d \in \mathbb{Q}$），有
+    $x + y = (a + c) + (b + d)\sqrt{2}$。因 $a+c, b+d \in \mathbb{Q}$，故 $x + y \in F$；
+  \item 结合律与交换律：因 $F \subseteq \mathbb{R}$，普通实数加法的结合律与交换律在 $F$ 上直接继承成立；
+  \item 加法单位元（零元）：取 $0 = 0 + 0\sqrt{2} \in F$，对任意 $x \in F$ 有 $x + 0 = 0 + x = x$；
+  \item 加法逆元（负元）：对任意 $x = a + b\sqrt{2} \in F$，取 $-x = (-a) + (-b)\sqrt{2} \in F$（因 $-a, -b \in \mathbb{Q}$），满足 $x + (-x) = (-x) + x = 0$。
+\end{itemize}
+\textbf{第二步：验证 $\langle F, \cdot \rangle$ 是交换含幺半群且 $\cdot$ 对 $+$ 满足分配律（从而构成交换含幺环）。}\score{2.5 分}
+\begin{itemize}[leftmargin=2em,itemsep=1pt,topsep=1pt]
+  \item 封闭性：对任意 $x = a + b\sqrt{2},\; y = c + d\sqrt{2} \in F$，有
+    $x \cdot y = (ac + 2bd) + (ad + bc)\sqrt{2}$。因 $ac + 2bd, ad + bc \in \mathbb{Q}$，故 $x \cdot y \in F$；
+  \item 结合律、交换律与分配律：由 $F \subseteq \mathbb{R}$ 直接继承实数乘法的结合律、交换律以及乘法对加法的左、右分配律；
+  \item 乘法单位元（幺元）与非平凡性：取 $1 = 1 + 0\sqrt{2} \in F$，对任意 $x \in F$ 有 $1 \cdot x = x \cdot 1 = x$，且 $1 \neq 0$（故 $|F| \ge 2$）。
+\end{itemize}
+\textbf{第三步：验证任意非零元 $x \in F \setminus \{0\}$ 在 $F$ 中存在乘法逆元。}\score{4 分}\par
+任取 $x = a + b\sqrt{2} \in F$ 且 $x \neq 0$，则有理数 $a, b$ 不全为 $0$。先证 $a^2 - 2b^2 \neq 0$：
+\begin{itemize}[leftmargin=2em,itemsep=1pt,topsep=1pt]
+  \item 若 $b = 0$，则必有 $a \neq 0$，故 $a^2 - 2b^2 = a^2 > 0 \neq 0$；
+  \item 若 $b \neq 0$，假设 $a^2 - 2b^2 = 0$，则 $\sqrt{2} = \left|\dfrac{a}{b}\right| \in \mathbb{Q}$，与 $\sqrt{2}$ 为无理数矛盾！
+\end{itemize}
+因此必有 $a^2 - 2b^2 \neq 0$（且同时知 $a - b\sqrt{2} \neq 0$）。分母有理化构造
+\[
+  x^{-1} = \frac{1}{a + b\sqrt{2}} = \frac{a - b\sqrt{2}}{a^2 - 2b^2} = \frac{a}{a^2 - 2b^2} + \left(-\frac{b}{a^2 - 2b^2}\right)\sqrt{2}.
+\]
+因 $a, b \in \mathbb{Q}$ 且 $a^2 - 2b^2 \in \mathbb{Q}\setminus\{0\}$，故 $\dfrac{a}{a^2-2b^2}, -\dfrac{b}{a^2-2b^2} \in \mathbb{Q}$，从而 $x^{-1} \in F$，且显然 $x \cdot x^{-1} = x^{-1} \cdot x = 1$。\par
+综上，$\langle F, +, \cdot \rangle$ 构成一个\textbf{域}（即二次域 $\mathbb{Q}(\sqrt{2})$）。}
+
+\subq{2}{（a）在 $\langle \mathbb{Z}_9, \oplus_9, \otimes_9 \rangle$ 中，加法零元为 $0$，乘法单位元为 $1$：
+\begin{itemize}[leftmargin=2em,itemsep=1pt,topsep=1pt]
+  \item \textbf{全部零因子：$\mathbf{3, 6}$}（因 $3 \neq 0,\; 6 \neq 0$，且 $3 \otimes_9 3 = 0,\; 3 \otimes_9 6 = 0,\; 6 \otimes_9 6 = 0$；其余非零元均与 $9$ 互素，不可能乘出 $9$ 的倍数）；\score{1.5 分}
+  \item \textbf{全部乘法可逆元及其逆元：}$\mathbf{1, 2, 4, 5, 7, 8}$（即与 $9$ 互素的元素），逐一验证得
+    \[
+      1^{-1} = 1,\quad 2^{-1} = 5,\quad 4^{-1} = 7,\quad 5^{-1} = 2,\quad 7^{-1} = 4,\quad 8^{-1} = 8. \tag*{\small（1.5 分）}
+    \]
+\end{itemize}
+（b）在 $\langle \mathbb{Z}_7, \oplus_7, \otimes_7 \rangle$ 中，全部 $6$ 个非零元均存在乘法逆元：
+\[
+  1^{-1} = 1,\quad 2^{-1} = 4,\quad 3^{-1} = 5,\quad 4^{-1} = 2,\quad 5^{-1} = 3,\quad 6^{-1} = 6. \tag*{\small（1 分）}
+\]
+\textbf{结论与理由：}$\langle \mathbb{Z}_7, \oplus_7, \otimes_7 \rangle$ \textbf{构成域}，因为它是交换含幺环、$|\mathbb{Z}_7| = 7 \ge 2$，且每个非零元均有乘法逆元；$\langle \mathbb{Z}_9, \oplus_9, \otimes_9 \rangle$ \textbf{不构成域}，因为存在零因子 $3, 6$（对任意 $y \in \mathbb{Z}_9$，$3y$ 为 $3$ 的倍数，$(3y)\bmod 9 \in \{0, 3, 6\}$ 永不等于 $1$，故 $3, 6$ 无乘法逆元）。\score{1 分}}
+\tip{（1）证 $\mathbb{Q}(\sqrt{2})$ 是域时，\textbf{核心得分点}在于借用“$\sqrt{2}$ 是无理数”严格排除分母 $a^2 - 2b^2 = 0$，并说明逆元的两项系数均为有理数从而落在 $F$ 内；（2）牢记一般结论：$\langle \mathbb{Z}_n, \oplus_n, \otimes_n \rangle$ 中可逆元恰为与 $n$ 互素者，零因子恰为与 $n$ 不互素的非零元；它构成域当且仅当 $n$ 为素数。}
+
+% ===================== 五 =====================
+\headq{五}{代数系统的同态与同构}{10}
+\subq{1}{（a）\textbf{映射 $f(x) = 2^x$ 是同构。}\score{2.5 分}\par
+验证：（1）\textbf{同态性}：对任意 $x, y \in \mathbb{R}$，有 $f(x) = 2^x \in \mathbb{R}^+$ 且
+\[
+  f(x + y) = 2^{x + y} = 2^x \cdot 2^y = f(x) \cdot f(y),
+\]
+故 $f$ 是同态；（2）\textbf{单射性}：若 $f(x_1) = f(x_2)$，即 $2^{x_1} = 2^{x_2}$，由指数函数严格单调递增（或两边取 $\log_2$）得 $x_1 = x_2$，故 $f$ 是单射；（3）\textbf{满射性}：任取 $y \in \mathbb{R}^+$（$y > 0$），取 $x = \log_2 y \in \mathbb{R}$，即有 $f(x) = 2^{\log_2 y} = y$，故 $f$ 是满射。综上，$f$ 既是同态又是双射，为\textbf{同构}。\par
+（b）\textbf{映射 $g(k) = (-1)^k$ 是满同态（非单同态，非同构）。}\score{2.5 分}\par
+验证：（1）\textbf{同态性}：对任意 $k_1, k_2 \in \mathbb{Z}$，有 $g(k_1) \in \{1, -1\}$ 且
+\[
+  g(k_1 + k_2) = (-1)^{k_1 + k_2} = (-1)^{k_1} \cdot (-1)^{k_2} = g(k_1) \cdot g(k_2),
+\]
+故 $g$ 是同态；（2）\textbf{满射性}：因 $g(0) = (-1)^0 = 1$ 且 $g(1) = (-1)^1 = -1$，故值域 $\mathrm{ran}(g) = \{1, -1\}$ 等于陪域，$g$ 是满射；（3）\textbf{非单射性}：取 $0, 2 \in \mathbb{Z}$，有 $g(0) = (-1)^0 = 1 = (-1)^2 = g(2)$ 而 $0 \neq 2$，故 $g$ 不是单射。综上，$g$ 为\textbf{满同态}。}
+
+\subq{2}{（a）证：任取 $b \in B$。因为 $f: A \to B$ 是\textbf{满射}，故必存在 $a \in A$ 使得 $f(a) = b$。依次利用同态性质 $f(x * y) = f(x) \circ f(y)$ 与 $e_A$ 是 $*$ 的单位元，有
+\begin{align*}
+  f(e_A) \circ b &= f(e_A) \circ f(a) = f(e_A * a) = f(a) = b, \\
+  b \circ f(e_A) &= f(a) \circ f(e_A) = f(a * e_A) = f(a) = b.
+\end{align*}
+由 $b \in B$ 的任意性知，$f(e_A)$ 是运算 $\circ$ 在 $B$ 上的单位元。\score{2 分}\par
+\textbf{需要满射条件的原因：}只有当 $f$ 为满射时，才能把 $B$ 中\textbf{任意}元素 $b$ 写成 $f(a)$ 的形式以套用同态方程；若 $f$ 不满射，则仅能保证 $f(e_A)$ 是同态像 $\langle f(A), \circ \rangle$ 的单位元，对 $B \setminus f(A)$ 中的元素未必成立。\score{1 分}\par
+（b）证：设 $a \in A$ 关于 $*$ 的逆元为 $a^{-1} \in A$，即 $a * a^{-1} = a^{-1} * a = e_A$。对等式两边取像 $f$ 并应用同态性质：
+\begin{align*}
+  f(a) \circ f(a^{-1}) &= f(a * a^{-1}) = f(e_A), \\
+  f(a^{-1}) \circ f(a) &= f(a^{-1} * a) = f(e_A).
+\end{align*}
+由（a）已证 $f(e_A)$ 是 $\langle B, \circ \rangle$ 的单位元，故 $f(a^{-1})$ 是 $f(a)$ 在 $\langle B, \circ \rangle$ 中的逆元。\score{2 分}}
+\tip{判别同态类型务必盯紧\textbf{陪域}：第（1）（a）题陪域为 $\mathbb{R}^+$，故 $f(x)=2^x$ 是满射从而构成\textbf{同构}；若题目把陪域改为 $\mathbb{R}^* = \mathbb{R}\setminus\{0\}$，则负数无原像，立即退化为\textbf{单同态}！}
+
+% ===================== 六 =====================
+\headq{六}{偏序格、代数格与格的代数性质证明}{12}
+\subq{1}{\textbf{不是格的理由（任指其一均足够否证，给出两组更严密）：}
+\begin{itemize}[leftmargin=2em,itemsep=1pt,topsep=1pt]
+  \item 二元子集 $\{a, b\}$ 既\textbf{没有下界}（从而不存在最大下界 $\mathrm{glb}\{a, b\}$），其上界集合 $\{c, d, e\}$ 中又因 $c, d$ 不可比而\textbf{不存在最小上界} $\mathrm{lub}\{a, b\}$；
+  \item 二元子集 $\{c, d\}$ 的下界集合为 $\{a, b\}$，因 $a, b$ 不可比，故\textbf{不存在最大下界} $\mathrm{glb}\{c, d\}$。
+\end{itemize}
+因此 $\langle P, \preccurlyeq \rangle$ 不是格。\score{2 分}\par
+\Needspace{11\baselineskip}
+\textbf{单边修复方案：}仅添加一条偏序关系 $a \preccurlyeq b$（或对称地添加 $b \preccurlyeq a$），取传递闭包后（原边 $(a,c),(a,d)$ 变为传递导出边而在哈斯图中删去），新偏序集 $P'$ 满足 $a \prec b \prec \{c, d\} \prec e$（如答图 1 所示），此时任意两元均存在 $\mathrm{lub}$ 与 $\mathrm{glb}$（特别地 $\mathrm{glb}\{c,d\} = b,\; \mathrm{lub}\{c,d\} = e$），成为一个 $5$ 元格。\score{1.5 分}
+\par\vspace{3pt}
+\begin{center}
+\begin{tikzpicture}[x=1.0cm,y=0.78cm]
+  \node[dotnode,label=below:{$a$}] (qa) at ( 0.0, 0.0) {};
+  \node[dotnode,label={[label distance=-0.5pt]below right:{$b$}}] (qb) at ( 0.0, 0.95) {};
+  \node[dotnode,label=left:{$c$}]  (qc) at (-1.1, 1.95) {};
+  \node[dotnode,label=right:{$d$}] (qd) at ( 1.1, 1.95) {};
+  \node[dotnode,label=above:{$e$}] (qe) at ( 0.0, 2.95) {};
+
+  \draw[gedge] (qa) -- (qb) -- (qc) -- (qe);
+  \draw[gedge] (qb) -- (qd) -- (qe);
+\end{tikzpicture}
+\diagramcaption{答图 1\enspace 添加关系 $a \preccurlyeq b$ 后所得的 $5$ 元格哈斯图}
+\end{center}
+\vspace{1pt}
+\textbf{仅添加全下界 $0$ 仍非格的原因：}若仅在 $a, b$ 下方添加全下界 $0$（$0 \prec a,\; 0 \prec b$），虽使 $\{a, b\}$ 拥有了最大下界 $0$，但 $\{c, d\}$ 的下界集合为 $\{0, a, b\}$，由于 $a$ 与 $b$ 仍不可比，$\{c, d\}$ 依然\textbf{没有最大下界}（且 $\{a, b\}$ 依然没有最小上界），所得 $6$ 元偏序集仍不是格。\score{1.5 分}}
+
+\subq{2}{（a）证：按循环蕴含链证明三个命题等价：\score{3 分}
+\begin{itemize}[leftmargin=2em,itemsep=1pt,topsep=1pt]
+  \item $a \preccurlyeq b \implies a \land b = a$：由 $a \preccurlyeq a$（自反性）与 $a \preccurlyeq b$ 知 $a$ 是 $\{a, b\}$ 的下界，故 $a \preccurlyeq \mathrm{glb}\{a, b\} = a \land b$；又由下界定义有 $a \land b \preccurlyeq a$。由反对称性得 $a \land b = a$。
+  \item $a \land b = a \implies a \lor b = b$：将 $a = a \land b$ 代入 $a \lor b$，利用交换律与吸收律得
+    \[
+      a \lor b = (a \land b) \lor b = b \lor (b \land a) = b.
+    \]
+  \item $a \lor b = b \implies a \preccurlyeq b$：由上界定义知 $a \preccurlyeq a \lor b$，结合 $a \lor b = b$ 即得 $a \preccurlyeq b$。
+\end{itemize}
+综上，$a \preccurlyeq b \iff a \land b = a \iff a \lor b = b$。\par
+（b）证（模不等式）：设 $a \preccurlyeq c$。为证 $a \lor (b \land c) \preccurlyeq (a \lor b) \land c$，只需证明 $(a \lor b) \land c$ 是 $a$ 与 $b \land c$ 的公共上界：\score{4 分}
+\begin{enumerate}[leftmargin=2em,itemsep=1pt,topsep=1pt]
+  \item 由上界定义有 $a \preccurlyeq a \lor b$，又已知 $a \preccurlyeq c$，故 $a$ 是 $\{a \lor b,\; c\}$ 的下界。因 $(a \lor b) \land c$ 是 $\{a \lor b,\; c\}$ 的最大下界，从而
+    \[
+      a \preccurlyeq (a \lor b) \land c.
+    \]
+  \item 由下界定义与上界定义有 $b \land c \preccurlyeq b$ 且 $b \preccurlyeq a \lor b$，由传递性得 $b \land c \preccurlyeq a \lor b$；同时由下界定义有 $b \land c \preccurlyeq c$。故 $b \land c$ 也是 $\{a \lor b,\; c\}$ 的下界，从而
+    \[
+      b \land c \preccurlyeq (a \lor b) \land c.
+    \]
+\end{enumerate}
+综合 1、2 知，$(a \lor b) \land c$ 是 $\{a,\; b \land c\}$ 的上界。因为 $a \lor (b \land c)$ 是 $\{a,\; b \land c\}$ 的最小上界，故必有
+\[
+  a \lor (b \land c) \preccurlyeq (a \lor b) \land c.
+\]}
+\tip{（1）第（1）问揭示了一个高频直觉陷阱：有下界不等于有最大下界！蝴蝶结结构 $\{a,b\}<\{c,d\}$ 即使补上底元 $0$ 仍然不是格；（2）证明格中的不等式 $X \preccurlyeq Y$，最稳的通用口诀是“拆左并、拆右交”：证 $u \lor v \preccurlyeq w$ 就拆成 $u \preccurlyeq w$ 且 $v \preccurlyeq w$，证 $w \preccurlyeq x \land y$ 就拆成 $w \preccurlyeq x$ 且 $w \preccurlyeq y$。}
+
+% ===================== 七 =====================
+\headq{七}{分配格（$M_3 / N_5$ 判别）、有界格与有补格}{12}
+因 $L_1, L_2, L_3$ 均为有限格，故三者全为\textbf{有界格}（全下界均为 $0$，全上界均为 $1$）。逐一判别如下：\par
+\subq{1}{\textbf{对格 $L_1$：非分配格、有界格、非有补格、非布尔代数。}\score{4 分}
+\begin{itemize}[leftmargin=2em,itemsep=1pt,topsep=1pt]
+  \item \textbf{分配性：}不是分配格。子集 $S_1 = \{0, a, b, c, d\}$ 对 $L_1$ 的 $\land, \lor$ 封闭，构成与五角格 $N_5$ 同构的子格；直接验证分配律反例：$b \land (a \lor c) = b \land d = b$，但 $(b \land a) \lor (b \land c) = a \lor 0 = a \neq b$。
+  \item \textbf{各元素补元与有补性：}$0$ 的补元为 $1$，$1$ 的补元为 $0$；$a, b, c, d$ 均\textbf{无补元}（对任一 $x \in \{a, b, c, d\}$，若 $y \neq 1$ 则 $y \preccurlyeq d$，故 $x \lor y \preccurlyeq d \neq 1$；若 $y = 1$ 则 $x \land 1 = x \neq 0$）。因此 $L_1$ 不是有补格，从而不是布尔代数。
+\end{itemize}}
+
+\Needspace{7\baselineskip}
+\subq{2}{\textbf{对格 $L_2$：非分配格、有界格、有补格、非布尔代数。}\score{4 分}
+\begin{itemize}[leftmargin=2em,itemsep=1pt,topsep=1pt]
+  \item \textbf{分配性：}不是分配格。子集 $S_2 = \{0, a, b, c, 1\}$（或 $\{0, a, b, d, 1\}$）对 $\land, \lor$ 封闭，构成与钻石格 $M_3$ 同构的子格（此外 $\{0, a, c, d, 1\} \cong N_5$）；直接验证分配律反例：$a \land (b \lor c) = a \land 1 = a$，但 $(a \land b) \lor (a \land c) = 0 \lor 0 = 0 \neq a$。
+  \item \textbf{各元素补元与有补性：}$0$ 的补元为 $1$，$1$ 的补元为 $0$；$a$ 的补元为 $b, c, d$；$b$ 的补元为 $a, c, d$；$c$ 的补元为 $a, b$；$d$ 的补元为 $a, b$。每个元素均存在补元，故 $L_2$ 是\textbf{有补格}；其中 $a, b, c, d$ 的\textbf{补元均不唯一}。因不是分配格（亦可由 $|L_2|=6\neq 2^n$ 交叉印证），$L_2$ 不是布尔代数。
+\end{itemize}}
+
+\subq{3}{\textbf{对格 $L_3$：分配格、有界格、非有补格、非布尔代数。}\score{4 分}
+\begin{itemize}[leftmargin=2em,itemsep=1pt,topsep=1pt]
+  \item \textbf{分配性：}是分配格。$L_3$ 同构于链积格 $C_3 \times C_2$（亦同构于正因子整除格 $\langle S_{28}, \mid \rangle$，对应 $0\mapsto 1,\; a\mapsto 2,\; c\mapsto 4,\; b\mapsto 7,\; d\mapsto 14,\; 1\mapsto 28$），不含与 $M_3$ 或 $N_5$ 同构的子格（$L_3$ 中不存在两两不可比的三元反链，故无 $M_3$；所有极大链长度均为 $3$，故无 $N_5$），满足分配律。
+  \item \textbf{各元素补元与有补性：}$0$ 的补元为 $1$，$1$ 的补元为 $0$；$b$ 的补元为 $c$，$c$ 的补元为 $b$（因 $b\land c = 0,\; b\lor c = 1$，且在分配格中补元唯一）；而 $a$ 与 $d$ \textbf{均无补元}（对 $a$：使 $a \lor y = 1$ 仅有 $y = 1$，但 $a \land 1 = a \neq 0$；对 $d$：使 $d \land y = 0$ 仅有 $y = 0$，但 $d \lor 0 = d \neq 1$）。因此 $L_3$ 不是有补格，从而不是布尔代数。
+\end{itemize}}
+\tip{本题三个格恰好构成“非分配非有补（$L_1$）、非分配但有补（$L_2$）、分配但非有补（$L_3$）”三组对照！牢记两条铁律：（1）\textbf{有补格 $\not\Rightarrow$ 分配格}（如 $L_2$，此时补元可以不唯一）；（2）\textbf{分配格中若某元素存在补元，则补元必唯一}（如 $L_3$ 中 $b, c$），但并非每个元素都一定有补元。}
+
+% ===================== 八 =====================
+\headq{八}{有限布尔代数结构定理与幂集格同构}{14}
+\subq{1}{将 $66$ 素因数分解：$66 = 2 \times 3 \times 11$。按素因子个数分 $0, 1, 2, 3$ 四层排列：$0$ 层为 $\{1\}$；$1$ 层（原子）为 $\{2, 3, 11\}$；$2$ 层为 $\{6, 22, 33\}$；$3$ 层为 $\{66\}$。立体正方体风格的哈斯图如答图 2 所示。\score{1.5 分}
+\par\vspace{3pt}
+\Needspace{14\baselineskip}
+\begin{center}
+\begin{tikzpicture}[x=1.0cm,y=0.84cm]
+  \node[dotnode,label=below:{$1$}]  (s1)  at ( 0.0, 0.0) {};
+  \node[dotnode,label=left:{$2$}]   (s2)  at (-2.1, 1.2) {};
+  \node[dotnode,label={[label distance=2.5pt]above:{$3$}}]  (s3)  at ( 0.0, 1.2) {};
+  \node[dotnode,label=right:{$11$}] (s11) at ( 2.1, 1.2) {};
+  \node[dotnode,label=left:{$6$}]   (s6)  at (-2.1, 2.7) {};
+  \node[dotnode,label={[label distance=2.5pt]below:{$22$}}] (s22) at ( 0.0, 2.7) {};
+  \node[dotnode,label=right:{$33$}] (s33) at ( 2.1, 2.7) {};
+  \node[dotnode,label=above:{$66$}] (s66) at ( 0.0, 3.9) {};
+
+  \draw[gedge] (s1) -- (s2) -- (s6) -- (s66);
+  \draw[gedge] (s1) -- (s3) -- (s6);
+  \draw[gedge] (s1) -- (s11) -- (s33) -- (s66);
+  \draw[gedge] (s2) -- (s22) -- (s66);
+  \draw[gedge] (s3) -- (s33);
+  \draw[gedge] (s11) -- (s22);
+\end{tikzpicture}
+\diagramcaption{答图 2\enspace 正因子整除格 $\langle S_{66}, \mid \rangle$ 的哈斯图}
+\end{center}
+\vspace{1pt}
+全下界（$0$ 元）为 $\mathbf{1}$，全上界（$1$ 元）为 $\mathbf{66}$；全部 $8$ 个元素的补元（由 $x' = 66/x$ 唯一确定）为：
+\[
+  1' = 66,\quad 66' = 1;\qquad 2' = 33,\quad 33' = 2;\qquad 3' = 22,\quad 22' = 3;\qquad 6' = 11,\quad 11' = 6. \tag*{\small（1.5 分）}
+\]}
+
+\subq{2}{证：按布尔代数即有补分配格的定义分四步严格证明：\score{每步 1 分，共 4 分}
+\begin{enumerate}[leftmargin=2em,itemsep=1.5pt,topsep=1.5pt]
+  \item \textbf{证是格：}整除关系 $\mid$ 在正整数集 $S_{66}$ 上满足自反、反对称与传递性，故 $\langle S_{66}, \mid \rangle$ 是偏序集。对任意 $x, y \in S_{66}$，其最大下界 $\gcd(x, y)$ 与最小上界 $\mathrm{lcm}(x, y)$ 均整除 $66$ 从而唯一落在 $S_{66}$ 中，因此 $\langle S_{66}, \mid \rangle$ 是格；
+  \item \textbf{证是分配格：}任意 $x, y, z \in S_{66}$ 可唯一表为 $x = 2^{i_1}3^{j_1}11^{k_1},\; y = 2^{i_2}3^{j_2}11^{k_2},\; z = 2^{i_3}3^{j_3}11^{k_3}$（其中各指数均属于 $\{0, 1\}$）。计算 $\gcd$ 与 $\mathrm{lcm}$ 即对每个素因子指数分别取 $\min$ 与 $\max$。由实数 $\min(i_1, \max(i_2, i_3)) = \max(\min(i_1, i_2), \min(i_1, i_3))$ 恒成立，得
+    \[
+      \gcd\bigl(x, \mathrm{lcm}(y, z)\bigr) = \mathrm{lcm}\bigl(\gcd(x, y), \gcd(x, z)\bigr),
+    \]
+    同理另一条分配律成立，故 $\langle S_{66}, \mid \rangle$ 是分配格；
+  \item \textbf{证是有界格：}对任意 $x \in S_{66}$，恒有 $1 \mid x$ 且 $x \mid 66$，故全下界为 $0 = 1$、全上界为 $1 = 66$，是有界格；
+  \item \textbf{证是有补格：}因为 $66 = 2 \times 3 \times 11$ 不含平方素因子，对任意 $x \in S_{66}$，令 $x' = 66/x \in S_{66}$，则 $x$ 与 $x'$ 无公共素因子且素因子之并恰为 $\{2, 3, 11\}$，故恒有
+    \[
+      \gcd(x, x') = 1 \quad\text{且}\quad \mathrm{lcm}(x, x') = 66,
+    \]
+    即每个元素均存在补元（具体配对见第（1）问），是有补格。
+\end{enumerate}
+综上，$\langle S_{66}, \mid \rangle$ 是有补分配格，故构成\textbf{布尔代数}。}
+
+\subq{3}{因为 $|S_{66}| = 8 = 2^3$，由有限布尔代数结构定理，它必与三元幂集布尔代数 $\langle P(\{a, b, c\}), \subseteq \rangle$ 同构。将三个原子依次对应为 $2 \mapsto \{a\},\; 3 \mapsto \{b\},\; 11 \mapsto \{c\}$，显式定义映射 $f: S_{66} \to P(\{a, b, c\})$ 如下表所示（等价地，对 $x = 2^i 3^j 11^k$，规定 $a \in f(x) \Leftrightarrow i=1$、$b \in f(x) \Leftrightarrow j=1$、$c \in f(x) \Leftrightarrow k=1$）：\score{1.5 分}
+\par\vspace{3pt}
+\begin{center}
+\small
+\begin{tabular}{ccccccccc}
+  \toprule
+  $x \in S_{66}$ & $1$ & $2$ & $3$ & $11$ & $6$ & $22$ & $33$ & $66$ \\
+  \midrule
+  $f(x) \in P(\{a, b, c\})$ & $\varnothing$ & $\{a\}$ & $\{b\}$ & $\{c\}$ & $\{a, b\}$ & $\{a, c\}$ & $\{b, c\}$ & $\{a, b, c\}$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+\vspace{2pt}
+证：\textbf{双射性：}由上表可见，$S_{66}$ 中 $8$ 个互异元素与 $P(\{a, b, c\})$ 中全部 $8$ 个子集一一对应，故 $f$ 既是单射又是满射（双射）。\score{1 分}\par
+\textbf{保运算性：}任取 $x = 2^{i_1}3^{j_1}11^{k_1},\; y = 2^{i_2}3^{j_2}11^{k_2} \in S_{66}$（$i_t, j_t, k_t \in \{0, 1\}$）。对素因子 $2$（对应元素 $a$），有：
+\begin{itemize}[leftmargin=2em,itemsep=1pt,topsep=1pt]
+  \item $a \in f(\gcd(x, y)) \iff \min(i_1, i_2) = 1 \iff (i_1 = 1 \;\text{且}\; i_2 = 1) \iff a \in f(x) \cap f(y)$；
+  \item $a \in f(\mathrm{lcm}(x, y)) \iff \max(i_1, i_2) = 1 \iff (i_1 = 1 \;\text{或}\; i_2 = 1) \iff a \in f(x) \cup f(y)$；
+  \item $a \in f(x') = f(66/x) \iff 1 - i_1 = 1 \iff i_1 = 0 \iff a \in \comp f(x)$。
+\end{itemize}
+对素因子 $3$（对应 $b$）和 $11$（对应 $c$）完全同理。因此对任意 $x, y \in S_{66}$ 恒有
+\[
+  f(x \land y) = f(x) \cap f(y), \qquad f(x \lor y) = f(x) \cup f(y), \qquad f(x') = \comp f(x)
+\]
+（且同时保偏序 $x \mid y \iff f(x) \subseteq f(y)$）。综上，$f$ 是布尔代数同构，$\langle S_{66}, \mid \rangle \cong \langle P(\{a, b, c\}), \subseteq \rangle$。\score{1.5 分}}
+
+\subq{4}{子集 $B \subseteq S_{66}$ 构成子布尔代数，当且仅当 $B$ 包含全下界 $1$ 与全上界 $66$，且关于原布尔代数的 $\land\,(\gcd)$、$\lor\,(\mathrm{lcm})$ 与求补运算 $x' = 66/x$ 均封闭：
+\begin{itemize}[leftmargin=2em,itemsep=1.5pt,topsep=1.5pt]
+  \item \textbf{$B_1 = \{1, 2, 33, 66\}$ 是子布尔代数。}验证：（1）含上下界 $1, 66 \in B_1$；（2）对求补封闭：$1' = 66,\; 66' = 1,\; 2' = 33,\; 33' = 2$，均落在 $B_1$ 内；（3）对 $\gcd$ 与 $\mathrm{lcm}$ 封闭：非平凡运算仅有 $\gcd(2, 33) = 1 \in B_1$ 与 $\mathrm{lcm}(2, 33) = 66 \in B_1$，其余涉及 $1$ 或 $66$ 的运算显然落在 $B_1$ 内。故 $B_1$ 构成 $4$ 元子布尔代数（对应 $P(\{a,b,c\})$ 中的 $\{\varnothing, \{a\}, \{b,c\}, \{a,b,c\}\}$）。\score{1.5 分}
+  \item \textbf{$B_2 = \{1, 2, 3, 66\}$ 不是子布尔代数。}反例：取 $2, 3 \in B_2$，其并运算 $2 \lor 3 = \mathrm{lcm}(2, 3) = 6 \notin B_2$（对 $\lor$ 不封闭，甚至不是子格）；此外对求补亦不封闭，如 $2' = 33 \notin B_2,\; 3' = 22 \notin B_2$。故 $B_2$ 不是子布尔代数。\score{1.5 分}
+\end{itemize}}
+\tip{（1）验证子布尔代数必须用\textbf{原布尔代数的 $\land, \lor$ 与补运算}（本题即 $\gcd, \mathrm{lcm}$ 与 $66/x$）：切忌误以为 $B_2 = \{1,2,3,66\}$ 的哈斯图长得像菱形就是子布尔代数——它在原格里 $2\lor 3 = 6$ 而不是 $66$！（2）正因子整除格 $\langle S_n, \mid \rangle$ 为布尔代数当且仅当 $n$ 无平方素因子；构造与幂集格同构只需把 $k$ 个素因子原子一一映射到 $k$ 个单元素集合。}
+
+\end{document}

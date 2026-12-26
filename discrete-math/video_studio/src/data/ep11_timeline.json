@@ -1,0 +1,753 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1440,
+  "bpm": 90.0,
+  "framesPerBeat": 20,
+  "totalFrames": 7150,
+  "totalDuration": 238.3333,
+  "tts": {
+    "provider": "MiniMax Domestic",
+    "model": "speech-2.8-hd",
+    "voiceId": "Chinese (Mandarin)_Gentleman",
+    "speed": 1.0,
+    "pitch": 0
+  },
+  "scenes": [
+    {
+      "id": "s01_hook",
+      "start": 0.0,
+      "end": 21.6667,
+      "startFrame": 0,
+      "endFrame": 650,
+      "durationFrames": 650,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 20.484,
+      "tailFrames": 25,
+      "tailSec": 0.8333,
+      "audioPath": "/tmp/lisan_ep11_audio/s01_hook.mp3",
+      "subtitles": [
+        {
+          "text": "看完哈斯图会判格，其实只打完半场！",
+          "startMs": 333,
+          "endMs": 4029,
+          "localStartFrame": 10,
+          "localEndFrame": 121,
+          "globalStartFrame": 10,
+          "globalEndFrame": 121
+        },
+        {
+          "text": "期末压轴大题真正卡死人的",
+          "startMs": 4309,
+          "endMs": 6585,
+          "localStartFrame": 129,
+          "localEndFrame": 198,
+          "globalStartFrame": 129,
+          "globalEndFrame": 198
+        },
+        {
+          "text": "是2道硬骨头：格的抽象不等式证明",
+          "startMs": 6585,
+          "endMs": 10200,
+          "localStartFrame": 198,
+          "localEndFrame": 306,
+          "globalStartFrame": 198,
+          "globalEndFrame": 306
+        },
+        {
+          "text": "和有限布尔代数同构与子布尔代数检验",
+          "startMs": 10200,
+          "endMs": 13799,
+          "localStartFrame": 306,
+          "localEndFrame": 414,
+          "globalStartFrame": 306,
+          "globalEndFrame": 414
+        },
+        {
+          "text": "别怕",
+          "startMs": 14121,
+          "endMs": 14964,
+          "localStartFrame": 424,
+          "localEndFrame": 449,
+          "globalStartFrame": 424,
+          "globalEndFrame": 449
+        },
+        {
+          "text": "这两道题其实只有2个固定动作",
+          "startMs": 14964,
+          "endMs": 17836,
+          "localStartFrame": 449,
+          "localEndFrame": 535,
+          "globalStartFrame": 449,
+          "globalEndFrame": 535
+        },
+        {
+          "text": "两头夹逼，和质因数开关！",
+          "startMs": 17836,
+          "endMs": 20674,
+          "localStartFrame": 535,
+          "localEndFrame": 620,
+          "globalStartFrame": 535,
+          "globalEndFrame": 620
+        }
+      ]
+    },
+    {
+      "id": "s02_order_key",
+      "start": 21.6667,
+      "end": 66.0,
+      "startFrame": 650,
+      "endFrame": 1980,
+      "durationFrames": 1330,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 43.344,
+      "tailFrames": 19,
+      "tailSec": 0.6333,
+      "audioPath": "/tmp/lisan_ep11_audio/s02_order_key.mp3",
+      "subtitles": [
+        {
+          "text": "动作1 钥匙：两头夹逼",
+          "startMs": 333,
+          "endMs": 2358,
+          "localStartFrame": 10,
+          "localEndFrame": 71,
+          "globalStartFrame": 660,
+          "globalEndFrame": 721
+        },
+        {
+          "text": "格里3句等价式：a ≼ b",
+          "startMs": 2598,
+          "endMs": 5931,
+          "localStartFrame": 78,
+          "localEndFrame": 178,
+          "globalStartFrame": 728,
+          "globalEndFrame": 828
+        },
+        {
+          "text": "等价于 a ∧ b = a",
+          "startMs": 5931,
+          "endMs": 8435,
+          "localStartFrame": 178,
+          "localEndFrame": 253,
+          "globalStartFrame": 828,
+          "globalEndFrame": 903
+        },
+        {
+          "text": "或 a ∨ b = b",
+          "startMs": 8435,
+          "endMs": 10596,
+          "localStartFrame": 253,
+          "localEndFrame": 318,
+          "globalStartFrame": 903,
+          "globalEndFrame": 968
+        },
+        {
+          "text": "谁小下界留谁，谁大上界留谁！",
+          "startMs": 10596,
+          "endMs": 13585,
+          "localStartFrame": 318,
+          "localEndFrame": 408,
+          "globalStartFrame": 968,
+          "globalEndFrame": 1058
+        },
+        {
+          "text": "由此得2条夹逼法",
+          "startMs": 13885,
+          "endMs": 15875,
+          "localStartFrame": 417,
+          "localEndFrame": 476,
+          "globalStartFrame": 1067,
+          "globalEndFrame": 1126
+        },
+        {
+          "text": "往下夹：证 x ≼ y ∧ z",
+          "startMs": 16095,
+          "endMs": 21130,
+          "localStartFrame": 483,
+          "localEndFrame": 634,
+          "globalStartFrame": 1133,
+          "globalEndFrame": 1284
+        },
+        {
+          "text": "只需证 x ≼ y 且 x ≼ z",
+          "startMs": 21130,
+          "endMs": 26276,
+          "localStartFrame": 634,
+          "localEndFrame": 788,
+          "globalStartFrame": 1284,
+          "globalEndFrame": 1438
+        },
+        {
+          "text": "因 y ∧ z 是最大下界！",
+          "startMs": 26276,
+          "endMs": 29683,
+          "localStartFrame": 788,
+          "localEndFrame": 890,
+          "globalStartFrame": 1438,
+          "globalEndFrame": 1540
+        },
+        {
+          "text": "往上顶：证 x ∨ y ≼ z",
+          "startMs": 29923,
+          "endMs": 34506,
+          "localStartFrame": 898,
+          "localEndFrame": 1035,
+          "globalStartFrame": 1548,
+          "globalEndFrame": 1685
+        },
+        {
+          "text": "只需证 x ≼ z 且 y ≼ z",
+          "startMs": 34506,
+          "endMs": 39886,
+          "localStartFrame": 1035,
+          "localEndFrame": 1197,
+          "globalStartFrame": 1685,
+          "globalEndFrame": 1847
+        },
+        {
+          "text": "因 x ∨ y 是最小上界！",
+          "startMs": 39886,
+          "endMs": 43511,
+          "localStartFrame": 1197,
+          "localEndFrame": 1305,
+          "globalStartFrame": 1847,
+          "globalEndFrame": 1955
+        }
+      ]
+    },
+    {
+      "id": "s03_ineq_proof",
+      "start": 66.0,
+      "end": 122.3333,
+      "startFrame": 1980,
+      "endFrame": 3670,
+      "durationFrames": 1690,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 55.08,
+      "tailFrames": 27,
+      "tailSec": 0.9,
+      "audioPath": "/tmp/lisan_ep11_audio/s03_ineq_proof.mp3",
+      "subtitles": [
+        {
+          "text": "题型1，手写2道满分证明",
+          "startMs": 333,
+          "endMs": 2834,
+          "localStartFrame": 10,
+          "localEndFrame": 85,
+          "globalStartFrame": 1990,
+          "globalEndFrame": 2065
+        },
+        {
+          "text": "例1A 保序性：已知 a ≼ b",
+          "startMs": 3074,
+          "endMs": 6647,
+          "localStartFrame": 92,
+          "localEndFrame": 199,
+          "globalStartFrame": 2072,
+          "globalEndFrame": 2179
+        },
+        {
+          "text": "c ≼ d，证 a ∧ c ≼ b ∧ d",
+          "startMs": 6647,
+          "endMs": 10903,
+          "localStartFrame": 199,
+          "localEndFrame": 327,
+          "globalStartFrame": 2179,
+          "globalEndFrame": 2307
+        },
+        {
+          "text": "右边是交，用往下夹拆两行",
+          "startMs": 11201,
+          "endMs": 13992,
+          "localStartFrame": 336,
+          "localEndFrame": 420,
+          "globalStartFrame": 2316,
+          "globalEndFrame": 2400
+        },
+        {
+          "text": "下界定义有 a ∧ c ≼ a",
+          "startMs": 14212,
+          "endMs": 17624,
+          "localStartFrame": 426,
+          "localEndFrame": 529,
+          "globalStartFrame": 2406,
+          "globalEndFrame": 2509
+        },
+        {
+          "text": "传递得它 ≼ b",
+          "startMs": 17624,
+          "endMs": 19952,
+          "localStartFrame": 529,
+          "localEndFrame": 599,
+          "globalStartFrame": 2509,
+          "globalEndFrame": 2579
+        },
+        {
+          "text": "同理 a ∧ c ≼ c，传递得 ≼ d",
+          "startMs": 20172,
+          "endMs": 25227,
+          "localStartFrame": 605,
+          "localEndFrame": 757,
+          "globalStartFrame": 2585,
+          "globalEndFrame": 2737
+        },
+        {
+          "text": "套往下夹直接得证，并运算对偶同理",
+          "startMs": 25447,
+          "endMs": 28621,
+          "localStartFrame": 763,
+          "localEndFrame": 859,
+          "globalStartFrame": 2743,
+          "globalEndFrame": 2839
+        },
+        {
+          "text": "例1B 分配不等式",
+          "startMs": 28933,
+          "endMs": 31243,
+          "localStartFrame": 868,
+          "localEndFrame": 937,
+          "globalStartFrame": 2848,
+          "globalEndFrame": 2917
+        },
+        {
+          "text": "证 (a ∧ b) ∨ (a ∧ c)",
+          "startMs": 31243,
+          "endMs": 33853,
+          "localStartFrame": 937,
+          "localEndFrame": 1016,
+          "globalStartFrame": 2917,
+          "globalEndFrame": 2996
+        },
+        {
+          "text": "≼ a ∧ (b ∨ c)",
+          "startMs": 33853,
+          "endMs": 36298,
+          "localStartFrame": 1016,
+          "localEndFrame": 1089,
+          "globalStartFrame": 2996,
+          "globalEndFrame": 3069
+        },
+        {
+          "text": "左边是并，用往上顶拆两半",
+          "startMs": 36538,
+          "endMs": 39167,
+          "localStartFrame": 1096,
+          "localEndFrame": 1175,
+          "globalStartFrame": 3076,
+          "globalEndFrame": 3155
+        },
+        {
+          "text": "因 a ≼ a，b ≼ b ∨ c",
+          "startMs": 39387,
+          "endMs": 43635,
+          "localStartFrame": 1182,
+          "localEndFrame": 1309,
+          "globalStartFrame": 3162,
+          "globalEndFrame": 3289
+        },
+        {
+          "text": "套保序性秒得 a ∧ b ≼ 右式",
+          "startMs": 43635,
+          "endMs": 47297,
+          "localStartFrame": 1309,
+          "localEndFrame": 1419,
+          "globalStartFrame": 3289,
+          "globalEndFrame": 3399
+        },
+        {
+          "text": "同理 a ∧ c 也 ≼ 右式",
+          "startMs": 47517,
+          "endMs": 50146,
+          "localStartFrame": 1426,
+          "localEndFrame": 1504,
+          "globalStartFrame": 3406,
+          "globalEndFrame": 3484
+        },
+        {
+          "text": "套往上顶合并收笔！",
+          "startMs": 50421,
+          "endMs": 52829,
+          "localStartFrame": 1513,
+          "localEndFrame": 1585,
+          "globalStartFrame": 3493,
+          "globalEndFrame": 3565
+        },
+        {
+          "text": "遇模不等式也是同套夹逼！",
+          "startMs": 52829,
+          "endMs": 55267,
+          "localStartFrame": 1585,
+          "localEndFrame": 1658,
+          "globalStartFrame": 3565,
+          "globalEndFrame": 3638
+        }
+      ]
+    },
+    {
+      "id": "s04_iso_cube",
+      "start": 122.3333,
+      "end": 181.0,
+      "startFrame": 3670,
+      "endFrame": 5430,
+      "durationFrames": 1760,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 57.528,
+      "tailFrames": 24,
+      "tailSec": 0.8,
+      "audioPath": "/tmp/lisan_ep11_audio/s04_iso_cube.mp3",
+      "subtitles": [
+        {
+          "text": "动作2，题型2：有限布尔代数同构",
+          "startMs": 333,
+          "endMs": 4320,
+          "localStartFrame": 10,
+          "localEndFrame": 130,
+          "globalStartFrame": 3680,
+          "globalEndFrame": 3800
+        },
+        {
+          "text": "看整除格 S₃₀",
+          "startMs": 4560,
+          "endMs": 6829,
+          "localStartFrame": 137,
+          "localEndFrame": 205,
+          "globalStartFrame": 3807,
+          "globalEndFrame": 3875
+        },
+        {
+          "text": "30 = 2 × 3 × 5，共8个因子",
+          "startMs": 6829,
+          "endMs": 10505,
+          "localStartFrame": 205,
+          "localEndFrame": 315,
+          "globalStartFrame": 3875,
+          "globalEndFrame": 3985
+        },
+        {
+          "text": "交是最大公约数，并是最小公倍数",
+          "startMs": 10505,
+          "endMs": 14921,
+          "localStartFrame": 315,
+          "localEndFrame": 448,
+          "globalStartFrame": 3985,
+          "globalEndFrame": 4118
+        },
+        {
+          "text": "补元 30/x",
+          "startMs": 14921,
+          "endMs": 17207,
+          "localStartFrame": 448,
+          "localEndFrame": 516,
+          "globalStartFrame": 4118,
+          "globalEndFrame": 4186
+        },
+        {
+          "text": "把 2、3、5 看成 a、b、c 3个开关",
+          "startMs": 17521,
+          "endMs": 20940,
+          "localStartFrame": 526,
+          "localEndFrame": 628,
+          "globalStartFrame": 4196,
+          "globalEndFrame": 4298
+        },
+        {
+          "text": "画3阶立方体",
+          "startMs": 20940,
+          "endMs": 22367,
+          "localStartFrame": 628,
+          "localEndFrame": 671,
+          "globalStartFrame": 4298,
+          "globalEndFrame": 4341
+        },
+        {
+          "text": "底下 1 全关对应空集",
+          "startMs": 22587,
+          "endMs": 24989,
+          "localStartFrame": 678,
+          "localEndFrame": 750,
+          "globalStartFrame": 4348,
+          "globalEndFrame": 4420
+        },
+        {
+          "text": "2、3、5 各开一灯",
+          "startMs": 24989,
+          "endMs": 27158,
+          "localStartFrame": 750,
+          "localEndFrame": 815,
+          "globalStartFrame": 4420,
+          "globalEndFrame": 4485
+        },
+        {
+          "text": "6、10、15 各开两灯",
+          "startMs": 27158,
+          "endMs": 29930,
+          "localStartFrame": 815,
+          "localEndFrame": 898,
+          "globalStartFrame": 4485,
+          "globalEndFrame": 4568
+        },
+        {
+          "text": "顶上 30 全开对应全集 {a, b, c}",
+          "startMs": 29930,
+          "endMs": 33621,
+          "localStartFrame": 898,
+          "localEndFrame": 1009,
+          "globalStartFrame": 4568,
+          "globalEndFrame": 4679
+        },
+        {
+          "text": "3行证明必保运算",
+          "startMs": 33937,
+          "endMs": 35927,
+          "localStartFrame": 1018,
+          "localEndFrame": 1078,
+          "globalStartFrame": 4688,
+          "globalEndFrame": 4748
+        },
+        {
+          "text": "① 双射",
+          "startMs": 36147,
+          "endMs": 37301,
+          "localStartFrame": 1084,
+          "localEndFrame": 1119,
+          "globalStartFrame": 4754,
+          "globalEndFrame": 4789
+        },
+        {
+          "text": "唯一素因数分解保证 8 对 8 一一对应",
+          "startMs": 37301,
+          "endMs": 40865,
+          "localStartFrame": 1119,
+          "localEndFrame": 1226,
+          "globalStartFrame": 4789,
+          "globalEndFrame": 4896
+        },
+        {
+          "text": "② 保交并",
+          "startMs": 41085,
+          "endMs": 42191,
+          "localStartFrame": 1233,
+          "localEndFrame": 1266,
+          "globalStartFrame": 4903,
+          "globalEndFrame": 4936
+        },
+        {
+          "text": "公约数留共有开关对应交集",
+          "startMs": 42191,
+          "endMs": 45006,
+          "localStartFrame": 1266,
+          "localEndFrame": 1350,
+          "globalStartFrame": 4936,
+          "globalEndFrame": 5020
+        },
+        {
+          "text": "公倍数合并开关对应并集",
+          "startMs": 45006,
+          "endMs": 47510,
+          "localStartFrame": 1350,
+          "localEndFrame": 1425,
+          "globalStartFrame": 5020,
+          "globalEndFrame": 5095
+        },
+        {
+          "text": "③ 保补：30/x 反拨开关对应补集！",
+          "startMs": 47730,
+          "endMs": 52355,
+          "localStartFrame": 1432,
+          "localEndFrame": 1571,
+          "globalStartFrame": 5102,
+          "globalEndFrame": 5241
+        },
+        {
+          "text": "凡 k 个不同质数之积",
+          "startMs": 52637,
+          "endMs": 54934,
+          "localStartFrame": 1579,
+          "localEndFrame": 1648,
+          "globalStartFrame": 5249,
+          "globalEndFrame": 5318
+        },
+        {
+          "text": "全用此表秒写同构！",
+          "startMs": 54934,
+          "endMs": 57692,
+          "localStartFrame": 1648,
+          "localEndFrame": 1731,
+          "globalStartFrame": 5318,
+          "globalEndFrame": 5401
+        }
+      ]
+    },
+    {
+      "id": "s05_sub_bool",
+      "start": 181.0,
+      "end": 217.0,
+      "startFrame": 5430,
+      "endFrame": 6510,
+      "durationFrames": 1080,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 34.956,
+      "tailFrames": 21,
+      "tailSec": 0.7,
+      "audioPath": "/tmp/lisan_ep11_audio/s05_sub_bool.mp3",
+      "subtitles": [
+        {
+          "text": "避坑：子布尔代数3项体检",
+          "startMs": 333,
+          "endMs": 3646,
+          "localStartFrame": 10,
+          "localEndFrame": 109,
+          "globalStartFrame": 5440,
+          "globalEndFrame": 5539
+        },
+        {
+          "text": "看 S₃₀ 的2个四元子集",
+          "startMs": 3866,
+          "endMs": 6750,
+          "localStartFrame": 116,
+          "localEndFrame": 202,
+          "globalStartFrame": 5546,
+          "globalEndFrame": 5632
+        },
+        {
+          "text": "B₁ = {1, 2, 15, 30}",
+          "startMs": 6970,
+          "endMs": 11368,
+          "localStartFrame": 209,
+          "localEndFrame": 341,
+          "globalStartFrame": 5639,
+          "globalEndFrame": 5771
+        },
+        {
+          "text": "首尾 1 和 30 在，2 与 15 互补",
+          "startMs": 11368,
+          "endMs": 14920,
+          "localStartFrame": 341,
+          "localEndFrame": 448,
+          "globalStartFrame": 5771,
+          "globalEndFrame": 5878
+        },
+        {
+          "text": "交并全在内，打勾，是！",
+          "startMs": 14920,
+          "endMs": 17621,
+          "localStartFrame": 448,
+          "localEndFrame": 529,
+          "globalStartFrame": 5878,
+          "globalEndFrame": 5959
+        },
+        {
+          "text": "B₂ = {1, 2, 3, 30}：虽也4个数",
+          "startMs": 17897,
+          "endMs": 22942,
+          "localStartFrame": 537,
+          "localEndFrame": 688,
+          "globalStartFrame": 5967,
+          "globalEndFrame": 6118
+        },
+        {
+          "text": "但 2 ∨ 3 = 6 出界",
+          "startMs": 22942,
+          "endMs": 25775,
+          "localStartFrame": 688,
+          "localEndFrame": 773,
+          "globalStartFrame": 6118,
+          "globalEndFrame": 6203
+        },
+        {
+          "text": "2 的补元 15 也不在内，打叉！",
+          "startMs": 25775,
+          "endMs": 28629,
+          "localStartFrame": 773,
+          "localEndFrame": 859,
+          "globalStartFrame": 6203,
+          "globalEndFrame": 6289
+        },
+        {
+          "text": "3查清单",
+          "startMs": 28849,
+          "endMs": 30219,
+          "localStartFrame": 865,
+          "localEndFrame": 907,
+          "globalStartFrame": 6295,
+          "globalEndFrame": 6337
+        },
+        {
+          "text": "查 0, 1 与 2^k、查补元成对、查交并封闭！",
+          "startMs": 30219,
+          "endMs": 35146,
+          "localStartFrame": 907,
+          "localEndFrame": 1054,
+          "globalStartFrame": 6337,
+          "globalEndFrame": 6484
+        }
+      ]
+    },
+    {
+      "id": "s06_quiz",
+      "start": 217.0,
+      "end": 238.3333,
+      "startFrame": 6510,
+      "endFrame": 7150,
+      "durationFrames": 640,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 18.5445,
+      "tailFrames": 73,
+      "tailSec": 2.4333,
+      "audioPath": "/tmp/lisan_ep11_audio/s06_quiz.mp3",
+      "subtitles": [
+        {
+          "text": "结尾3道阶梯题趁热练手",
+          "startMs": 333,
+          "endMs": 2915,
+          "localStartFrame": 10,
+          "localEndFrame": 87,
+          "globalStartFrame": 6520,
+          "globalEndFrame": 6597
+        },
+        {
+          "text": "第1题10秒求补元并体检子布尔代数",
+          "startMs": 3175,
+          "endMs": 7436,
+          "localStartFrame": 95,
+          "localEndFrame": 223,
+          "globalStartFrame": 6605,
+          "globalEndFrame": 6733
+        },
+        {
+          "text": "第2题用夹逼法证对偶分配不等式",
+          "startMs": 7436,
+          "endMs": 11258,
+          "localStartFrame": 223,
+          "localEndFrame": 338,
+          "globalStartFrame": 6733,
+          "globalEndFrame": 6848
+        },
+        {
+          "text": "第3题把开关表迁移到 S₁₀₅",
+          "startMs": 11258,
+          "endMs": 15231,
+          "localStartFrame": 338,
+          "localEndFrame": 457,
+          "globalStartFrame": 6848,
+          "globalEndFrame": 6967
+        },
+        {
+          "text": "现在截屏试算，完整解答放评论区！",
+          "startMs": 15511,
+          "endMs": 18777,
+          "localStartFrame": 465,
+          "localEndFrame": 563,
+          "globalStartFrame": 6975,
+          "globalEndFrame": 7073
+        }
+      ]
+    }
+  ]
+}

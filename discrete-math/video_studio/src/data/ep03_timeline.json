@@ -1,0 +1,841 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1440,
+  "bpm": 90.0,
+  "framesPerBeat": 20,
+  "totalFrames": 7120,
+  "totalDuration": 237.3333,
+  "tts": {
+    "provider": "MiniMax Domestic",
+    "model": "speech-2.8-hd",
+    "voiceId": "Chinese (Mandarin)_Gentleman",
+    "speed": 1.0,
+    "pitch": 0
+  },
+  "scenes": [
+    {
+      "id": "s01_hook",
+      "start": 0.0,
+      "end": 17.6667,
+      "startFrame": 0,
+      "endFrame": 530,
+      "durationFrames": 530,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 16.4831,
+      "tailFrames": 25,
+      "tailSec": 0.8333,
+      "audioPath": "/tmp/lisan_ep03_audio/s01_hook.mp3",
+      "subtitles": [
+        {
+          "text": "一阶逻辑考场头号冤枉错",
+          "startMs": 333,
+          "endMs": 3098,
+          "localStartFrame": 10,
+          "localEndFrame": 93,
+          "globalStartFrame": 10,
+          "globalEndFrame": 93
+        },
+        {
+          "text": "把“所有大学生都会编程”写成 ∀x (S(x) ∧ P(x))",
+          "startMs": 3098,
+          "endMs": 8474,
+          "localStartFrame": 93,
+          "localEndFrame": 254,
+          "globalStartFrame": 93,
+          "globalEndFrame": 254
+        },
+        {
+          "text": "当场打叉！",
+          "startMs": 8474,
+          "endMs": 9614,
+          "localStartFrame": 254,
+          "localEndFrame": 288,
+          "globalStartFrame": 254,
+          "globalEndFrame": 288
+        },
+        {
+          "text": "90%的人都栽在这",
+          "startMs": 9914,
+          "endMs": 11555,
+          "localStartFrame": 297,
+          "localEndFrame": 347,
+          "globalStartFrame": 297,
+          "globalEndFrame": 347
+        },
+        {
+          "text": "这集 3 分钟",
+          "startMs": 11835,
+          "endMs": 13056,
+          "localStartFrame": 355,
+          "localEndFrame": 392,
+          "globalStartFrame": 355,
+          "globalEndFrame": 392
+        },
+        {
+          "text": "彻底讲透符号化怎么配",
+          "startMs": 13056,
+          "endMs": 15032,
+          "localStartFrame": 392,
+          "localEndFrame": 451,
+          "globalStartFrame": 392,
+          "globalEndFrame": 451
+        },
+        {
+          "text": "前束范式怎么化",
+          "startMs": 15032,
+          "endMs": 16716,
+          "localStartFrame": 451,
+          "localEndFrame": 501,
+          "globalStartFrame": 451,
+          "globalEndFrame": 501
+        }
+      ]
+    },
+    {
+      "id": "s02_intuition",
+      "start": 17.6667,
+      "end": 63.0,
+      "startFrame": 530,
+      "endFrame": 1890,
+      "durationFrames": 1360,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 44.388,
+      "tailFrames": 18,
+      "tailSec": 0.6,
+      "audioPath": "/tmp/lisan_ep03_audio/s02_intuition.mp3",
+      "subtitles": [
+        {
+          "text": "动作 1：全称配 →，存在配 ∧",
+          "startMs": 333,
+          "endMs": 4749,
+          "localStartFrame": 10,
+          "localEndFrame": 142,
+          "globalStartFrame": 540,
+          "globalEndFrame": 672
+        },
+        {
+          "text": "为什么不能反？",
+          "startMs": 4749,
+          "endMs": 6119,
+          "localStartFrame": 142,
+          "localEndFrame": 184,
+          "globalStartFrame": 672,
+          "globalEndFrame": 714
+        },
+        {
+          "text": "∀ 念“任意”，指所有",
+          "startMs": 6379,
+          "endMs": 9388,
+          "localStartFrame": 191,
+          "localEndFrame": 282,
+          "globalStartFrame": 721,
+          "globalEndFrame": 812
+        },
+        {
+          "text": "∃ 念“存在”，指至少有一个",
+          "startMs": 9388,
+          "endMs": 12758,
+          "localStartFrame": 282,
+          "localEndFrame": 383,
+          "globalStartFrame": 812,
+          "globalEndFrame": 913
+        },
+        {
+          "text": "全总个体域，就是万物装一框",
+          "startMs": 13018,
+          "endMs": 16281,
+          "localStartFrame": 391,
+          "localEndFrame": 488,
+          "globalStartFrame": 921,
+          "globalEndFrame": 1018
+        },
+        {
+          "text": "左边大学生，右边一只猫",
+          "startMs": 16281,
+          "endMs": 18885,
+          "localStartFrame": 488,
+          "localEndFrame": 567,
+          "globalStartFrame": 1018,
+          "globalEndFrame": 1097
+        },
+        {
+          "text": "若把“所有大学生都会编程”写成 ∧",
+          "startMs": 19233,
+          "endMs": 22925,
+          "localStartFrame": 577,
+          "localEndFrame": 688,
+          "globalStartFrame": 1107,
+          "globalEndFrame": 1218
+        },
+        {
+          "text": "连猫都被逼着当大学生，必假！",
+          "startMs": 22925,
+          "endMs": 26736,
+          "localStartFrame": 688,
+          "localEndFrame": 802,
+          "globalStartFrame": 1218,
+          "globalEndFrame": 1332
+        },
+        {
+          "text": "必须配 →：只要是大学生就会编程",
+          "startMs": 26736,
+          "endMs": 30700,
+          "localStartFrame": 802,
+          "localEndFrame": 921,
+          "globalStartFrame": 1332,
+          "globalEndFrame": 1451
+        },
+        {
+          "text": "猫不管",
+          "startMs": 30700,
+          "endMs": 31672,
+          "localStartFrame": 921,
+          "localEndFrame": 950,
+          "globalStartFrame": 1451,
+          "globalEndFrame": 1480
+        },
+        {
+          "text": "反之",
+          "startMs": 32013,
+          "endMs": 32758,
+          "localStartFrame": 960,
+          "localEndFrame": 983,
+          "globalStartFrame": 1490,
+          "globalEndFrame": 1513
+        },
+        {
+          "text": "“有些大学生会编程”若误配 →",
+          "startMs": 32758,
+          "endMs": 35617,
+          "localStartFrame": 983,
+          "localEndFrame": 1069,
+          "globalStartFrame": 1513,
+          "globalEndFrame": 1599
+        },
+        {
+          "text": "一只猫让 S(x) 为假，蕴含自动为真",
+          "startMs": 35617,
+          "endMs": 39287,
+          "localStartFrame": 1069,
+          "localEndFrame": 1179,
+          "globalStartFrame": 1599,
+          "globalEndFrame": 1709
+        },
+        {
+          "text": "成废话！",
+          "startMs": 39287,
+          "endMs": 40419,
+          "localStartFrame": 1179,
+          "localEndFrame": 1213,
+          "globalStartFrame": 1709,
+          "globalEndFrame": 1743
+        },
+        {
+          "text": "必须配 ∧：挑出一个",
+          "startMs": 40419,
+          "endMs": 42580,
+          "localStartFrame": 1213,
+          "localEndFrame": 1277,
+          "globalStartFrame": 1743,
+          "globalEndFrame": 1807
+        },
+        {
+          "text": "既是大学生又会编程",
+          "startMs": 42580,
+          "endMs": 44579,
+          "localStartFrame": 1277,
+          "localEndFrame": 1337,
+          "globalStartFrame": 1807,
+          "globalEndFrame": 1867
+        }
+      ]
+    },
+    {
+      "id": "s03_symbolize",
+      "start": 63.0,
+      "end": 102.6667,
+      "startFrame": 1890,
+      "endFrame": 3080,
+      "durationFrames": 1190,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 38.52,
+      "tailFrames": 24,
+      "tailSec": 0.8,
+      "audioPath": "/tmp/lisan_ep03_audio/s03_symbolize.mp3",
+      "subtitles": [
+        {
+          "text": "题型 1：自然语言翻译与量词顺序",
+          "startMs": 333,
+          "endMs": 4238,
+          "localStartFrame": 10,
+          "localEndFrame": 127,
+          "globalStartFrame": 1900,
+          "globalEndFrame": 2017
+        },
+        {
+          "text": "例 1：并非所有会飞的动物都是鸟",
+          "startMs": 4498,
+          "endMs": 8326,
+          "localStartFrame": 135,
+          "localEndFrame": 250,
+          "globalStartFrame": 2025,
+          "globalEndFrame": 2140
+        },
+        {
+          "text": "A 是动物，F 会飞，B 是鸟",
+          "startMs": 8326,
+          "endMs": 11643,
+          "localStartFrame": 250,
+          "localEndFrame": 349,
+          "globalStartFrame": 2140,
+          "globalEndFrame": 2239
+        },
+        {
+          "text": "顺语序：全称配 →，最前加 ¬",
+          "startMs": 11903,
+          "endMs": 15677,
+          "localStartFrame": 357,
+          "localEndFrame": 470,
+          "globalStartFrame": 2247,
+          "globalEndFrame": 2360
+        },
+        {
+          "text": "它也等值于 ∃x",
+          "startMs": 15677,
+          "endMs": 17518,
+          "localStartFrame": 470,
+          "localEndFrame": 526,
+          "globalStartFrame": 2360,
+          "globalEndFrame": 2416
+        },
+        {
+          "text": "是动物、会飞、且非鸟",
+          "startMs": 17518,
+          "endMs": 19988,
+          "localStartFrame": 526,
+          "localEndFrame": 600,
+          "globalStartFrame": 2416,
+          "globalEndFrame": 2490
+        },
+        {
+          "text": "再看量词顺序：∀x ∃y (y > x)",
+          "startMs": 20333,
+          "endMs": 24606,
+          "localStartFrame": 610,
+          "localEndFrame": 738,
+          "globalStartFrame": 2500,
+          "globalEndFrame": 2628
+        },
+        {
+          "text": "每个正整数都有更大数",
+          "startMs": 24606,
+          "endMs": 27116,
+          "localStartFrame": 738,
+          "localEndFrame": 813,
+          "globalStartFrame": 2628,
+          "globalEndFrame": 2703
+        },
+        {
+          "text": "选 y = x + 1，真！",
+          "startMs": 27116,
+          "endMs": 28975,
+          "localStartFrame": 813,
+          "localEndFrame": 869,
+          "globalStartFrame": 2703,
+          "globalEndFrame": 2759
+        },
+        {
+          "text": "反写成 ∃y ∀x (y > x)",
+          "startMs": 29235,
+          "endMs": 32645,
+          "localStartFrame": 877,
+          "localEndFrame": 979,
+          "globalStartFrame": 2767,
+          "globalEndFrame": 2869
+        },
+        {
+          "text": "变成有个巨无霸数比谁都大，假！",
+          "startMs": 32645,
+          "endMs": 37037,
+          "localStartFrame": 979,
+          "localEndFrame": 1111,
+          "globalStartFrame": 2869,
+          "globalEndFrame": 3001
+        },
+        {
+          "text": "顺序绝不能换",
+          "startMs": 37037,
+          "endMs": 38690,
+          "localStartFrame": 1111,
+          "localEndFrame": 1161,
+          "globalStartFrame": 3001,
+          "globalEndFrame": 3051
+        }
+      ]
+    },
+    {
+      "id": "s04_neg_rename",
+      "start": 102.6667,
+      "end": 143.3333,
+      "startFrame": 3080,
+      "endFrame": 4300,
+      "durationFrames": 1220,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 39.6,
+      "tailFrames": 22,
+      "tailSec": 0.7333,
+      "audioPath": "/tmp/lisan_ep03_audio/s04_neg_rename.mp3",
+      "subtitles": [
+        {
+          "text": "做前束范式前，先吃透两个必懂机关",
+          "startMs": 333,
+          "endMs": 4285,
+          "localStartFrame": 10,
+          "localEndFrame": 129,
+          "globalStartFrame": 3090,
+          "globalEndFrame": 3209
+        },
+        {
+          "text": "机关 1：否定号穿量词，像一把翻转开关",
+          "startMs": 4565,
+          "endMs": 9190,
+          "localStartFrame": 137,
+          "localEndFrame": 276,
+          "globalStartFrame": 3217,
+          "globalEndFrame": 3356
+        },
+        {
+          "text": "¬ 向右穿过 ∀x",
+          "startMs": 9470,
+          "endMs": 11530,
+          "localStartFrame": 284,
+          "localEndFrame": 346,
+          "globalStartFrame": 3364,
+          "globalEndFrame": 3426
+        },
+        {
+          "text": "任意立刻翻成存在",
+          "startMs": 11530,
+          "endMs": 13127,
+          "localStartFrame": 346,
+          "localEndFrame": 394,
+          "globalStartFrame": 3426,
+          "globalEndFrame": 3474
+        },
+        {
+          "text": "穿过 ∃x，存在立刻翻成任意",
+          "startMs": 13127,
+          "endMs": 16057,
+          "localStartFrame": 394,
+          "localEndFrame": 482,
+          "globalStartFrame": 3474,
+          "globalEndFrame": 3562
+        },
+        {
+          "text": "机关 2：为什么必须先换名？",
+          "startMs": 16377,
+          "endMs": 18913,
+          "localStartFrame": 491,
+          "localEndFrame": 567,
+          "globalStartFrame": 3571,
+          "globalEndFrame": 3647
+        },
+        {
+          "text": "看 ∀x F(x) ∨ G(x)",
+          "startMs": 19233,
+          "endMs": 22236,
+          "localStartFrame": 577,
+          "localEndFrame": 667,
+          "globalStartFrame": 3657,
+          "globalEndFrame": 3747
+        },
+        {
+          "text": "左边 x 被量词管着，叫约束变元",
+          "startMs": 22236,
+          "endMs": 24995,
+          "localStartFrame": 667,
+          "localEndFrame": 750,
+          "globalStartFrame": 3747,
+          "globalEndFrame": 3830
+        },
+        {
+          "text": "右边 x 是自由的",
+          "startMs": 24995,
+          "endMs": 26935,
+          "localStartFrame": 750,
+          "localEndFrame": 808,
+          "globalStartFrame": 3830,
+          "globalEndFrame": 3888
+        },
+        {
+          "text": "若直接把 ∀x 提最前",
+          "startMs": 27235,
+          "endMs": 29284,
+          "localStartFrame": 817,
+          "localEndFrame": 879,
+          "globalStartFrame": 3897,
+          "globalEndFrame": 3959
+        },
+        {
+          "text": "右边自由的 x 就被误抓进笼子",
+          "startMs": 29284,
+          "endMs": 31617,
+          "localStartFrame": 879,
+          "localEndFrame": 949,
+          "globalStartFrame": 3959,
+          "globalEndFrame": 4029
+        },
+        {
+          "text": "直接打叉！",
+          "startMs": 31617,
+          "endMs": 32545,
+          "localStartFrame": 949,
+          "localEndFrame": 976,
+          "globalStartFrame": 4029,
+          "globalEndFrame": 4056
+        },
+        {
+          "text": "正确做法",
+          "startMs": 32877,
+          "endMs": 34055,
+          "localStartFrame": 986,
+          "localEndFrame": 1022,
+          "globalStartFrame": 4066,
+          "globalEndFrame": 4102
+        },
+        {
+          "text": "先把左边约束的 x 改名 u",
+          "startMs": 34055,
+          "endMs": 36435,
+          "localStartFrame": 1022,
+          "localEndFrame": 1093,
+          "globalStartFrame": 4102,
+          "globalEndFrame": 4173
+        },
+        {
+          "text": "再提成 ∀u (F(u) ∨ G(x))",
+          "startMs": 36435,
+          "endMs": 39766,
+          "localStartFrame": 1093,
+          "localEndFrame": 1193,
+          "globalStartFrame": 4173,
+          "globalEndFrame": 4273
+        }
+      ]
+    },
+    {
+      "id": "s05_prenex",
+      "start": 143.3333,
+      "end": 195.6667,
+      "startFrame": 4300,
+      "endFrame": 5870,
+      "durationFrames": 1570,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 51.084,
+      "tailFrames": 27,
+      "tailSec": 0.9,
+      "audioPath": "/tmp/lisan_ep03_audio/s05_prenex.mp3",
+      "subtitles": [
+        {
+          "text": "动作 2：前束范式三步法",
+          "startMs": 333,
+          "endMs": 3507,
+          "localStartFrame": 10,
+          "localEndFrame": 105,
+          "globalStartFrame": 4310,
+          "globalEndFrame": 4405
+        },
+        {
+          "text": "前束范式",
+          "startMs": 3767,
+          "endMs": 4944,
+          "localStartFrame": 113,
+          "localEndFrame": 148,
+          "globalStartFrame": 4413,
+          "globalEndFrame": 4448
+        },
+        {
+          "text": "就是把所有量词全赶到最前面排成一排",
+          "startMs": 4944,
+          "endMs": 8953,
+          "localStartFrame": 148,
+          "localEndFrame": 269,
+          "globalStartFrame": 4448,
+          "globalEndFrame": 4569
+        },
+        {
+          "text": "后面不留量词",
+          "startMs": 8953,
+          "endMs": 10784,
+          "localStartFrame": 269,
+          "localEndFrame": 324,
+          "globalStartFrame": 4569,
+          "globalEndFrame": 4624
+        },
+        {
+          "text": "看经典重名题",
+          "startMs": 11064,
+          "endMs": 12768,
+          "localStartFrame": 332,
+          "localEndFrame": 383,
+          "globalStartFrame": 4632,
+          "globalEndFrame": 4683
+        },
+        {
+          "text": "∀x F(x) → ∃y (G(x,y) ∧ ¬H(y))",
+          "startMs": 12768,
+          "endMs": 18557,
+          "localStartFrame": 383,
+          "localEndFrame": 557,
+          "globalStartFrame": 4683,
+          "globalEndFrame": 4857
+        },
+        {
+          "text": "第 1 步换名",
+          "startMs": 18873,
+          "endMs": 20300,
+          "localStartFrame": 566,
+          "localEndFrame": 609,
+          "globalStartFrame": 4866,
+          "globalEndFrame": 4909
+        },
+        {
+          "text": "左边约束 x 跟右边自由 x 撞名",
+          "startMs": 20300,
+          "endMs": 23955,
+          "localStartFrame": 609,
+          "localEndFrame": 719,
+          "globalStartFrame": 4909,
+          "globalEndFrame": 5019
+        },
+        {
+          "text": "把左边改成 u",
+          "startMs": 23955,
+          "endMs": 25553,
+          "localStartFrame": 719,
+          "localEndFrame": 767,
+          "globalStartFrame": 5019,
+          "globalEndFrame": 5067
+        },
+        {
+          "text": "第 2 步消 → 再翻转",
+          "startMs": 25833,
+          "endMs": 27930,
+          "localStartFrame": 775,
+          "localEndFrame": 838,
+          "globalStartFrame": 5075,
+          "globalEndFrame": 5138
+        },
+        {
+          "text": "A → B 变 ¬A ∨ B，¬ 穿过 ∀u",
+          "startMs": 27930,
+          "endMs": 32992,
+          "localStartFrame": 838,
+          "localEndFrame": 990,
+          "globalStartFrame": 5138,
+          "globalEndFrame": 5290
+        },
+        {
+          "text": "翻成 ∃u ¬F(u)",
+          "startMs": 32992,
+          "endMs": 35799,
+          "localStartFrame": 990,
+          "localEndFrame": 1074,
+          "globalStartFrame": 5290,
+          "globalEndFrame": 5374
+        },
+        {
+          "text": "第 3 步提最前：写成 ∃u ∃y",
+          "startMs": 36079,
+          "endMs": 41342,
+          "localStartFrame": 1082,
+          "localEndFrame": 1240,
+          "globalStartFrame": 5382,
+          "globalEndFrame": 5540
+        },
+        {
+          "text": "¬F(u) ∨ (G(x,y) ∧ ¬H(y))",
+          "startMs": 41342,
+          "endMs": 45360,
+          "localStartFrame": 1240,
+          "localEndFrame": 1361,
+          "globalStartFrame": 5540,
+          "globalEndFrame": 5661
+        },
+        {
+          "text": "互不干扰，写成 ∃y ∃u 也对",
+          "startMs": 45513,
+          "endMs": 50071,
+          "localStartFrame": 1365,
+          "localEndFrame": 1502,
+          "globalStartFrame": 5665,
+          "globalEndFrame": 5802
+        },
+        {
+          "text": "答案不唯一",
+          "startMs": 50071,
+          "endMs": 51253,
+          "localStartFrame": 1502,
+          "localEndFrame": 1538,
+          "globalStartFrame": 5802,
+          "globalEndFrame": 5838
+        }
+      ]
+    },
+    {
+      "id": "s06_recap",
+      "start": 195.6667,
+      "end": 216.6667,
+      "startFrame": 5870,
+      "endFrame": 6500,
+      "durationFrames": 630,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 19.8735,
+      "tailFrames": 23,
+      "tailSec": 0.7667,
+      "audioPath": "/tmp/lisan_ep03_audio/s06_recap.mp3",
+      "subtitles": [
+        {
+          "text": "考场三步照抄",
+          "startMs": 333,
+          "endMs": 1719,
+          "localStartFrame": 10,
+          "localEndFrame": 52,
+          "globalStartFrame": 5880,
+          "globalEndFrame": 5922
+        },
+        {
+          "text": "① 符号化：全称配 →、存在配 ∧",
+          "startMs": 1969,
+          "endMs": 5839,
+          "localStartFrame": 59,
+          "localEndFrame": 175,
+          "globalStartFrame": 5929,
+          "globalEndFrame": 6045
+        },
+        {
+          "text": "量词顺序不乱换",
+          "startMs": 5839,
+          "endMs": 7662,
+          "localStartFrame": 175,
+          "localEndFrame": 230,
+          "globalStartFrame": 6045,
+          "globalEndFrame": 6100
+        },
+        {
+          "text": "② 查重名：前束范式第 1 步",
+          "startMs": 7912,
+          "endMs": 11472,
+          "localStartFrame": 237,
+          "localEndFrame": 344,
+          "globalStartFrame": 6107,
+          "globalEndFrame": 6214
+        },
+        {
+          "text": "撞名立刻换名",
+          "startMs": 11472,
+          "endMs": 13525,
+          "localStartFrame": 344,
+          "localEndFrame": 406,
+          "globalStartFrame": 6214,
+          "globalEndFrame": 6276
+        },
+        {
+          "text": "③ 推量词",
+          "startMs": 13775,
+          "endMs": 15057,
+          "localStartFrame": 413,
+          "localEndFrame": 452,
+          "globalStartFrame": 6283,
+          "globalEndFrame": 6322
+        },
+        {
+          "text": "消 →、¬ 穿量词翻转、量词全提前",
+          "startMs": 15057,
+          "endMs": 20106,
+          "localStartFrame": 452,
+          "localEndFrame": 603,
+          "globalStartFrame": 6322,
+          "globalEndFrame": 6473
+        }
+      ]
+    },
+    {
+      "id": "s07_quiz",
+      "start": 216.6667,
+      "end": 237.3333,
+      "startFrame": 6500,
+      "endFrame": 7120,
+      "durationFrames": 620,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 18.2478,
+      "tailFrames": 62,
+      "tailSec": 2.0667,
+      "audioPath": "/tmp/lisan_ep03_audio/s07_quiz.mp3",
+      "subtitles": [
+        {
+          "text": "3 道阶梯题趁热练手",
+          "startMs": 333,
+          "endMs": 2404,
+          "localStartFrame": 10,
+          "localEndFrame": 72,
+          "globalStartFrame": 6510,
+          "globalEndFrame": 6572
+        },
+        {
+          "text": "第 1 题，10 秒心算否定推进",
+          "startMs": 2684,
+          "endMs": 5703,
+          "localStartFrame": 81,
+          "localEndFrame": 171,
+          "globalStartFrame": 6581,
+          "globalEndFrame": 6671
+        },
+        {
+          "text": "第 2 题，大学生编程符号化",
+          "startMs": 5703,
+          "endMs": 9066,
+          "localStartFrame": 171,
+          "localEndFrame": 272,
+          "globalStartFrame": 6671,
+          "globalEndFrame": 6772
+        },
+        {
+          "text": "第 3 题，重名蕴含化前束范式",
+          "startMs": 9066,
+          "endMs": 12830,
+          "localStartFrame": 272,
+          "localEndFrame": 385,
+          "globalStartFrame": 6772,
+          "globalEndFrame": 6885
+        },
+        {
+          "text": "想想第 1 步先做什么？",
+          "startMs": 12830,
+          "endMs": 14740,
+          "localStartFrame": 385,
+          "localEndFrame": 442,
+          "globalStartFrame": 6885,
+          "globalEndFrame": 6942
+        },
+        {
+          "text": "现在截屏试算，完整解析见评论区",
+          "startMs": 15040,
+          "endMs": 18481,
+          "localStartFrame": 451,
+          "localEndFrame": 554,
+          "globalStartFrame": 6951,
+          "globalEndFrame": 7054
+        }
+      ]
+    }
+  ]
+}

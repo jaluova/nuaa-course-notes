@@ -1,0 +1,50 @@
+x x
+y y
+z z
+a a
+m M(x)
+f F(y)
+p P(y)
+l L(x,y)
+t T(x,y)
+la L(x,a)
+ma M(z)
+arr \to
+and \land
+every \forall x
+some \exists x
+fail \neg
+forall \forall x\,\bigl(|M(x)|\to|L(x,a)|\bigr)
+wrong1 \forall x\,\bigl(|M(x)|\land|L(x,a)|\bigr)
+exists \exists x\,\bigl(|M(x)|\land|L(x,a)|\bigr)
+wrong2 \exists x\,\bigl(|M(x)|\to|L(x,a)|\bigr)
+false (0|\to|0)|=1
+order1 \exists x|\;\forall y
+order2 \forall y|\;\exists x
+one \exists x\bigl(|M(x)\land|\forall y(|F(y)\to|L(x,y)|)\bigr)
+each \forall y\bigl(|F(y)\to|\exists x(|M(x)\land|L(x,y)|)\bigr)
+allshot \neg|\forall x\bigl(|M(x)\to|\exists y(|F(y)\land|T(x,y)|)\bigr)
+exception \exists x\bigl(|M(x)\land|\neg\exists y(|F(y)\land|T(x,y)|)\bigr)
+self \neg|\exists x\exists y\bigl(|M(x)\land|P(y)\land|T(x,y)|\land L(x,y)|\bigr)
+self2 \forall x\forall y\bigl(|(M(x)\land P(y)\land T(x,y))|\to|\neg L(x,y)|\bigr)
+push \neg\exists x\exists y|\quad\Longleftrightarrow\quad|\forall x\forall y\neg
+pair T(|x,y|)\quad\land\quad L(|x,y|)
+local \exists x\bigl(|M(x)|\land T(x,y)|\bigr)
+max \forall z\,\bigl((|M(z)|\land T(z,y)|)|\to|z=x|\bigr)
+cond (|M(z)|\land T(z,y)|)\;\to\;|z=x
+onea \forall y\,|[\,P(y)\to
+oneb \exists x|\,[\,|M(x)|\land T(x,y)
+onec \land|\;\forall z\bigl((|M(z)|\land T(z,y)|)
+oned \to|z=|x|\bigr)\,|]|\,]
+min2 \exists x\exists z\,\bigl(|x\ne z|\;\land
+min22 M(x)\land T(x,y)|\;\land
+min23 M(z)\land T(z,y)|\bigr)
+no \neg
+negboth \neg\exists x\exists y
+both \forall x\forall y
+equal z=x
+fc F(y)
+qx \exists x\,\forall y
+qy \forall y\,\exists x
+que \exists x\,\bigl(M(x)|\to|L(x,a)\bigr)
+qua \forall x\,\bigl(M(x)|\land|L(x,a)\bigr)

@@ -1,0 +1,492 @@
+% 使用 XeLaTeX 编译。图形均由 TikZ 绘制，无需外部素材。
+\documentclass[UTF8,10.5pt,fontset=none]{ctexart}
+\usepackage[a4paper,left=19mm,right=19mm,top=19mm,bottom=18mm,headheight=14pt,headsep=5mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\usepackage{amsmath,unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage{array,booktabs,enumitem,fancyhdr,lastpage,needspace,tabularx,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\newcommand{\examfoot}{\fontsize{9}{12}\selectfont 第 \thepage{} 页\enspace / \enspace 共 \pageref*{LastPage} 页}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{9}{12}\selectfont 南京航空航天大学\enspace·\enspace《离散数学》专项练习（三）：图论（第 9--11 章）}
+\fancyhead[R]{\fontsize{9}{12}\selectfont 参考答案与评分要点}
+\fancyfoot[C]{\examfoot}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.13}
+\raggedbottom
+
+\newcommand{\headq}[3]{\par\Needspace{5\baselineskip}\addvspace{8pt}
+  {\bfseries #1、#2}\hfill{\small（#3 分）}\par\nobreak\vspace{2.8pt}}
+\newcommand{\subq}[2]{\par\vspace{2.2pt}\hangindent=1.9em\hangafter=1
+  \makebox[1.9em][l]{（#1）}#2\par}
+\newcommand{\subsubq}[2]{\par\vspace{1.8pt}\hangindent=3.8em\hangafter=1
+  \hspace*{1.9em}\makebox[1.9em][l]{（#1）}#2\par}
+\newcommand{\score}[1]{\unskip\penalty50\hspace{0.7em}\null\nobreak\hfill\mbox{\small（#1）}}
+\newcommand{\tip}[1]{\par\vspace{2.5pt}{\small\textbf{【易错点拨】}#1}\par}
+\newcommand{\diagramcaption}[1]{\par\vspace{2pt}{\small #1}\par}
+
+\tikzset{
+  vnode/.style={circle,draw,fill=white,line width=.65pt,inner sep=0pt,minimum size=5.2mm,font=\small},
+  dotnode/.style={circle,draw,fill=black,inner sep=0pt,minimum size=4.0pt},
+  opennode/.style={circle,draw,fill=white,line width=.7pt,inner sep=0pt,minimum size=4.8pt},
+  gedge/.style={draw,line width=.65pt},
+  faintedge/.style={draw,line width=.5pt,black!45,dashed},
+  medge/.style={draw,line width=1.65pt},
+  elabel/.style={font=\footnotesize,inner sep=1.4pt,fill=white},
+  hbranch/.style={circle,draw,fill=white,line width=.65pt,inner sep=0pt,minimum size=6.2mm,font=\small},
+  hleaf/.style={rectangle,draw,fill=white,line width=.65pt,minimum width=10.5mm,minimum height=5.8mm,inner sep=1.5pt,font=\small},
+  opnode/.style={circle,draw,fill=white,line width=.65pt,inner sep=0pt,minimum size=5.6mm,font=\small},
+  every picture/.style={font=\small}
+}
+
+\hypersetup{pdftitle={南京航空航天大学《离散数学》专项练习（三）：图论（第 9--11 章）—— 参考答案与评分要点}}
+
+\begin{document}
+
+\begin{center}
+  {\fontsize{14}{19}\selectfont\bfseries 南京航空航天大学《离散数学》专项练习（三）：图论（第 9--11 章）}\\[3pt]
+  {\fontsize{11.5}{15}\selectfont\bfseries 参考答案与评分要点}
+\end{center}
+\vspace{2pt}
+
+% ===================== 一 =====================
+\headq{一}{图的基础概念、握手定理与连通度}{10}
+\subq{1}{（a）设 $G$ 中有 $x$ 个 $2$ 度顶点、$y$ 个 $3$ 度顶点。由顶点数与握手定理 $\sum_{v\in V} d(v) = 2m$ 得：
+\[
+  \begin{cases}
+    4 + x + y = 9 \implies x + y = 5, \\
+    4 \times 4 + 2x + 3y = 2 \times 15 = 30 \implies 2x + 3y = 14,
+  \end{cases}
+\]
+解得 $x = \mathbf{1}$，$y = \mathbf{4}$（即 $2$ 度顶点 $1$ 个、$3$ 度顶点 $4$ 个；奇度顶点恰有 $4$ 个，为偶数）。\score{1 分}\par
+$9$ 阶完全图 $K_9$ 的边数为 $\dfrac{9 \times 8}{2} = 36$，故补图 $\overline{G}$ 的边数为 $\overline{m} = 36 - 15 = \mathbf{21}$。\score{1 分}\par
+（b）证：设 $G$ 为 $n$ 阶（$n \ge 2$）无向简单图。因 $G$ 无环且无平行边，故每个顶点 $v \in V(G)$ 的度数均满足 $0 \le d(v) \le n - 1$。\score{1 分}\par
+注意到图中\textbf{不可能同时存在}度数为 $0$ 的孤立点与度数为 $n - 1$ 的全邻接点（若某点度数为 $n - 1$，则它与其余 $n - 1$ 个顶点均相邻，所有顶点度数至少为 $1$）。因此，$G$ 中所有顶点的度数取值至多落在集合 $\{0, 1, \dots, n - 2\}$ 或 $\{1, 2, \dots, n - 1\}$ 之一中，可能的度数取值个数至多为 $n - 1$ 种。\score{1 分}\par
+将 $n$ 个顶点分配到至多 $n - 1$ 个度数取值中，由鸽巢原理（抽屉原理），必存在至少两个不同顶点具有相同的度数。\score{1 分}}
+
+\subq{2}{（a）图 $G_0$ 由三角形 $\{v_1, v_2, v_3\}$ 与 $K_4$ 子图 $\{v_3, v_4, v_5, v_6\}$ 共享唯一顶点 $v_3$ 构成。各点度数为 $d(v_1)=d(v_2)=2$，$d(v_3)=5$，$d(v_4)=d(v_5)=d(v_6)=3$，故最小度 $\delta(G_0) = \mathbf{2}$。\par
+删去 $v_3$ 后 $G_0 - v_3$ 分为 $\{v_1, v_2\}$ 与 $\{v_4, v_5, v_6\}$ 两个连通分支，删去其余任一单点图仍连通，故\textbf{唯一割点为 $v_3$}，从而点连通度 $\kappa(G_0) = \mathbf{1}$。\score{1.5 分}\par
+$G_0$ 中每条边均位于某个圈上，删去任意 $1$ 条边图仍连通，故\textbf{没有桥}；删去边集 $\{(v_1, v_3), (v_2, v_3)\}$（或 $\{(v_1, v_2), (v_1, v_3)\}$）即可使图不连通，故边连通度 $\lambda(G_0) = \mathbf{2}$。显然满足 $\kappa(G_0) = 1 \le \lambda(G_0) = 2 \le \delta(G_0) = 2$。\score{1.5 分}\par
+（b）有向图 $D_0$ 是\textbf{单向连通图（也是弱连通图），但不是强连通图}。理由：存在经过所有顶点的有向通路 $u_1 \to u_2 \to u_3 \to u_4$，故单向连通；但从 $u_3, u_4$ 均无有向通路回到 $u_1, u_2$，故非强连通。\score{1 分}\par
+至少只需添加 $\mathbf{1}$ 条有向边，例如添加 $\langle u_4, u_1 \rangle$（或 $\langle u_3, u_1 \rangle, \langle u_3, u_2 \rangle, \langle u_4, u_2 \rangle$ 任一条），即可形成经过全部顶点的有向回路 $u_1 \to u_2 \to u_3 \to u_4 \to u_1$，使 $D_0$ 变为强连通图。\score{1 分}}
+\tip{（1）割点存在只意味着 $\kappa(G)=1$，但未必存在桥（如本题 $G_0$ 无桥、$\lambda(G_0)=2$），切忌把“有割点”等同于“有桥”；（2）判有向图连通性时记住三层包含关系：强连通 $\subset$ 单向连通 $\subset$ 弱连通，并牢记“经过所有点的回路 $\Leftrightarrow$ 强连通，经过所有点的通路 $\Leftrightarrow$ 单向连通”。}
+
+% ===================== 二 =====================
+\headq{二}{邻接矩阵 $A^l$ 通路/回路计数与可达矩阵 $P(D)$}{12}
+\subq{1}{按“行起点、列终点”规则写出 $D$ 的邻接矩阵 $A$：\score{2 分}
+\[
+  A = \begin{pmatrix}
+    0 & 1 & 1 & 0 \\
+    0 & 0 & 1 & 1 \\
+    1 & 0 & 0 & 0 \\
+    0 & 1 & 0 & 0
+  \end{pmatrix}.
+\]}
+
+\subq{2}{按普通矩阵乘法依次计算 $A^2 = A \cdot A$ 与 $A^3 = A^2 \cdot A$：\score{每个矩阵 2 分，共 4 分}
+\[
+  A^2 = \begin{pmatrix}
+    1 & 0 & 1 & 1 \\
+    1 & 1 & 0 & 0 \\
+    0 & 1 & 1 & 0 \\
+    0 & 0 & 1 & 1
+  \end{pmatrix}, \qquad
+  A^3 = \begin{pmatrix}
+    1 & 2 & 1 & 0 \\
+    0 & 1 & 2 & 1 \\
+    1 & 0 & 1 & 1 \\
+    1 & 1 & 0 & 0
+  \end{pmatrix}.
+\]}
+
+\subq{3}{（a）从 $v_4$ 到 $v_1$ 长度为 $3$ 的通路数等于 $A^3$ 的第 $4$ 行第 $1$ 列元素：$a_{41}^{(3)} = \mathbf{1}$ 条（即 $v_4 \to v_2 \to v_3 \to v_1$）。\score{1 分}\par
+（b）长度为 $3$ 的回路总数等于 $A^3$ 的主对角线元素之和（迹）：
+\[
+  \sum_{i=1}^{4} a_{ii}^{(3)} = 1 + 1 + 1 + 0 = \mathbf{3}\text{ 条（即 } v_1\to v_2\to v_3\to v_1 \text{ 分别以 } v_1, v_2, v_3 \text{ 为起点的 3 条回路）}. \tag*{\small（1 分）}
+\]
+（c）分别对 $A, A^2, A^3$ 求全部元素之和，得长度为 $1, 2, 3$ 的通路总数依次为：
+\[
+  S_1 = 6,\qquad S_2 = 9,\qquad S_3 = 13.
+\]
+因此，长度不超过 $3$（$1 \le l \le 3$）的通路总数为 $S_1 + S_2 + S_3 = 6 + 9 + 13 = \mathbf{28}$ 条。\score{2 分}}
+
+\subq{4}{因 $n = 4$，计算 $B_3 = I + A + A^2 + A^3$：
+\[
+  B_3 = \begin{pmatrix}
+    3 & 3 & 3 & 1 \\
+    1 & 3 & 3 & 2 \\
+    2 & 1 & 3 & 1 \\
+    1 & 2 & 1 & 2
+  \end{pmatrix},
+\]
+将所有非零元素置 $1$，得可达矩阵 $P(D)$ 如下：\score{1 分}
+\[
+  P(D) = \begin{pmatrix}
+    1 & 1 & 1 & 1 \\
+    1 & 1 & 1 & 1 \\
+    1 & 1 & 1 & 1 \\
+    1 & 1 & 1 & 1
+  \end{pmatrix}.
+\]
+因为 $P(D)$ 为全 $1$ 矩阵（任意两顶点之间均双向可达），故有向图 $D$ 是\textbf{强连通图}。\score{1 分}}
+\tip{（1）本题中 $v_4$ 到 $v_1$ 的最短距离为 $3$，在 $I+A+A^2$ 中 $(4,1)$ 位仍为 $0$，直到加上 $A^3$ 才变为非零，提醒大家算 $P(D)$ 必须累加到 $A^{n-1}$；（2）求“长度 $\le 3$ 的通路总数”时不计长度为 $0$ 的平凡通路，故用 $A+A^2+A^3$ 求和，而求可达矩阵 $P(D)$ 必须加上单位阵 $I$（主对角线恒为 $1$）。}
+
+% ===================== 三 =====================
+\headq{三}{Dijkstra 最短路径标号法}{14}
+\subq{1}{设 $S$ 为已确定永久标号的节点集合，各点标号记为 $l(v) = \big(l_1(v),\, l_2(v)\big)$（前驱，当前最短距离），加粗带 $*$ 项表示该轮新固化为永久标号的节点，“—”表示前轮已固化。Dijkstra 标号过程如下表所示：\score{10 分}
+\par\vspace{3pt}
+\begin{center}
+\small
+\begin{tabular}{ccccccccc}
+  \toprule
+  轮次 & 扩展点 & $l(v_1)$ & $l(v_2)$ & $l(v_3)$ & $l(v_4)$ & $l(v_5)$ & $l(v_6)$ & 已固化集合 $S$ \\
+  \midrule
+  初始   & —     & $\mathbf{(v_1,0)^*}$ & $(v_1,\infty)$ & $(v_1,\infty)$ & $(v_1,\infty)$ & $(v_1,\infty)$ & $(v_1,\infty)$ & $\{v_1\}$ \\
+  第 $1$ 轮 & $v_1$ & — & $(v_1,6)$ & $\mathbf{(v_1,2)^*}$ & $(v_1,9)$ & $(v_1,\infty)$ & $(v_1,\infty)$ & $\{v_1,v_3\}$ \\
+  第 $2$ 轮 & $v_3$ & — & $\mathbf{(v_3,5)^*}$ & — & $(v_3,8)$ & $(v_1,\infty)$ & $(v_3,17)$ & $\{v_1,v_3,v_2\}$ \\
+  第 $3$ 轮 & $v_2$ & — & — & — & $\mathbf{(v_2,7)^*}$ & $(v_2,13)$ & $(v_3,17)$ & $\{v_1,v_3,v_2,v_4\}$ \\
+  第 $4$ 轮 & $v_4$ & — & — & — & — & $\mathbf{(v_4,11)^*}$ & $(v_4,14)$ & $\{v_1,v_3,v_2,v_4,v_5\}$ \\
+  第 $5$ 轮 & $v_5$ & — & — & — & — & — & $\mathbf{(v_5,13)^*}$ & $\{v_1,v_3,v_2,v_4,v_5,v_6\}$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+\vspace{2pt}
+（各轮关键松弛说明：第 $2$ 轮经 $v_3$ 使 $l(v_2)$ 由 $6$ 降至 $2+3=5$、$l(v_4)$ 由 $9$ 降至 $2+6=8$、$l(v_6)$ 更新为 $2+15=17$；第 $3$ 轮经 $v_2$ 使 $l(v_4)$ 由 $8$ 二次降至 $5+2=7$、$l(v_5)$ 更新为 $5+8=13$；第 $4$ 轮经 $v_4$ 使 $l(v_5)$ 由 $13$ 降至 $7+4=11$、$l(v_6)$ 由 $17$ 降至 $7+7=14$；第 $5$ 轮经 $v_5$ 使 $l(v_6)$ 由 $14$ 二次降至 $11+2=13$。）}
+
+\subq{2}{由上表按前驱 $l_1(v)$ 逆向回溯，得从主网关 $v_1$ 到各边缘节点的最短路径与最短时延：\score{3 分}
+\begin{itemize}[leftmargin=2em,itemsep=1pt,topsep=2pt]
+  \item $v_1 \to v_3$：路径 $v_1 \to v_3$，最短时延 $2\;\mathrm{ms}$；
+  \item $v_1 \to v_2$：路径 $v_1 \to v_3 \to v_2$，最短时延 $2 + 3 = 5\;\mathrm{ms}$；
+  \item $v_1 \to v_4$：路径 $v_1 \to v_3 \to v_2 \to v_4$，最短时延 $2 + 3 + 2 = 7\;\mathrm{ms}$；
+  \item $v_1 \to v_5$：路径 $v_1 \to v_3 \to v_2 \to v_4 \to v_5$，最短时延 $2 + 3 + 2 + 4 = 11\;\mathrm{ms}$；
+  \item $v_1 \to v_6$：路径 $v_1 \to v_3 \to v_2 \to v_4 \to v_5 \to v_6$，最短时延 $2 + 3 + 2 + 4 + 2 = 13\;\mathrm{ms}$。
+\end{itemize}
+综上，从 $v_1$ 到 $v_6$ 的\textbf{最优转发路径}为 $v_1 \to v_3 \to v_2 \to v_4 \to v_5 \to v_6$，\textbf{总时延}为 $\mathbf{13\;\mathrm{ms}}$。\score{1 分}}
+\tip{本题特意设置了 $v_4$（$9 \to 8 \to 7$）与 $v_6$（$17 \to 14 \to 13$）的两次连续松弛；写标号表时务必同步更新前驱顶点，且最终答案须同时写出“标号过程 + 最短路径 + 最短距离”三要素。}
+
+% ===================== 四 =====================
+\Needspace{18\baselineskip}
+\headq{四}{无向树性质与最小生成树（Kruskal 算法与 Dijkstra 辨析）}{14}
+\subq{1}{（a）设 $T_0$ 有 $x$ 片树叶，则顶点数 $n = 1 + 2 + 3 + x = 6 + x$，边数 $m = n - 1 = 5 + x$。由握手定理 $2m = \sum d(v)$ 得：
+\[
+  2(5 + x) = 1 \times 5 + 2 \times 3 + 3 \times 2 + 1 \cdot x \implies 10 + 2x = 17 + x \implies x = \mathbf{7}.
+\]
+故 $T_0$ 的树叶数为 $\mathbf{7}$，顶点数 $n = 6 + 7 = \mathbf{13}$，边数 $m = n - 1 = \mathbf{12}$。\score{2 分}\par
+（b）设该树为 $6$ 阶无向树且恰有 $3$ 片树叶，则边数 $m = 5$，总度数 $\sum d(v) = 10$。其余 $3$ 个分支点度数均 $\ge 2$，且其度数和为 $10 - 3 \times 1 = 7$。将 $7$ 拆分为 $3$ 个不小于 $2$ 的正整数，唯一拆分为 $7 = 3 + 2 + 2$，故所有此类无向树必具有\textbf{唯一的度数序列} $(3, 2, 2, 1, 1, 1)$。\score{1 分}\par
+以唯一的 $3$ 度顶点为根分出 $3$ 条支链，其余 $5$ 个顶点数分派到 $3$ 条非空支链的长度组合恰有 $(3, 1, 1)$ 与 $(2, 2, 1)$ 两种，因此互不同构的树共有 $\mathbf{2}$ 棵，如答图 1 所示。\score{2 分}
+\par\vspace{3pt}
+\begin{center}
+\begin{tikzpicture}[x=1.0cm,y=0.9cm]
+  % Tree 1: branches (3,1,1)
+  \node[dotnode] (a0) at (0.0, 0.8) {};
+  \node[dotnode] (a1) at (-0.9, 1.4) {};
+  \node[dotnode] (a2) at (-0.9, 0.2) {};
+  \node[dotnode] (a3) at (1.0, 0.8) {};
+  \node[dotnode] (a4) at (2.0, 0.8) {};
+  \node[dotnode] (a5) at (3.0, 0.8) {};
+  \draw[gedge] (a1)--(a0)--(a2) (a0)--(a3)--(a4)--(a5);
+  \node[font=\footnotesize] at (1.0, -0.3) {（1）支链长 $(3, 1, 1)$};
+
+  % Tree 2: branches (2,2,1)
+  \begin{scope}[xshift=6.3cm]
+    \node[dotnode] (b0) at (0.0, 0.8) {};
+    \node[dotnode] (b1) at (-1.0, 1.4) {};
+    \node[dotnode] (b2) at (-2.0, 1.4) {};
+    \node[dotnode] (b3) at (-1.0, 0.2) {};
+    \node[dotnode] (b4) at (-2.0, 0.2) {};
+    \node[dotnode] (b5) at (1.1, 0.8) {};
+    \draw[gedge] (b2)--(b1)--(b0)--(b3)--(b4) (b0)--(b5);
+    \node[font=\footnotesize] at (-0.45, -0.3) {（2）支链长 $(2, 2, 1)$};
+  \end{scope}
+\end{tikzpicture}
+\diagramcaption{答图 1\enspace $6$ 阶且恰有 $3$ 片树叶的全部 $2$ 棵非同构无向树}
+\end{center}}
+
+\subq{2}{（a）$n = 7$ 需选出 $n - 1 = 6$ 条不构成回路的边。将图 4 的 $11$ 条边按权值严格升序排列后，用 \textbf{Kruskal 算法}逐条判圈选取：\score{3 分}
+\begin{enumerate}[leftmargin=2em,itemsep=1pt,topsep=2pt]
+  \item 选 $(v_5, v_6)$（权 $1$）：无圈，收录（第 $1$ 条）；
+  \item 选 $(v_2, v_3)$（权 $2$）：无圈，收录（第 $2$ 条）；
+  \item 选 $(v_6, v_7)$（权 $3$）：无圈，收录（第 $3$ 条）；
+  \item 选 $(v_3, v_4)$（权 $4$）：无圈，收录（第 $4$ 条）；
+  \item 考察 $(v_5, v_7)$（权 $5$）：与已选 $(v_5, v_6), (v_6, v_7)$ 构成 $3$-圈 $v_5v_6v_7v_5$，\textbf{舍弃}；
+  \item 选 $(v_1, v_2)$（权 $6$）：无圈，收录（第 $5$ 条）；
+  \item 考察 $(v_1, v_3)$（权 $7$）：与已选 $(v_1, v_2), (v_2, v_3)$ 构成 $3$-圈 $v_1v_2v_3v_1$，\textbf{舍弃}；
+  \item 选 $(v_4, v_5)$（权 $8$）：无圈，收录（第 $6$ 条），已选满 $6$ 条边，算法结束。
+\end{enumerate}
+因 $11$ 条边权互不相同，最小生成树 $T$ 唯一，如答图 2（粗实线）所示，最低总造价为
+\[
+  W(T) = 1 + 2 + 3 + 4 + 6 + 8 = \mathbf{24}\text{ 万元}. \tag*{\small（画图 2 分，总造价 1 分）}
+\]
+\par\vspace{2pt}
+\begin{center}
+\begin{tikzpicture}[x=0.95cm,y=0.9cm]
+  \node[vnode] (v1) at (0.0, 1.35) {$v_1$};
+  \node[vnode] (v2) at (2.2, 2.55) {$v_2$};
+  \node[vnode] (v3) at (2.2, 0.15) {$v_3$};
+  \node[vnode] (v4) at (4.4, 1.35) {$v_4$};
+  \node[vnode] (v5) at (6.6, 2.55) {$v_5$};
+  \node[vnode] (v6) at (6.6, 0.15) {$v_6$};
+  \node[vnode] (v7) at (8.7, 1.35) {$v_7$};
+
+  \draw[faintedge] (v1)--(v3) (v2)--(v4) (v2)--(v5) (v4)--(v6) (v5)--(v7);
+  \draw[medge] (v1) -- node[above left,font=\footnotesize,inner sep=1.5pt] {$6$} (v2);
+  \draw[medge] (v2) -- node[left,font=\footnotesize,inner sep=2pt] {$2$} (v3);
+  \draw[medge] (v3) -- node[below right,font=\footnotesize,inner sep=1.5pt] {$4$} (v4);
+  \draw[medge] (v4) -- node[above left,font=\footnotesize,inner sep=1.5pt] {$8$} (v5);
+  \draw[medge] (v5) -- node[right,font=\footnotesize,inner sep=2pt] {$1$} (v6);
+  \draw[medge] (v6) -- node[below right,font=\footnotesize,inner sep=1.5pt] {$3$} (v7);
+\end{tikzpicture}
+\diagramcaption{答图 2\enspace 风电场最小生成树 $T$（粗实线，$W(T) = 24$ 万元；虚线为原图余树弦）}
+\end{center}
+\vspace{1pt}
+（b）若从 $v_1$ 运行 Dijkstra 算法，各点最短距离依次为 $d(v_2)=6$（经 $(v_1,v_2)$）、$d(v_3)=7$（直接经 $(v_1,v_3)$，优于 $6+2=8$）、$d(v_4)=11$（经 $(v_3,v_4)$）、$d(v_5)=15$（经 $(v_2,v_5)$ 得 $6+9=15$，优于经 $v_4$ 的 $11+8=19$）、$d(v_6)=16$（经 $(v_5,v_6)$）、$d(v_7)=19$（经 $(v_6,v_7)$）。\par
+因此 $T_D$ 选中了 $(v_1, v_3)$（权 $7$）与 $(v_2, v_5)$（权 $9$），而未选 $T$ 中的 $(v_2, v_3)$（权 $2$）与 $(v_4, v_5)$（权 $8$）。$T_D$ 的总造价为 $6 + 7 + 4 + 9 + 1 + 3 = \mathbf{30}$ 万元，比最低方案\textbf{多花 $6$ 万元}。\score{2 分}\par
+\textbf{根本原因：}最小生成树优化的是整棵生成树\textbf{全部边的总权和最小}（全局连通成本最低），而 Dijkstra 算法优化的是\textbf{单源 $v_1$ 到各点的各自最短路径长度}，两者优化目标本质不同，不能混用。\score{1 分}}
+\tip{审题口诀：“总造价 / 总缆长最低”一定选 Kruskal 或破圈法求最小生成树；“从某指定源点出发到其余各点最短距离/耗时”才用 Dijkstra 算法。切莫重蹈前年大面积混用的失分覆辙。}
+
+% ===================== 五 =====================
+\Needspace{24\baselineskip}
+\headq{五}{最优二叉树（Huffman 最佳前缀码）与算术表达式波兰/逆波兰式}{14}
+\subq{1}{（a）统计 \texttt{TREE TRAVERSAL}（忽略空格，共 $13$ 个字母）中 $7$ 种不同字母的频次：
+\[
+  \mathrm{L}:1,\quad \mathrm{S}:1,\quad \mathrm{V}:1,\quad \mathrm{A}:2,\quad \mathrm{T}:2,\quad \mathrm{E}:3,\quad \mathrm{R}:3.
+\]
+按哈夫曼算法每次合并权值最小的两节点（较小权置左标 \texttt{0}、较大权置右标 \texttt{1}），一种规范合并次序为：$\mathrm{L}(1)+\mathrm{S}(1)=2$，$\mathrm{V}(1)+\mathrm{A}(2)=3$，$\mathrm{T}(2)+2=4$，$\mathrm{E}(3)+\mathrm{R}(3)=6$，$3+4=7$，$6+7=13$。最优二叉树 $T$ 如答图 3 所示。\score{3 分}
+\par\vspace{3pt}
+\begin{center}
+\begin{tikzpicture}[x=1.0cm,y=0.84cm]
+  \node[hbranch] (n13) at (0.0, 0.0) {$13$};
+  \node[hbranch] (n6)  at (-2.8, -1.1) {$6$};
+  \node[hbranch] (n7)  at (2.5, -1.1) {$7$};
+  \node[hleaf]   (lE)  at (-4.0, -2.3) {$\mathrm{E}:3$};
+  \node[hleaf]   (lR)  at (-1.6, -2.3) {$\mathrm{R}:3$};
+  \node[hbranch] (n3)  at (0.7, -2.3) {$3$};
+  \node[hbranch] (n4)  at (4.2, -2.3) {$4$};
+  \node[hleaf]   (lV)  at (-0.4, -3.5) {$\mathrm{V}:1$};
+  \node[hleaf]   (lA)  at (1.7, -3.5) {$\mathrm{A}:2$};
+  \node[hleaf]   (lT)  at (3.2, -3.5) {$\mathrm{T}:2$};
+  \node[hbranch] (n2)  at (5.3, -3.5) {$2$};
+  \node[hleaf]   (lL)  at (4.2, -4.7) {$\mathrm{L}:1$};
+  \node[hleaf]   (lS)  at (6.4, -4.7) {$\mathrm{S}:1$};
+
+  \draw[gedge] (n13) -- node[above left,font=\footnotesize,inner sep=1.5pt] {\texttt{0}} (n6);
+  \draw[gedge] (n13) -- node[above right,font=\footnotesize,inner sep=1.5pt] {\texttt{1}} (n7);
+  \draw[gedge] (n6)  -- node[above left,font=\footnotesize,inner sep=1.5pt] {\texttt{0}} (lE);
+  \draw[gedge] (n6)  -- node[above right,font=\footnotesize,inner sep=1.5pt] {\texttt{1}} (lR);
+  \draw[gedge] (n7)  -- node[above left,font=\footnotesize,inner sep=1.5pt] {\texttt{0}} (n3);
+  \draw[gedge] (n7)  -- node[above right,font=\footnotesize,inner sep=1.5pt] {\texttt{1}} (n4);
+  \draw[gedge] (n3)  -- node[above left,font=\footnotesize,inner sep=1.5pt] {\texttt{0}} (lV);
+  \draw[gedge] (n3)  -- node[above right,font=\footnotesize,inner sep=1.5pt] {\texttt{1}} (lA);
+  \draw[gedge] (n4)  -- node[above left,font=\footnotesize,inner sep=1.5pt] {\texttt{0}} (lT);
+  \draw[gedge] (n4)  -- node[above right,font=\footnotesize,inner sep=1.5pt] {\texttt{1}} (n2);
+  \draw[gedge] (n2)  -- node[above left,font=\footnotesize,inner sep=1.5pt] {\texttt{0}} (lL);
+  \draw[gedge] (n2)  -- node[above right,font=\footnotesize,inner sep=1.5pt] {\texttt{1}} (lS);
+\end{tikzpicture}
+\diagramcaption{答图 3\enspace \texttt{TREE TRAVERSAL} 哈夫曼最优二叉树 $T$（圆形为分支点权值，矩形为叶节点）}
+\end{center}
+\vspace{1pt}
+由根层数为 $0$ 计算最优二叉树的权 $W(T)$（并用全部 $6$ 个分支点权和交叉验算）：
+\begin{align*}
+  W(T) &= \sum w_i l_i = 3\times 2 + 3\times 2 + 1\times 3 + 2\times 3 + 2\times 3 + 1\times 4 + 1\times 4 = \mathbf{35} \\
+       &\quad\text{（验算：所有分支点权之和 } 2 + 3 + 4 + 6 + 7 + 13 = 35\text{）}. \tag*{\small（2 分）}
+\end{align*}
+（b）由答图 3 读出各字母对应的最佳前缀码如下（注：因存在同权字母，具体码字不唯一，但 $W(T)=35$ 唯一）：\score{2 分}
+\par\vspace{3pt}
+\begin{center}
+\begin{tabular}{cccccccc}
+  \toprule
+  字母 & $\mathrm{E}$ & $\mathrm{R}$ & $\mathrm{V}$ & $\mathrm{A}$ & $\mathrm{T}$ & $\mathrm{L}$ & $\mathrm{S}$ \\
+  \midrule
+  频次 $w_i$ & $3$ & $3$ & $1$ & $2$ & $2$ & $1$ & $1$ \\
+  码长 $l_i$ & $2$ & $2$ & $3$ & $3$ & $3$ & $4$ & $4$ \\
+  最佳前缀码 & \texttt{00} & \texttt{01} & \texttt{100} & \texttt{101} & \texttt{110} & \texttt{1110} & \texttt{1111} \\
+  \bottomrule
+\end{tabular}
+\end{center}
+\vspace{2pt}
+（c）共有 $k = 7$ 种不同字母，等长二进制编码每位需 $\lceil \log_2 7 \rceil = 3$ 比特，故 $13$ 个字母共需 $13 \times 3 = \mathbf{39}$ 比特；使用最佳前缀码总长 $W(T) = 35$ 比特，平均码长为 $\dfrac{35}{13} \approx \mathbf{2.69}$ 比特/字母；相比等长编码节约比例为
+\[
+  \frac{39 - 35}{39} \times 100\% = \frac{4}{39} \times 100\% \approx \mathbf{10.26\%}. \tag*{\small（2 分）}
+\]}
+
+\subq{2}{（a）算术表达式 $\big((a - b) \times c + d\big) \div \big(e - f \times g\big)$ 对应的表达式二叉树如答图 4 所示（共 $6$ 个运算符分支点、$7$ 个运算对象树叶）。\score{3 分}
+\par\vspace{3pt}
+\begin{center}
+\begin{tikzpicture}[x=1.0cm,y=0.85cm]
+  \node[opnode] (div)  at (0.0, 0.0) {$\div$};
+  \node[opnode] (add)  at (-2.3, -1.05) {$+$};
+  \node[opnode] (sub2) at (2.3, -1.05) {$-$};
+  \node[opnode] (mul1) at (-3.4, -2.1) {$\times$};
+  \node[dotnode,label=below:{$d$}] (ld) at (-1.2, -2.1) {};
+  \node[dotnode,label=below:{$e$}] (le) at (1.2, -2.1) {};
+  \node[opnode] (mul2) at (3.4, -2.1) {$\times$};
+  \node[opnode] (sub1) at (-4.3, -3.15) {$-$};
+  \node[dotnode,label=below:{$c$}] (lc) at (-2.5, -3.15) {};
+  \node[dotnode,label=below:{$f$}] (lf) at (2.5, -3.15) {};
+  \node[dotnode,label=below:{$g$}] (lg) at (4.3, -3.15) {};
+  \node[dotnode,label=below:{$a$}] (la) at (-5.1, -4.15) {};
+  \node[dotnode,label=below:{$b$}] (lb) at (-3.5, -4.15) {};
+
+  \draw[gedge] (div)--(add) (div)--(sub2)
+    (add)--(mul1) (add)--(ld)
+    (mul1)--(sub1) (mul1)--(lc)
+    (sub1)--(la) (sub1)--(lb)
+    (sub2)--(le) (sub2)--(mul2)
+    (mul2)--(lf) (mul2)--(lg);
+\end{tikzpicture}
+\diagramcaption{答图 4\enspace 算术表达式 $\big((a - b) \times c + d\big) \div \big(e - f \times g\big)$ 对应的有序二叉树}
+\end{center}
+\vspace{1pt}
+（b）按前序周游（根左右）得\textbf{波兰式（前缀式）}，按后序周游（左右根）得\textbf{逆波兰式（后缀式）}：
+\begin{itemize}[leftmargin=2em,itemsep=1pt,topsep=2pt]
+  \item \textbf{波兰式（前缀式）：} $\div\;\; +\;\; \times\;\; -\;\; a\;\; b\;\; c\;\; d\;\; -\;\; e\;\; \times\;\; f\;\; g$；\score{1 分}
+  \item \textbf{逆波兰式（后缀式）：} $a\;\; b\;\; -\;\; c\;\; \times\;\; d\;\; +\;\; e\;\; f\;\; g\;\; \times\;\; -\;\; \div$。\score{1 分}
+\end{itemize}}
+\tip{（1）统计短语字母频次时先核对总字母数（$1+1+1+2+2+3+3=13$）防数漏，等长码长必向上取整 $\lceil \log_2 k \rceil$；（2）画表达式树时注意乘除优先于加减（故 $e - f \times g$ 根为 $-$，右子树为 $f \times g$），并核对波兰式/逆波兰式中操作数 $a,b,c,d,e,f,g$ 的相对次序始终保持不变。}
+
+% ===================== 六 =====================
+\headq{六}{欧拉图、半欧拉图与哈密顿图综合}{12}
+\subq{1}{\textbf{对 $G_1$：}各顶点度数为 $d(v_1)=4,\; d(v_2)=4,\; d(v_3)=d(v_4)=d(v_5)=d(v_6)=2$。因为 $G_1$ 连通且\textbf{不含奇度顶点}（全部为偶度），故 $G_1$ 是\textbf{欧拉图}。\score{1 分}\par
+按 Fleury 算法思想（每步若有多条关联未走边，则避免选取当前剩余图中的桥），从 $v_1$ 出发得一条欧拉回路（共 $8$ 条边，答案不唯一）：
+\[
+  v_1 \to v_3 \to v_2 \to v_4 \to v_1 \to v_5 \to v_6 \to v_2 \to v_1. \tag*{\small（1 分）}
+\]
+\textbf{对 $G_2$：}各顶点度数为 $d(u_2)=3,\; d(u_5)=3,\; d(u_1)=d(u_3)=d(u_4)=d(u_6)=4$。因为 $G_2$ 连通且\textbf{恰有 $2$ 个奇度顶点}（$u_2$ 与 $u_5$），故 $G_2$ 是\textbf{半欧拉图}（非欧拉图）。\score{1 分}\par
+由 Fleury 算法须从奇度顶点 $u_2$ 出发、在另一奇度顶点 $u_5$ 结束，每步避免走剩余图中的桥，得一条欧拉通路（共 $11$ 条边，答案不唯一）：
+\[
+  u_2 \to u_1 \to u_3 \to u_2 \to u_5 \to u_4 \to u_1 \to u_6 \to u_3 \to u_4 \to u_6 \to u_5. \tag*{\small（1 分）}
+\]}
+
+\subq{2}{证：若无向图 $G_1$ 是哈密顿图，则由哈密顿图的必要条件，对 $V(G_1)$ 的任意非空真子集 $V_1$，必有 $p(G_1 - V_1) \le |V_1|$（其中 $p(G_1 - V_1)$ 为删去 $V_1$ 后所得子图的连通分支数）。\score{1.5 分}\par
+取顶点子集 $V_1 = \{v_1, v_2\}$，则 $|V_1| = 2$。从 $G_1$ 中删去 $v_1, v_2$ 及其关联的全部边后，余下子图 $G_1 - V_1$ 恰有 $3$ 个连通分支：$\{v_3\}$、$\{v_4\}$ 与 $\{v_5, v_6\}$，即
+\[
+  p(G_1 - V_1) = 3 > 2 = |V_1|,
+\]
+与哈密顿图的必要条件矛盾。因此，$G_1$ \textbf{不是哈密顿图}。\score{2.5 分}}
+
+\subq{3}{证：$G_2$ 为 $n = 6 \ge 3$ 阶无向简单图，且各点度数为 $d(u_2)=d(u_5)=3$，$d(u_1)=d(u_3)=d(u_4)=d(u_6)=4$。$G_2$ 中全部互不相邻的顶点对共有 $4$ 对：$(u_2, u_4),\; (u_2, u_6),\; (u_5, u_1),\; (u_5, u_3)$。\score{1.5 分}\par
+对每一对不相邻顶点 $(u, v)$，均有
+\[
+  d(u) + d(v) = 3 + 4 = 7 \ge 6 = n
+\]
+（亦可由 $\delta(G_2) = 3$ 知任意两顶点均满足 $d(u)+d(v) \ge 3 + 3 = 6 = n$）。由哈密顿图的充分条件（Ore 定理），$G_2$ 必为\textbf{哈密顿图}。\score{1.5 分}\par
+$G_2$ 的一条哈密顿回路为（答案不唯一）：$u_2 \to u_1 \to u_3 \to u_6 \to u_4 \to u_5 \to u_2$。\score{1 分}}
+\tip{（1）半欧拉图的欧拉通路必须从两个奇度顶点之一出发、在另一个奇度顶点结束，写完务必核对边数是否恰好等于图的总边数 $m$；（2）$G_1$ 虽然非哈密顿图，但存在哈密顿通路 $v_3v_1v_5v_6v_2v_4$，属于半哈密顿图（恰满足 $p(G_1-V_1)=3 \le |V_1|+1$）；（3）证哈密顿图充分条件时务必确认图是简单图且 $n \ge 3$。}
+
+% ===================== 七 =====================
+\headq{七}{二部图判别与匹配（交错路径、Hall 条件与 $t$ 条件）}{12}
+\subq{1}{\textbf{$H_1$ 是二部图：}图 $H_1$ 由 $6$-圈加上主对角线 $(a_1, a_4)$ 构成，仅含长度为 $4$ 与 $6$ 的偶圈，不含奇数长度的圈，故为二部图；其互补顶点子集划分为 $V_1 = \{a_1, a_3, a_5\}$，$V_2 = \{a_2, a_4, a_6\}$。\score{1.5 分}\par
+\textbf{$H_2$ 不是二部图：}由二部图充要判别定理（$G$ 是二部图 $\iff G$ 中不含奇圈），图 $H_2$ 中虽不含三角形（$3$-圈），但含有长度为 $5$ 的奇数圈 $b_1 - b_2 - b_3 - b_4 - b_5 - b_1$（或 $b_6 - b_1 - b_5 - b_4 - b_3 - b_6$），故 $H_2$ 不是二部图。\score{1.5 分}}
+
+\subq{2}{（a）当前匹配 $M = \{(x_1, y_1), (x_2, y_2), (x_3, y_3), (x_4, y_4)\}$ 的全部\textbf{非饱和顶点}为 $x_5 \in V_1$ 与 $y_5 \in V_2$。\score{1 分}\par
+从非饱和点 $x_5$ 出发，交替经过非匹配边（$-$）与匹配边（$=$）到达非饱和点 $y_5$，得唯一的\textbf{可增广交错路径} $P$（长为 $7$）：
+\[
+  P:\quad x_5 - y_4 = x_4 - y_2 = x_2 - y_1 = x_1 - y_5. \tag*{\small（2 分）}
+\]
+（b）作对称差 $M' = M \oplus E(P)$，即将路径 $P$ 上的 $3$ 条匹配边 $(x_4, y_4), (x_2, y_2), (x_1, y_1)$ 替换为 $4$ 条非匹配边 $(x_5, y_4), (x_4, y_2), (x_2, y_1), (x_1, y_5)$，并保留不在 $P$ 上的原匹配边 $(x_3, y_3)$，得新的完备匹配（完美匹配）：
+\[
+  M' = \big\{(x_1, y_5),\; (x_2, y_1),\; (x_3, y_3),\; (x_4, y_2),\; (x_5, y_4)\big\}, \qquad |M'| = 5. \tag*{\small（2 分）}
+\]
+\textbf{最大匹配说明：}$|M'| = 5 = |V_1| = |V_2|$，图 $B$ 中全部 $10$ 个顶点均已饱和，不可能存在任何以非饱和点为端点的可增广交错路径（亦已达边数上界 $\min(|V_1|, |V_2|) = 5$），故 $M'$ 必为最大匹配。\score{1 分}}
+
+\subq{3}{（a）$t$ 条件要求存在正整数 $t \ge 1$，使 $V_1$ 中每个顶点至少关联 $t$ 条边且 $V_2$ 中每个顶点至多关联 $t$ 条边。但在 $B$ 中，$d(x_5) = 1$（迫使 $t \le 1$），而 $d(y_3) = 4 > 1$（且 $d(y_4)=3 > 1$），故不存在满足条件的正整数 $t$，无法直接套用 $t$ 条件。但 $t$ 条件仅是\textbf{充分非必要条件}；由第（2）问已求得 $V_1$ 到 $V_2$ 的完备匹配 $M'$，根据 Hall 定理的充要性，$B$ 必然满足 Hall 相异性条件。\score{1.5 分}\par
+（b）对第一问：\textbf{不存在}满足全部任务的分配方案。取子集 $A_1 = \{p_1, p_2, p_3\} \subseteq A$，$|A_1| = 3$，其邻域 $N(A_1) = \{s_1, s_2\}$ 仅有 $|N(A_1)| = 2 < 3 = |A_1|$，违反 Hall 相异性条件，故不存在从 $A$ 到 $S$ 的完备匹配。\par
+对第二问：\textbf{一定存在}完备匹配。因为 $A$ 中每项任务至少关联 $2$ 条边，且 $S$ 中每台服务器至多关联 $2$ 条边，恰好满足取 $t = 2$ 时的\textbf{$t$ 条件}（充分条件），故必存在从 $A$ 到 $S$ 的完备匹配。\score{1.5 分}}
+\tip{（1）判二部图切忌只看有没有三角形——本题 $H_2$ 故意设为无三角形图，必须检查是否存在任意长度的奇圈（如 $5$-圈）；（2）增广交错路径做对称差 $M \oplus E(P)$ 时，切莫遗漏不在路径 $P$ 上的原匹配边 $(x_3, y_3)$。}
+
+% ===================== 八 =====================
+\headq{八}{平面图、欧拉公式、极大平面图、非平面证明与对偶图/着色}{12}
+\subq{1}{（a）$n = 7 \ge 3$ 阶简单连通极大平面图的\textbf{每个面（含外部面）次数均为 $3$}，且满足边数公式 $m = 3n - 6 = 3 \times 7 - 6 = \mathbf{15}$；由欧拉公式 $n - m + r = 2$ 得面数 $r = 2 - 7 + 15 = \mathbf{10}$（验算：$3r = 30 = 2m$）。\score{2 分}\par
+（b）观察图 7（a）的平面嵌入 $G_a$（$n = 5$，$m = 7$，$r = 4$）：
+\begin{itemize}[leftmargin=2em,itemsep=1pt,topsep=2pt]
+  \item 内部面 $R_1$（三角形 $v_1v_2v_4$）：$\deg(R_1) = \mathbf{3}$；
+  \item 内部面 $R_2$（三角形 $v_2v_3v_4$）：$\deg(R_2) = \mathbf{3}$；
+  \item 内部面 $R_3$（$v_1$ 处自环内部）：$\deg(R_3) = \mathbf{1}$；
+  \item 外部面 $R_0$：边界包含外框 $4$ 条边（各计 $1$ 次）、$v_1$ 处自环外侧（计 $1$ 次）以及悬挂边/桥 $(v_3, v_5)$（两侧皆在 $R_0$ 中，\textbf{计 $2$ 次}），故 $\deg(R_0) = 4 + 1 + 2 = \mathbf{7}$。
+\end{itemize}
+\textbf{验算：}$\sum_{i=0}^{3} \deg(R_i) = 7 + 3 + 3 + 1 = 14 = 2 \times 7 = 2m$；且 $n - m + r = 5 - 7 + 4 = 2$，均满足。\score{2 分}}
+
+\subq{2}{证：设 $G$ 为任意 $n \ge 3$ 阶简单连通平面图，取其一平面嵌入，记边数为 $m$、面数为 $r$。\par
+若 $G$ 无圈（即为树），则 $m = n - 1$，当 $n \ge 3$ 时显然有 $n - 1 \le 3n - 6$。若 $G$ 含圈，因 $G$ 是简单图（无环、无平行边），故每个面 $R_i$ 的边界长度均至少为 $3$，即 $\deg(R_i) \ge 3$。由面次数之和公式得：
+\[
+  2m = \sum_{i=1}^{r} \deg(R_i) \ge 3r \implies r \le \frac{2}{3}m.
+\]
+将其代入连通平面图欧拉公式 $n - m + r = 2$，得
+\[
+  2 = n - m + r \le n - m + \frac{2}{3}m = n - \frac{1}{3}m \implies m \le 3n - 6. \tag*{\small（1.5 分）}
+\]
+\textbf{反证法证明 $K_5$ 非平面：}假设 $K_5$ 是平面图。易知 $K_5$ 是连通简单图，其顶点数 $n = 5 \ge 3$，边数 $m = \dfrac{5 \times 4}{2} = 10$。由上述已证不等式必有
+\[
+  m \le 3n - 6 = 3 \times 5 - 6 = 9,
+\]
+这与 $m = 10$ 矛盾。故假设不成立，$K_5$ 是\textbf{非平面图}。\score{1.5 分}}
+
+\Needspace{18\baselineskip}
+\subq{3}{（a）在 $G_b$ 的每个面 $R_i$（$i=0,1,2,3$）内放置对偶顶点 $v_i^*$，对 $G_b$ 的每条边 $e$，作一条虚线对偶边恰穿过 $e$ 一次连接 $e$ 两侧面对应的对偶顶点，所得对偶图 $G_b^*$ 如答图 5 所示。\score{2 分}
+\par\vspace{3pt}
+\begin{center}
+\begin{tikzpicture}[x=1.0cm,y=0.92cm]
+  % 原图 G_b（实线 + 空心点）
+  \node[opennode,label=above left:{$a$}]  (a) at (0.0, 2.2) {};
+  \node[opennode,label=above:{$b$}]       (b) at (2.4, 2.2) {};
+  \node[opennode,label=below:{$c$}]       (c) at (2.4, 0.0) {};
+  \node[opennode,label=below:{$d$}]       (d) at (0.0, 0.0) {};
+  \node[opennode,label=right:{$e$}]       (e) at (4.3, 1.1) {};
+  \draw[line width=0.8pt] (a)--(b)--(c)--(d)--(a) (a)--(c) (b)--(e)--(c);
+
+  % 对偶图 G_b*（虚线 + 实心黑点）
+  \node[dotnode,label={[label distance=-1pt]above left:{$v_1^*$}}]  (v1) at (1.55, 1.48) {};
+  \node[dotnode,label={[label distance=-1pt]above left:{$v_2^*$}}]  (v2) at (0.85, 0.72) {};
+  \node[dotnode,label=right:{$v_3^*$}]  (v3) at (3.08, 1.10) {};
+  \node[dotnode,label=above:{$v_0^*$}]  (v0) at (2.15, 3.25) {};
+
+  % 7 条对偶边，每条恰穿一条原边，互不相交
+  % 1. 穿 (a,c)
+  \draw[line width=0.72pt, dashed] (v1) -- (v2);
+  % 2. 穿 (b,c)
+  \draw[line width=0.72pt, dashed] (v1) -- (v3);
+  % 3. 穿 (a,b)
+  \draw[line width=0.72pt, dashed] (v1) .. controls (1.55, 2.35) and (1.80, 2.85) .. (v0);
+  % 4. 穿 (a,d)
+  \draw[line width=0.72pt, dashed] (v2) .. controls (-0.82, 0.98) and (-0.78, 2.95) .. (v0);
+  % 5. 穿 (c,d)（绕 d, a 外侧，避开顶点标签 d 与 a）
+  \draw[line width=0.72pt, dashed] (v2) .. controls (1.15, -0.78) and (-0.25, -1.08) .. (-1.35, 0.35)
+    .. controls (-2.05, 1.65) and (-1.20, 3.55) .. (v0);
+  % 6. 穿 (b,e)
+  \draw[line width=0.72pt, dashed] (v3) .. controls (3.65, 2.15) and (3.30, 3.05) .. (v0);
+  % 7. 穿 (c,e)（绕 e 外侧）
+  \draw[line width=0.72pt, dashed] (v3) .. controls (3.65, 0.05) and (4.70, 0.15) .. (5.05, 1.15)
+    .. controls (5.35, 2.25) and (4.35, 3.35) .. (v0);
+
+  % 右侧图例
+  \begin{scope}[xshift=6.0cm, yshift=1.45cm]
+    \draw[line width=0.8pt] (0, 0.35) -- (0.75, 0.35);
+    \node[opennode] at (0, 0.35) {}; \node[opennode] at (0.75, 0.35) {};
+    \node[right=4pt, font=\footnotesize] at (0.75, 0.35) {原平面图 $G_b$（$n=5,\, m=7,\, r=4$）};
+    \draw[line width=0.72pt, dashed] (0, -0.35) -- (0.75, -0.35);
+    \node[dotnode] at (0, -0.35) {}; \node[dotnode] at (0.75, -0.35) {};
+    \node[right=4pt, font=\footnotesize] at (0.75, -0.35) {对偶图 $G_b^*$（$n^*=4,\, m^*=7$）};
+  \end{scope}
+\end{tikzpicture}
+\diagramcaption{答图 5\enspace 平面嵌入 $G_b$（实线）与其对偶图 $G_b^*$（虚线，含平行边）}
+\end{center}
+\vspace{1pt}
+对偶图 $G_b^*$ 共有顶点数 $n^* = r = \mathbf{4}$、边数 $m^* = m = \mathbf{7}$（其中 $v_2^*$ 与 $v_0^*$、$v_3^*$ 与 $v_0^*$ 之间各存在 $2$ 条平行边）；各对偶顶点度数等于原图对应面的次数：$d(v_1^*) = 3,\; d(v_2^*) = 3,\; d(v_3^*) = 3,\; d(v_0^*) = 5$（验算：$\sum d(v_i^*) = 14 = 2m^*$）。\score{1 分}\par
+（b）$G_b$ 的点着色数 $\chi(G_b) = \mathbf{3}$。\score{1 分}\par
+\textbf{说明与着色方案：}一方面，$G_b$ 中包含三角形子图 $\{a, b, c\}$（即 $K_3$），任意两顶点相邻，至少需要 $3$ 种颜色，故 $\chi(G_b) \ge 3$；另一方面，给 $5$ 个顶点作如下正常 $3$-着色：
+\[
+  c(a) = 1,\quad c(b) = 2,\quad c(c) = 3,\quad c(d) = 2,\quad c(e) = 1,
+\]
+易检验全部 $7$ 条边的两端点均不同色，故 $\chi(G_b) \le 3$。综上 $\chi(G_b) = 3$。\score{1 分}}
+\tip{（1）即使原图 $G_b$ 是简单图，其对偶图 $G_b^*$ 也常常出现平行边（共边多于 $1$ 条的两面之间）或自环（原图含桥时），画对偶图时务必核对 $n^*=r,\; m^*=m$ 且 $d(v_i^*)=\deg(R_i)$；（2）求点着色数 $\chi(G)=k$ 的规范写法是“双向夹逼”：先用团/奇圈说明 $\chi(G)\ge k$，再给出具体 $k$-着色方案说明 $\chi(G)\le k$。}
+
+\end{document}

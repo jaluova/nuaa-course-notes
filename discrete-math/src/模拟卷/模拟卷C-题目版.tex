@@ -1,0 +1,214 @@
+% 使用 XeLaTeX 编译。图形均由 TikZ 绘制，无需外部素材。
+\documentclass[UTF8,10.5pt,fontset=none]{ctexart}
+\usepackage[a4paper,left=19mm,right=19mm,top=19mm,bottom=18mm,headheight=14pt,headsep=5mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\usepackage{amsmath,unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage{array,booktabs,enumitem,fancyhdr,lastpage,needspace,tabularx,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\newcommand{\examfoot}{\fontsize{9}{12}\selectfont 第 \thepage{} 页\enspace / \enspace 共 \pageref*{LastPage} 页}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\examfoot}\renewcommand{\headrulewidth}{0pt}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{9}{12}\selectfont 南京航空航天大学\enspace·\enspace《离散数学》期末全真模拟试卷（C 卷）}
+\fancyhead[R]{\fontsize{9}{12}\selectfont 题目卷}
+\fancyfoot[C]{\examfoot}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.15}
+\raggedbottom
+
+\newcommand{\headq}[3]{\par\Needspace{5\baselineskip}\addvspace{9pt}
+  {\bfseries #1、#2}\hfill{\small（#3 分）}\par\nobreak\vspace{3.5pt}}
+\newcommand{\subq}[2]{\par\vspace{2.5pt}\hangindent=2.2em\hangafter=1
+  \makebox[2.2em][l]{（#1）}#2\par}
+\newcommand{\subsubq}[2]{\par\vspace{1.8pt}\hangindent=4.0em\hangafter=1
+  \hspace*{1.8em}\makebox[2.2em][l]{（#1）}#2\par}
+\newcommand{\diagramcaption}[1]{\par\vspace{2pt}{\small #1}\par}
+
+\tikzset{
+  vnode/.style={circle,draw,fill=white,line width=.65pt,inner sep=0pt,minimum size=5.4mm,font=\small},
+  vdot/.style={circle,draw,fill=black,inner sep=0pt,minimum size=3.8pt},
+  eedge/.style={draw,line width=.65pt},
+  medge/.style={draw,line width=1.6pt},
+  wlab/.style={font=\footnotesize,fill=white,inner sep=1.2pt},
+  every picture/.style={font=\small}
+}
+
+\hypersetup{pdftitle={南京航空航天大学《离散数学》期末全真模拟试卷（C 卷 · 考前精准范围全应用版）—— 题目卷}}
+
+\begin{document}
+\thispagestyle{plain}
+
+\begin{center}
+  {\fontsize{15}{20}\selectfont\bfseries 南京航空航天大学《离散数学》期末全真模拟试卷（C 卷）}\\[4pt]
+  {\small 考前精准范围·全应用押题版 \quad$\vert$\quad 考试形式：闭卷 \qquad 满分：100 分 \qquad 建议时长：120 分钟}\\[6pt]
+  {\small 姓名：\underline{\hspace{28mm}} \qquad 学号：\underline{\hspace{30mm}} \qquad 班级：\underline{\hspace{24mm}}}\\[7pt]
+  \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|}
+    \hline
+    题号 & 一 & 二 & 三 & 四 & 五 & 六 & 七 & 八 & 九 & 十 & 总分 \\
+    \hline
+    得分 & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{0000} \\
+    \hline
+  \end{tabular}\\[5pt]
+  {\footnotesize 说明：本卷严格对照考前重点范围命制，共十道应用型大题（无选择、判断、填空题）。证明题请先写“证：”并写清主要推导依据；关系合成与函数复合一律采用课程约定的\textbf{左复合}，即 $(f \circ g)(x) = g(f(x))$。}
+\end{center}
+\vspace{2pt}
+
+% ===================== 一 =====================
+\headq{一}{命题逻辑应用：任务派遣规则符号化与主范式}{10}
+某无人机研发组拟从甲、乙、丙三名工程师中选派人员执行外场试飞任务。设原子命题如下：$p$：派甲参加；$q$：派乙参加；$r$：派丙参加。组长提出以下三条硬性要求：
+\begin{enumerate}[label=（\arabic*）,leftmargin=2.4em,itemsep=1pt,topsep=2pt]
+  \item 甲、乙两人中至少派一人参加；
+  \item 如果派甲参加，则必须同时派丙参加；
+  \item 乙和丙不能同时派遣。
+\end{enumerate}
+\subq{1}{将三条要求合取，用 $p, q, r$ 写出总派遣约束对应的命题公式 $A$；（2 分）}
+\subq{2}{用等值演算法（或真值表法）求出公式 $A$ 的\textbf{主析取范式}与\textbf{主合取范式}（均须写出极小项/极大项编码形式及完整展开式）；（5 分）}
+\subq{3}{根据主析取范式，直接给出全部满足组长要求的合法派遣方案（写明具体派哪些人）。（3 分）}
+
+% ===================== 二 =====================
+\headq{二}{命题逻辑推理理论应用：云平台压测故障排查}{10}
+某互联网团队在系统压测复盘会上得出如下逻辑分析：“如果开启自动扩容，则集群算力充足；如果集群算力充足且数据库未锁表，则订单系统响应正常；除非数据库未锁表，否则告警中心触发红灯预警；已知本次压测中告警中心未触发红灯预警。所以，如果开启自动扩容，则订单系统响应正常。”
+
+设原子命题如下：$p$：开启自动扩容；$q$：集群算力充足；$r$：数据库锁表；$s$：订单系统响应正常；$t$：告警中心触发红灯预警。
+\subq{1}{按上述原子命题，准确写出全部前提与结论的符号化形式；（3 分）}
+\subq{2}{使用\textbf{附加前提证明法（CP 规则）}构造规范的自然推理证明，每步写明引用行号及所用推理规则或等值式名称。（7 分）}
+
+% ===================== 三 =====================
+\headq{三}{一阶逻辑应用：系统权限符号化与前束范式}{10}
+\subq{1}{设个体域为\textbf{全总个体域}，定义特性谓词 $U(x)$：$x$ 是用户；$A(x)$：$x$ 是管理员；$F(x)$：$x$ 是机密文件；二元谓词 $R(x, y)$：$x$ 可读取 $y$；$M(x, y)$：$x$ 可修改 $y$（可使用等词 $=$）。请将下列三句话符号化为一阶逻辑公式：（5 分）}
+\subsubq{a}{（1.5 分）并非所有管理员都能修改每一份机密文件；}
+\subsubq{b}{（1.5 分）存在一名用户，他可以读取所有机密文件；}
+\subsubq{c}{（2 分）每份机密文件都\textbf{恰有}一名管理员可以修改。}
+\subq{2}{用一阶逻辑等值演算法，求下列公式的一个\textbf{前束范式}（写清换名消重名、消蕴含与否定右移、量词前置各步骤）：（5 分）
+\[
+  \forall x\,\big(P(x) \to \exists y\, Q(x, y)\big) \to \exists x\, R(x).
+\]}
+
+% ===================== 四 =====================
+\headq{四}{关系的运算应用：快递分拨中转与可达性闭包}{10}
+某区域快递网络有 $4$ 个分拨站点 $V = \{1, 2, 3, 4\}$。当日干线直达关系 $R$（$\langle i, j\rangle \in R$ 表示存在从站点 $i$ 直达站点 $j$ 的干线）与次日支线接驳关系 $S$ 分别为
+\[
+  R = \{\langle 1,2\rangle,\ \langle 2,3\rangle,\ \langle 3,1\rangle,\ \langle 2,4\rangle\}, \qquad
+  S = \{\langle 1,3\rangle,\ \langle 2,1\rangle,\ \langle 3,4\rangle,\ \langle 4,2\rangle\}.
+\]
+\subq{1}{求逆关系 $R^{-1}$，并按课程\textbf{左复合}约定求出“先走干线再走支线”的复合关系 $R \circ S$（须写出关系矩阵 $M_R, M_S$ 及布尔矩阵乘积 $M_{R\circ S} = M_R \odot M_S$ 进行验算）；（4 分）}
+\subq{2}{利用布尔矩阵乘幂法求传递闭包 $t(R)$（即“经至少一次干线中转可达的站点对”），写出 $M_R^2, M_R^3$ 与 $M_{t(R)}$ 及 $t(R)$ 的集合表达式；（4 分）}
+\subq{3}{写出自反闭包 $r(R)$ 与对称闭包 $s(R)$ 各自包含的有序对个数 $|r(R)|$ 与 $|s(R)|$，并简述为何 $\langle 4, 4\rangle \notin t(R)$。（2 分）}
+
+% ===================== 五 =====================
+\headq{五}{偏序关系应用：微服务模块依赖、哈斯图与八类特殊元素}{10}
+某微服务架构将 $7$ 个核心组件的层级编码为集合 $A = \{1, 2, 3, 4, 6, 8, 12\}$（$24$ 的全体正真因子），规定组件 $x$ 是组件 $y$ 的前置依赖当且仅当 $x \mid y$（整除关系）。
+\subq{1}{按定义证明 $\langle A, \mid \rangle$ 为偏序集，写出其全部覆盖关系 $\mathrm{COV}(A)$（即直接依赖关系），并画出 $\langle A, \mid \rangle$ 的哈斯图；（4 分）}
+\subq{2}{求组件子集 $B_1 = \{2, 4, 6\}$ 在 $\langle A, \mid \rangle$ 中的最大元、最小元、极大元、极小元、上界、下界、最小上界（上确界）与最大下界（下确界）；（3 分）}
+\subq{3}{求组件子集 $B_2 = \{3, 4, 8\}$ 在 $\langle A, \mid \rangle$ 中的上述全部八类特殊元素。（3 分）}
+
+% ===================== 六 =====================
+\headq{六}{函数应用：信号两级编码流水线与解码逆映射}{10}
+某物联网传感器对输入的实数信号 $x \in \mathbb{R}$ 依次执行两级变换：一级线性缩放 $f: \mathbb{R} \to \mathbb{R}$ 定义为 $f(x) = 3x - 2$；二级分段偏置 $g: \mathbb{R} \to \mathbb{R}$ 定义为
+\[
+  g(x) = \begin{cases} x + 4, & x \ge 0, \\ 2x, & x < 0. \end{cases}
+\]
+\subq{1}{严格按课程\textbf{左复合}约定 $(f \circ g)(x) = g(f(x))$，求出“先经 $f$ 再经 $g$”的总变换 $(f \circ g)(x)$ 以及反向级联 $(g \circ f)(x)$ 的分段表达式；（4 分）}
+\subq{2}{按定义证明一级变换 $f$ 是双射，并写出其解码函数（反函数）$f^{-1}(x)$；判断二级变换 $g$ 是否为双射（若不是，指出不满足单射还是满射，并举出具体反例）；（4 分）}
+\subq{3}{若二级变换输出落在集合 $T = \{-4, 2, 5\}$ 内，求其完全原像 $g^{-1}(T)$。（2 分）}
+
+% ===================== 七 =====================
+\headq{七}{二部图应用：工程师与研发模块匹配分配}{10}
+某项目组有 $4$ 名工程师 $V_1 = \{u_1, u_2, u_3, u_4\}$ 和 $5$ 项候选模块任务 $V_2 = \{v_1, v_2, v_3, v_4, v_5\}$，每人能胜任的模块如下：$u_1$ 可做 $v_1, v_2$；$u_2$ 可做 $v_2, v_3$；$u_3$ 可做 $v_3, v_4, v_5$；$u_4$ 可做 $v_1, v_4$。现要求每名工程师恰好承担 $1$ 项其能胜任的独立模块。
+\subq{1}{画出对应的二部图 $G = \langle V_1, V_2, E\rangle$，并简述二部图不含奇圈的原因；（3 分）}
+\subq{2}{利用 \textbf{$t$ 条件}（或 Hall 相异性条件）判断 $G$ 是否存在从 $V_1$ 到 $V_2$ 的完备匹配，并写出验证依据；（3 分）}
+\subq{3}{已知当前初始分配方案（匹配）为 $M_0 = \{(u_1, v_1),\ (u_2, v_3),\ (u_3, v_4)\}$。请找一条关于 $M_0$ 的\textbf{可增广交错路径 $P$}，并用对称差 $M_1 = M_0 \oplus E(P)$ 求出一个使 $4$ 名工程师全部就位的完备匹配。（4 分）}
+
+% ===================== 八 =====================
+\headq{八}{最小生成树应用：智慧园区光纤组网规划}{10}
+\Needspace{14\baselineskip}
+某智慧园区有 $7$ 栋实验楼 $A, B, C, D, E, F, G$，拟铺设地下光纤使这 $7$ 栋楼全部连通。各楼之间可铺设光纤的造价（单位：万元）如图 1 所示。
+\begin{center}
+\begin{tikzpicture}[x=1.0cm,y=0.95cm]
+  \node[vnode] (A) at (0.0, 1.2) {$A$};
+  \node[vnode] (B) at (2.2, 2.4) {$B$};
+  \node[vnode] (D) at (2.2, 0.0) {$D$};
+  \node[vnode] (E) at (3.6, 1.2) {$E$};
+  \node[vnode] (C) at (5.0, 2.4) {$C$};
+  \node[vnode] (F) at (5.0, 0.0) {$F$};
+  \node[vnode] (G) at (7.2, 1.2) {$G$};
+
+  \draw[eedge] (A) -- node[wlab]{$2$} (B);
+  \draw[eedge] (A) -- node[wlab]{$6$} (D);
+  \draw[eedge] (B) -- node[wlab]{$3$} (D);
+  \draw[eedge] (B) -- node[wlab]{$5$} (C);
+  \draw[eedge] (B) -- node[wlab]{$9$} (E);
+  \draw[eedge] (D) -- node[wlab]{$7$} (E);
+  \draw[eedge] (D) -- node[wlab]{$11$} (F);
+  \draw[eedge] (C) -- node[wlab]{$4$} (E);
+  \draw[eedge] (E) -- node[wlab]{$1$} (F);
+  \draw[eedge] (C) -- node[wlab]{$10$} (G);
+  \draw[eedge] (F) -- node[wlab]{$8$} (G);
+\end{tikzpicture}
+\diagramcaption{图 1\enspace 智慧园区光纤铺设候选线路及造价图（单位：万元）}
+\end{center}
+\vspace{1pt}
+\subq{1}{说明使 $7$ 栋楼全部连通且\textbf{总铺设造价最小}属于图论中的哪类经典问题，其最优方案应包含多少条光纤线路；（2 分）}
+\subq{2}{使用 \textbf{Kruskal 算法（避圈法）}（或破圈法）逐步写出每一步选边/舍弃边的过程（舍弃边须指明所形成的回路），并计算最小总造价；（6 分）}
+\subq{3}{画出最终所得的最小生成树 $T$（标明各边权值）。（2 分）}
+
+% ===================== 九 =====================
+\headq{九}{递推方程应用：铺砖方案建模与增长模型求解}{10}
+\subq{1}{\textbf{铺砖建模与齐次求解}：拟用 $1 \times 1$ 的灰砖（$1$ 种颜色）以及红、蓝两种颜色的 $1 \times 2$ 长条砖（仅横放），铺满一条宽为 $1$、长为 $n$（$n \ge 1$）的通道。记不同铺法总数为 $a_n$。请分析通道最右端最后一块砖的放法，建立 $a_n$ 满足的递推方程与初值 $a_1, a_2$，并用特征方程法求出 $a_n$ 的通项公式；（5 分）}
+\subq{2}{\textbf{非齐次递推求解}：某云平台第 $n$ 个月的活跃节点数 $b_n$ 满足递推方程
+\[
+  b_n - 3b_{n-1} = 2^n \quad (n \ge 1), \qquad b_0 = 1.
+\]
+用特征方程法（求齐次通解 + 特解）求 $b_n$ 的通项公式，并代入 $n = 1, 2$ 验算。（5 分）}
+
+% ===================== 十 =====================
+\headq{十}{格与布尔代数综合应用：权限结构判别与有限布尔代数同构}{10}
+\Needspace{13\baselineskip}
+\subq{1}{某系统设计了两种权限层级偏序集，其哈斯图分别如图 2(a) 与图 2(b) 所示：\par
+\begin{center}
+\begin{tikzpicture}[x=1.0cm,y=0.88cm]
+  % (a) 五角格 N5
+  \begin{scope}[xshift=0cm]
+    \node[vdot,label=below:{$0$}] (n0) at (0.0, 0.0) {};
+    \node[vdot,label=left:{$a$}]  (na) at (-1.1, 0.85) {};
+    \node[vdot,label=left:{$b$}]  (nb) at (-1.1, 1.85) {};
+    \node[vdot,label=right:{$c$}] (nc) at ( 1.1, 1.35) {};
+    \node[vdot,label=above:{$1$}] (n1) at ( 0.0, 2.7) {};
+    \draw[eedge] (n0) -- (na) -- (nb) -- (n1);
+    \draw[eedge] (n0) -- (nc) -- (n1);
+    \node[font=\footnotesize] at (0.0, -0.68) {(a) 结构 $L_1$};
+  \end{scope}
+
+  % (b) 非格蝴蝶结
+  \begin{scope}[xshift=5.6cm]
+    \node[vdot,label=below:{$0$}] (m0) at ( 0.0, 0.0) {};
+    \node[vdot,label=left:{$a$}]  (ma) at (-1.1, 0.9) {};
+    \node[vdot,label=right:{$b$}] (mb) at ( 1.1, 0.9) {};
+    \node[vdot,label=left:{$c$}]  (mc) at (-1.1, 1.8) {};
+    \node[vdot,label=right:{$d$}] (md) at ( 1.1, 1.8) {};
+    \node[vdot,label=above:{$1$}] (m1) at ( 0.0, 2.7) {};
+    \draw[eedge] (m0) -- (ma) -- (mc) -- (m1);
+    \draw[eedge] (m0) -- (mb) -- (md) -- (m1);
+    \draw[eedge] (ma) -- (md) (mb) -- (mc);
+    \node[font=\footnotesize] at (0.0, -0.68) {(b) 结构 $L_2$};
+  \end{scope}
+\end{tikzpicture}
+\diagramcaption{图 2\enspace 两种权限层级偏序集的哈斯图}
+\end{center}
+\vspace{1pt}
+（a）判断 $L_1$ 与 $L_2$ 分别是否为\textbf{格}（若不是，指明哪一对元素不存在上确界或下确界）；\par
+（b）对是格的那个结构，判断它是否为\textbf{有补格}（写出各元素补元）、是否为\textbf{分配格}以及是否为\textbf{布尔代数}，简述理由。（4 分）}
+\subq{2}{设 $S_{42} = \{1, 2, 3, 6, 7, 14, 21, 42\}$ 为 $42$ 的全部正因子集合，在 $S_{42}$ 上定义二元运算 $x \lor y = \operatorname{lcm}(x, y)$，$x \land y = \operatorname{gcd}(x, y)$。\par
+（a）画出偏序格 $\langle S_{42}, \mid \rangle$ 的哈斯图，写出其全下界 $0$、全上界 $1$ 及每个元素的补元；\par
+（b）说明 $\langle S_{42}, \lor, \land \rangle$ 是有限布尔代数，显式构造它与幂集布尔代数 $\langle P(\{a, b, c\}), \cup, \cap \rangle$ 之间的一个\textbf{同构映射} $f$（写出全部 $8$ 个元素的对应关系），并说明为何任意 $6$ 元集合上都不可能构造出布尔代数。（6 分）}
+
+\end{document}

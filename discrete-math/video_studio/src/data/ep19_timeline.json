@@ -1,0 +1,690 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1440,
+  "bpm": 90.0,
+  "framesPerBeat": 20,
+  "totalFrames": 6330,
+  "totalDuration": 211.0,
+  "tts": {
+    "provider": "MiniMax Domestic",
+    "model": "speech-2.8-hd",
+    "voiceId": "Chinese (Mandarin)_Gentleman",
+    "speed": 1.0,
+    "pitch": 0
+  },
+  "scenes": [
+    {
+      "id": "s01_hook",
+      "start": 0.0,
+      "end": 16.6667,
+      "startFrame": 0,
+      "endFrame": 500,
+      "durationFrames": 500,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 15.602,
+      "tailFrames": 21,
+      "tailSec": 0.7,
+      "audioPath": "/tmp/lisan_ep19_audio/s01_hook.mp3",
+      "subtitles": [
+        {
+          "text": "图论卷里最爱拼盘出3道送分小题",
+          "startMs": 333,
+          "endMs": 3402,
+          "localStartFrame": 10,
+          "localEndFrame": 102,
+          "globalStartFrame": 10,
+          "globalEndFrame": 102
+        },
+        {
+          "text": "却最易丢分",
+          "startMs": 3402,
+          "endMs": 4540,
+          "localStartFrame": 102,
+          "localEndFrame": 136,
+          "globalStartFrame": 102,
+          "globalEndFrame": 136
+        },
+        {
+          "text": "波兰式总写反顺序",
+          "startMs": 4780,
+          "endMs": 6776,
+          "localStartFrame": 143,
+          "localEndFrame": 203,
+          "globalStartFrame": 143,
+          "globalEndFrame": 203
+        },
+        {
+          "text": "平面图数自环悬挂边、画对偶图老漏边",
+          "startMs": 6776,
+          "endMs": 10489,
+          "localStartFrame": 203,
+          "localEndFrame": 315,
+          "globalStartFrame": 203,
+          "globalEndFrame": 315
+        },
+        {
+          "text": "点着色只涂色不证下界直接扣一半！",
+          "startMs": 10489,
+          "endMs": 14061,
+          "localStartFrame": 315,
+          "localEndFrame": 422,
+          "globalStartFrame": 315,
+          "globalEndFrame": 422
+        },
+        {
+          "text": "今天一集全补齐！",
+          "startMs": 14321,
+          "endMs": 15835,
+          "localStartFrame": 430,
+          "localEndFrame": 475,
+          "globalStartFrame": 430,
+          "globalEndFrame": 475
+        }
+      ]
+    },
+    {
+      "id": "s02_expr_tree",
+      "start": 16.6667,
+      "end": 69.3333,
+      "startFrame": 500,
+      "endFrame": 2080,
+      "durationFrames": 1580,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 51.732,
+      "tailFrames": 18,
+      "tailSec": 0.6,
+      "audioPath": "/tmp/lisan_ep19_audio/s02_expr_tree.mp3",
+      "subtitles": [
+        {
+          "text": "题型1：表达式树秒出波兰和逆波兰式",
+          "startMs": 333,
+          "endMs": 4749,
+          "localStartFrame": 10,
+          "localEndFrame": 142,
+          "globalStartFrame": 510,
+          "globalEndFrame": 642
+        },
+        {
+          "text": "看母题：(a + b × c) ÷ (d − e)",
+          "startMs": 4989,
+          "endMs": 10427,
+          "localStartFrame": 150,
+          "localEndFrame": 313,
+          "globalStartFrame": 650,
+          "globalEndFrame": 813
+        },
+        {
+          "text": "建树唯一口诀：最后算的放树根",
+          "startMs": 10687,
+          "endMs": 14311,
+          "localStartFrame": 321,
+          "localEndFrame": 429,
+          "globalStartFrame": 821,
+          "globalEndFrame": 929
+        },
+        {
+          "text": "运算符做分支、字母做树叶",
+          "startMs": 14311,
+          "endMs": 17222,
+          "localStartFrame": 429,
+          "localEndFrame": 517,
+          "globalStartFrame": 929,
+          "globalEndFrame": 1017
+        },
+        {
+          "text": "被减数和被除数必须放左子树！",
+          "startMs": 17222,
+          "endMs": 20781,
+          "localStartFrame": 517,
+          "localEndFrame": 623,
+          "globalStartFrame": 1017,
+          "globalEndFrame": 1123
+        },
+        {
+          "text": "这里最后算除号，所以除号当树根",
+          "startMs": 21085,
+          "endMs": 23841,
+          "localStartFrame": 633,
+          "localEndFrame": 715,
+          "globalStartFrame": 1133,
+          "globalEndFrame": 1215
+        },
+        {
+          "text": "左子树画加号，左挂 a，右接乘号挂 b、c",
+          "startMs": 24061,
+          "endMs": 28988,
+          "localStartFrame": 722,
+          "localEndFrame": 870,
+          "globalStartFrame": 1222,
+          "globalEndFrame": 1370
+        },
+        {
+          "text": "右子树画减号，左挂 d、右挂 e",
+          "startMs": 29208,
+          "endMs": 32347,
+          "localStartFrame": 876,
+          "localEndFrame": 970,
+          "globalStartFrame": 1376,
+          "globalEndFrame": 1470
+        },
+        {
+          "text": "2遍扫描直接出答案",
+          "startMs": 32677,
+          "endMs": 34191,
+          "localStartFrame": 980,
+          "localEndFrame": 1026,
+          "globalStartFrame": 1480,
+          "globalEndFrame": 1526
+        },
+        {
+          "text": "前序根左右，波兰式",
+          "startMs": 34411,
+          "endMs": 37133,
+          "localStartFrame": 1032,
+          "localEndFrame": 1114,
+          "globalStartFrame": 1532,
+          "globalEndFrame": 1614
+        },
+        {
+          "text": "÷ + a × b c − d e",
+          "startMs": 37133,
+          "endMs": 43390,
+          "localStartFrame": 1114,
+          "localEndFrame": 1302,
+          "globalStartFrame": 1614,
+          "globalEndFrame": 1802
+        },
+        {
+          "text": "后序左右根，逆波兰式",
+          "startMs": 43630,
+          "endMs": 45736,
+          "localStartFrame": 1309,
+          "localEndFrame": 1372,
+          "globalStartFrame": 1809,
+          "globalEndFrame": 1872
+        },
+        {
+          "text": "a b c × + d e − ÷",
+          "startMs": 45736,
+          "endMs": 50250,
+          "localStartFrame": 1372,
+          "localEndFrame": 1508,
+          "globalStartFrame": 1872,
+          "globalEndFrame": 2008
+        },
+        {
+          "text": "括号彻底消失！",
+          "startMs": 50250,
+          "endMs": 51924,
+          "localStartFrame": 1508,
+          "localEndFrame": 1558,
+          "globalStartFrame": 2008,
+          "globalEndFrame": 2058
+        }
+      ]
+    },
+    {
+      "id": "s03_face_deg",
+      "start": 69.3333,
+      "end": 103.3333,
+      "startFrame": 2080,
+      "endFrame": 3100,
+      "durationFrames": 1020,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 32.76,
+      "tailFrames": 27,
+      "tailSec": 0.9,
+      "audioPath": "/tmp/lisan_ep19_audio/s03_face_deg.mp3",
+      "subtitles": [
+        {
+          "text": "画对偶图前，先扫清面次数2大坑",
+          "startMs": 333,
+          "endMs": 3937,
+          "localStartFrame": 10,
+          "localEndFrame": 118,
+          "globalStartFrame": 2090,
+          "globalEndFrame": 2198
+        },
+        {
+          "text": "看4点5边的平面图",
+          "startMs": 4177,
+          "endMs": 5861,
+          "localStartFrame": 125,
+          "localEndFrame": 176,
+          "globalStartFrame": 2205,
+          "globalEndFrame": 2256
+        },
+        {
+          "text": "带一条悬挂边和一个自环",
+          "startMs": 5861,
+          "endMs": 7908,
+          "localStartFrame": 176,
+          "localEndFrame": 237,
+          "globalStartFrame": 2256,
+          "globalEndFrame": 2317
+        },
+        {
+          "text": "悬挂边也就是割边，两侧都是同一外部面",
+          "startMs": 8148,
+          "endMs": 12555,
+          "localStartFrame": 244,
+          "localEndFrame": 377,
+          "globalStartFrame": 2324,
+          "globalEndFrame": 2457
+        },
+        {
+          "text": "沿边界绕一圈，正反走两趟",
+          "startMs": 12555,
+          "endMs": 15826,
+          "localStartFrame": 377,
+          "localEndFrame": 475,
+          "globalStartFrame": 2457,
+          "globalEndFrame": 2555
+        },
+        {
+          "text": "所以算 2 度！",
+          "startMs": 15826,
+          "endMs": 17765,
+          "localStartFrame": 475,
+          "localEndFrame": 533,
+          "globalStartFrame": 2555,
+          "globalEndFrame": 2613
+        },
+        {
+          "text": "自环内部围出一个 1 度小面",
+          "startMs": 18097,
+          "endMs": 20253,
+          "localStartFrame": 543,
+          "localEndFrame": 608,
+          "globalStartFrame": 2623,
+          "globalEndFrame": 2688
+        },
+        {
+          "text": "外部面再贡献 1 度",
+          "startMs": 20253,
+          "endMs": 21956,
+          "localStartFrame": 608,
+          "localEndFrame": 659,
+          "globalStartFrame": 2688,
+          "globalEndFrame": 2739
+        },
+        {
+          "text": "立刻用黄金双锁验算",
+          "startMs": 22196,
+          "endMs": 23911,
+          "localStartFrame": 666,
+          "localEndFrame": 717,
+          "globalStartFrame": 2746,
+          "globalEndFrame": 2797
+        },
+        {
+          "text": "面次数之和 1 + 3 + 6 = 10",
+          "startMs": 23911,
+          "endMs": 27054,
+          "localStartFrame": 717,
+          "localEndFrame": 812,
+          "globalStartFrame": 2797,
+          "globalEndFrame": 2892
+        },
+        {
+          "text": "正好等于 2m",
+          "startMs": 27054,
+          "endMs": 28908,
+          "localStartFrame": 812,
+          "localEndFrame": 867,
+          "globalStartFrame": 2892,
+          "globalEndFrame": 2947
+        },
+        {
+          "text": "欧拉公式 4 − 5 + 3 = 2，零失误！",
+          "startMs": 28908,
+          "endMs": 32928,
+          "localStartFrame": 867,
+          "localEndFrame": 988,
+          "globalStartFrame": 2947,
+          "globalEndFrame": 3068
+        }
+      ]
+    },
+    {
+      "id": "s04_dual_graph",
+      "start": 103.3333,
+      "end": 151.3333,
+      "startFrame": 3100,
+      "endFrame": 4540,
+      "durationFrames": 1440,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 47.016,
+      "tailFrames": 19,
+      "tailSec": 0.6333,
+      "audioPath": "/tmp/lisan_ep19_audio/s04_dual_graph.mp3",
+      "subtitles": [
+        {
+          "text": "题型2：手把手画对偶图 G*",
+          "startMs": 333,
+          "endMs": 4029,
+          "localStartFrame": 10,
+          "localEndFrame": 121,
+          "globalStartFrame": 3110,
+          "globalEndFrame": 3221
+        },
+        {
+          "text": "母题是四边形加对角线：4点5边",
+          "startMs": 4269,
+          "endMs": 8150,
+          "localStartFrame": 128,
+          "localEndFrame": 244,
+          "globalStartFrame": 3228,
+          "globalEndFrame": 3344
+        },
+        {
+          "text": "3个面 R₁、R₂ 和外部面 R₀",
+          "startMs": 8150,
+          "endMs": 12099,
+          "localStartFrame": 244,
+          "localEndFrame": 363,
+          "globalStartFrame": 3344,
+          "globalEndFrame": 3463
+        },
+        {
+          "text": "第1步面里点星：3个面各放一颗星",
+          "startMs": 12359,
+          "endMs": 17431,
+          "localStartFrame": 371,
+          "localEndFrame": 523,
+          "globalStartFrame": 3471,
+          "globalEndFrame": 3623
+        },
+        {
+          "text": "别漏外部面 R₀！",
+          "startMs": 17431,
+          "endMs": 19422,
+          "localStartFrame": 523,
+          "localEndFrame": 583,
+          "globalStartFrame": 3623,
+          "globalEndFrame": 3683
+        },
+        {
+          "text": "第2步跨边连虚线",
+          "startMs": 19753,
+          "endMs": 21552,
+          "localStartFrame": 593,
+          "localEndFrame": 647,
+          "globalStartFrame": 3693,
+          "globalEndFrame": 3747
+        },
+        {
+          "text": "原图每条边穿一条虚线，接通两侧面的星",
+          "startMs": 21552,
+          "endMs": 24982,
+          "localStartFrame": 647,
+          "localEndFrame": 749,
+          "globalStartFrame": 3747,
+          "globalEndFrame": 3849
+        },
+        {
+          "text": "对角线连出 v₁* 到 v₂*",
+          "startMs": 25202,
+          "endMs": 27896,
+          "localStartFrame": 756,
+          "localEndFrame": 837,
+          "globalStartFrame": 3856,
+          "globalEndFrame": 3937
+        },
+        {
+          "text": "左右外框各穿两条",
+          "startMs": 27896,
+          "endMs": 30168,
+          "localStartFrame": 837,
+          "localEndFrame": 905,
+          "globalStartFrame": 3937,
+          "globalEndFrame": 4005
+        },
+        {
+          "text": "连成通向 v₀* 的两组平行边",
+          "startMs": 30168,
+          "endMs": 32857,
+          "localStartFrame": 905,
+          "localEndFrame": 986,
+          "globalStartFrame": 4005,
+          "globalEndFrame": 4086
+        },
+        {
+          "text": "第3步核对3大等式",
+          "startMs": 33181,
+          "endMs": 35744,
+          "localStartFrame": 995,
+          "localEndFrame": 1072,
+          "globalStartFrame": 4095,
+          "globalEndFrame": 4172
+        },
+        {
+          "text": "对偶点数 n* = r = 3",
+          "startMs": 35744,
+          "endMs": 38131,
+          "localStartFrame": 1072,
+          "localEndFrame": 1144,
+          "globalStartFrame": 4172,
+          "globalEndFrame": 4244
+        },
+        {
+          "text": "边数 m* = m = 5",
+          "startMs": 38131,
+          "endMs": 40369,
+          "localStartFrame": 1144,
+          "localEndFrame": 1211,
+          "globalStartFrame": 4244,
+          "globalEndFrame": 4311
+        },
+        {
+          "text": "度数 = 面次数 3、3、4！",
+          "startMs": 40369,
+          "endMs": 44296,
+          "localStartFrame": 1211,
+          "localEndFrame": 1329,
+          "globalStartFrame": 4311,
+          "globalEndFrame": 4429
+        },
+        {
+          "text": "记住：对偶图允许有平行边和自环！",
+          "startMs": 44536,
+          "endMs": 47199,
+          "localStartFrame": 1336,
+          "localEndFrame": 1416,
+          "globalStartFrame": 4436,
+          "globalEndFrame": 4516
+        }
+      ]
+    },
+    {
+      "id": "s05_coloring",
+      "start": 151.3333,
+      "end": 189.0,
+      "startFrame": 4540,
+      "endFrame": 5670,
+      "durationFrames": 1130,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 36.504,
+      "tailFrames": 24,
+      "tailSec": 0.8,
+      "audioPath": "/tmp/lisan_ep19_audio/s05_coloring.mp3",
+      "subtitles": [
+        {
+          "text": "题型3：求点着色数，必须用2步夹逼法",
+          "startMs": 333,
+          "endMs": 4192,
+          "localStartFrame": 10,
+          "localEndFrame": 126,
+          "globalStartFrame": 4550,
+          "globalEndFrame": 4666
+        },
+        {
+          "text": "母题是5点轮图 W₄",
+          "startMs": 4432,
+          "endMs": 6807,
+          "localStartFrame": 133,
+          "localEndFrame": 204,
+          "globalStartFrame": 4673,
+          "globalEndFrame": 4744
+        },
+        {
+          "text": "中心 v₀ 连着外圈四点",
+          "startMs": 6807,
+          "endMs": 9406,
+          "localStartFrame": 204,
+          "localEndFrame": 282,
+          "globalStartFrame": 4744,
+          "globalEndFrame": 4822
+        },
+        {
+          "text": "第1步定下界：圈出三角形",
+          "startMs": 9666,
+          "endMs": 12417,
+          "localStartFrame": 290,
+          "localEndFrame": 373,
+          "globalStartFrame": 4830,
+          "globalEndFrame": 4913
+        },
+        {
+          "text": "三点两两相邻必须不同色",
+          "startMs": 12417,
+          "endMs": 15498,
+          "localStartFrame": 373,
+          "localEndFrame": 465,
+          "globalStartFrame": 4913,
+          "globalEndFrame": 5005
+        },
+        {
+          "text": "故 χ(W₄) ≥ 3！",
+          "startMs": 15498,
+          "endMs": 17832,
+          "localStartFrame": 465,
+          "localEndFrame": 535,
+          "globalStartFrame": 5005,
+          "globalEndFrame": 5075
+        },
+        {
+          "text": "第2步给方案定上界：中心 v₀ 涂朱红",
+          "startMs": 18133,
+          "endMs": 22237,
+          "localStartFrame": 544,
+          "localEndFrame": 667,
+          "globalStartFrame": 5084,
+          "globalEndFrame": 5207
+        },
+        {
+          "text": "外圈偶圈交替涂金色和纸白",
+          "startMs": 22237,
+          "endMs": 25127,
+          "localStartFrame": 667,
+          "localEndFrame": 754,
+          "globalStartFrame": 5207,
+          "globalEndFrame": 5294
+        },
+        {
+          "text": "合法 3-着色成立，故 χ(W₄) ≤ 3",
+          "startMs": 25127,
+          "endMs": 29074,
+          "localStartFrame": 754,
+          "localEndFrame": 872,
+          "globalStartFrame": 5294,
+          "globalEndFrame": 5412
+        },
+        {
+          "text": "上下夹逼，稳得 χ(W₄) = 3！",
+          "startMs": 29314,
+          "endMs": 31466,
+          "localStartFrame": 879,
+          "localEndFrame": 944,
+          "globalStartFrame": 5419,
+          "globalEndFrame": 5484
+        },
+        {
+          "text": "切记：只涂色不证为何 2 色不够",
+          "startMs": 31706,
+          "endMs": 34968,
+          "localStartFrame": 951,
+          "localEndFrame": 1049,
+          "globalStartFrame": 5491,
+          "globalEndFrame": 5589
+        },
+        {
+          "text": "考场必扣证明分！",
+          "startMs": 34968,
+          "endMs": 36680,
+          "localStartFrame": 1049,
+          "localEndFrame": 1100,
+          "globalStartFrame": 5589,
+          "globalEndFrame": 5640
+        }
+      ]
+    },
+    {
+      "id": "s06_quiz",
+      "start": 189.0,
+      "end": 211.0,
+      "startFrame": 5670,
+      "endFrame": 6330,
+      "durationFrames": 660,
+      "audioOffsetFrames": 10,
+      "audioOffsetMs": 333,
+      "audioDurationSec": 19.1495,
+      "tailFrames": 75,
+      "tailSec": 2.5,
+      "audioPath": "/tmp/lisan_ep19_audio/s06_quiz.mp3",
+      "subtitles": [
+        {
+          "text": "最后3道阶梯自测题趁热练手",
+          "startMs": 333,
+          "endMs": 2741,
+          "localStartFrame": 10,
+          "localEndFrame": 82,
+          "globalStartFrame": 5680,
+          "globalEndFrame": 5752
+        },
+        {
+          "text": "第1题10秒热身，写出波兰式和逆波兰式",
+          "startMs": 3001,
+          "endMs": 8566,
+          "localStartFrame": 90,
+          "localEndFrame": 257,
+          "globalStartFrame": 5760,
+          "globalEndFrame": 5927
+        },
+        {
+          "text": "第2题用欧拉公式速算对偶图点数和边数",
+          "startMs": 8806,
+          "endMs": 12375,
+          "localStartFrame": 264,
+          "localEndFrame": 371,
+          "globalStartFrame": 5934,
+          "globalEndFrame": 6041
+        },
+        {
+          "text": "第3题夹逼求5阶奇圈 C₅ 的点着色数",
+          "startMs": 12615,
+          "endMs": 15836,
+          "localStartFrame": 378,
+          "localEndFrame": 475,
+          "globalStartFrame": 6048,
+          "globalEndFrame": 6145
+        },
+        {
+          "text": "现在截屏试算，完整解析放评论区！",
+          "startMs": 16116,
+          "endMs": 19383,
+          "localStartFrame": 483,
+          "localEndFrame": 581,
+          "globalStartFrame": 6153,
+          "globalEndFrame": 6251
+        }
+      ]
+    }
+  ]
+}

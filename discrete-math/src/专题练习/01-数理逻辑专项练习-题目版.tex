@@ -1,0 +1,150 @@
+% 使用 XeLaTeX 编译。
+\documentclass[UTF8,10.5pt,fontset=none]{ctexart}
+\usepackage[a4paper,left=18.5mm,right=18.5mm,top=16.5mm,bottom=16.5mm,headheight=14pt,headsep=4.5mm,footskip=9mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\usepackage{amsmath,unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage{array,booktabs,enumitem,fancyhdr,lastpage,needspace,tabularx}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\newcommand{\examfoot}{\fontsize{9}{12}\selectfont 第 \thepage{} 页\enspace / \enspace 共 \pageref*{LastPage} 页}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\examfoot}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{9}{12}\selectfont 南京航空航天大学\enspace·\enspace《离散数学》专项练习（一）：数理逻辑（第 1--5 章）}
+\fancyhead[R]{\fontsize{9}{12}\selectfont 题目卷}
+\fancyfoot[C]{\examfoot}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.12}
+\raggedbottom
+
+\newcommand{\headq}[3]{\par\Needspace{4\baselineskip}\addvspace{7.5pt}
+  {\bfseries #1、#2}\hfill{\small（#3 分）}\par\nobreak\vspace{2.5pt}}
+\newcommand{\subq}[2]{\par\vspace{2.2pt}\hangindent=1.9em\hangafter=1
+  \makebox[1.9em][l]{（#1）}#2\par}
+\newcommand{\subsubq}[2]{\par\vspace{1.6pt}\hangindent=3.8em\hangafter=1
+  \hspace*{1.9em}\makebox[1.9em][l]{（#1）}#2\par}
+
+\hypersetup{pdftitle={南京航空航天大学《离散数学》专项练习（一）：数理逻辑（第 1--5 章）—— 题目卷}}
+
+\begin{document}
+\thispagestyle{plain}
+
+\begin{center}
+  {\fontsize{14.5}{20}\selectfont\bfseries 南京航空航天大学《离散数学》专项练习（一）}\\[3pt]
+  {\fontsize{11.5}{15}\selectfont\bfseries 板块 1：数理逻辑（第 1--5 章）}\\[5pt]
+  {\small 专题强化版 \quad$\vert$\quad 全卷 8 道大题（无选填判断） \qquad 满分：100 分 \qquad 建议时长：100 分钟}\\[6pt]
+  {\small 姓名：\underline{\hspace{28mm}} \qquad 学号：\underline{\hspace{30mm}} \qquad 班级：\underline{\hspace{24mm}}}\\[7pt]
+  \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}
+    \hline
+    题号 & 一 & 二 & 三 & 四 & 五 & 六 & 七 & 八 & 总分 \\
+    \hline
+    得分 & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{000} & \phantom{0000} \\
+    \hline
+  \end{tabular}
+\end{center}
+\vspace{4pt}
+
+% --------------------- 知识点覆盖清单 ---------------------
+{\centering\footnotesize
+\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\linewidth}{@{} c X c | c X c @{}}
+\toprule
+\textbf{题号} & \textbf{核心考点（对应章节）} & \textbf{分值} & \textbf{题号} & \textbf{核心考点（对应章节）} & \textbf{分值} \\
+\midrule
+一 & 命题符号化、真值表与公式类型（第 1 章） & 12 & 五 & 自然推理：CP 附加前提法与归谬法（第 3 章） & 14 \\
+二 & 命题逻辑等值演算与重言式证明（第 2 章） & 12 & 六 & 一阶逻辑全总个体域符号化（第 4 章） & 12 \\
+三 & 等值演算法求主范式与选型决策（第 2 章） & 14 & 七 & 有限域解释、消量词与非等值反例（第 4--5 章） & 12 \\
+四 & 命题逻辑自然推理：直接证明法（第 3 章） & 12 & 八 & 一阶逻辑等值演算与前束范式（第 5 章） & 12 \\
+\bottomrule
+\end{tabularx}\par}
+\vspace{3pt}
+{\fontsize{8.3}{11.5}\selectfont 说明：证明题须以“证：”开头并逐行注明推导依据；求主范式时须遵循极小项“$0$ 配否定、$1$ 配肯定”与极大项“$1$ 配否定、$0$ 配肯定”的课程约定；本卷严格对齐课程大纲，不涉及超纲的一阶逻辑推理证明。}
+\vspace{2pt}
+
+% ===================== 一 =====================
+\headq{一}{命题符号化、真值表与公式类型判别}{12}
+某高校校园云算力平台制定了 GPU 集群高优先级任务调度规则，涉及三个原子命题：$p$：用户通过实名额度审核；$q$：任务进入高优先级加速队列；$r$：集群当前处于空闲时段。平台规定以下三条规则须同时成立：
+\begin{itemize}[leftmargin=2em,itemsep=1.2pt,topsep=2.5pt,parsep=0pt]
+  \item 规则 1：“任务进入高优先级加速队列，\textbf{仅当}用户通过实名额度审核”；
+  \item 规则 2：“\textbf{除非}集群当前处于空闲时段，\textbf{否则}任务不能进入高优先级加速队列”；
+  \item 规则 3：“\textbf{只要}用户通过实名额度审核且集群当前处于空闲时段，任务\textbf{就}进入高优先级加速队列”。
+\end{itemize}
+\subq{1}{（3 分）分别将三条规则符号化，并将其合取构成调度规则对应的命题公式 $A$；}
+\subq{2}{（6 分）列出公式 $A$ 的完整真值表（须包含三条规则对应的子公式列），并指出 $A$ 的全部成真赋值与成假赋值；}
+\subq{3}{（3 分）判断 $A$ 的公式类型（重言式、矛盾式或非重言可满足式）；再结合真值表判断 $A$ 与公式 $B = q \leftrightarrow (p \land r)$ 是否逻辑等值，并说明理由。}
+
+% ===================== 二 =====================
+\headq{二}{命题逻辑等值演算}{12}
+\textbf{禁用真值表}，仅利用命题逻辑基本等值式（如蕴含等值式、等价等值式、德摩根律、分配律、吸收律、排中律、矛盾律等）完成下列两题，每步须写明所用等值式名称：
+\subq{1}{（6 分）将命题公式 $F = \big((p \to q) \land \neg q\big) \lor \big(\neg(p \land \neg q) \land \neg p\big)$ 化简为最简形式；}
+\subq{2}{（6 分）证明命题公式 $G = \big((p \leftrightarrow q) \land (q \to r)\big) \to (p \to r)$ 是重言式。}
+
+% ===================== 三 =====================
+\headq{三}{主析取范式与主合取范式综合（等值演算法与选型决策）}{14}
+某无人机试飞组拟为夜航测绘任务配置传感载荷，候选设备包括激光雷达、红外热像仪与毫米波雷达。设原子命题 $p$：挂载激光雷达；$q$：挂载红外热像仪；$r$：挂载毫米波雷达。受机身载重与夜航安全规范约束，载荷配置方案必须同时满足以下三条条件：
+\begin{itemize}[leftmargin=2em,itemsep=1.2pt,topsep=2.5pt,parsep=0pt]
+  \item 条件 1：“若不挂载激光雷达，则必须挂载红外热像仪”；
+  \item 条件 2：“若挂载激光雷达，则不能挂载毫米波雷达”；
+  \item 条件 3：“红外热像仪与毫米波雷达至少挂载一种”。
+\end{itemize}
+\subq{1}{（3 分）将上述三条条件合取，用 $p, q, r$ 写出总约束公式 $A$；}
+\subq{2}{（5 分）\textbf{用等值演算法}（不能仅靠列真值表）求 $A$ 的主合取范式（写出消蕴含、补缺项、去重与排序全过程，并同时给出极大项编码 $M_i$ 形式与完整展开式）；}
+\subq{3}{（3 分）利用主范式编码的互补关系，写出 $A$ 的主析取范式（同时给出极小项编码 $m_i$ 形式与完整展开式）；}
+\subq{4}{（3 分）结合主析取范式的成真赋值，列出所有合法的载荷挂载方案；若本次夜航任务进一步要求\textbf{至少挂载两种传感载荷}，则应选择哪几种方案？}
+
+% ===================== 四 =====================
+\headq{四}{命题逻辑自然推理——直接证明法}{12}
+在自然推理系统 $P$ 中，使用\textbf{直接证明法}构造下列两道推理的形式证明（先写“证：”，每步标明序号、公式及引用行号与推理规则名称）：
+\subq{1}{（6 分）前提：$(p \lor q) \to r,\; r \to s,\; \neg s \land t,\; \neg p \to u$；\quad 结论：$u$。}
+\subq{2}{（6 分）前提：$p \to q,\; r \to \neg q,\; p \lor s,\; r \land t,\; (s \land t) \to w$；\quad 结论：$w \land \neg p$。}
+
+% ===================== 五 =====================
+\headq{五}{命题逻辑自然推理——附加前提证明法（CP 规则）与归谬法}{14}
+\subq{1}{（8 分，应用情境 + 附加前提证明法）某企业核心业务网关制定了如下安全运维推理陈述：
+
+“如果网络防火墙开启深度包检测，则异常流量会被成功拦截；只要异常流量被成功拦截，后端数据库负载就不会激增；如果后端数据库负载没有激增且系统未启用限流降级，则核心业务不会响应超时；现已知核心业务发生了响应超时。所以，如果网络防火墙开启深度包检测，则系统自动启用了限流降级。”
+
+设原子命题：$p$：网络防火墙开启深度包检测；$q$：异常流量被成功拦截；$r$：后端数据库负载激增；$s$：系统自动启用限流降级；$t$：核心业务响应超时。}
+\subsubq{a}{（3 分）找准结论并写出全部前提与结论的符号化形式；}
+\subsubq{b}{（5 分）在自然推理系统 $P$ 中，使用\textbf{附加前提证明法（CP 规则）}构造规范推理证明，证明上述推理有效。}
+
+\subq{2}{（6 分，归谬法 / 反证法）在自然推理系统 $P$ 中，使用\textbf{归谬法（反证法）}构造下列推理的形式证明：
+
+前提：$p \to q,\; \neg q \lor r,\; \neg r \lor \neg p,\; p \lor s$；\quad 结论：$s$。}
+
+% ===================== 六 =====================
+\headq{六}{一阶逻辑自然语言符号化}{12}
+设个体域为\textbf{全总个体域}，定义一元特性谓词 $R(x)$：$x$ 是科研人员；$P(x)$：$x$ 是学术论文；一元谓词 $E(x)$：$x$ 是优秀论文；二元谓词 $W(x, y)$：$x$ 撰写了 $y$；$C(x, y)$：$x$ 引用了 $y$（可使用等词 $=$ 表示个体相同）。请将下列四句话符号化为一阶逻辑公式：
+\subq{1}{（3 分）并非每一位科研人员都撰写过优秀论文；}
+\subq{2}{（3 分）存在一位科研人员，他引用了所有优秀论文；}
+\subq{3}{（3 分）没有任何科研人员引用自己撰写的论文；}
+\subq{4}{（3 分）每篇学术论文都\textbf{恰有}一位科研人员撰写。}
+
+% ===================== 七 =====================
+\headq{七}{一阶逻辑解释、消去量词与非等值反例构造}{12}
+\subq{1}{（6 分）设有限个体域 $D = \{1, 2\}$，给定解释 $I$：个体常项 $a = 1$；一元谓词 $F(x)$ 解释为“$x$ 是偶数”（即 $F(1) = 0,\; F(2) = 1$）；二元谓词 $G(x, y)$ 解释为“$x < y$”（即 $G(1, 2) = 1$，其余 $G(1, 1) = G(2, 1) = G(2, 2) = 0$）。在解释 $I$ 下，先\textbf{消去量词}写出等价的命题表达式，再计算下列两个闭式的真值：}
+\subsubq{a}{（3 分）$A_1 = \forall x\big(F(x) \to \exists y\, G(y, x)\big)$；}
+\subsubq{b}{（3 分）$A_2 = \exists x\big(G(a, x) \land \forall y\,(G(y, x) \to F(y))\big)$。}
+
+\subq{2}{（6 分）在有限个体域 $D = \{a, b\}$ 上，分别消去量词并构造具体解释（明确给出各谓词在 $D$ 上每一项的 $0/1$ 真值），证明下列两组公式\textbf{不逻辑等值}：}
+\subsubq{a}{（3 分）$\exists x\big(P(x) \land Q(x)\big)$ \quad 与 \quad $\exists x\, P(x) \land \exists x\, Q(x)$；}
+\subsubq{b}{（3 分）$\forall x\exists y\, R(x, y)$ \quad 与 \quad $\exists y\forall x\, R(x, y)$。}
+
+% ===================== 八 =====================
+\headq{八}{一阶逻辑等值演算与前束范式}{12}
+用一阶逻辑等值演算法求下列两道公式的一个\textbf{前束范式}（必须完整写出变元自由/约束识别、换名消重名、消蕴含与否定跨量词右移、量词辖域扩张前置各步骤）：
+\subq{1}{（6 分）$A = \exists x\, P(x, y) \to \forall y\, Q(x, y)$；}
+\subq{2}{（6 分）$B = \neg\Big(\forall x\,\big(F(x) \to \exists y\, G(x, y)\big) \land \exists x\, H(x, z)\Big)$，并在化简完成后简要说明所得前束范式中 $\exists x$ 与 $\forall y$ 的相对顺序能否交换。}
+
+\end{document}

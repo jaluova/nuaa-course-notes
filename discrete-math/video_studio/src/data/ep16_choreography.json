@@ -1,0 +1,68 @@
+{
+  "episode": "ep16_fol_counterexample_reductio",
+  "title": "一阶逻辑造反例与归谬法推理",
+  "fps": 30,
+  "totalFrames": 6740,
+  "finalHoldGlobalFrame": 6678,
+  "labRangesFrames": [
+    [550, 1550],
+    [3380, 4540]
+  ],
+  "audioEventMap": [
+    { "sceneId": "s01_hook", "localFrame": 12, "globalFrame": 12, "sfxId": "paper_turn", "vol": 0.24, "pan": -0.05 },
+    { "sceneId": "s01_hook", "localFrame": 114, "globalFrame": 114, "sfxId": "ui_pop", "vol": 0.24, "pan": -0.08 },
+    { "sceneId": "s01_hook", "localFrame": 250, "globalFrame": 250, "sfxId": "marker_swipe", "vol": 0.26, "pan": 0.0 },
+    { "sceneId": "s01_hook", "localFrame": 306, "globalFrame": 306, "sfxId": "ui_pop", "vol": 0.24, "pan": 0.08 },
+    { "sceneId": "s01_hook", "localFrame": 467, "globalFrame": 467, "sfxId": "soft_chime", "vol": 0.26, "pan": 0.0 },
+    { "sceneId": "s01_hook", "localFrame": 530, "globalFrame": 530, "sfxId": "camera_whoosh", "vol": 0.28, "pan": 0.0 },
+
+    { "sceneId": "s02_expand_rule", "localFrame": 14, "globalFrame": 564, "sfxId": "ui_pop", "vol": 0.24, "pan": 0.0 },
+    { "sceneId": "s02_expand_rule", "localFrame": 197, "globalFrame": 747, "sfxId": "pen_write", "vol": 0.24, "pan": -0.08 },
+    { "sceneId": "s02_expand_rule", "localFrame": 390, "globalFrame": 940, "sfxId": "mech_tick", "vol": 0.25, "pan": -0.04 },
+    { "sceneId": "s02_expand_rule", "localFrame": 463, "globalFrame": 1013, "sfxId": "pen_write", "vol": 0.24, "pan": 0.08 },
+    { "sceneId": "s02_expand_rule", "localFrame": 696, "globalFrame": 1246, "sfxId": "mech_tick", "vol": 0.25, "pan": 0.04 },
+    { "sceneId": "s02_expand_rule", "localFrame": 765, "globalFrame": 1315, "sfxId": "soft_chime", "vol": 0.26, "pan": 0.0 },
+    { "sceneId": "s02_expand_rule", "localFrame": 980, "globalFrame": 1530, "sfxId": "camera_whoosh", "vol": 0.28, "pan": 0.0 },
+
+    { "sceneId": "s03_counter_ex", "localFrame": 14, "globalFrame": 1564, "sfxId": "paper_turn", "vol": 0.24, "pan": 0.0 },
+    { "sceneId": "s03_counter_ex", "localFrame": 382, "globalFrame": 1932, "sfxId": "pen_write", "vol": 0.24, "pan": -0.06 },
+    { "sceneId": "s03_counter_ex", "localFrame": 557, "globalFrame": 2107, "sfxId": "pen_write", "vol": 0.24, "pan": 0.06 },
+    { "sceneId": "s03_counter_ex", "localFrame": 700, "globalFrame": 2250, "sfxId": "ui_pop", "vol": 0.26, "pan": 0.0 },
+    { "sceneId": "s03_counter_ex", "localFrame": 781, "globalFrame": 2331, "sfxId": "mech_tick", "vol": 0.24, "pan": -0.06 },
+    { "sceneId": "s03_counter_ex", "localFrame": 874, "globalFrame": 2424, "sfxId": "mech_tick", "vol": 0.24, "pan": 0.06 },
+    { "sceneId": "s03_counter_ex", "localFrame": 957, "globalFrame": 2507, "sfxId": "marker_swipe", "vol": 0.27, "pan": 0.0 },
+    { "sceneId": "s03_counter_ex", "localFrame": 1065, "globalFrame": 2615, "sfxId": "keystroke", "vol": 0.24, "pan": -0.06 },
+    { "sceneId": "s03_counter_ex", "localFrame": 1240, "globalFrame": 2790, "sfxId": "keystroke", "vol": 0.24, "pan": 0.06 },
+    { "sceneId": "s03_counter_ex", "localFrame": 1385, "globalFrame": 2935, "sfxId": "soft_chime", "vol": 0.27, "pan": 0.0 },
+    { "sceneId": "s03_counter_ex", "localFrame": 1466, "globalFrame": 3016, "sfxId": "ui_pop", "vol": 0.25, "pan": 0.0 },
+    { "sceneId": "s03_counter_ex", "localFrame": 1810, "globalFrame": 3360, "sfxId": "camera_whoosh", "vol": 0.28, "pan": 0.0 },
+
+    { "sceneId": "s04_binary_quant", "localFrame": 14, "globalFrame": 3394, "sfxId": "ui_pop", "vol": 0.24, "pan": 0.0 },
+    { "sceneId": "s04_binary_quant", "localFrame": 493, "globalFrame": 3873, "sfxId": "pen_write", "vol": 0.24, "pan": -0.04 },
+    { "sceneId": "s04_binary_quant", "localFrame": 619, "globalFrame": 3999, "sfxId": "mech_tick", "vol": 0.26, "pan": 0.0 },
+    { "sceneId": "s04_binary_quant", "localFrame": 684, "globalFrame": 4064, "sfxId": "marker_swipe", "vol": 0.26, "pan": -0.08 },
+    { "sceneId": "s04_binary_quant", "localFrame": 860, "globalFrame": 4240, "sfxId": "marker_swipe", "vol": 0.26, "pan": 0.08 },
+    { "sceneId": "s04_binary_quant", "localFrame": 1062, "globalFrame": 4442, "sfxId": "soft_chime", "vol": 0.27, "pan": 0.0 },
+    { "sceneId": "s04_binary_quant", "localFrame": 1140, "globalFrame": 4520, "sfxId": "camera_whoosh", "vol": 0.28, "pan": 0.0 },
+
+    { "sceneId": "s05_reductio", "localFrame": 14, "globalFrame": 4554, "sfxId": "paper_turn", "vol": 0.24, "pan": 0.0 },
+    { "sceneId": "s05_reductio", "localFrame": 343, "globalFrame": 4883, "sfxId": "ui_pop", "vol": 0.24, "pan": 0.0 },
+    { "sceneId": "s05_reductio", "localFrame": 396, "globalFrame": 4936, "sfxId": "pen_write", "vol": 0.23, "pan": -0.06 },
+    { "sceneId": "s05_reductio", "localFrame": 556, "globalFrame": 5096, "sfxId": "pen_write", "vol": 0.23, "pan": 0.0 },
+    { "sceneId": "s05_reductio", "localFrame": 689, "globalFrame": 5229, "sfxId": "pen_write", "vol": 0.23, "pan": 0.06 },
+    { "sceneId": "s05_reductio", "localFrame": 794, "globalFrame": 5334, "sfxId": "paper_turn", "vol": 0.24, "pan": 0.0 },
+    { "sceneId": "s05_reductio", "localFrame": 855, "globalFrame": 5395, "sfxId": "keystroke", "vol": 0.23, "pan": -0.06 },
+    { "sceneId": "s05_reductio", "localFrame": 954, "globalFrame": 5494, "sfxId": "mech_tick", "vol": 0.24, "pan": 0.04 },
+    { "sceneId": "s05_reductio", "localFrame": 1019, "globalFrame": 5559, "sfxId": "keystroke", "vol": 0.23, "pan": -0.04 },
+    { "sceneId": "s05_reductio", "localFrame": 1184, "globalFrame": 5724, "sfxId": "keystroke", "vol": 0.23, "pan": 0.04 },
+    { "sceneId": "s05_reductio", "localFrame": 1328, "globalFrame": 5868, "sfxId": "keystroke", "vol": 0.23, "pan": -0.02 },
+    { "sceneId": "s05_reductio", "localFrame": 1389, "globalFrame": 5929, "sfxId": "marker_swipe", "vol": 0.28, "pan": 0.0 },
+    { "sceneId": "s05_reductio", "localFrame": 1489, "globalFrame": 6029, "sfxId": "soft_chime", "vol": 0.28, "pan": 0.0 },
+    { "sceneId": "s05_reductio", "localFrame": 1580, "globalFrame": 6120, "sfxId": "camera_whoosh", "vol": 0.28, "pan": 0.0 },
+
+    { "sceneId": "s06_quiz", "localFrame": 83, "globalFrame": 6223, "sfxId": "ui_pop", "vol": 0.22, "pan": -0.05 },
+    { "sceneId": "s06_quiz", "localFrame": 156, "globalFrame": 6296, "sfxId": "ui_pop", "vol": 0.22, "pan": 0.0 },
+    { "sceneId": "s06_quiz", "localFrame": 286, "globalFrame": 6426, "sfxId": "ui_pop", "vol": 0.22, "pan": 0.05 },
+    { "sceneId": "s06_quiz", "localFrame": 395, "globalFrame": 6535, "sfxId": "soft_chime", "vol": 0.24, "pan": 0.0 }
+  ]
+}

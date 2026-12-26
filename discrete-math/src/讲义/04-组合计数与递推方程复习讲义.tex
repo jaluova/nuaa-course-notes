@@ -1,0 +1,561 @@
+% 使用 XeLaTeX 编译。图形均由 TikZ 绘制，无需外部素材（兼容 Overleaf XeLaTeX）。
+\documentclass[UTF8,10.5pt,fontset=none]{ctexart}
+\usepackage[a4paper,left=19mm,right=19mm,top=20mm,bottom=18mm,headheight=14pt,headsep=5mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\usepackage{amsmath,unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage{array,booktabs,enumitem,fancyhdr,lastpage,needspace,tabularx,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[unicode,hidelinks]{hyperref}
+
+% ---- 版面与章节样式 ----
+\linespread{1.15}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{2pt}
+
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{4.5pt plus 1.5pt minus 1.5pt}%
+  \setlength{\belowdisplayskip}{4.5pt plus 1.5pt minus 1.5pt}%
+  \setlength{\abovedisplayshortskip}{2.5pt plus 1pt minus 1pt}%
+  \setlength{\belowdisplayshortskip}{2.5pt plus 1pt minus 1pt}%
+}
+
+\ctexset{
+  section = {
+    format = \large\bfseries\sffamily\raggedright,
+    name = {,、},
+    number = \chinese{section},
+    beforeskip = 9pt plus 2pt minus 2pt,
+    afterskip = 4pt plus 1pt,
+  },
+  subsection = {
+    format = \normalsize\bfseries\sffamily\raggedright,
+    beforeskip = 7pt plus 2pt minus 1pt,
+    afterskip = 3pt plus 1pt,
+  },
+  subsubsection = {
+    format = \normalsize\bfseries\sffamily\raggedright,
+    beforeskip = 5pt plus 1.5pt minus 1pt,
+    afterskip = 2pt plus 1pt,
+  }
+}
+
+% ---- 页眉与页脚 ----
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily 《离散数学》期末复习讲义 $\cdot$ 第 4 块}
+\fancyhead[R]{\small\sffamily 组合计数与递推方程（第 12--13 章）}
+\fancyfoot[C]{\small 第 \thepage\ 页\ /\ 共 \pageref{LastPage}\ 页}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small 第 \thepage\ 页\ /\ 共 \pageref{LastPage}\ 页}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+% ---- 列表与表格微调 ----
+\setlist[itemize]{leftmargin=1.6em,itemsep=1.5pt,topsep=2pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=1.8em,itemsep=1.5pt,topsep=2pt,parsep=0pt}
+\renewcommand{\arraystretch}{1.22}
+
+% ---- 语义化盒子与标注宏（使用 lrbox 确保列表安全包裹于 TikZ 框内）----
+\newcommand{\examtag}[1]{\textbf{【#1】}}
+\newsavebox{\calloutbuf}
+
+\newenvironment{notebox}[1]{%
+  \par\vspace{4pt}\noindent%
+  \begin{lrbox}{\calloutbuf}%
+  \begin{minipage}{\dimexpr\textwidth-18pt\relax}%
+  {\sffamily\bfseries #1}\par\vspace{2.5pt}\noindent\ignorespaces
+}{%
+  \end{minipage}\end{lrbox}%
+  \begin{tikzpicture}
+    \node[draw=black!75, line width=0.6pt, fill=black!3, rounded corners=2pt,
+          inner xsep=8pt, inner ysep=6pt, anchor=north west] {\usebox{\calloutbuf}};
+  \end{tikzpicture}\par\vspace{4pt}%
+}
+
+\newenvironment{warnbox}[1]{%
+  \par\vspace{5pt}\noindent%
+  \begin{lrbox}{\calloutbuf}%
+  \begin{minipage}{\dimexpr\textwidth-22pt\relax}%
+  {\sffamily\bfseries\normalsize\color{red!75!black} #1}\par\vspace{3pt}\noindent\ignorespaces
+}{%
+  \end{minipage}\end{lrbox}%
+  \begin{tikzpicture}
+    \node[draw=red!70!black, double, double distance=1.1pt, line width=0.7pt, fill=red!3,
+          rounded corners=2pt, inner xsep=9pt, inner ysep=6.5pt, anchor=north west] {\usebox{\calloutbuf}};
+  \end{tikzpicture}\par\vspace{5pt}%
+}
+
+% 例题标题（简洁顶部细线 + 充足防孤立行距，绝不产生页首孤立双线）
+\newcommand{\exhead}[2]{%
+  \par\vspace{4pt}\needspace{7\baselineskip}\noindent%
+  \rule{\textwidth}{0.45pt}\vspace{-1pt}\par\noindent%
+  {\sffamily\bfseries 【例 #1】#2}\par\vspace{1.5pt}\noindent\ignorespaces
+}
+
+\begin{document}
+
+% ---- 标题头 ----
+\thispagestyle{plain}
+\begin{center}
+  {\Large\sffamily\bfseries 《离散数学》第 4 块复习讲义：组合计数与递推方程}\\[3pt]
+  {\small 对应教材第 12--13 章 \quad|\quad 南京航空航天大学（卢晓珍）闭卷考试适用 \quad|\quad 配套课件：《组合数学 1123》}
+\end{center}
+\vspace{-4pt}
+\noindent\rule{\textwidth}{0.9pt}
+
+% ====================================================================
+\section{本章考情定位与复习策略}
+% ====================================================================
+
+\begin{notebox}{课堂考情分级（依据 11-17、11-23、12-01 课堂原话与总复习串讲）}
+\small
+\begin{itemize}
+  \item \examtag{课堂点名必考 $\cdot$ 固定大题} \textbf{第 13 章 递推方程求解}：老师在 11-17（33:48）、11-23（02:23, 39:16）及 12-01 总复习（34:30--38:51）多次明确强调：\textbf{往年几乎必考一道约 10 分大题，且题型非常固定}，核心是\textbf{常系数线性齐次递推}（含重根）与\textbf{常系数线性非齐次递推}（多项式型如 $f(n)=n-1$ 或 $n^2$、指数型如 $f(n)=\beta^n$ 撞车重根）。流程熟练、计算细心即可稳拿满分。
+  \item \examtag{课堂说明不考 / 结合考法} \textbf{第 12 章 基本组合计数}：老师在 11-17（31:13, 33:48）明确说明，\textbf{高中式单纯放球题不考}；本章顶多考\textbf{结合集合、二元关系与函数的计数}（自反、对称、反对称关系个数及函数、双射个数），其余排列组合与多重集公式重在熟练辨认计数模型。
+  \item \examtag{课堂说明拓展 / 了解} \textbf{换元法（归并排序）与差消法（平均时间复杂度）}：老师在 11-23（44:09）及下节（04:28, 06:09）将其定位为拓展/了解内容；其中换元法实质是把分治方程化为常系数非齐次递推，建议掌握以应对算法应用包装题。
+  \item \examtag{补充梳理 $\cdot$ 考场规范} 老师在 11-23（23:46）特别提醒：\textbf{递推大题切勿跳步只写结果！}务必按“化标准形 $\to$ 特征方程与特征根 $\to$ 设特解代原式求系数 $\to$ 写齐次通解 $\to$ 先合并通解再代初值 $\to$ 给出最终解”规范作答，收尾取前两三项代回原式 10 秒验算。
+\end{itemize}
+\end{notebox}
+
+% ====================================================================
+\section{第 12 章\texorpdfstring{\;}{ }基本组合计数}
+% ====================================================================
+
+\subsection{加法法则与乘法法则（课件 P2--5）}
+
+做组合计数先用一句话判别：\textbf{只要选一种办法就能把事做完，用加法（分类）；必须每一步都做完才算完成，用乘法（分步）。}
+\begin{itemize}
+  \item \textbf{加法法则（分类计数）}：完成一件事有 $k$ 类\textbf{两两互斥（不重叠）}的办法，第 $i$ 类有 $p_i$ 种方式，则总方式数为 $p_1 + p_2 + \dots + p_k$。
+  \item \textbf{乘法法则（分步计数）}：完成一件事需分 $k$ 个\textbf{彼此独立}的步骤，第 $i$ 步有 $p_i$ 种方式，则总方式数为 $p_1 \cdot p_2 \cdots p_k$。
+  \item \textbf{结合使用}：复杂计数常“先分类，每类内部分步”或“先分步，每步内部再分类”，做到\textbf{分类不重不漏、分步互不干扰}即可。
+\end{itemize}
+
+\subsection{高频离散模型：集合上的二元关系与函数计数（课件 P6--8）}
+
+\examtag{课堂重点 $\cdot$ 联动第 7、8 章} 设 $A$ 为 $n$ 元集（$|A|=n$）。$A$ 上的二元关系 $R \subseteq A \times A$ 与 $n\times n$ 的 $0\text{--}1$ 关系矩阵 $M_R = (r_{ij})_{n\times n}$ 一一对应（$r_{ij}=1$ 表示 $\langle a_i,a_j\rangle \in R$，$r_{ij}=0$ 表示不在 $R$ 中），因此\textbf{数关系个数，本质就是数关系矩阵里有多少种合法的填 $0$/填 $1$ 方案}。
+
+把 $n^2$ 个格子按位置拆成三块（见图 1）：（1）\textbf{主对角线}（$i=j$）共 $n$ 格；（2）\textbf{严格上三角}（$i<j$）共 $\frac{n^2-n}{2}$ 格；（3）\textbf{严格下三角}（$i>j$）共 $\frac{n^2-n}{2}$ 格，与上三角按 $(r_{ij}, r_{ji})$ 一一镜像配对。
+
+\par\vspace{4pt}\noindent
+\begin{minipage}{\textwidth}
+\centering
+\begin{minipage}[c]{0.40\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.66]
+  % 主对角线 c+r=4；上三角 c+r>4；下三角 c+r<4
+  \foreach \c in {0,...,4}{
+    \foreach \r in {0,...,4}{
+      \pgfmathtruncatemacro{\s}{\c+\r}
+      \ifnum\s=4
+        \fill[black!18] (\c,\r) rectangle (\c+1,\r+1);
+      \else\ifnum\s<4
+        \fill[black!5] (\c,\r) rectangle (\c+1,\r+1);
+      \fi\fi
+    }
+  }
+  \draw[black!65, line width=0.45pt] (0,0) grid (5,5);
+  \draw[black, line width=0.9pt] (0,0) rectangle (5,5);
+
+  \node[font=\footnotesize] at (0.5,4.5) {$r_{11}$};
+  \node[font=\footnotesize] at (2.5,2.5) {$\ddots$};
+  \node[font=\footnotesize] at (4.5,0.5) {$r_{nn}$};
+
+  % 镜像对 (3,4) 与 (0,1)
+  \draw[black, line width=1.05pt] (3,4) rectangle (4,5);
+  \node[font=\footnotesize\bfseries] at (3.5,4.5) {$r_{ij}$};
+  \draw[black, line width=1.05pt] (0,1) rectangle (1,2);
+  \node[font=\footnotesize\bfseries] at (0.5,1.5) {$r_{ji}$};
+
+  \draw[<->, dashed, line width=0.7pt, >=Stealth] (3.02,4.02) -- (0.98,1.98);
+  \node[font=\scriptsize, fill=white, inner sep=1pt] at (2.0,3.02) {镜像配对};
+
+  \node[font=\scriptsize, align=center] (diag) at (-1.35,4.5) {主对角线\\$n$ 格};
+  \draw[->, line width=0.55pt, >=Stealth] (diag.east) -- (0.04,4.5);
+
+  \node[font=\scriptsize, align=center] (up) at (3.4,5.55) {上三角 $(i<j)$：$\frac{n^2-n}{2}$ 格};
+  \draw[->, line width=0.55pt, >=Stealth] (2.8,5.25) -- (2.35,4.82);
+
+  \node[font=\scriptsize, align=center] (lo) at (1.6,-0.55) {下三角 $(i>j)$：$\frac{n^2-n}{2}$ 格};
+  \draw[->, line width=0.55pt, >=Stealth] (1.6,-0.25) -- (1.6,0.32);
+\end{tikzpicture}
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.57\textwidth}
+\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xc@{}}
+\toprule
+\textbf{关系类型} & \textbf{矩阵各区独立填法（乘法法则）} & \textbf{总数} \\
+\midrule
+全部二元关系 & 全部 $n^2$ 格各独立选 $0$ 或 $1$ & $2^{n^2}$ \\
+\textbf{自反关系} & 对角线全锁定为 $1$（$1^n$）；其余 $n^2-n$ 格选 $0/1$ & $2^{n^2-n}$ \\
+\textbf{对称关系} & 对角线 $n$ 格与上三角 $\frac{n^2-n}{2}$ 格各选 $0/1$；下三角由 $r_{ji}=r_{ij}$ 锁定 & $2^{(n^2+n)/2}$ \\
+\textbf{反对称关系} & 对角线 $n$ 格各选 $0/1$（$2^n$）；每对 $(r_{ij},r_{ji})$ 取 $(0,0),(0,1),(1,0)$ 共 $3$ 种 & $2^n \cdot 3^{(n^2-n)/2}$ \\
+反自反关系 & 对角线全锁定为 $0$，其余 $n^2-n$ 格选 $0/1$ & $2^{n^2-n}$ \\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\par\vspace{3pt}{\small\sffamily 图 1\quad $n$ 元集 $A$ 上关系矩阵 $M_R$ 分区示意图与各类二元关系计数推导}
+\end{minipage}\par\vspace{4pt}
+
+\textbf{随堂测验高频易错点（课件 P7--8 原题）}：
+\begin{enumerate}
+  \item \textbf{反对称关系的对角线不受限制！}定义只禁止 $i\neq j$ 时 $r_{ij}$ 与 $r_{ji}$ 同时为 $1$（故每对有 $3$ 种选法），对角线 $r_{ii}$ 可 $0$ 可 $1$（贡献 $2^n$），切勿错选 $3^n \cdot 2^{(n^2-n)/2}$。
+  \item \textbf{$A$ 上的函数与双射个数}：设 $|A|=n$，$A\to A$ 的函数给每个自变量独立选 $n$ 个像之一，由乘法法则有 $n^n$ 个（一般 $A\to B$ 有 $|B|^{|A|}$ 个）；\textbf{双射}（单射且满射）即 $n$ 个像的不重复全排列，共有 $n!$ 个。
+\end{enumerate}
+
+\needspace{10\baselineskip}
+\subsection{四类选取模型、多重集与二项式/多项式定理（课件 P9--19）}
+
+从集合中选 $r$ 个元素，只需追问两个问题：\textbf{（1）允许重复吗？（2）区分先后顺序吗？}由此得四象限总表（表 1）。
+
+\par\vspace{3pt}\noindent
+\begin{minipage}{\textwidth}
+\centering
+{\small\sffamily 表 1\quad 四类基本选取模型总表（$n,k,r$ 为非负整数，规定 $0!=1$）}\par\vspace{2.5pt}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+选取属性 & \textbf{不重复选取（普通 $n$ 元集 $S$）} & \textbf{允许重复选取（$k$ 种元素多重集，$r\le n_i$）} \\
+\midrule
+有序（排列） &
+  \textbf{集合 $r$-排列}：$P(n,r) = \dfrac{n!}{(n-r)!}$（$n \ge r$，否则为 $0$） &
+  \textbf{多重集 $r$-排列（定理 12.2(2)）}：$r$ 个位置各自独立选 $k$ 种元素之一，共 $k^r$ 种 \\[4pt]
+无序（组合） &
+  \textbf{集合 $r$-组合}：$C(n,r) = \dbinom{n}{r} = \dfrac{P(n,r)}{r!} = \dfrac{n!}{r!(n-r)!}$，且 $C(n,r)=C(n,n-r)$ &
+  \textbf{多重集 $r$-组合（定理 12.3，隔板法）}：$C(k+r-1, r) = C(k+r-1, k-1)$ \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par\vspace{4pt}
+
+\begin{itemize}
+  \item \textbf{多重集全排列（定理 12.2(1)）}：设 $S=\{n_1\cdot a_1, \dots, n_k\cdot a_k\}$，$n=n_1+\dots+n_k$（$n_i$ 为元素 $a_i$ 的重复度），全排列数为 $\dfrac{n!}{n_1!\,n_2!\cdots n_k!}$。（直觉：先假定元素全不同排 $n!$，再除以相同元素内部互换的 $n_i!$ 消重。）
+  \item \textbf{多重集 $r$-组合与隔板法（定理 12.3）}：当 $r\le n_i$ 时，$S$ 的 $r$-组合 $\{x_1\cdot a_1,\dots,x_k\cdot a_k\}$ 等价于不定方程 $x_1+\dots+x_k=r$（$x_i\ge 0$ 为整数）的非负整数解个数（也等价于\textbf{$r$ 个相同球放进 $k$ 个不同盒子、允许空盒}）。用 $r$ 个“$1$”代表球、$k-1$ 个“$0$”作隔板，全排列数为 $\dfrac{(r+k-1)!}{r!(k-1)!}=C(k+r-1,r)$。（若要求每盒非空即 $x_i\ge 1$，先每盒放 $1$ 球，变为 $C(r-1,k-1)$。）
+  \item \textbf{二项式定理（定理 12.4）与多项式定理（定理 12.5）}：对正整数 $n$ 及实数 $x,y,x_1,\dots,x_t$，
+  \[(x+y)^n = \sum_{k=0}^{n} \binom{n}{k} x^k y^{n-k}, \qquad (x_1+x_2+\dots+x_t)^n = \sum_{n_1+\dots+n_t=n} \frac{n!}{n_1!\,n_2!\cdots n_t!}\, x_1^{n_1} x_2^{n_2}\cdots x_t^{n_t}\]
+  展开式的多项式系数恰好等于多重集全排列公式。
+\end{itemize}
+
+\subsection{课件典型计数例题精讲（课件 P12, P16--17）}
+
+\exhead{12.1}{模 3 等价类划分与加乘结合（课件 P12 随堂主观题）}
+从 $1\text{--}300$ 中任取 $3$ 个不同的数，使其和能被 $3$ 整除，求取法总数。
+
+\textbf{解：}将 $\{1,2,\dots,300\}$ 按模 $3$ 余数划分为三个互斥等价类，每类各含 $100$ 个数：$A_0=\{3,6,\dots,300\}$，$A_1=\{1,4,\dots,298\}$，$A_2=\{2,5,\dots,299\}$。使三数之和被 $3$ 整除分互斥两类：
+\begin{enumerate}
+  \item \textbf{三数余数相同}（同取自 $A_0$、$A_1$ 或 $A_2$）：$3\,C(100,3) = 3\times\dfrac{100\times 99\times 98}{6} = 485100$；
+  \item \textbf{三数余数各异}（每类各取 $1$ 个，因 $0+1+2\equiv 0\pmod 3$）：$C(100,1)^3 = 100^3 = 1000000$。
+\end{enumerate}
+由加法法则，总取法数为 $3\,C(100,3) + 100^3 = 485100 + 1000000 = 1485100$。
+
+\exhead{12.2}{捆绑法处理间隔限制（课件 P16 随堂主观题）}
+排列 $26$ 个不同的英文字母，使 $a$ 与 $b$ 之间恰有 $7$ 个字母，求排列方法数。
+
+\textbf{解：}分三步构造：（1）定 $a,b$ 相对顺序（$a$ 前或 $b$ 前），有 $2!$ 种；（2）从其余 $24$ 个字母中有序选 $7$ 个排在 $a,b$ 中间，有 $P(24,7)=\frac{24!}{17!}$ 种；（3）将这 $9$ 个字母捆绑为 $1$ 个整体，与剩下 $17$ 个字母共 $18$ 个对象全排列，有 $18!$ 种。由乘法法则得
+\[2!\cdot P(24,7)\cdot 18! = 2\cdot\frac{24!}{17!}\cdot 18! = 2\times 18\cdot 24! = 36\cdot 24!\]
+（验算：$a,b$ 所占位置对 $(i,i+8)$ 有 $1\le i\le 18$ 共 $18$ 种，$a,b$ 互换 $2$ 种，其余 $24$ 字母全排 $24!$，同得 $36\cdot 24!$。）
+
+\exhead{12.3}{均分分组的消序原理（课件 P17 例题）}
+把 $2n$ 个人分成 $n$ 组，每组 $2$ 人，有多少种分法？
+
+\textbf{解：}等价于将 $2n$ 个不同球放入 $n$ 个\textbf{相同}盒子、每盒 $2$ 个。先假定 $n$ 个组有编号，依次选出每组 $2$ 人，有 $C(2n,2)C(2n-2,2)\cdots C(2,2) = \frac{(2n)!}{2^n}$ 种；因组间无编号，同一种分组方案被重复计数了 $n!$ 次，除以 $n!$ 消序得
+\[N = \frac{1}{n!}\,C(2n,2)C(2n-2,2)\cdots C(2,2) = \frac{1}{n!}\cdot\frac{(2n)!}{(2n-2)!\,2!}\cdots\frac{2!}{0!\,2!} = \frac{(2n)!}{2^n\cdot n!}\]
+（小规模验算：$n=2$ 时 $4$ 人分 $2$ 组，$N=\frac{4!}{2^2\cdot 2!}=3$，即 $\{12,34\},\{13,24\},\{14,23\}$，正确。）
+
+% ====================================================================
+\section{第 13 章\texorpdfstring{\;}{ }递推方程及其求解（核心必考大题）}
+% ====================================================================
+
+\subsection{递推方程的概念、建模与求解决策流程（课件 P20--22）}
+
+\textbf{定义 13.1}：把序列 $\{a_n\}$ 的第 $n$ 项 $a_n$ 与前面若干项 $a_i$（$i<n$）联系起来的等式称为\textbf{递推方程}；给定递推方程与恰当数量的\textbf{初值}，即唯一确定序列。
+\begin{itemize}
+  \item \textbf{建模例 1（Hanoi 塔，课件 P21）}：设将 $n$ 盘从 $A$ 借 $B$ 移至 $C$ 需 $T(n)$ 次。先移上 $n-1$ 盘 $A\to B$（$T(n-1)$ 次），再移底盘 $A\to C$（$1$ 次），再把 $n-1$ 盘 $B\to C$（$T(n-1)$ 次），得 $T(n)=2T(n-1)+1,\; T(1)=1$。
+  \item \textbf{建模例 2（Fibonacci 数列，课件 P22）}：序列 $1,1,2,3,5,8,\dots$，满足 $f_n=f_{n-1}+f_{n-2}$，\textbf{课件初值口径为 $f_0=1,\; f_1=1$}（考试严格以题干给定初值为准）。
+\end{itemize}
+
+考场拿到一道递推方程大题，先按图 2 在 5 秒内锁定题型与求解路线：
+
+\par\vspace{4pt}\noindent
+\begin{minipage}{\textwidth}
+\centering
+\begin{tikzpicture}[
+  box/.style={draw=black, line width=0.6pt, rounded corners=2pt, fill=white,
+              font=\footnotesize, align=center, inner sep=4.5pt},
+  keybox/.style={draw=black, line width=1.0pt, rounded corners=2pt, fill=black!6,
+                 font=\footnotesize, align=center, inner sep=4.5pt},
+  arr/.style={->, line width=0.6pt, >=Stealth},
+  darr/.style={->, dashed, line width=0.6pt, >=Stealth}
+]
+  % Row 1
+  \node[keybox, text width=6.2cm] (start) at (8.1, 5.15) {\sffamily\bfseries 拿到递推方程与初值：先判结构类型};
+
+  % Row 2
+  \node[box, text width=3.5cm] (b1) at (2.1, 3.82) {\textbf{分治型}\\含 $W(n/2)$（$n=2^k$）};
+  \node[keybox, text width=5.4cm] (b2) at (8.1, 3.82) {\textbf{常系数线性型（核心必考 10 分）}\\形如 $H(n)-\sum_{i=1}^k a_i H(n-i)=f(n)$};
+  \node[box, text width=3.5cm] (b3) at (14.1, 3.82) {\textbf{含和式型}\\含 $\sum_{i=1}^{n-1} T(i)$};
+
+  % Row 3
+  \node[box, text width=3.5cm] (b1a) at (2.1, 2.30) {\textbf{换元法}：令 $n=2^k$\\$H(k)=W(2^k)$\\或 \textbf{迭代展开法}};
+  \node[keybox, text width=5.4cm] (b2a) at (8.1, 2.30) {移项化\textbf{标准形}（缺项补 $0$）\\列特征方程，求特征根与重数 $e_i$};
+  \node[box, text width=3.5cm] (b3a) at (14.1, 2.30) {\textbf{差消法}：同乘 $n$ 后\\与 $n-1$ 式相减消 $\sum$\\再迭代估算};
+
+  % Row 4
+  \node[box, text width=6.3cm] (hom) at (4.5, 0.58) {\textbf{齐次：}$f(n)=0$\\写通解（$e_i$ 重根配 $e_i-1$ 次多项式）\\$\longrightarrow$ 代入 $k$ 个初值解常数 $c_i$};
+  \node[keybox, text width=6.7cm] (nonhom) at (11.9, 0.58) {\textbf{非齐次：}$f(n)\neq 0$\textbf{（最易考）}\\按表设特解 $H^*(n)$ 代原式求系数 $P$\\$\longrightarrow$ \textbf{先合并} $\bar{H}(n)+H^*(n)$\textbf{，最后代初值}};
+
+  % Row 5
+  \node[box, fill=black!3, text width=11.4cm] (check) at (8.1, -0.78) {{\sffamily\bfseries 考场防错收尾：}将 $n=0,1,2$（或 $n=1,2,3$）代回原递推方程 10 秒验算！};
+
+  % 连线
+  \draw[arr] (start.south) -- (8.1, 4.52) -| (b1.north);
+  \draw[arr] (start.south) -- (b2.north);
+  \draw[arr] (start.south) -- (8.1, 4.52) -| (b3.north);
+
+  \draw[arr] (b1.south) -- (b1a.north);
+  \draw[arr] (b2.south) -- (b2a.north);
+  \draw[arr] (b3.south) -- (b3a.north);
+
+  \draw[darr] (b1a.east) -- node[above, font=\scriptsize, yshift=1pt] {换元转} (b2a.west);
+
+  \draw[arr] (b2a.south) -- (8.1, 1.50) -| (hom.north);
+  \draw[arr] (b2a.south) -- (8.1, 1.50) -| (nonhom.north);
+  \node[font=\scriptsize, fill=white, inner sep=1.2pt] at (6.2, 1.50) {$f(n)=0$};
+  \node[font=\scriptsize, fill=white, inner sep=1.2pt] at (10.0, 1.50) {$f(n)\neq 0$};
+
+  \draw[arr] (hom.south) -- (4.5, -0.22) -| ([xshift=-1.9cm]check.north);
+  \draw[arr] (nonhom.south) -- (11.9, -0.22) -| ([xshift=1.9cm]check.north);
+\end{tikzpicture}
+\par\vspace{3pt}{\small\sffamily 图 2\quad 第 13 章递推方程求解决策流程图}
+\end{minipage}\par\vspace{4pt}
+
+\needspace{8\baselineskip}
+\subsection{方法一：常系数线性齐次递推方程（特征根法，课件 P24--31）}
+
+\subsubsection{标准形与特征方程}
+\textbf{$k$ 阶常系数线性齐次递推方程的标准形}（$a_1,\dots,a_k$ 为已知常数，$a_k \neq 0$；初值 $b_0,\dots,b_{k-1}$ 共 $k$ 个）：
+\[H(n) - a_1 H(n-1) - a_2 H(n-2) - \dots - a_k H(n-k) = 0 \quad (n \ge k), \qquad H(0)=b_0,\;\dots,\;H(k-1)=b_{k-1}\]
+（直觉由来，定理 13.1）猜想等比解 $H(n)=q^n$（$q\neq 0$），代入并消去 $q^{n-k}$，得\textbf{特征方程} $x^k - a_1 x^{k-1} - \dots - a_k = 0$，其根 $q$ 称为\textbf{特征根}。\textbf{两条铁律}：（1）先全部移到等号左边、右边留 $0$ 再抄系数（切忌忘变号）；（2）中间缺 $H(n-j)$ 时对应 $x^{k-j}$ 系数补 $0$，最高次数 $k$ 等于下标最大跨度。
+
+\subsubsection{情况 A：特征根互不相等（无重根，定理 13.3）}
+若 $k$ 个特征根 $q_1, q_2, \dots, q_k$ 互异，则齐次通解为 $H(n) = c_1 q_1^n + c_2 q_2^n + \dots + c_k q_k^n$，待定常数 $c_1,\dots,c_k$ 由 $k$ 个初值列线性方程组求得。
+
+\exhead{13.1}{无重根标准演示——Fibonacci 数列通项公式（课件例 3，P28）}
+求解递推方程 $f_n = f_{n-1} + f_{n-2}$，初值 $f_0 = 1,\; f_1 = 1$。
+
+\textbf{解：}
+\begin{enumerate}
+  \item \textbf{标准形与特征根}：移项得 $f_n - f_{n-1} - f_{n-2} = 0$（$k=2$），特征方程 $x^2 - x - 1 = 0$，两不等实根为 $q_1 = \dfrac{1+\sqrt{5}}{2}$，\;$q_2 = \dfrac{1-\sqrt{5}}{2}$。
+  \item \textbf{写无重根通解}：$f_n = c_1 \left(\dfrac{1+\sqrt{5}}{2}\right)^n + c_2 \left(\dfrac{1-\sqrt{5}}{2}\right)^n$。
+  \item \textbf{代入初值求常数}：令 $n=0,1$ 得
+  \[\begin{cases}
+  c_1 + c_2 = 1 & \text{(1)} \\
+  c_1 \dfrac{1+\sqrt{5}}{2} + c_2 \dfrac{1-\sqrt{5}}{2} = 1 & \text{(2)}
+  \end{cases}\]
+  将 (2) 改写为 $\frac{1}{2}(c_1+c_2) + \frac{\sqrt{5}}{2}(c_1-c_2) = 1$，代入 (1) 得 $c_1 - c_2 = \frac{1}{\sqrt{5}}$。与 (1) 相加、相减立得
+  \[c_1 = \frac{1}{2}\left(1 + \frac{1}{\sqrt{5}}\right) = \frac{1}{\sqrt{5}}\cdot\frac{1+\sqrt{5}}{2}, \qquad c_2 = \frac{1}{2}\left(1 - \frac{1}{\sqrt{5}}\right) = -\frac{1}{\sqrt{5}}\cdot\frac{1-\sqrt{5}}{2}\]
+  \item \textbf{最终解与验算}：合并同底数幂得
+  \[f_n = \frac{1}{\sqrt{5}}\left(\frac{1+\sqrt{5}}{2}\right)^{n+1} - \frac{1}{\sqrt{5}}\left(\frac{1-\sqrt{5}}{2}\right)^{n+1}\]
+  （验算：$n=0$ 时 $f_0=\frac{1}{\sqrt{5}}\cdot\sqrt{5}=1$；$n=1$ 时 $f_1=1$；$n=2$ 时 $f_2=2$，吻合。）
+\end{enumerate}
+
+\needspace{7\baselineskip}
+\subsubsection{情况 B：特征方程有重根（高危易错点！定理 13.4）}
+\textbf{为何要乘 $n$ 的幂？（课件例 4 直觉）} 对 $H(n)-4H(n-1)+4H(n-2)=0$（$H(0)=0, H(1)=1$），特征方程 $(x-2)^2=0$ 有二重根 $2$。若照搬无重根公式写 $c_1 2^n + c_2 2^n = c\cdot 2^n$，两解线性相关合二为一，代初值立得 $c=0$ 且 $2c=1$ 矛盾无解！必须乘以 $n$ 构造线性无关的新解，设 $(c_1+c_2 n)2^n$，代初值得 $c_1=0, c_2=\frac{1}{2}$，即 $H(n)=n\cdot 2^{n-1}$。
+
+\textbf{定理 13.4（有重根通解结构）}：设互异特征根为 $q_1, \dots, q_t$，重数依次为 $e_1, \dots, e_t$（$\sum_{i=1}^t e_i = k$），则每个 $e_i$ 重根对应通解块：
+\[H_i(n) = \bigl(c_{i1} + c_{i2}n + \dots + c_{i e_i} n^{e_i-1}\bigr)\, q_i^n, \qquad H(n) = \sum_{i=1}^{t} H_i(n)\]
+\textbf{速记口诀}：\textbf{$e$ 重根配 $e-1$ 次多项式}（二重根配 $c_1+c_2 n$，三重根配 $c_1+c_2 n+c_3 n^2$），待定常数总数恒等于阶数 $k$。
+
+\exhead{13.2}{三阶缺项 + 二重根完整求解与验算（课件例 5，P31）}
+求解递推方程 $H(n) - 3H(n-1) + 4H(n-3) = 0$（$n \ge 3$），初值 $H(0) = 1,\; H(1) = 0,\; H(2) = 0$。
+
+\textbf{解：}
+\begin{enumerate}
+  \item \textbf{列特征方程并因式分解（警惕缺项！）}：下标跨度为 $3$ 且缺 $H(n-2)$ 项（系数为 $0$），特征方程为 $x^3 - 3x^2 + 0\cdot x + 4 = 0$。试根 $x=-1$ 成立，分解得
+  \[x^3 - 3x^2 + 4 = (x+1)(x^2 - 4x + 4) = (x+1)(x-2)^2 = 0\]
+  故特征根为 $q_1 = 2$（\textbf{二重根}，$e_1=2$），$q_2 = -1$（\textbf{单根}，$e_2=1$）。
+  \item \textbf{写有重根通解}：$H(n) = (c_1 + c_2 n)\,2^n + c_3 (-1)^n$（共 $3$ 个常数，与阶数 $3$ 一致）。
+  \item \textbf{代入三个初值解线性方程组}：令 $n=0,1,2$ 得
+  \[\begin{cases}
+  n=0:\quad c_1 + c_3 = 1 & \text{(1)} \\
+  n=1:\quad 2c_1 + 2c_2 - c_3 = 0 & \text{(2)} \\
+  n=2:\quad 4c_1 + 8c_2 + c_3 = 0 & \text{(3)}
+  \end{cases}\]
+  消 $c_3$：由 $\text{(1)}+\text{(2)}$ 得 $3c_1 + 2c_2 = 1$ (4)；由 $\text{(2)}+\text{(3)}$ 得 $6c_1 + 10c_2 = 0 \implies 3c_1 + 5c_2 = 0$ (5)。\\
+  由 $\text{(5)}-\text{(4)}$ 得 $3c_2 = -1 \implies c_2 = -\dfrac{1}{3}$；回代 (4) 得 $3c_1 = \dfrac{5}{3} \implies c_1 = \dfrac{5}{9}$；回代 (1) 得 $c_3 = 1 - \dfrac{5}{9} = \dfrac{4}{9}$。
+  \item \textbf{最终解与 10 秒验算}：$H(n) = \dfrac{5}{9}\cdot 2^n - \dfrac{1}{3}\,n\cdot 2^n + \dfrac{4}{9}(-1)^n$。\\
+  （验算 $H(3)$：原式 $H(3)=3H(2)-4H(0)=-4$；通项 $\frac{5}{9}\cdot 8 - \frac{1}{3}\cdot 3\cdot 8 + \frac{4}{9}(-1) = 4-8=-4$，完全一致！）
+\end{enumerate}
+
+\needspace{10\baselineskip}
+\subsection{方法二：常系数线性非齐次递推方程（最易出 10 分大题！课件 P32--35）}
+
+\subsubsection{通解结构定理与“先合并再代初值”铁律}
+对标准形非齐次递推 $H(n) - a_1 H(n-1) - \dots - a_k H(n-k) = f(n)$（$f(n)\neq 0$），\textbf{定理 13.5} 给出其通解为
+\[H(n) = \bar{H}(n) + H^*(n)\]
+其中 $\bar{H}(n)$ 是令右端为 $0$ 所得\textbf{对应齐次方程的通解}，$H^*(n)$ 是原非齐次方程的\textbf{任意一个特解}。
+
+\begin{warnbox}{头号高危易错点：严格遵守求解顺序，绝不可提前代初值！}
+\small
+\textbf{铁律：必须先把齐次通解 $\bar{H}(n)$ 与非齐次特解 $H^*(n)$ 合并成完整通解 $H(n)=\bar{H}(n)+H^*(n)$，最后一步再将题目初值代入完整通解求齐次常数 $c_i$！}
+\begin{itemize}
+  \item \textbf{忌一}：先给齐次通解 $\bar{H}(n)$ 代初值算 $c_i$ 再加 $H^*(n)$ $\longrightarrow$ 合并后连初值都不满足，整题失分！
+  \item \textbf{忌二}：拿初值代特解 $H^*(n)$ 定系数 $P$ $\longrightarrow$ 特解只满足递推式，\textbf{必须代回原递推方程比对同类项系数求 $P$}！
+\end{itemize}
+\end{warnbox}
+
+\subsubsection{特解 \texorpdfstring{$H^*(n)$}{H*(n)} 设法完整对照表}
+\textbf{一条黄金法则打通全部情形}：任何 $d$ 次多项式 $Q_d(n)$ 都可视作 $Q_d(n)\cdot 1^n$（底数 $\beta=1$）。故无论多项式或指数项，\textbf{第一步永远先求齐次特征根，查右端底数 $\beta$ 是特征方程的几重根（记重数 $e\ge 0$，$e=0$ 表示不是特征根），再在常规形式前乘上 $n^e$ 即可！}
+
+\par\vspace{3pt}\noindent
+\begin{minipage}{\textwidth}
+\centering
+{\small\sffamily 表 2\quad 常系数线性非齐次递推方程特解 $H^*(n)$ 设法速查表（$P, P_i$ 为待定常数）}\par\vspace{2.5pt}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{右端 $f(n)$ 类型} & \textbf{底数 $\beta$ 不是特征根（$e=0$）} & \textbf{底数 $\beta$ 是 $e$ 重特征根（$e \ge 1$，乘 $n^e$）} \\
+\midrule
+常数 $C$（$d=0,\; \beta=1$） &
+  $H^*(n) = P$（例 13.3） &
+  $H^*(n) = P\,n^e$（如 $e=1$ 时设 $Pn$） \\[3pt]
+一次多项式 $b_1 n + b_0$\newline（$d=1,\; \beta=1$） &
+  $H^*(n) = P_1 n + P_0$ &
+  $H^*(n) = n^e(P_1 n + P_0)$\newline（如 $e=1$ 时设 $P_1 n^2 + P_0 n$，例 13.4） \\[3pt]
+二次多项式 $b_2 n^2 + b_1 n + b_0$\newline（$d=2,\; \beta=1$，\textbf{12-01 点名 $n^2$}） &
+  $H^*(n) = P_2 n^2 + P_1 n + P_0$\newline（例 13.6；\textbf{低次项必须补全!}） &
+  $H^*(n) = n^e(P_2 n^2 + P_1 n + P_0)$\newline（如 $e=1$ 时设 $P_2 n^3 + P_1 n^2 + P_0 n$） \\[3pt]
+指数函数 $C\cdot \beta^n$（$\beta\neq 0$） &
+  $H^*(n) = P\,\beta^n$ &
+  $H^*(n) = P\,n^e \beta^n$\newline（如 $e=2$ 时设 $P n^2 \beta^n$，例 13.5） \\[3pt]
+一般型 $Q_d(n)\cdot \beta^n$ &
+  $H^*(n) = (P_d n^d + \dots + P_0)\,\beta^n$ &
+  $H^*(n) = n^e (P_d n^d + \dots + P_0)\,\beta^n$ \\[3pt]
+叠加型 $f_1(n) + f_2(n)$ &
+  \multicolumn{2}{>{\raggedright\arraybackslash}p{\dimexpr\textwidth-3.6cm-2\tabcolsep\relax}@{}}{分别按上表设特解 $H_1^*(n)$ 与 $H_2^*(n)$，相加即总特解 $H^*(n)=H_1^*(n)+H_2^*(n)$（例 13.7）} \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par\vspace{4pt}
+
+\needspace{8\baselineskip}
+\subsubsection{四道高频非齐次大题完整示范}
+
+\exhead{13.3}{常数型非齐次（$1$ 不是特征根）——Hanoi 塔（课件例 7，P34）}
+求解递推方程 $T(n) = 2T(n-1) + 1$，初值 $T(1) = 1$。
+
+\textbf{解：}（1）化标准形 $T(n)-2T(n-1)=1$，对应齐次特征方程 $x-2=0 \implies q=2$，齐次通解 $\bar{T}(n)=c\cdot 2^n$。\\
+（2）右端 $f(n)=1=1\cdot 1^n$，底数 $\beta=1\neq 2$（$e=0$），设常数特解 $T^*(n)=P$，代入原式得 $P-2P=1 \implies P=-1$。\\
+（3）\textbf{先合并通解再代初值}：$T(n) = c\cdot 2^n - 1$；代入 $T(1)=1$ 得 $2c-1=1 \implies c=1$，故 $T(n)=2^n-1$。\\
+（验算：$T(1)=1,\; T(2)=3=2(1)+1,\; T(3)=7=2(3)+1$，正确。）
+
+\exhead{13.4}{一次多项式遇 $1$ 为特征根（必须升阶！）——插入排序复杂度（课件例 6，P33）}
+求解顺序插入排序最坏比较次数递推方程 $W(n) = W(n-1) + n - 1$，初值 $W(1) = 0$。
+
+\textbf{解：}
+\begin{enumerate}
+  \item \textbf{标准形与齐次通解}：移项得 $W(n)-W(n-1)=n-1$。齐次特征方程 $x-1=0 \implies q=1$（\textbf{单重根}，$e=1$），齐次通解 $\bar{W}(n) = c\cdot 1^n = c$。
+  \item \textbf{升阶设特解并代回求系数}：$f(n)=n-1$ 是一次多项式（$\beta=1$），因 $1$ 是 $1$ 重特征根，必须乘 $n^1$，设 $W^*(n) = n(P_1 n + P_0) = P_1 n^2 + P_0 n$。（若误设 $P_1 n+P_0$，相减后 $n$ 会消光，无法匹配右端 $n-1$！）代入原式：
+  \[(P_1 n^2 + P_0 n) - \bigl[P_1(n-1)^2 + P_0(n-1)\bigr] = n - 1 \implies 2P_1 n + (P_0 - P_1) = n - 1\]
+  比对系数得 $2P_1=1,\; P_0-P_1=-1 \implies P_1=\frac{1}{2},\; P_0=-\frac{1}{2}$，故特解 $W^*(n) = \frac{1}{2}n^2 - \frac{1}{2}n = \frac{n(n-1)}{2}$。
+  \item \textbf{合并通解再代初值}：$W(n) = c + \dfrac{n(n-1)}{2}$。代入 $W(1)=0$ 得 $c=0$，故 $W(n) = \dfrac{n(n-1)}{2}$。\\
+  （验算：$W(1)=0,\; W(2)=1=0+1,\; W(3)=3=1+2$，正确。）
+\end{enumerate}
+
+\exhead{13.5}{指数项撞车二重特征根（超高含金量母题！课件例 8，P35）}
+求解递推方程 $a_n - 4a_{n-1} + 4a_{n-2} = 2^n$（$n \ge 2$），初值 $a_0 = 1,\; a_1 = 5$。
+
+\textbf{解：}
+\begin{enumerate}
+  \item \textbf{求对应齐次通解}：齐次特征方程 $x^2 - 4x + 4 = (x-2)^2 = 0$，特征根 $q_1 = q_2 = 2$（\textbf{二重根}，$e=2$）。由定理 13.4，齐次通解为 $\bar{a}_n = (c_1 + c_2 n)\,2^n$。
+  \item \textbf{设特解并代入求系数}：右端 $f(n)=2^n$ 的底数 $\beta=2$ 恰好为\textbf{二重特征根}（$e=2$），按表 2 设 $a_n^* = P\,n^2 2^n$，代入原非齐次方程：
+  \[P\,n^2 2^n - 4P(n-1)^2 2^{n-1} + 4P(n-2)^2 2^{n-2} = 2^n\]
+  利用 $4\cdot 2^{n-1} = 2\cdot 2^n$、$4\cdot 2^{n-2} = 2^n$，两边同除以 $2^n$ 得
+  \[P\bigl[n^2 - 2(n-1)^2 + (n-2)^2\bigr] = 1\]
+  展开中括号：$n^2 - 2(n^2-2n+1) + (n^2-4n+4) = (1-2+1)n^2 + (4-4)n + (-2+4) = 2$（$n^2$ 与 $n$ 项自动消光，正是设对特解阶数的自检信号！）。由此得 $2P=1 \implies P=\frac{1}{2}$，故特解 $a_n^* = \frac{1}{2}n^2 2^n = n^2 2^{n-1}$。
+  \item \textbf{合并通解再代初值}：完整通解为 $a_n = (c_1 + c_2 n)\,2^n + n^2 2^{n-1}$。代入 $a_0=1,\; a_1=5$：
+  \[\begin{cases}
+  n=0:\quad c_1\cdot 2^0 + 0 = 1 \implies c_1 = 1 \\
+  n=1:\quad (c_1 + c_2)\cdot 2^1 + 1^2\cdot 2^0 = 5 \implies 2(1+c_2) + 1 = 5 \implies c_2 = 1
+  \end{cases}\]
+  \item \textbf{最终解与验算}：$a_n = 2^n + n 2^n + n^2 2^{n-1}$。（验算 $a_2$：原式 $4a_1-4a_0+2^2=20$；通项 $4+8+4\cdot 2=20$，吻合！）
+\end{enumerate}
+
+\exhead{13.6}{12-01 总复习点名变式：二次多项式 $f(n)=n^2$ 非齐次递推}
+求解递推方程 $T(n) - 2T(n-1) = n^2$（$n\ge 1$），初值 $T(0) = 1$。（\examtag{12-01 38:20 老师总复习顺口举例型}）
+
+\textbf{解：}
+\begin{enumerate}
+  \item \textbf{齐次通解}：特征方程 $x-2=0 \implies q=2$，齐次通解 $\bar{T}(n) = c\cdot 2^n$。
+  \item \textbf{补全低次项设二次特解}：$f(n)=n^2$ 为 $2$ 次多项式（$\beta=1\neq 2,\; e=0$）。\textbf{即使 $f(n)$ 只有 $n^2$ 一项，特解也必须补全一次项与常数项}，设 $T^*(n) = P_2 n^2 + P_1 n + P_0$，代入原方程：
+  \[(P_2 n^2 + P_1 n + P_0) - 2\bigl[P_2(n-1)^2 + P_1(n-1) + P_0\bigr] = n^2\]
+  展开按 $n$ 降幂合并：$-P_2 n^2 + (4P_2 - P_1)n + (-2P_2 + 2P_1 - P_0) = 1\cdot n^2 + 0\cdot n + 0$。比对系数：
+  \[\begin{cases}
+  -P_2 = 1 \\
+  4P_2 - P_1 = 0 \\
+  -2P_2 + 2P_1 - P_0 = 0
+  \end{cases}
+  \implies P_2 = -1,\quad P_1 = -4,\quad P_0 = 2 - 8 = -6\]
+  故特解 $T^*(n) = -n^2 - 4n - 6$。
+  \item \textbf{合并通解再代初值}：$T(n) = c\cdot 2^n - n^2 - 4n - 6$。代入 $T(0)=1$ 得 $c-6=1 \implies c=7$，最终解为
+  \[T(n) = 7\cdot 2^n - n^2 - 4n - 6\]
+  （验算：原式推得 $T(0)=1, T(1)=3, T(2)=10, T(3)=29$；通项算 $T(2)=28-18=10,\; T(3)=56-27=29$，一致！\\
+  对比：若改为 $T(n)-T(n-1)=n^2$，则 $q=1$ 为单根，特解须升阶设为 $P_2 n^3 + P_1 n^2 + P_0 n$。）
+\end{enumerate}
+
+\needspace{8\baselineskip}
+\subsection{方法三：换元法与迭代归纳法（含差消法，课件 P36--39）}
+
+当递推下标含 $n/2$（分治算法）或含求和号 $\sum$（平均复杂度分析）时，需借助换元、迭代或差消法转化为熟悉形式。
+
+\exhead{13.7}{二分归并排序——换元法与迭代展开法双解对照（课件例 9，P36--37）}
+求解递推方程 $W(n) = 2W(n/2) + n - 1$（$n = 2^k,\; k\ge 1$），初值 $W(1) = 0$。
+
+\textbf{解法一（换元法：转为常系数线性非齐次递推）}：
+\begin{enumerate}
+  \item \textbf{换元}：令 $n = 2^k$（$k = \log_2 n$），记 $H(k) = W(2^k)$，则 $W(n/2)=H(k-1)$，初值 $H(0)=W(1)=0$，方程化为 $H(k) - 2H(k-1) = 2^k - 1$。
+  \item \textbf{齐次通解与叠加特解}：齐次特征方程 $x-2=0 \implies q=2$，$\bar{H}(k) = c\cdot 2^k$。右端 $2^k - 1$ 拆为两项：$2^k$（底数 $2$ 是 $1$ 重特征根，设 $P_1 k 2^k$）与 $-1$（底数 $1$ 非特征根，设 $P_2$），故设 $H^*(k) = P_1 k 2^k + P_2$，代入方程：
+  \[(P_1 k 2^k + P_2) - 2\bigl[P_1(k-1)2^{k-1} + P_2\bigr] = 2^k - 1 \implies P_1\cdot 2^k - P_2 = 2^k - 1 \implies P_1=1,\; P_2=1\]
+  \item \textbf{合并、代初值并回代 $n$}：$H(k) = c\cdot 2^k + k 2^k + 1$。代入 $H(0)=0$ 得 $c=-1$，故 $H(k) = k 2^k - 2^k + 1$。将 $2^k=n,\; k=\log_2 n$ 回代，得 $W(n) = n\log_2 n - n + 1$。
+\end{enumerate}
+
+\textbf{解法二（迭代展开法对照）}：逐层往回代直至触底 $W(1)=0$：
+\[\begin{aligned}
+W(2^k) &= 2W(2^{k-1}) + 2^k - 1 = 2\bigl[2W(2^{k-2}) + 2^{k-1} - 1\bigr] + 2^k - 1 = 2^2 W(2^{k-2}) + 2\cdot 2^k - (2 + 1) \\
+       &= \dots = 2^k W(1) + k\cdot 2^k - (2^{k-1} + 2^{k-2} + \dots + 2 + 1) = 0 + k\cdot 2^k - (2^k - 1) = n\log_2 n - n + 1
+\end{aligned}\]
+（验算：$W(2)=1$，$W(4)=2(1)+4-1=5$；公式 $4\log_2 4 - 4 + 1 = 5$，两种解法完全一致。）
+
+\needspace{7\baselineskip}
+\subsubsection{差消法化简含和式的平均时间复杂度递推（课件 P38--39，了解思路）}
+对快速排序平均复杂度递推 $T(n) = \dfrac{2}{n}\sum_{i=1}^{n-1} T(i) + O(n)$（$n \ge 2,\; T(1)=0$），四步差消化简：
+\begin{enumerate}
+  \item \textbf{去分母写相邻两式}：$nT(n) = 2\sum_{i=1}^{n-1} T(i) + cn^2$ 与 $(n-1)T(n-1) = 2\sum_{i=1}^{n-2} T(i) + c(n-1)^2$（$c>0$ 为常数）。
+  \item \textbf{相减消去求和号 $\sum$}：$nT(n) - (n-1)T(n-1) = 2T(n-1) + c(2n-1) \implies nT(n) = (n+1)T(n-1) + O(n)$。
+  \item \textbf{同除以 $n(n+1)$ 得伸缩式}：$\dfrac{T(n)}{n+1} = \dfrac{T(n-1)}{n} + \dfrac{c'}{n+1}$（$c'$ 为常数）。
+  \item \textbf{迭代并用积分放缩调和级数}：$\dfrac{T(n)}{n+1} = c'\sum_{i=3}^{n+1}\dfrac{1}{i} \le c'\int_2^{n+1}\dfrac{1}{x}\,\mathrm{d}x = O(\log n) \implies T(n) = O(n\log n)$。
+\end{enumerate}
+
+\needspace{9\baselineskip}
+\subsection{考场 1 分钟自检排雷清单与课后作业提示}
+
+\begin{notebox}{补充梳理：交卷前必查的 5 条递推大题防错底线}
+\small
+\begin{enumerate}
+  \item \textbf{标准形与缺项}：全部 $H$ 项移到等号左边后，特征方程正负号是否全对？缺 $H(n-j)$ 时是否补了 $0\cdot x^{k-j}$？
+  \item \textbf{重根与常数个数}：$e_i$ 重根是否配了 $e_i-1$ 次多项式？齐次通解里的待定常数总数是否恰好等于阶数 $k$？
+  \item \textbf{特解撞车与补全}：多项式看 $1$、指数看 $\beta$，撞上 $e$ 重特征根是否乘了 $n^e$？设多项式特解时低次项是否补全？
+  \item \textbf{代初值顺序}：是否严格做到了“\textbf{先合并完整通解 $\bar{H}(n)+H^*(n)$，最后一步再代初值}”？
+  \item \textbf{终极 10 秒验算}：用最终通项算前 $2\text{--}3$ 项，与题目初值及原递推式逐项比对——全对即稳拿满分！
+\end{enumerate}
+\textbf{课件指定课后必刷作业（课件 P42）}：教材\textbf{习题十三 3(1)(3)}（务必独立手算一遍并验算）。
+\end{notebox}
+
+\end{document}

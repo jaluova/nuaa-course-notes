@@ -1,0 +1,380 @@
+% 使用 XeLaTeX 编译。图形均由 TikZ 绘制，无需外部素材（兼容 Overleaf XeLaTeX）。
+\documentclass[UTF8,10.5pt,fontset=none]{ctexart}
+\usepackage[a4paper,left=19mm,right=19mm,top=19mm,bottom=18mm,headheight=14pt,headsep=5mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\usepackage{amsmath,unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage{array,booktabs,enumitem,fancyhdr,lastpage,needspace,tabularx,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\newcommand{\examfoot}{\fontsize{9}{12}\selectfont 第 \thepage{} 页\enspace / \enspace 共 \pageref*{LastPage} 页}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{9}{12}\selectfont 南京航空航天大学\enspace·\enspace《离散数学》期末全真模拟试卷（B 卷）}
+\fancyhead[R]{\fontsize{9}{12}\selectfont 参考答案与评分要点}
+\fancyfoot[C]{\examfoot}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.12}
+\raggedbottom
+
+\newcommand{\headq}[3]{\par\Needspace{5\baselineskip}\addvspace{7pt}
+  {\bfseries #1、#2}\hfill{\small（#3 分）}\par\nobreak\vspace{2.5pt}}
+\newcommand{\subq}[2]{\par\vspace{2pt}\hangindent=2.2em\hangafter=1
+  \makebox[2.2em][l]{（#1）}#2\par}
+\newcommand{\tipbox}[1]{\par\vspace{2.5pt}\noindent\fbox{\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule}\footnotesize\textbf{【易错点拨】}#1\end{minipage}}\par\vspace{2pt}}
+\newcommand{\qedsym}{\hfill\tikz[baseline=-0.1ex]\draw[line width=0.55pt](0,0)rectangle(0.62em,0.62em);}
+
+\tikzset{
+  vnode/.style={circle,draw,fill=white,line width=.65pt,inner sep=0pt,minimum size=5.2mm,font=\footnotesize},
+  vdot/.style={circle,draw,fill=black,inner sep=0pt,minimum size=3.4pt},
+  eedge/.style={draw,line width=.55pt},
+  medge/.style={draw,line width=1.6pt},
+  fedge/.style={draw,line width=.45pt,dashed,black!45},
+  hbranch/.style={circle,draw,fill=white,line width=.6pt,inner sep=0pt,minimum size=5.4mm,font=\footnotesize},
+  hleaf/.style={draw,fill=white,line width=.6pt,inner sep=2.2pt,minimum height=5.2mm,font=\footnotesize},
+  wlab/.style={font=\scriptsize,fill=white,inner sep=1pt},
+  every picture/.style={font=\footnotesize}
+}
+
+\hypersetup{pdftitle={南京航空航天大学《离散数学》期末全真模拟试卷（B 卷）—— 参考答案与评分要点}}
+
+\begin{document}
+
+\begin{center}
+  {\fontsize{14}{18}\selectfont\bfseries 《离散数学》期末全真模拟试卷（B 卷）—— 参考答案与评分要点}
+\end{center}
+\vspace{2pt}
+
+% ====================================================================
+\headq{一}{命题逻辑自然语言推理证明}{10}
+\subq{1}{\textbf{符号化：}（3 分，每条前提/结论各 $0.6$ 分）\par
+前提：$p \to (q \lor r)$，\quad $r \to \neg s$，\quad $\neg t \to \neg q$（等值于 $q \to t$），\quad $s$；\par
+结论：$p \to t$（最后一个“所以”之后即为结论）。}
+\subq{2}{\textbf{证（附加前提证明法 / CP 规则）：}（7 分）
+\begin{center}
+\small
+\begin{tabular}{r l l}
+\toprule
+行号 & 推导公式 & 依据 \\
+\midrule
+(1) & $p$ & 附加前提引入（1 分） \\
+(2) & $p \to (q \lor r)$ & 前提引入 \\
+(3) & $q \lor r$ & (1)(2) 假言推理（1 分） \\
+(4) & $s$ & 前提引入 \\
+(5) & $r \to \neg s$ & 前提引入 \\
+(6) & $\neg r$ & (4)(5) 拒取式（由 $s \Leftrightarrow \neg\neg s$）（1.5 分） \\
+(7) & $q$ & (3)(6) 析取三段论（1 分） \\
+(8) & $\neg t \to \neg q$ & 前提引入 \\
+(9) & $q \to t$ & (8) 逆否等值置换（0.5 分） \\
+(10) & $t$ & (7)(9) 假言推理（1 分） \\
+(11) & $p \to t$ & (1)(10) CP 规则（1 分） \\
+\bottomrule
+\end{tabular}
+\end{center}
+故推理有效。\qedsym}
+\tipbox{文字推理题务必先找最后一个“所以”锁定结论；“除非 $t$，否则 $\neg q$”译作 $\neg t \to \neg q$（即 $q \to t$）。证明题先写“证：”，每一步注明行号与规则名，符号化正确即稳拿 3 分。}
+
+% ====================================================================
+\headq{二}{一阶逻辑解释判别与前束范式}{10}
+\subq{1}{在有限个体域 $D = \{1, 2\}$ 上消去量词：（2 分）
+\[
+  \forall x\,(P(x) \lor Q(x)) \Longleftrightarrow \big(P(1) \lor Q(1)\big) \land \big(P(2) \lor Q(2)\big),
+\]
+\[
+  \forall x\,P(x) \lor \forall x\,Q(x) \Longleftrightarrow \big(P(1) \land P(2)\big) \lor \big(Q(1) \land Q(2)\big).
+\]
+取解释 $I$：$P(1)=1,\; P(2)=0,\; Q(1)=0,\; Q(2)=1$。（1 分）代入计算：\par
+前式真值为 $(1 \lor 0) \land (0 \lor 1) = 1 \land 1 = \mathbf{1}$；后式真值为 $(1 \land 0) \lor (0 \land 1) = 0 \lor 0 = \mathbf{0}$。\par
+两式在解释 $I$ 下真值不同，故不逻辑等值。（1 分）}
+\subq{2}{\textbf{解：}原式中变元 $y$ 在 $\exists y\,Q(y)$ 中为约束出现，在 $R(x,y)$ 中为自由出现；变元 $x$ 在两处分别为约束出现。按三步法演算：
+\begin{align*}
+  &\big(\forall x\, P(x) \to \exists y\, Q(y)\big) \land \neg \exists x\, R(x, y) \\
+  \Longleftrightarrow\;& \big(\forall x\, P(x) \to \exists z\, Q(z)\big) \land \neg \exists u\, R(u, y) && \text{（换名规则：保留自由变元 $y$，2 分）} \\
+  \Longleftrightarrow\;& \big(\neg \forall x\, P(x) \lor \exists z\, Q(z)\big) \land \forall u\, \neg R(u, y) && \text{（蕴含等值式、量词否定等值式，1.5 分）} \\
+  \Longleftrightarrow\;& \big(\exists x\, \neg P(x) \lor \exists z\, Q(z)\big) \land \forall u\, \neg R(u, y) && \text{（量词否定等值式，1 分）} \\
+  \Longleftrightarrow\;& \exists x\, \exists z\, \forall u\, \Big(\big(\neg P(x) \lor Q(z)\big) \land \neg R(u, y)\Big). && \text{（量词辖域收缩与扩张等值式，1.5 分）}
+\end{align*}
+（注：前束范式不唯一；若对 $\exists x\,\neg P(x)\lor\exists z\,Q(z)$ 合并存在量词，得 $\exists x\,\forall u\,((\neg P(x)\lor Q(x))\land\neg R(u,y))$ 同样满分。）}
+\tipbox{换名规则只能修改\textbf{约束变元}，绝不能改动自由变元 $y$；否定符号 $\neg$ 跨过 $\forall$ 或 $\exists$ 时必须翻转量词！}
+
+% ====================================================================
+\headq{三}{包含排斥原理与函数左复合、反函数}{10}
+\subq{1}{设全集 $S = \{1, 2, \dots, 120\}$，记 $A_k = \{x \in S \mid k \mid x\}$（$k=2,3,5$）。则：（1.5 分）
+\begin{gather*}
+  |A_2| = 60,\quad |A_3| = 40,\quad |A_5| = 24, \\
+  |A_2 \cap A_3| = 20,\quad |A_2 \cap A_5| = 12,\quad |A_3 \cap A_5| = 8,\quad |A_2 \cap A_3 \cap A_5| = 4.
+\end{gather*}
+（a）由包含排斥原理，既不被 $2, 3, 5$ 任一数整除的个数为：（2 分）
+\begin{align*}
+  |\sim A_2 \cap \sim A_3 \cap \sim A_5|
+  &= |S| - (|A_2| + |A_3| + |A_5|) \\
+  &\quad + (|A_2\cap A_3| + |A_2\cap A_5| + |A_3\cap A_5|) - |A_2\cap A_3\cap A_5| \\
+  &= 120 - (60 + 40 + 24) + (20 + 12 + 8) - 4 = 120 - 124 + 40 - 4 = \mathbf{32}.
+\end{align*}
+（b）能被 $2$ 或 $3$ 整除但不能被 $5$ 整除的个数为：（1.5 分）
+\begin{align*}
+  |(A_2 \cup A_3) - A_5|
+  &= |A_2 \cup A_3| - |(A_2 \cap A_5) \cup (A_3 \cap A_5)| \\
+  &= (60 + 40 - 20) - (12 + 8 - 4) = 80 - 16 = \mathbf{64}.
+\end{align*}
+（交叉验算：不被 $5$ 整除的共 $120 - 24 = 96$ 个，减去三者都不整除的 $32$ 个，恰为 $64$ 个。）}
+\subq{2}{（a）按课程约定的\textbf{左复合} $(f \circ g)(x) = g(f(x))$：（2 分）
+\[
+  (f \circ g)(x) = g(f(x)) = (2x - 3)^2 + 1 = \mathbf{4x^2 - 12x + 10},
+\]
+\[
+  (g \circ f)(x) = f(g(x)) = 2(x^2 + 1) - 3 = \mathbf{2x^2 - 1}.
+\]
+（b）双射判别与反函数：（3 分）\par
+对 $f(x)=2x-3$：任取 $x_1,x_2\in\mathbb{R}$，若 $2x_1-3=2x_2-3$ 则 $x_1=x_2$（单射）；任取 $y\in\mathbb{R}$，令 $x=\frac{y+3}{2}\in\mathbb{R}$ 有 $f(x)=y$（满射）。故 $f$ 是\textbf{双射}，其反函数为 $f^{-1}(x) = \dfrac{x + 3}{2}$。\par
+对 $g(x)=x^2+1$：$g(1)=g(-1)=2$（非单射），且对任意 $x\in\mathbb{R}$ 有 $g(x)\ge 1$，如 $y=0$ 无原像（非满射），故 $g$ \textbf{不是双射}（无反函数）。}
+\tipbox{离散数学（屈婉玲体系）一律采用\textbf{左复合} $(f\circ g)(x) = g(f(x))$，先算左边 $f$、再代入右边 $g$，写反将直接扣光该问分数！}
+
+% ====================================================================
+\headq{四}{等价关系证明、商集划分与关系计数}{10}
+\subq{1}{（a）\textbf{证：}对任意 $\langle a,b\rangle, \langle c,d\rangle, \langle e,f\rangle \in A$：（3 分，每条性质 1 分）\par
+$\bullet$\ \textbf{自反性}：因 $a + b = a + b$，故 $\langle a,b\rangle\,R\,\langle a,b\rangle$；\par
+$\bullet$\ \textbf{对称性}：若 $\langle a,b\rangle\,R\,\langle c,d\rangle$，即 $a+b=c+d$，则 $c+d=a+b$，故 $\langle c,d\rangle\,R\,\langle a,b\rangle$；\par
+$\bullet$\ \textbf{传递性}：若 $\langle a,b\rangle\,R\,\langle c,d\rangle$ 且 $\langle c,d\rangle\,R\,\langle e,f\rangle$，则 $a+b=c+d$ 且 $c+d=e+f$，故 $a+b=e+f$，即 $\langle a,b\rangle\,R\,\langle e,f\rangle$。\par
+综上，$R$ 是 $A$ 上的等价关系。\qedsym\par
+（b）按元素之和 $a+b \in \{2,3,4,5,6\}$ 划分出 $5$ 个等价类：（2 分）
+\begin{align*}
+  E_2 &= \{\langle 1,1\rangle\}, &
+  E_3 &= \{\langle 1,2\rangle, \langle 2,1\rangle\}, &
+  E_4 &= \{\langle 1,3\rangle, \langle 2,2\rangle, \langle 3,1\rangle\}, \\
+  E_5 &= \{\langle 2,3\rangle, \langle 3,2\rangle\}, &
+  E_6 &= \{\langle 3,3\rangle\}.
+\end{align*}
+商集 $A/R = \{E_2, E_3, E_4, E_5, E_6\}$。由划分块大小求有序对总数：（1 分）
+\[
+  |R| = |E_2|^2 + |E_3|^2 + |E_4|^2 + |E_5|^2 + |E_6|^2 = 1^2 + 2^2 + 3^2 + 2^2 + 1^2 = 1 + 4 + 9 + 4 + 1 = \mathbf{19}.
+\]}
+\subq{2}{集合 $S$ 上任一二元关系对应一个 $4\times 4$ 的 $0\text{--}1$ 关系矩阵，共 $16$ 个位置，其中主对角线 $4$ 位，非对角线有 $\binom{4}{2}=6$ 对对称位置 $(m_{ij}, m_{ji})$（$i<j$）：（4 分，每项 1 分）\par
+$\bullet$\ \textbf{所有二元关系}：$16$ 位任取 $0$ 或 $1$，共 $2^{16} = \mathbf{65536}$ 个；\par
+$\bullet$\ \textbf{自反关系}：主对角线 $4$ 位固定为 $1$，其余 $12$ 位任取，共 $2^{12} = \mathbf{4096}$ 个；\par
+$\bullet$\ \textbf{对称关系}：主对角线 $4$ 位与上三角 $6$ 位任取（下三角随之确定），共 $2^{4+6} = 2^{10} = \mathbf{1024}$ 个；\par
+$\bullet$\ \textbf{反对称关系}：主对角线 $4$ 位各有 $2$ 种取法，每对对称位 $(m_{ij}, m_{ji})$ 只能取 $(0,0),(0,1),(1,0)$ 共 $3$ 种取法（不能同为 $1$），故共 $2^4 \cdot 3^6 = 16 \times 729 = \mathbf{11664}$ 个。}
+
+% ====================================================================
+\headq{五}{图论应用：最小生成树与无向树计数}{10}
+\subq{1}{（a）将图 $G$ 的 $10$ 条边按权值从小到大排序：$(v_2,v_3):2,\; (v_4,v_5):2,\; (v_3,v_4):3,\; (v_5,v_6):3,\; (v_1,v_2):4,\; (v_1,v_3):5,\; (v_3,v_5):6,\; (v_2,v_5):7,\; (v_4,v_6):8,\; (v_1,v_4):9$。\par
+按 \textbf{Kruskal 算法}依次选边（需选 $n - 1 = 5$ 条边且不形成圈）：（3.5 分）
+\begin{center}
+\small
+\begin{tabular}{c c c l}
+\toprule
+步数 & 考察边（权） & 是否入选 & 判圈与连通情况 \\
+\midrule
+1 & $(v_2, v_3)$（权 $2$） & \textbf{入选} & 无圈，已选 $1$ 条边 \\
+2 & $(v_4, v_5)$（权 $2$） & \textbf{入选} & 无圈，已选 $2$ 条边 \\
+3 & $(v_3, v_4)$（权 $3$） & \textbf{入选} & 连通 $\{v_2,v_3,v_4,v_5\}$，已选 $3$ 条边 \\
+4 & $(v_5, v_6)$（权 $3$） & \textbf{入选} & 接入 $v_6$，已选 $4$ 条边 \\
+5 & $(v_1, v_2)$（权 $4$） & \textbf{入选} & 接入 $v_1$，已选满 $5$ 条边，算法终止 \\
+\bottomrule
+\end{tabular}
+\end{center}
+（注：其余边如 $(v_1,v_3)$ 均与已选边构成圈，全部舍弃。）最小生成树 $T$ 如图（粗实线）所示，最低总造价为 $W(T) = 2 + 2 + 3 + 3 + 4 = \mathbf{14}$ 万元。（1.5 分）
+\begin{center}
+\vspace{-2pt}
+\begin{tikzpicture}[x=0.9cm,y=0.88cm]
+  \node[vnode] (v1) at (0.0, 1.2) {$v_1$};
+  \node[vnode] (v2) at (2.5, 2.3) {$v_2$};
+  \node[vnode] (v3) at (2.5, 0.1) {$v_3$};
+  \node[vnode] (v5) at (5.5, 2.3) {$v_5$};
+  \node[vnode] (v4) at (5.5, 0.1) {$v_4$};
+  \node[vnode] (v6) at (8.0, 1.2) {$v_6$};
+  \draw[fedge] (v1) -- (v3);
+  \draw[fedge] (v1) .. controls (1.1,-0.95) and (4.0,-0.95) .. (v4);
+  \draw[fedge] (v2) -- (v5);
+  \draw[fedge] (v3) -- (v5);
+  \draw[fedge] (v4) -- (v6);
+  \draw[medge] (v1) -- node[wlab,above left=-1pt]{$4$} (v2);
+  \draw[medge] (v2) -- node[wlab]{$2$} (v3);
+  \draw[medge] (v3) -- node[wlab]{$3$} (v4);
+  \draw[medge] (v4) -- node[wlab]{$2$} (v5);
+  \draw[medge] (v5) -- node[wlab,above right=-1pt]{$3$} (v6);
+\end{tikzpicture}\par
+{\footnotesize 图：最小生成树 $T$（粗实线，总造价 $14$ 万元；虚线为未选边）}
+\vspace{-2pt}
+\end{center}
+（b）若误用 Dijkstra 算法从 $v_1$ 出发求最短路径树：因直达边 $(v_1,v_3)$ 的权 $5$ 小于经 $v_2$ 中转的路径 $4 + 2 = 6$，Dijkstra 会选中边 $\mathbf{(v_1, v_3)}$（权 $5$）而放弃边 $\mathbf{(v_2, v_3)}$（权 $2$）。所得路径树边集为 $\{(v_1,v_2),\allowbreak (v_1,v_3),\allowbreak (v_3,v_4),\allowbreak (v_4,v_5),\allowbreak (v_5,v_6)\}$，总造价 $4+5+3+2+3 = \mathbf{17}$ 万元，比最小生成树多花 $\mathbf{3}$ 万元。（2 分）}
+\subq{2}{设树叶（$1$ 度顶点）个数为 $k$，则总顶点数 $n = 2 + 3 + 1 + k = k + 6$，树中边数 $m = n - 1 = k + 5$。由握手定理 $\sum d(v) = 2m$ 得：（3 分）
+\[
+  2 \times 4 + 3 \times 3 + 1 \times 2 + k \times 1 = 2(k + 5) \implies 19 + k = 2k + 10 \implies k = \mathbf{9}.
+\]
+故树叶数为 $\mathbf{9}$，顶点数 $n = \mathbf{15}$，边数 $m = \mathbf{14}$。}
+\tipbox{审题抓核心目标：“总造价/总长度最低连通全部顶点”用\textbf{最小生成树}（Kruskal / 破圈法）；“从某起点出发到其余各点最近距离”才用 Dijkstra！}
+
+% ====================================================================
+\headq{六}{邻接矩阵通路计数与字母频率哈夫曼编码}{10}
+\subq{1}{写出邻接矩阵 $A$ 并依次计算 $A^2$ 与 $A^3$：（2.5 分）
+\[
+  A = \begin{pmatrix}
+    0 & 1 & 1 & 0 \\
+    0 & 0 & 1 & 1 \\
+    1 & 0 & 0 & 1 \\
+    0 & 1 & 0 & 0
+  \end{pmatrix},\qquad
+  A^2 = \begin{pmatrix}
+    1 & 0 & 1 & 2 \\
+    1 & 1 & 0 & 1 \\
+    0 & 2 & 1 & 0 \\
+    0 & 0 & 1 & 1
+  \end{pmatrix},\qquad
+  A^3 = \begin{pmatrix}
+    1 & 3 & 1 & 1 \\
+    0 & 2 & 2 & 1 \\
+    1 & 0 & 2 & 3 \\
+    1 & 1 & 0 & 1
+  \end{pmatrix}.
+\]\par
+（a）从 $v_1$ 到 $v_4$ 长为 $3$ 的通路数 $= (A^3)_{14} = \mathbf{1}$ 条（具体为 $v_1 \to v_2 \to v_3 \to v_4$）；（0.5 分）\par
+（b）长为 $3$ 的回路总数 $= \mathrm{tr}(A^3) = 1 + 2 + 2 + 1 = \mathbf{6}$ 条；（0.5 分）\par
+（c）长度不超过 $2$ 的通路总数 $= \sum A_{ij} + \sum (A^2)_{ij} = 7 + 12 = \mathbf{19}$ 条。（0.5 分）}
+\subq{2}{统计 \texttt{DISCRETETREE}（共 $12$ 个字母，$7$ 种不同字母）的出现频次：\texttt{E:4, R:2, T:2, C:1, D:1, I:1, S:1}。（1 分）\par
+按哈夫曼算法每次合并权值最小的两棵树：$1+1=2$（\texttt{C,D}）、$1+1=2$（\texttt{I,S}）、$2+2=4$（合并上述两子树）、$2+2=4$（\texttt{R,T}）、$4+4=8$（\texttt{E} 与 \texttt{R,T} 子树）、$4+8=12$。最优二叉树如下图所示（左枝 \texttt{0}、右枝 \texttt{1}）：（2.5 分）
+\begin{center}
+\vspace{-2pt}
+\begin{tikzpicture}[
+  level distance=10mm,
+  level 1/.style={sibling distance=44mm},
+  level 2/.style={sibling distance=22mm},
+  level 3/.style={sibling distance=11mm},
+  edge from parent/.style={draw,line width=.6pt}
+]
+  \node[hbranch] {12}
+    child { node[hbranch] {4}
+      child { node[hbranch] {2}
+        child { node[hleaf] {\texttt{C}(1)} edge from parent node[left,font=\scriptsize]{0} }
+        child { node[hleaf] {\texttt{D}(1)} edge from parent node[right,font=\scriptsize]{1} }
+        edge from parent node[above left,font=\scriptsize]{0}
+      }
+      child { node[hbranch] {2}
+        child { node[hleaf] {\texttt{I}(1)} edge from parent node[left,font=\scriptsize]{0} }
+        child { node[hleaf] {\texttt{S}(1)} edge from parent node[right,font=\scriptsize]{1} }
+        edge from parent node[above right,font=\scriptsize]{1}
+      }
+      edge from parent node[above left,font=\scriptsize]{0}
+    }
+    child { node[hbranch] {8}
+      child { node[hleaf] {\texttt{E}(4)} edge from parent node[above left,font=\scriptsize]{0} }
+      child { node[hbranch] {4}
+        child { node[hleaf] {\texttt{R}(2)} edge from parent node[left,font=\scriptsize]{0} }
+        child { node[hleaf] {\texttt{T}(2)} edge from parent node[right,font=\scriptsize]{1} }
+        edge from parent node[above right,font=\scriptsize]{1}
+      }
+      edge from parent node[above right,font=\scriptsize]{1}
+    };
+\end{tikzpicture}
+\vspace{-2pt}
+\end{center}
+最优权 $W(T) = 4 \times 2 + (2 + 2 + 1 + 1 + 1 + 1) \times 3 = 8 + 24 = \mathbf{32}$（核对全部 $6$ 个分支点权和：$2 + 2 + 4 + 4 + 8 + 12 = 32$）。\par
+最佳前缀码：\texttt{C:000}，\texttt{D:001}，\texttt{I:010}，\texttt{S:011}，\texttt{E:10}，\texttt{R:110}，\texttt{T:111}（注：等权节点合并次序不同可得其他合法前缀码，但最小权 $W(T)=32$ 唯一）。（1.5 分）\par
+效率对比：$7$ 种字母用等长二进制编码需 $\lceil \log_2 7 \rceil = 3$ 位/字母，编码 $12$ 个字母共需 $3 \times 12 = 36$ 位；使用最佳前缀码仅需 $32$ 位，节约比例为：（1 分）
+\[
+  \frac{36 - 32}{36} \times 100\% = \frac{4}{36} \times 100\% \approx \mathbf{11.11\%}.
+\]}
+
+% ====================================================================
+\headq{七}{二部图匹配与欧拉、哈密顿图综合}{10}
+\subq{1}{（a）从 $M$-非饱和点 $x_4$ 出发寻找交替经过“非匹配边—匹配边”且终止于 $M$-非饱和点 $y_4$ 的可增广交错路径：（3 分）
+\[
+  P:\; x_4 \xrightarrow{\notin M} y_1 \xrightarrow{\in M} x_1 \xrightarrow{\notin M} y_2 \xrightarrow{\in M} x_3 \xrightarrow{\notin M} y_4.
+\]
+作对称差 $M' = M \oplus P$（去掉 $P$ 中的 $2$ 条旧匹配边 $(x_1,y_1)$、$(x_3,y_2)$，加入 $P$ 中的 $3$ 条新边 $(x_4,y_1)$、$(x_1,y_2)$、$(x_3,y_4)$），得完备匹配：
+\[
+  M' = \{(x_4, y_1),\; (x_1, y_2),\; (x_3, y_4),\; (x_2, y_3)\}, \qquad |M'| = 4 = |V_1|.
+\]
+（b）$t$ 条件要求存在正整数 $t$ 使每个 $x \in V_1$ 有 $d(x) \ge t$ 且每个 $y \in V_2$ 有 $d(y) \le t$。本题中 $\min_{x\in V_1} d(x) = 2$，而 $d(y_1) = 3 > 2$，故不存在满足条件的 $t$。但 $t$ 条件仅是\textbf{充分非必要条件}；事实上 $G_1$ 存在完备匹配 $M'$（也可直接逐阶核验任意非空 $A\subseteq V_1$ 均有 $|N(A)|\ge |A|$），故满足 Hall 相异性条件。（2 分）}
+\subq{2}{（a）各顶点度数为 $d(v_1)=4,\; d(v_2)=4,\; d(v_3)=3,\; d(v_4)=3,\; d(v_5)=2$。图 $G_2$ 连通且\textbf{恰有 $2$ 个奇度顶点}（$v_3, v_4$），故 $G_2$ 是\textbf{半欧拉图}（不是欧拉图）。（1.5 分）\par
+一条以 $v_3$ 为起点、$v_4$ 为终点的欧拉通路（共经过全部 $8$ 条边）：（1 分）
+\[
+  v_3 \to v_1 \to v_5 \to v_2 \to v_1 \to v_4 \to v_2 \to v_3 \to v_4.
+\]
+（b）\textbf{证：}图 $G_2$ 为 $n = 5 \ge 3$ 阶无向简单图，其全部不相邻顶点对仅有 $(v_3, v_5)$ 与 $(v_4, v_5)$，分别验算度数和：（1.5 分）
+\[
+  d(v_3) + d(v_5) = 3 + 2 = 5 \ge n,\qquad d(v_4) + d(v_5) = 3 + 2 = 5 \ge n.
+\]
+满足哈密顿图充分条件（任意一对不相邻顶点度数和不小于 $n$），故 $G_2$ 是哈密顿图。\qedsym\par
+一条哈密顿回路：$v_1 \to v_5 \to v_2 \to v_3 \to v_4 \to v_1$。（1 分）}
+
+% ====================================================================
+\headq{八}{组合数学：非齐次撞根递推与换元法}{10}
+\subq{1}{对应齐次方程 $a_n - 3a_{n-1} + 2a_{n-2} = 0$ 的特征方程为 $q^2 - 3q + 2 = (q - 1)(q - 2) = 0$，得单特征根 $q_1 = 1,\; q_2 = 2$，齐次通解为 $\bar{a}_n = c_1 + c_2 \cdot 2^n$。（1.5 分）\par
+非齐次项 $2^n$ 的底数 $\beta = 2$ 恰为特征方程的 \textbf{$1$ 重根}（$e = 1$），故必须乘以 $n^1$，设特解为 $a_n^* = A\,n\cdot 2^n$。（1.5 分）代入原递推方程：
+\[
+  A n \cdot 2^n - 3A(n-1) \cdot 2^{n-1} + 2A(n-2) \cdot 2^{n-2} = 2^n.
+\]
+两边同除以 $2^{n-2}$ 得 $A\big(4n - 6(n-1) + 2(n-2)\big) = 4 \implies 2A = 4 \implies A = 2$，故 $a_n^* = 2n \cdot 2^n$。（1.5 分）\par
+合并得全解 $a_n = c_1 + c_2 \cdot 2^n + 2n \cdot 2^n$。代入初值 $a_0 = 3,\; a_1 = 9$：
+\[
+  \begin{cases}
+    c_1 + c_2 = 3, \\
+    c_1 + 2c_2 + 4 = 9,
+  \end{cases}
+  \implies c_2 = 2,\quad c_1 = 1.
+\]
+故所求解为 $\mathbf{a_n = 1 + (2 + 2n) \cdot 2^n = 1 + (n + 1) \cdot 2^{n+1}}$（验算：$a_2 = 3\times 9 - 2\times 3 + 4 = 25 = 1 + 3\times 8$，吻合）。（1.5 分）}
+\subq{2}{作换元 $x_n = b_n^2$（因 $b_n > 0$，故 $x_n > 0$），原方程化为二阶常系数齐次线性递推：（1.5 分）
+\[
+  x_n - 5x_{n-1} + 6x_{n-2} = 0,\qquad x_0 = b_0^2 = 3,\quad x_1 = b_1^2 = 7.
+\]
+特征方程 $q^2 - 5q + 6 = (q - 2)(q - 3) = 0$，得特征根 $q_1 = 2,\; q_2 = 3$，通解 $x_n = c_1 \cdot 2^n + c_2 \cdot 3^n$。代入 $x_0 = 3,\; x_1 = 7$ 得 $c_1 + c_2 = 3,\; 2c_1 + 3c_2 = 7 \implies c_1 = 2,\; c_2 = 1$，即 $x_n = 2^{n+1} + 3^n$。（1.5 分）\par
+由 $b_n > 0$ 开平方回代，得 $\mathbf{b_n = \sqrt{2^{n+1} + 3^n}}$（验算：$x_2 = 5\times 7 - 6\times 3 = 17 = 8 + 9$）。（1 分）}
+\tipbox{非齐次项 $\beta^n$ 与特征根撞车（$e$ 重根）时，特解必须乘 $n^e$，而且\textbf{务必先把特解与齐次通解合并后再代入初值求 $c_1, c_2$}！}
+
+% ====================================================================
+\headq{九}{代数系统：函数左复合群与自定义交换环分析}{10}
+\subq{1}{（a）任取 $f_{a,b}, f_{c,d} \in G$（$a\neq 0, c\neq 0$），按\textbf{左复合}计算：（1.5 分）
+\[
+  (f_{a,b} \circ f_{c,d})(x) = f_{c,d}\big(f_{a,b}(x)\big) = c(ax + b) + d = (ac)x + (bc + d) = f_{ac,\, bc+d}(x).
+\]
+因 $a,c\in\mathbb{R}$ 且 $a\neq 0, c\neq 0$，必有 $ac \neq 0$ 且 $ac, bc+d \in \mathbb{R}$，故 $f_{ac,bc+d} \in G$，$\circ$ 在 $G$ 上封闭。\par
+（b）\textbf{证：}（3.5 分）\par
+$\bullet$\ \textbf{结合律}：函数复合天然满足结合律（亦可直接验算：$(f_{a,b}\circ f_{c,d})\circ f_{u,v} = f_{ac,bc+d}\circ f_{u,v} = f_{acu,\, bcu+du+v} = f_{a,b}\circ f_{cu,du+v} = f_{a,b}\circ(f_{c,d}\circ f_{u,v})$）；（1 分）\par
+$\bullet$\ \textbf{单位元}：取恒等函数 $f_{1,0}(x) = x \in G$（$1\neq 0$），有 $f_{a,b}\circ f_{1,0} = f_{a,b}$ 且 $f_{1,0}\circ f_{a,b} = f_{a,b}$，故单位元为 $e = f_{1,0}$；（1 分）\par
+$\bullet$\ \textbf{逆元}：对任意 $f_{a,b}\in G$（$a\neq 0$），解 $f_{a,b}\circ f_{c,d} = f_{1,0}$ 得 $ac=1,\; bc+d=0 \implies c=\frac{1}{a},\; d=-\frac{b}{a}$。因 $\frac{1}{a}\neq 0$，故 $f_{1/a, -b/a} \in G$，且检验左乘：$f_{1/a,-b/a}\circ f_{a,b} = f_{1,\, -b+b} = f_{1,0}$，故每元均有逆元 $f_{a,b}^{-1} = f_{1/a, -b/a}$。（1.5 分）\par
+综上，$\langle G, \circ \rangle$ 构成群。\qedsym\par
+（c）取 $f_{2,0}(x) = 2x$ 与 $f_{1,1}(x) = x + 1$，有 $(f_{2,0}\circ f_{1,1})(x) = f_{1,1}(2x) = 2x + 1$，而 $(f_{1,1}\circ f_{2,0})(x) = f_{2,0}(x+1) = 2(x+1) = 2x + 2 \neq 2x + 1$，不满足交换律，故\textbf{不是阿贝尔群}。（1 分）}
+\subq{2}{\textbf{可逆元：}解 $(a, b) \odot (x, y) = (1, 0)$，即 $ax = 1$ 且 $ay + bx = 0$。该方程组有解当且仅当 $\mathbf{a \neq 0}$，解得唯一逆元：（2 分）
+\[
+  (a, b)^{-1} = \left(\frac{1}{a},\; -\frac{b}{a^2}\right).
+\]
+故全体可逆元为 $\{(a, b) \in \mathbb{R}\times\mathbb{R} \mid a \neq 0\}$。\par
+\textbf{零因子：}寻找非零元 $(a,b)\neq (0,0)$ 满足存在非零元 $(c,d)\neq (0,0)$ 使 $(a,b)\odot(c,d)=(ac,\,ad+bc)=(0,0)$。若 $a\neq 0$，则由 $ac=0$ 得 $c=0$，再由 $ad=0$ 得 $d=0$，矛盾；若 $a=0$ 且 $b\neq 0$，则取 $(0,1)\neq (0,0)$ 即有 $(0,b)\odot(0,1)=(0,0)$。故全体零因子为 $\mathbf{\{(0, b) \mid b \in \mathbb{R},\; b \neq 0\}}$。（1.5 分）\par
+\textbf{非域理由：}所有非零元 $(0, b)$（$b \neq 0$）既无乘法逆元又是零因子，故该环不是域。（0.5 分）}
+
+% ====================================================================
+\headq{十}{格的代数性质与有限布尔代数综合}{10}
+\subq{1}{\textbf{证：}设 $a \preccurlyeq b$ 且 $c \preccurlyeq d$。\par
+（a）保序性：由下确界定义知 $a \land c \preccurlyeq a \preccurlyeq b$ 且 $a \land c \preccurlyeq c \preccurlyeq d$，故 $a \land c$ 是 $\{b, d\}$ 的下界；又 $b \land d$ 是 $\{b, d\}$ 的最大下界，从而 $a \land c \preccurlyeq b \land d$。（1.5 分）\par
+对偶地，$b \lor d \succcurlyeq b \succcurlyeq a$ 且 $b \lor d \succcurlyeq d \succcurlyeq c$，故 $b \lor d$ 是 $\{a, c\}$ 的上界，又 $a \lor c$ 是 $\{a, c\}$ 的最小上界，从而 $a \lor c \preccurlyeq b \lor d$。（1 分）\par
+（b）分配不等式：因 $b \preccurlyeq b \lor c$ 且 $a \preccurlyeq a$，由 $\land$ 的保序性得 $a \land b \preccurlyeq a \land (b \lor c)$；同理由 $c \preccurlyeq b \lor c$ 得 $a \land c \preccurlyeq a \land (b \lor c)$。故 $a \land (b \lor c)$ 是 $\{a\land b,\, a\land c\}$ 的上界，因而 $(a \land b) \lor (a \land c) \preccurlyeq a \land (b \lor c)$。（1.5 分）\qedsym}
+\subq{2}{（a）$\langle S_{20}, \mid \rangle$ 的哈斯图如下图所示：（1.5 分）
+\begin{center}
+\vspace{-2pt}
+\begin{tikzpicture}[x=1.25cm,y=0.95cm]
+  \node[vdot,label=below:{$1$}] (n1) at (0, 0) {};
+  \node[vdot,label=left:{$2$}] (n2) at (-0.8, 0.9) {};
+  \node[vdot,label=right:{$5$}] (n5) at (0.8, 0.9) {};
+  \node[vdot,label=left:{$4$}] (n4) at (-0.8, 1.9) {};
+  \node[vdot,label=right:{$10$}] (n10) at (0.8, 1.9) {};
+  \node[vdot,label=above:{$20$}] (n20) at (0, 2.8) {};
+  \draw[eedge] (n1) -- (n2) -- (n4) -- (n20);
+  \draw[eedge] (n1) -- (n5) -- (n10) -- (n20);
+  \draw[eedge] (n2) -- (n10);
+\end{tikzpicture}
+\vspace{-2pt}
+\end{center}
+\textbf{证：}由图可见 $\langle S_{20}, \mid \rangle$ 不含与钻石格 $M_3$ 或五角格 $N_5$ 同构的子格（且 $\gcd$ 与 $\mathrm{lcm}$ 相互分配），故它是\textbf{分配格}；但它\textbf{不是有补格}——例如元素 $2$（及 $10$）无补元：满足 $\gcd(2,x)=1$ 的元素仅有 $x=1,5$，而 $\mathrm{lcm}(2,1)=2\neq 20$、$\mathrm{lcm}(2,5)=10\neq 20$。因此不是布尔代数。交叉验证：任意有限布尔代数元素个数必为 $2^n$，而 $|S_{20}| = 6 \neq 2^n$，故必非布尔代数。（1.5 分）\par
+（b）因为 $70 = 2 \times 5 \times 7$ 为 $3$ 个互异素数之积（不含平方因子），$\langle S_{70}, \mid \rangle$ 为有补分配格（与 $P(\{a,b,c\})$ 同构），故是 $8$ 元\textbf{布尔代数}。全下界为 $1$，全上界为 $70$，任意元补元为 $x' = 70 / x$，故 $10' = \mathbf{7}$，$14' = \mathbf{5}$。\mbox{（1.5 分）}\par
+检验 $B = \{1, 5, 14, 70\}$：含全下界 $1$ 与全上界 $70$；对 $\land = \gcd$ 封闭（$\gcd(5,14)=1\in B$，其余与 $1,70$ 运算显然封闭）；对 $\lor = \mathrm{lcm}$ 封闭（$\mathrm{lcm}(5,14)=70\in B$）；对补运算封闭（$1'=70,\; 70'=1,\; 5'=14,\; 14'=5$ 均在 $B$ 中）。因此 $B$ \textbf{构成} $\langle S_{70}, \mid \rangle$ 的一个 $4$ 元子布尔代数。（1.5 分）}
+
+\end{document}
