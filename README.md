@@ -15,6 +15,18 @@
 | [马克思主义基本原理](marxism/README.md) | 马哲、政治经济学、科学社会主义考前速记、14 题几段式手册与 131 题单选练习库 | [期末复习](marxism/期末复习/) · [练习题库](marxism/练习题库/) · [LaTeX 源码](marxism/src/) |
 | [高性能计算应用实践](hpc/README.md) | OpenMP/MPI/HIP-DCU 并行加速、LAMMPS/Abaqus/Fluent 仿真、AlexNet/DCU Roofline 与算子优化、大模型微调、HPCGame 2026 双赛道实践 | [实验报告](hpc/01-课程实验报告/) · [实测数据](hpc/02-实验数据与复现资料/) · [HPCGame 2026](hpc/03-HPCGame2026竞赛/) · [答辩 PPT](hpc/04-结课答辩PPT与讲稿/) |
 
+## 实用工具 / Agent Skill
+
+| 工具 | 说明 | 快速访问 |
+| --- | --- | --- |
+| [nuaa-course-subtitles](skills/nuaa-course-subtitles/README.md) | 飞天云课堂轻量 AI 字幕批量/增量提取（单脚本、仅依赖 `websockets`，支持 Chrome / Edge / Zen / Firefox 与可选登录态记忆） | [使用说明](skills/nuaa-course-subtitles/README.md) · [SKILL.md](skills/nuaa-course-subtitles/SKILL.md) · [脚本](skills/nuaa-course-subtitles/scripts/nuaa_subtitles.py) |
+
+支持一键安装为 Agent Skill：
+
+```bash
+npx skills add https://github.com/jaluova/nuaa-course-notes --skill nuaa-course-subtitles --yes --global
+```
+
 ## 目录
 
 ```text
@@ -26,7 +38,9 @@ nuaa-course-notes/
 ├── software-engineering/    # 软件工程原理与应用 I
 ├── modern-cryptography/     # 现代密码学
 ├── marxism/                 # 马克思主义基本原理
-└── hpc/                     # 高性能计算应用实践
+├── hpc/                     # 高性能计算应用实践
+└── skills/
+    └── nuaa-course-subtitles/  # 飞天云课堂轻量字幕提取 Skill
 ```
 
 复习可以从各课程的「期末复习」目录开始，再按需查笔记、代码和原始资料。每门课保留原有目录结构与说明。
